@@ -94,3 +94,91 @@ Common facts:
 This flips at the first release containing `060ec95d`. The tracker says that is 0.1.21. 0.1.20 is confirmed BUG above.
 
 **Finding (maintainer-facing):** On 0.1.27 and dev `9240d6d`, the installed package has the #690 docstring qualifier and all 4 #723 criteria resources, and `default_criteria_registry()` loads 4 keys. What #678 now waits on (published-package acceptance) can be shown from the wheel.
+
+---
+
+## #779 self_improvement: max_applied_notes and min_token_overlap are accepted, persisted and never enforced
+
+**Tracker claim.** The maintainer approved a documentation-only scope: "no new configured cap/default, selector, source wrapper or duplicate compatibility text is authorized". After the merge: "This slice documents the two inert fields; it does not make either field effective or change the parser, serializer, structural note selection or context limit." A later comment says the publication checklist "is now satisfied by v0.1.23, tag/source `695ba665`", and the issue stays open only "under this monitor's no-closure rule".
+
+**Fix PR.** #781 "docs(brain): describe inert self-improvement note settings". Base `dev`, merged 2026-11-17T09:40Z, merge `84b2b27e5915cee3e9a91d53c1fa024b3d6f47aa`. Files: `docs/README.md`, `docs/configuration-compatibility.md` only.
+
+**Category: (b), plus (e) the inert fields are now intended and publication was already accepted on v0.1.23.**
+- The wheel can never change here. On dev the two fields are still declared (`base/config/runtime/__init__.py:157-158`) and read only by the parser/serializer (`base/config/parser/storage.py:78-82, 109-110`). That is the documented, intended state.
+- `checks/779.py` reports FIXED only if a field is removed or read outside `base/config`. The maintainer ruled both out, so the check will report BUG forever.
+- The docs fix is in the release source. `docs/configuration-compatibility.md` at `v0.1.27` has both field sections, `CONTEXT_IMPROVEMENT_NOTE_LIMIT = 6` (L19) and "no current in-tree runtime note-selection path reads it" (L35).
+
+**Check needs fixing: yes.** Point it at the docs instead of runtime. Fetch `docs/configuration-compatibility.md` at the release tag. Report FIXED when it contains `self_improvement.max_applied_notes`, `self_improvement.min_token_overlap`, `CONTEXT_IMPROVEMENT_NOTE_LIMIT` and "no current in-tree runtime note-selection path reads it". Or mark #779 as not checkable from the wheel.
+
+**Finding (maintainer-facing):** #781's page is in the `v0.1.23`+ tags (the maintainer already accepted v0.1.23). Docs are not in the wheel. Both fields remain parser-only on dev `9240d6d`, as documented.
+
+---
+
+## #790 tools: the prompt truncates every tool output string at a fixed 1200 chars
+
+**Tracker claim.** The maintainer kept the 1200 cap and kept the setting's meaning: "Reinterpreting `runtime.agent_loop_tool_result_max_chars` as a model-prompt budget is its own compatibility decision", "no ... reinterpretation of the runtime setting". The fix delivered was #802: "The existing tool-message compactor now reports bounded per-field truncation facts ... This does not change the configured cap". The issue stays open awaiting published-package acceptance of those facts. A separate marker-wording proposal (faust-dark) waits on #721 and is not delivered.
+
+**Fix PR.** #802 "fix(brain): report bounded truncation facts in tool messages". Base `dev`, merged 2026-11-21T05:30Z, merge `87928fce40cd5df9a4be4559a31c53e81f816637`. Files: `CHANGELOG.md`, `src/openminion/modules/brain/loop/tools/messages.py`, `tests/modules/brain/loop/tools/test_tool_message_truncation.py`. First release containing it: 0.1.24 (`compare` gives `behind` for v0.1.23, `ahead` for v0.1.24).
+
+**Category: (a). The fix is in the wheel, but the check tests the knob wiring the maintainer declined.**
+- `checks/790.py` reports BUG unless the converter takes a limit argument or `modules/brain` reads `agent_loop_tool_result_max_chars`. Both are out of scope by maintainer decision, so the check cannot flip.
+- What #802 added is visible in the wheel: `action_result_to_tool_message` puts `payload["truncation"]` (`messages.py:273` on dev) with `truncated`, `field_count` and per-field `{path, kind, kept, total}`.
+
+**Check needs fixing: yes.** Exact condition:
+- Build the same 359,999-char `stdout` `ActionResult` and a small one (`stdout="hi"`).
+- FIXED (exit 0) if the big message JSON has `truncation.truncated is True`, a `truncation.fields` entry with `path == "outputs.stdout"`, `kept == TOOL_MESSAGE_STRING_LIMIT` (1200) and `total == len(stdout)`, the kept `outputs.stdout` is at most 1200 + `len("...[truncated]")`, and the small message has no `truncation` key.
+- Otherwise BUG (exit 1). Drop the `takes_limit`/`reads_knob` conditions.
+
+Verified with a corrected copy run through `runner.run_once`:
+
+| venv | rc | output |
+|---|---|---|
+| 0.1.23 | 1 | `BUG: no accurate truncation facts in tool message; truncation={}` |
+| 0.1.24 | 0 | `FIXED: truncation facts {'path': 'outputs.stdout', 'kind': 'string', 'kept': 1200, 'total': 359999}` |
+| 0.1.27 | 0 | same |
+| dev | 0 | same |
+
+**Finding (maintainer-facing):** From 0.1.24 the installed `action_result_to_tool_message` reports `truncation.fields[0] = {path: outputs.stdout, kept: 1200, total: 359999}` for the issue's payload, and none for an untruncated one. The provider-request and image/approval neighbour controls in the acceptance list were not run.
+
+---
+
+## #968 cli: global --demo flag is ignored by `openminion run`
+
+**Tracker claim.** The maintainer rejected a runtime override: "Do not silently override a configured provider on every `--demo run` invocation". The approved fix is truthful help and docs. After #983: "Runtime behavior and provider selection are unchanged." Acceptance: installed `openminion --help` describes the bare interactive launch only, `--demo --no-interactive run` with no config still reports the missing config, and released getting-started guidance is accurate.
+
+**Fix PR.** #983 "docs(cli): describe what the global --demo flag does". Base `dev`, merged 2026-12-10T04:34Z, merge `e5741fc8ef9d6b39a97dac9dba2d1ae01e165146`. Files: `CHANGELOG.md`, `docs/getting-started.md`, `src/openminion/cli/parser/flags.py`, `tests/cli/test_default_invocation.py`. First release containing it: 0.1.26 (`behind` for v0.1.25, `ahead` for v0.1.26).
+
+**Category: (a). The help-text fix is in the wheel, but the check expects the runtime override the maintainer rejected.**
+- `checks/968.py` reports BUG when `--demo run` with an ollama config still calls ollama. That is now the documented behaviour ("Subcommands such as `run` ignore it and keep the configured provider"), so the check cannot flip.
+
+**Check needs fixing: yes.** Exact condition:
+- Run `python -m openminion --help` and collapse whitespace. Help is fixed if it contains "Bare `openminion` launch only" and "Subcommands such as `run` ignore it", and not "without external credentials".
+- Run `python -m openminion --demo --no-interactive run "Reply with OK"` in the fresh home with no config. Run is correct if rc == 2 and stderr contains "config file not found".
+- FIXED (exit 0) if both hold, otherwise BUG (exit 1). No ollama config or closed port needed.
+
+Verified with a corrected copy run through `runner.run_once`:
+
+| venv | rc | output |
+|---|---|---|
+| 0.1.25 | 1 | `BUG: --demo help still promises a demo provider (run rc=2 config_not_found=True)` |
+| 0.1.26 | 0 | `FIXED: help describes bare launch only; --demo run without config -> rc=2 config file not found` |
+| 0.1.27 | 0 | same |
+| dev | 0 | same |
+
+**Finding (maintainer-facing):** On 0.1.26, 0.1.27 and dev `9240d6d` the installed `--help` carries the #983 text, and `--demo --no-interactive run` with no config exits 2 with "config file not found". The getting-started text is in the tag (docs are not in the wheel).
+
+---
+
+## #1005 `mcp_publish` with an empty `include_tools` publishes every runtime tool
+
+**Tracker claim.** The maintainer called it "a publication-default/clarity design issue, not an established authorization bypass" and refused to change the meaning of an empty list: "no default change is approved". Only Part 1 (docs plus contract tests) was approved. Part 2 (serve-time stderr notice) is deferred. After #1085: "This documents existing include/exclude/disabled/policy behavior and adds contract controls; no runtime default or permission changed."
+
+**Fix PR.** #1085 "docs(mcp): document mcp_publish tool selection and pin its contract". Base `dev`, merged 2026-12-11T10:22Z, merge `7089e76f37e7191e634ee58a4dbc14785edde8d4`. Files: `CHANGELOG.md`, `docs/runtime-surfaces.md`, `tests/tools/mcp/test_server_publish.py`. First release containing it: 0.1.27 (`behind` for v0.1.26).
+
+**Category: (b), plus (e) empty-list-means-all is now the documented contract.**
+- No `src/` file changed, so the wheel cannot differ. `checks/1005.py` reports FIXED only if an empty list publishes nothing or is rejected. The maintainer refused both, so the check will report BUG forever.
+- The docs are in the release source. `docs/runtime-surfaces.md` at `v0.1.27` L261-265: "An omitted or empty `include_tools` places no include restriction ..." (absent at `v0.1.26`).
+
+**Check needs fixing: yes.** Invert it to pin the accepted contract, or check the docs. Contract version: FIXED (exit 0) if omitted, `[]` and `["*"]` publish the same set, `["time.*"]` publishes only `time.*`, an exclude pattern removes a matched tool, and `enabled: false` with a non-empty include publishes nothing. That passes on every version that has this code, so it only shows "no regression". To track the label, check `docs/runtime-surfaces.md` at the release tag for "An omitted or empty `include_tools` places no include restriction" instead. That gives BUG on ≤0.1.26 and FIXED on 0.1.27.
+
+**Finding (maintainer-facing):** #1085's guidance is in the `v0.1.27` tag (`docs/runtime-surfaces.md` L261-265) but not in the wheel. Runtime is unchanged by design (empty include = every eligible tool). Part 2 is not delivered.

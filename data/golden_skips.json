@@ -27,9 +27,17 @@
     "status": "NOT_IN_WHEEL",
     "reason": "the validator script and its TSV baseline live only in the repo"
   },
+  "779": {
+    "status": "FIX_NOT_IN_WHEEL",
+    "reason": "fix PR #781 changes only docs/ and documents both fields as unused, accepted by the maintainer as published in v0.1.23 (see STILL_REPRODUCES.md)"
+  },
   "797": {
     "status": "NEEDS_MODEL",
     "reason": "needs a provider that makes a real tool call plus a turn timeout; the package has no fake provider for it"
+  },
+  "1005": {
+    "status": "FIX_NOT_IN_WHEEL",
+    "reason": "fix PR #1085 changes only docs/runtime-surfaces.md, tests and CHANGELOG.md; empty include list publishing every eligible tool is now the documented contract (see STILL_REPRODUCES.md)"
   },
   "1051": {
     "status": "NOT_IN_WHEEL",

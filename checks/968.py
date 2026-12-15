@@ -1,42 +1,17 @@
-"""#968 cli: global --demo flag is ignored by `openminion run`.
-
-Bug signal: with an ollama config whose base_url is a closed local port (127.0.0.1:9),
-`openminion --demo --no-interactive run "Reply with OK"` still calls ollama and fails with PROVIDER_ERROR.
-Fixed: the turn runs on the demo provider and exits 0 without an ollama error.
-Source: written from issue text (the issue's repro; base_url set in config, since the provider
-ignores OLLAMA_BASE_URL and would otherwise reach a real local Ollama).
-"""
-import os
-import sys
-import traceback
-
-# An unexpected crash must not read as exit 1 (BUG): report it as "could not run".
+"""#968 corrected: accepted fix (#983) is truthful --demo help; `--demo run` must keep the configured provider (no config -> config-not-found)."""
+import os, subprocess, sys, traceback
 sys.excepthook = lambda t, v, tb: (traceback.print_exception(t, v, tb), sys.stderr.flush(), os._exit(3))
-
-import json
-import subprocess
-from pathlib import Path
-
 om = [sys.executable, "-m", "openminion"]
-subprocess.run(om + ["config", "init", "--provider", "ollama"], capture_output=True, text=True, timeout=120)
-cfg = Path(".openminion/agents.json")
-if not cfg.exists():
-    print("config init failed")
-    sys.exit(3)
-data = json.loads(cfg.read_text(encoding="utf-8"))
-data["providers"]["ollama"]["base_url"] = "http://127.0.0.1:9"
-data["providers"]["ollama"]["timeout_seconds"] = 5
-cfg.write_text(json.dumps(data, indent=2), encoding="utf-8")
-
-env = {**os.environ, "OLLAMA_BASE_URL": "http://127.0.0.1:9"}
-p = subprocess.run(om + ["--config", str(cfg), "--demo", "--no-interactive", "run", "Reply with OK"],
-                   capture_output=True, text=True, timeout=110, stdin=subprocess.DEVNULL, env=env)
-err = p.stderr
-if "PROVIDER_ERROR" in err and "ollama" in err.lower():
-    print(f"BUG: --demo ignored, ollama called: rc={p.returncode}")
+h = subprocess.run(om + ["--help"], capture_output=True, text=True, timeout=60, stdin=subprocess.DEVNULL)
+help_text = " ".join(h.stdout.split())
+help_ok = "Bare `openminion` launch only" in help_text and "Subcommands such as `run` ignore it" in help_text and "without external credentials" not in help_text
+p = subprocess.run(om + ["--demo", "--no-interactive", "run", "Reply with OK"], capture_output=True, text=True, timeout=60, stdin=subprocess.DEVNULL)
+run_ok = p.returncode == 2 and "config file not found" in p.stderr.lower()
+if not help_ok:
+    print(f"BUG: --demo help still promises a demo provider (run rc={p.returncode} config_not_found={run_ok})")
     sys.exit(1)
-if p.returncode == 0:
-    print(f"FIXED: rc=0 out={p.stdout.strip()[-100:]!r}")
-    sys.exit(0)
-print(f"unexpected rc={p.returncode} {err[-300:]}")
-sys.exit(3)
+if not run_ok:
+    print(f"BUG: help fixed but `--demo run` without config gave rc={p.returncode}: {p.stderr[-200:]!r}")
+    sys.exit(1)
+print("FIXED: help describes bare launch only; --demo run without config -> rc=2 config file not found")
+sys.exit(0)
