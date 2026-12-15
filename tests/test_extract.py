@@ -131,6 +131,20 @@ def test_tautological_check_is_not_ready():
     fixed = dict(run(BARE, "0.1.27", "control", "FIXED: ok"), rc=0)
     assert decide(1, "0.1.18", [run(BARE), fixed], "").status == "READY"
     assert "without testing" in extract.feedback(run(TAUT), "0.1.18")
+    # L2: a control that crashed is not evidence the script depends on the version
+    crashed = dict(run(BARE, "0.1.27", "control", "Traceback"), rc=2)
+    assert decide(1, "0.1.18", [run(BARE), crashed], "").status == "CANNOT_REPRODUCE"
+
+
+# H2: bug_present bound to False, then to True in an except, does test something
+EXCEPT = ('import sys\nbug_present = False\ntry:\n    from openminion import thing\n    thing()\n'
+          'except ImportError:\n    bug_present = True\nif bug_present:\n    print("BUG: x")\n    sys.exit(1)\n'
+          'print("FIXED: ok")\n')
+
+
+def test_name_bound_to_two_literals_is_a_real_test():
+    assert extract.unconditional_bug(EXCEPT) is False
+    assert extract.unconditional_bug(EXCEPT.replace("bug_present = False", "bug_present = True"))
 
 
 def test_control_version_and_rc_releases(monkeypatch):

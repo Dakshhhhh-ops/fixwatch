@@ -138,8 +138,8 @@ def make_try_check(log: list[dict]):
             r = runner.run_once(Path(f.name), version, timeout=90)
         finally:
             Path(f.name).unlink(missing_ok=True)
-        log.append({"by": "agent", "version": version, "rc": r.rc, "code": code, "stdout": runner.tail(r.stdout_tail, 300),
-                    "stderr": runner.tail(r.stderr_tail, 300)})
+        log.append({"by": "agent", "version": version, "rc": r.rc, "code": code, "stdout": r.stdout_tail,
+                    "stderr": runner.tail(r.stderr_tail, 300)})  # full stdout tail: a long BUG line must stay whole
         return {"exit_code": r.rc, "stdout": runner.tail(r.stdout_tail, 800), "stderr": runner.tail(r.stderr_tail, 800)}
     return try_check
 
@@ -187,7 +187,7 @@ def _bug_print(node: ast.AST) -> bool:
 
 def unconditional_bug(code: str) -> bool:
     """True when the script prints BUG but no BUG print sits under an `if` that tests something
-    (a literal, or a name only ever bound to literals like `bug_present = True`, tests nothing)."""
+    (a literal, or a name only ever bound to one literal like `bug_present = True`, tests nothing)."""
     try:
         tree = ast.parse(code)
     except SyntaxError:
@@ -199,7 +199,8 @@ def unconditional_bug(code: str) -> bool:
                 if isinstance(t, ast.Name):
                     binds.setdefault(t.id, []).append(n.value)
     literal = lambda t: isinstance(t, ast.Constant) or (
-        isinstance(t, ast.Name) and t.id in binds and all(isinstance(v, ast.Constant) for v in binds[t.id]))
+        isinstance(t, ast.Name) and t.id in binds and all(isinstance(v, ast.Constant) for v in binds[t.id])
+        and len({repr(v.value) for v in binds[t.id]}) == 1)  # False then True in an except does test something
     if not any(_bug_print(n) for n in ast.walk(tree)):
         return False
     return not any(_bug_print(n) for i in ast.walk(tree) if isinstance(i, ast.If) and not literal(i.test)
@@ -209,13 +210,14 @@ def unconditional_bug(code: str) -> bool:
 def decide(number: int, version: str, log: list[dict], reply: str, replies: list[str] = ()) -> CheckScript:
     """Status comes from recorded tool runs, not from what the model says."""
     proven = [c for c in log if c["version"] == version and c["rc"] == 1 and runner.has_marker(c["stdout"], "BUG")]
-    trail = [{k: c.get(k) for k in ("by", "version", "rc", "stdout", "stderr")} for c in log]
+    trail = [{k: c.get(k) for k in ("by", "version", "rc", "stdout", "stderr")} | {"stdout": runner.tail(c.get("stdout") or "", 300)}
+             for c in log]
     kw = {"attempts": trail, "replies": [r[-400:] for r in replies]}
     if proven:
         code = proven[-1]["code"]
         ctl = [c for c in log if c.get("by") == "control" and c["code"] == code]
         # M9: a BUG print under no real `if` is accepted only if a control run on a newer version did not print BUG.
-        if unconditional_bug(code) and (not ctl or runner.has_marker(ctl[-1]["stdout"], "BUG")):
+        if unconditional_bug(code) and not (ctl and ctl[-1]["rc"] == 0 and runner.has_marker(ctl[-1]["stdout"], "FIXED")):
             return CheckScript(issue=number, status="CANNOT_REPRODUCE", **kw,
                                reason=f"check prints BUG without testing anything (control: {ctl[-1]['rc'] if ctl else 'not run'})")
         return CheckScript(issue=number, status="READY", reason=f"exit 1 on {version}", code=code, **kw)
@@ -264,7 +266,8 @@ def run_control(version: str, log: list[dict], approve, try_check) -> None:
     """Run the proven script once on control_version(version), recorded as by=control (M9 guard in decide)."""
     proven = [c for c in log if c["version"] == version and c["rc"] == 1 and runner.has_marker(c["stdout"], "BUG")]
     ctl = control_version(version)
-    if proven and approve("try_check", {"code": proven[-1]["code"], "version": ctl}, "fixwatch-control"):
+    if proven and unconditional_bug(proven[-1]["code"]) and approve(  # decide reads the control only then
+            "try_check", {"code": proven[-1]["code"], "version": ctl}, "fixwatch-control"):
         n = len(log)
         try_check(code=proven[-1]["code"], version=ctl)
         if len(log) > n:
@@ -316,7 +319,7 @@ def extract(issue: dict, auto_approve: bool = False, agent_id: str | None = None
                 # "could not safely update the task conditions" reply on 0.1.27 (see BUILDING_BLOCKS_TESTED.md).
                 result = agent.run(
                     message + "\n\nYour previous check was:\n```python\n" + last["code"] + "\n```\n"
-                    + feedback(last, version) + f"\nstdout:\n{last['stdout']}\nstderr:\n{last['stderr']}\n"
+                    + feedback(last, version) + f"\nstdout:\n{runner.tail(last['stdout'], 300)}\nstderr:\n{last['stderr']}\n"
                     f"Fix the check and call try_check again with version='{version}'.",
                     approval_callback=approve, timeout_seconds=1200)
                 add_usage(usage, result.stats)

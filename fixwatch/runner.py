@@ -41,7 +41,8 @@ def _python(venv: Path) -> Path:
 
 def tail(s: str, n: int = TAIL) -> str:
     """Last n chars, minus the cut first line, so a cut inside "DEBUG: ..." cannot start a line with "BUG:"."""
-    return s[-n:].partition("\n")[2] if len(s) > n else s
+    cut = s[-n:]
+    return cut.partition("\n")[2] if len(s) > n and "\n" in cut else cut
 
 
 def _run_holding(cmd: list[str], lock: Path) -> None:
@@ -52,7 +53,10 @@ def _run_holding(cmd: list[str], lock: Path) -> None:
             out, err = p.communicate(timeout=60)
             break
         except subprocess.TimeoutExpired:
-            os.utime(lock)
+            try:
+                os.utime(lock)
+            except FileNotFoundError:  # a waiter judged it stale: take it back so no second install starts
+                lock.touch()
     if p.returncode:
         raise subprocess.CalledProcessError(p.returncode, cmd, out, err)
 
@@ -128,25 +132,33 @@ def _kill_tree(p: subprocess.Popen) -> None:
             pass
 
 
+def scrub(text: str, tmp: str) -> str:
+    """Drop local paths (the run's temp dir, the temp root, the home dir) so stored output names no user."""
+    for path, mark in ((tmp, "<tmp>"), (tempfile.gettempdir(), "<tmp>"), (str(Path.home()), "~")):
+        text = text.replace(path, mark)
+    return text
+
+
 def run_once(script: Path, version: str, timeout: int = 300) -> Run:
     py = ensure_env(version)
     with tempfile.TemporaryDirectory(prefix="fixwatch-", ignore_cleanup_errors=True) as tmp:  # Windows: sqlite -shm may still be locked
         # Fresh home per run so no state leaks between versions or repeats; -I drops PYTHON* vars, user site, script dir.
+        # Output goes to files, not pipes: a leftover grandchild holding a pipe must not hide a finished check's output.
         t = time.monotonic()
-        p = subprocess.Popen([str(py), "-I", str(script.resolve())], cwd=tmp, env=check_env(tmp),
-                             stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, encoding="utf-8",
-                             errors="replace", start_new_session=os.name != "nt")
-        try:
-            out, err = p.communicate(timeout=timeout)
-            rc = p.returncode
-        except subprocess.TimeoutExpired:
-            exited = p.poll()  # not None: the check itself finished, a leftover grandchild held the pipe
-            _kill_tree(p)  # kill grandchildren too, or they keep the pipes open and communicate() never returns
+        with open(Path(tmp, ".out"), "w+", encoding="utf-8", errors="replace") as fo, \
+                open(Path(tmp, ".err"), "w+", encoding="utf-8", errors="replace") as fe:
+            p = subprocess.Popen([str(py), "-I", str(script.resolve())], cwd=tmp, env=check_env(tmp),
+                                 stdout=fo, stderr=fe, start_new_session=os.name != "nt")
             try:
-                out, err = p.communicate(timeout=10)
+                rc = p.wait(timeout=timeout)
             except subprocess.TimeoutExpired:
-                out, err = "", ""
-            rc, err = (124, "TIMEOUT") if exited is None else (exited, err)
+                rc = None
+            _kill_tree(p)  # always: on POSIX the session kill also reaps orphans
+            p.wait()
+            fo.seek(0)
+            fe.seek(0)
+            out, err = scrub(fo.read(), tmp), scrub(fe.read(), tmp)
+        rc, err = (124, "TIMEOUT") if rc is None else (rc, err)
     return Run(version, rc, round(time.monotonic() - t, 2), tail(out), tail(err),
                hashlib.sha256((out + err).encode()).hexdigest()[:16])
 

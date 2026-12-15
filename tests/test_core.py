@@ -48,8 +48,12 @@ def test_regression_is_reported():
 
 def test_never_reproduced_is_marked_upper_bound():
     v = verdict({"0.1.25": "FIXED", "0.1.26": "FIXED"})
-    assert v["first_fixed_in"] == "<=0.1.25"
+    assert v["first_fixed_in"] == "<=0.1.25" and v["verdict"] == "NOT_REPRODUCED"
     assert "note" in v
+    # golden #805 shape: errors on the reported versions, never a BUG cell
+    assert verdict({"0.1.23": "ERROR", "0.1.24": "ERROR", "0.1.25": "FIXED", "dev": "FIXED"})["verdict"] == "NOT_REPRODUCED"
+    v = verdict({"0.1.20": "ERROR", "0.1.21": "FIXED", "dev": "BUG"})
+    assert v["verdict"] == "FIXED_IN_WHEEL_REGRESSED_ON_DEV" and v["note"].endswith("tested release")  # L1
 
 
 def test_flaky_and_error_on_latest():

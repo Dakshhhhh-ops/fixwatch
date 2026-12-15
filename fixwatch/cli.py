@@ -66,9 +66,7 @@ def cmd_fetch(a) -> None:
     fixes = load_json(FIXES, {})
     for i in sorted(issues, key=lambda i: i["number"]):
         key = str(i["number"])
-        if fixes.get(key, {}).get("prs") and fixes[key].get("updatedAt") == i["updatedAt"]:
-            continue  # cached and the issue has not changed since (a new PR or comment bumps updatedAt)
-        try:
+        try:  # always refetch: merging an already-linked PR need not bump the issue's updatedAt
             fixes[key] = {**fetch_fix(i["number"]), "updatedAt": i["updatedAt"]}
         except subprocess.CalledProcessError as e:  # rate limit or network: keep what we have, retry next fetch
             print(f"#{key}: fix lookup failed, kept cached entry: {(e.stderr or '').strip()[:120]}")
@@ -106,6 +104,7 @@ def cmd_extract(a) -> None:
             refusals.pop(n, None)
         else:
             target.unlink(missing_ok=True)  # an older check for this issue must not keep standing in for it
+            (ROOT / "results" / "agent" / f"{n}.json").unlink(missing_ok=True)  # nor its stored verdict
             refusals[n] = {"status": res.status, "reason": res.reason, "usage": res.usage}
         log[n] = {"status": res.status, "usage": res.usage,
                   "tools": [c.get("by") for c in res.attempts]}  # who ran each try_check: agent or fixwatch

@@ -34,7 +34,7 @@ def verdict(row: dict[str, str]) -> dict:
         return {"verdict": "INCONCLUSIVE", "reason": f"check could not run on {latest}"}
     if last == "BUG":
         if dev == "FIXED":
-            return {"verdict": "FIXED_ON_DEV_NOT_IN_WHEEL", "latest": latest}
+            return {"verdict": "FIXED_ON_DEV_NOT_IN_WHEEL", "latest": latest, "regressed": regressed}
         return {"verdict": "STILL_REPRODUCES", "latest": latest, "regressed": regressed}
 
     # last == FIXED: the final streak runs back from latest to the last BUG; ERROR/FLAKY cells in it are gaps.
@@ -49,9 +49,11 @@ def verdict(row: dict[str, str]) -> dict:
     out = {"verdict": "REGRESSED_THEN_FIXED" if regressed else "FIXED",
            "first_fixed_in": first, "regressed": regressed}
     if last_bug is None:
-        # Never reproduced inside the tested range: fixed at or before the oldest version tested.
+        # Never reproduced inside the tested range: either fixed before it, or the check does not detect the bug.
         out["first_fixed_in"] = f"<={first}"
-        out["note"] = "bug not reproduced on any tested version"
+        out["note"] = "bug not reproduced on any tested release"
+        if dev != "BUG":
+            out["verdict"] = "NOT_REPRODUCED"
     elif streak[0] != first:
         # Cells between the last BUG and the first FIXED could not run: the fix landed somewhere in that range.
         out["first_fixed_in"] = f">{last_bug},<={first}"

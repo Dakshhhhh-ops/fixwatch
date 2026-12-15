@@ -3,6 +3,7 @@ import json
 import os
 import subprocess
 import sys
+from pathlib import Path
 
 from fixwatch import report, runner
 from fixwatch.runner import Run, classify, has_marker, outcome
@@ -41,18 +42,66 @@ def test_vkey_accepts_newer_minor_and_prerelease():
     assert vkey("0.2.0") > vkey("0.1.27") and vkey("0.1.28rc1") > vkey("0.1.27")
 
 
-def test_report_stale_count_and_no_double_count(tmp_path, monkeypatch):
-    d = tmp_path / "results" / "t"
+def _results(tmp_path, monkeypatch, rows, source="agent"):
+    """Write results/<source>/N.json plus matching checks; returns the checks folder."""
+    from fixwatch.matrix import check_sha
+    d = tmp_path / "results" / source
     d.mkdir(parents=True)
-    host = {"os": "X", "python": "3.12"}
-    for n, row in {1: {"0.1.27": "FIXED"}, 2: {"0.1.27": "FIXED", "dev": "BUG"}, 3: {"0.1.27": "BUG"}}.items():
-        rec = {"issue": n, "outcome": row, "verdict": verdict(row), "runs": {"0.1.27": [{}] * 3}, "host": host}
+    checks = tmp_path / "checks" / ("agent" if source == "agent" else "")
+    checks.mkdir(parents=True, exist_ok=True)
+    (tmp_path / "releases.json").write_text(json.dumps({"0.1.26": "x", "0.1.27": "y"}))
+    for n, row in rows.items():
+        s = checks / f"{n}.py"
+        s.write_text(f"print({n})\n")
+        rec = {"issue": n, "outcome": row, "verdict": verdict(row), "runs": {"0.1.27": [{}] * 3},
+               "host": {"os": "X", "python": "3.12"}, "check_sha": check_sha(s)}
         (d / f"{n}.json").write_text(json.dumps(rec), encoding="utf-8")
     monkeypatch.setattr(report, "ROOT", tmp_path)
-    text = report.build({}, {3: {"status": "NO_RUNNABLE_REPRO", "reason": "x"}}, "t")
+    return checks
+
+
+def test_report_stale_count_and_no_double_count(tmp_path, monkeypatch):
+    _results(tmp_path, monkeypatch, {1: {"0.1.26": "BUG", "0.1.27": "FIXED", "dev": "FIXED"},
+                                     2: {"0.1.27": "FIXED", "dev": "BUG"}, 3: {"0.1.27": "BUG", "dev": "BUG"}})
+    text = report.build({}, {3: {"status": "NO_RUNNABLE_REPRO", "reason": "x"}}, "agent")
     assert "still labelled awaiting-release: 1." in text
     assert "NO_RUNNABLE_REPRO" not in text  # issue 3 has a result, so its refusal is not counted again
     assert "Each cell is 3 runs" in text
+
+
+def test_report_skips_results_of_deleted_or_changed_checks(tmp_path, monkeypatch):  # H1
+    checks = _results(tmp_path, monkeypatch, {1: {"0.1.26": "BUG", "0.1.27": "FIXED", "dev": "FIXED"},
+                                              2: {"0.1.26": "BUG", "0.1.27": "FIXED", "dev": "FIXED"}})
+    (checks / "1.py").unlink()  # extract refused and deleted the script
+    (checks / "2.py").write_text("print('new')\n")  # re-extract wrote different code
+    text = report.build({}, {1: {"status": "CANNOT_REPRODUCE", "reason": "tautology"}}, "agent")
+    assert "#1](" not in text and "#2](" not in text and "still labelled" not in text
+    assert "| #1 | CANNOT_REPRODUCE |" in text  # the refusal now shows instead of the old verdict
+
+
+def test_report_marks_incomplete_rows_and_install_errors(tmp_path, monkeypatch):  # H3
+    _results(tmp_path, monkeypatch, {1: {"0.1.26": "BUG", "0.1.27": "FIXED"},  # no dev cell
+                                     2: {"0.1.26": "BUG", "dev": "BUG"}})  # no newest release
+    rec = json.loads((tmp_path / "results/agent/1.json").read_text())
+    rec["install_error"] = {"0.1.26": "boom"}
+    (tmp_path / "results/agent/1.json").write_text(json.dumps(rec))
+    text = report.build({}, {}, "agent")
+    assert "INCOMPLETE (missing: dev)" in text and "INCOMPLETE (missing: 0.1.27)" in text
+    head = text.split("## Matrix")[0]
+    assert "| FIXED |" not in head and "STILL_REPRODUCES" not in head and "still labelled" not in head
+    assert "| inst |" in text and "inst = install failed" in text
+
+
+def test_fetch_refetches_cached_issues(tmp_path, monkeypatch):  # M2
+    from fixwatch import cli
+    for k in ("ISSUES", "ISSUES_FULL", "FIXES"):
+        monkeypatch.setattr(cli, k, tmp_path / f"{k}.json")
+    monkeypatch.setattr(cli, "ROOT", tmp_path)
+    cli.FIXES.write_text(json.dumps({"5": {"prs": [{"number": 1}], "updatedAt": "T"}}))
+    monkeypatch.setattr(cli, "gh", lambda *a: json.dumps([{"number": 5, "title": "t", "body": "", "updatedAt": "T"}]))
+    monkeypatch.setattr(cli, "fetch_fix", lambda n: {"prs": [{"number": 1}, {"number": 2}], "maintainer_comment": None})
+    cli.cmd_fetch(None)
+    assert [p["number"] for p in json.loads(cli.FIXES.read_text())["5"]["prs"]] == [1, 2]
 
 
 def test_check_env_drops_secrets_and_overrides(monkeypatch):
@@ -80,6 +129,34 @@ def test_tail_drops_the_cut_first_line():
     assert runner.tail("DEBUG: x\nok", 9) == "ok"  # the cut landed in "DEBUG:" -> "EBUG: x" must not survive
     assert not has_marker(runner.tail("DEBUG: abc\nFIXED: y", 15), "BUG")
     assert runner.tail("short") == "short"
+    long_bug = "BUG: " + "x" * 2000  # M3: no newline in the cut part keeps the text
+    assert runner.tail(long_bug) == long_bug[-runner.TAIL:] and runner.tail("setup\nBUG: " + "y" * 400, 300) == "y" * 300
+
+
+def test_long_bug_line_still_counts_as_proof():  # M3
+    from fixwatch.extract import decide
+    out = "BUG: " + "z" * 600
+    r = decide(1, "0.1.18", [{"version": "0.1.18", "rc": 1, "stdout": out, "code": "c"}], "")
+    assert r.status == "READY" and len(r.attempts[0]["stdout"]) == 300
+
+
+def test_scrub_removes_home_and_temp_paths(tmp_path):
+    from pathlib import Path
+    home = str(Path.home())
+    text = runner.scrub(f"{tmp_path}/x.py\n{home}/.cache/fixwatch/venvs", str(tmp_path))
+    assert str(tmp_path) not in text and home not in text and text.startswith("<tmp>/x.py")
+
+
+def test_finished_check_with_orphan_child_keeps_its_output(tmp_path, monkeypatch):  # M1
+    monkeypatch.setattr(runner, "ensure_env", lambda v: Path(sys.executable))
+    s = tmp_path / "c.py"
+    s.write_text("import subprocess, sys\nsubprocess.Popen([sys.executable, '-c', 'import time; time.sleep(30)'])\n"
+                 "print('BUG: reproduced')\nsys.exit(1)\n")
+    r = runner.run_once(s, "0.1.27", timeout=10)
+    assert (r.rc, classify(r)) == (1, "BUG") and r.seconds < 10
+    slow = tmp_path / "s.py"
+    slow.write_text("import time\ntime.sleep(30)\n")
+    assert runner.run_once(slow, "0.1.27", timeout=2).rc == 124
 
 
 def test_install_failure_raises_called_process_error(tmp_path):
