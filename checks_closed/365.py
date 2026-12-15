@@ -22,7 +22,7 @@ from types import SimpleNamespace
 from unittest.mock import patch
 
 p = subprocess.run([sys.executable, "-m", "openminion", "config", "init", "--provider", "echo"],
-                   capture_output=True, text=True, timeout=120)
+                   capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=120)
 cfg = Path(".openminion/agents.json").resolve()
 if not cfg.exists():
     print(f"config init failed rc={p.returncode} {p.stderr[-200:]}")

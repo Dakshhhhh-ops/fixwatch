@@ -27,7 +27,7 @@ sys.excepthook = _crash
 import subprocess
 
 init = subprocess.run([sys.executable, "-m", "openminion", "config", "init", "--provider", "echo"],
-                      capture_output=True, text=True)
+                      capture_output=True, text=True, encoding="utf-8", errors="replace")
 if init.returncode != 0:
     print(f"config init failed: {init.stderr[-300:]}")
     sys.exit(3)

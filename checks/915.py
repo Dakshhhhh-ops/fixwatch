@@ -15,7 +15,7 @@ import subprocess
 
 code = ("import sys; sys.argv=['memctl','consolidate','--help']; "
         "from openminion.modules.memory.cli import main; sys.exit(main())")
-p = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, timeout=120,
+p = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=120,
                    env={**os.environ, "COLUMNS": "200", "NO_COLOR": "1", "TERM": "dumb"})
 out = p.stdout + p.stderr
 wanted = ("--session-id", "--agent-id", "--target-scope", "--force", "--json")

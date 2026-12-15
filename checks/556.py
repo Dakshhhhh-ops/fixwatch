@@ -12,7 +12,7 @@ OM = [sys.executable, "-m", "openminion"]
 
 
 def om(*args):
-    p = subprocess.run(OM + list(args), capture_output=True, text=True, timeout=120)
+    p = subprocess.run(OM + list(args), capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=120)
     return p.returncode, p.stdout + p.stderr
 
 

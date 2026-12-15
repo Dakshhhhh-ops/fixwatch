@@ -17,7 +17,7 @@ import traceback
 sys.excepthook = lambda t, v, tb: (traceback.print_exception(t, v, tb), sys.stderr.flush(), os._exit(3))
 
 init = subprocess.run([sys.executable, "-m", "openminion", "config", "init", "--provider", "echo"],
-                      capture_output=True, text=True, timeout=120)
+                      capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=120)
 if init.returncode != 0:
     print(f"config init failed rc={init.returncode} {init.stderr[-200:]}")
     sys.exit(3)

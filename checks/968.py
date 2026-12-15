@@ -2,10 +2,10 @@
 import os, subprocess, sys, traceback
 sys.excepthook = lambda t, v, tb: (traceback.print_exception(t, v, tb), sys.stderr.flush(), os._exit(3))
 om = [sys.executable, "-m", "openminion"]
-h = subprocess.run(om + ["--help"], capture_output=True, text=True, timeout=60, stdin=subprocess.DEVNULL)
+h = subprocess.run(om + ["--help"], capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=60, stdin=subprocess.DEVNULL)
 help_text = " ".join(h.stdout.split())
 help_ok = "Bare `openminion` launch only" in help_text and "Subcommands such as `run` ignore it" in help_text and "without external credentials" not in help_text
-p = subprocess.run(om + ["--demo", "--no-interactive", "run", "Reply with OK"], capture_output=True, text=True, timeout=60, stdin=subprocess.DEVNULL)
+p = subprocess.run(om + ["--demo", "--no-interactive", "run", "Reply with OK"], capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=60, stdin=subprocess.DEVNULL)
 run_ok = p.returncode == 2 and "config file not found" in p.stderr.lower()
 if not help_ok:
     print(f"BUG: --demo help still promises a demo provider (run rc={p.returncode} config_not_found={run_ok})")

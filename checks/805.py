@@ -14,7 +14,7 @@ sys.excepthook = lambda t, v, tb: (traceback.print_exception(t, v, tb), sys.stde
 import subprocess
 
 code = "import sys; sys.argv=['memctl','search','test']; from openminion.modules.memory.cli import main; sys.exit(main())"
-p = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, timeout=120)
+p = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=120)
 blob = p.stdout + p.stderr
 if "FileNotFoundError" in blob and "memory.yaml" in blob.replace("\n", ""):
     print(f"BUG: rc={p.returncode} FileNotFoundError for memory.yaml")

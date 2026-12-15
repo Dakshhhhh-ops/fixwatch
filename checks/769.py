@@ -20,7 +20,7 @@ from pathlib import Path
 
 home = Path(os.environ.get("OPENMINION_HOME") or os.getcwd()).resolve()
 p = subprocess.run([sys.executable, "-m", "openminion", "config", "init", "--provider", "echo"],
-                   capture_output=True, text=True, timeout=120)
+                   capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=120)
 cfg = home / ".openminion" / "agents.json"
 if not cfg.exists():
     print(f"config init failed rc={p.returncode}: {(p.stdout + p.stderr)[-200:]}")
@@ -33,7 +33,7 @@ code = (
     f"with Agent(config_path={str(cfg)!r}) as a:\n"
     "    print('TEXT:' + a.run('hi').text)\n"
 )
-r = subprocess.run([sys.executable, "-c", code], cwd=work, capture_output=True, text=True, timeout=120)
+r = subprocess.run([sys.executable, "-c", code], cwd=work, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=120)
 strays = sorted(str(x.relative_to(home)) for x in home.rglob("browser-playwright"))
 if strays:
     print(f"BUG: bootstrap created browser-playwright dirs without browser use: {strays[:3]}")

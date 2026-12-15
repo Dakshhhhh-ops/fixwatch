@@ -58,7 +58,7 @@ env = {**os.environ, "OPENMINION_HOME": str(home), "OPENMINION_DATA_ROOT": str(h
        "OPENAI_API_KEY": "not-a-real-key"}
 # `config init` instead of the reporter's `setup`: setup spends ~55s here on unrelated probes.
 p = subprocess.run([sys.executable, "-m", "openminion", "config", "init", "--provider", "openai"],
-                   env=env, capture_output=True, text=True, timeout=120)
+                   env=env, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=120)
 cfg_path = home / ".openminion" / "agents.json"
 if not cfg_path.exists():
     print(f"config init failed rc={p.returncode}: {(p.stdout + p.stderr)[-300:]}")

@@ -15,18 +15,18 @@ sys.excepthook = lambda t, v, tb: (traceback.print_exception(t, v, tb), sys.stde
 import subprocess
 
 om = [sys.executable, "-m", "openminion"]
-help_ = subprocess.run(om + ["sessions", "timeline", "--help"], capture_output=True, text=True,
+help_ = subprocess.run(om + ["sessions", "timeline", "--help"], capture_output=True, text=True, encoding="utf-8", errors="replace",
                        timeout=60, stdin=subprocess.DEVNULL)
 if help_.returncode != 0:
     print(f"BUG: `sessions timeline` not a command: {help_.stderr.strip().splitlines()[-1][:140]}")
     sys.exit(1)
-alias = subprocess.run(om + ["session", "timeline", "--help"], capture_output=True, text=True,
+alias = subprocess.run(om + ["session", "timeline", "--help"], capture_output=True, text=True, encoding="utf-8", errors="replace",
                        timeout=60, stdin=subprocess.DEVNULL)
 flags = all(f in help_.stdout for f in ("--limit", "--json"))
 
-subprocess.run(om + ["config", "init", "--provider", "echo"], capture_output=True, text=True, timeout=120)
+subprocess.run(om + ["config", "init", "--provider", "echo"], capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=120)
 run = subprocess.run(om + ["sessions", "timeline", "no-such-session", "--json"], capture_output=True,
-                     text=True, timeout=90, stdin=subprocess.DEVNULL)
+                     text=True, encoding="utf-8", errors="replace", timeout=90, stdin=subprocess.DEVNULL)
 unknown_ok = "unknown session" in (run.stdout + run.stderr).lower() and "Traceback" not in run.stderr
 if alias.returncode == 0 and flags and unknown_ok:
     print(f"FIXED: sessions/session timeline parse, --limit/--json present, unknown session rc={run.returncode}")

@@ -33,7 +33,7 @@ except ImportError as exc:
     sys.exit(1)
 
 subprocess.run([sys.executable, "-m", "openminion", "config", "init", "--provider", "echo"],
-               capture_output=True, text=True, timeout=120)
+               capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=120)
 cfg = Path(".openminion/agents.json")
 if not cfg.exists():
     print("config init failed")

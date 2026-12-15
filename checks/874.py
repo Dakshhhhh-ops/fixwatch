@@ -21,7 +21,7 @@ import subprocess
 from pathlib import Path
 
 p = subprocess.run([sys.executable, "-m", "openminion", "config", "init", "--provider", "echo"],
-                   capture_output=True, text=True, timeout=120)
+                   capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=120)
 cfg_path = Path(".openminion") / "agents.json"
 if not cfg_path.exists():
     print(f"config init failed rc={p.returncode}: {(p.stdout + p.stderr)[-200:]}")

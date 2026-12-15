@@ -19,14 +19,14 @@ import re
 import subprocess
 
 om = [sys.executable, "-m", "openminion", "sessions", "continue"]
-h = subprocess.run(om + ["--help"], capture_output=True, text=True, timeout=60, stdin=subprocess.DEVNULL)
+h = subprocess.run(om + ["--help"], capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=60, stdin=subprocess.DEVNULL)
 if h.returncode != 0:
     print(f"could not read help rc={h.returncode} {h.stderr[-200:]}")
     sys.exit(3)
 if not re.search(r"^\s+--last\b", h.stdout, re.M):
     print("BUG: `sessions continue --help` has no --last")
     sys.exit(1)
-both = subprocess.run(om + ["src-1", "--last", "--agent", "main", "--dry-run"], capture_output=True, text=True,
+both = subprocess.run(om + ["src-1", "--last", "--agent", "main", "--dry-run"], capture_output=True, text=True, encoding="utf-8", errors="replace",
                       timeout=90, stdin=subprocess.DEVNULL)
 text = both.stdout + both.stderr
 if both.returncode != 0 and "Traceback" not in text and "without a source session" in text:

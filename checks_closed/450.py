@@ -19,7 +19,7 @@ env = {k: v for k, v in os.environ.items() if k != "OPENMINION_STORAGE_POSTGRES_
 
 
 def run(mod):
-    p = subprocess.run([sys.executable, "-m", mod, "pool-stats"], capture_output=True, text=True, timeout=120, env=env)
+    p = subprocess.run([sys.executable, "-m", mod, "pool-stats"], capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=120, env=env)
     try:
         ok = json.loads(p.stdout).get("ok")
     except ValueError:

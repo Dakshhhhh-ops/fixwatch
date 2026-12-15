@@ -13,7 +13,7 @@ sys.excepthook = lambda t, v, tb: (traceback.print_exception(t, v, tb), sys.stde
 
 import subprocess
 
-p = subprocess.run([sys.executable, "-m", "openminion", "replay"], capture_output=True, text=True, timeout=60)
+p = subprocess.run([sys.executable, "-m", "openminion", "replay"], capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=60)
 err = p.stderr
 if "AttributeError" in err:
     print(f"BUG: rc={p.returncode} {err.strip().splitlines()[-1][:120]}")
