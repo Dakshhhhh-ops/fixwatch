@@ -7,7 +7,12 @@ Bug signal: the docstring lacks that statement, or the registry fails to load / 
 Source: written from issue text and the merged fix PRs (corrected after reading #690 and #723).
 """
 import importlib
+import os
 import sys
+import traceback
+
+# An unexpected crash must not read as exit 1 (BUG): report it as "could not run".
+sys.excepthook = lambda t, v, tb: (traceback.print_exception(t, v, tb), sys.stderr.flush(), os._exit(3))
 
 KEYS = {("git", "reset_hard"), ("git", "branch_force_delete"), ("git", "stash_clear"), ("git", "stash_drop")}
 
@@ -22,11 +27,15 @@ if "no in-tree production caller" not in (approval.__doc__ or ""):
     problems.append("package docstring does not state it has no production caller")
 try:
     from openminion.modules.brain.runtime.approval.registry import default_criteria_registry
+except ImportError as exc:  # registry moved: no verdict, not a BUG
+    print(f"approval.registry not importable: {exc}")
+    sys.exit(3)
+try:
     loaded = {tuple(k) for k in default_criteria_registry().keys()}
     missing = KEYS - loaded
     if missing:
         problems.append(f"criteria missing: {sorted(missing)}")
-except Exception as exc:  # FileNotFoundError on wheels that did not package criteria/*.md
+except (FileNotFoundError, OSError, KeyError) as exc:  # wheels that did not package criteria/*.md
     problems.append(f"default_criteria_registry() raised {type(exc).__name__}: {exc}")
 
 if problems:

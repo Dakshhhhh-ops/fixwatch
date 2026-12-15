@@ -1,10 +1,16 @@
 """#910 approvals: persist pending approval requests and add a restart-safe pending list.
 
-Feature check. Bug (absent): the API has no GET /v1/approvals/pending reader (list_pending_approvals).
-Fixed: with an approval.requested session event stored (no live handle, as after a restart),
-list_pending_approvals lists it, and after a matching approval.resolved it does not.
-Source: written from issue text (event payloads from the issue's contract). Does not check that
-the live TurnHandle writes those events.
+Accepted fix: PR #911 "persist durable approval requests and add a pending list" (merged 2026-12-01).
+What is tested, offline: the real producer path. The daemon's per-turn approval callback
+(_approval_callback_for_turn) is driven with a real TurnHandle, which writes approval.requested /
+approval.resolved session events via its on_event hook. While the request is pending, a SECOND
+APIRuntime opened on the same config (no live handle, as after a restart) must list it via
+list_pending_approvals; after a deny it must not.
+Not proven: that a model-driven tool call reaches this callback (needs a real provider), and the
+HTTP route wiring. Only the TurnHandle lookup on the runtime manager is redirected to the test handle.
+Bug: no list_pending_approvals reader exists, or the pending list is wrong. Fixed: listed while
+pending, gone after resolve.
+Source: issue text + PR #911 (daemon.py, turn_handle.py, api/queries/sessions.py).
 """
 import os
 import sys
@@ -13,9 +19,12 @@ import traceback
 # An unexpected crash must not read as exit 1 (BUG): report it as "could not run".
 sys.excepthook = lambda t, v, tb: (traceback.print_exception(t, v, tb), sys.stderr.flush(), os._exit(3))
 
+import asyncio
 import subprocess
-from datetime import datetime, timedelta, timezone
+import threading
+import time
 from pathlib import Path
+from types import SimpleNamespace
 
 try:
     from openminion.api.queries.sessions import list_pending_approvals
@@ -31,34 +40,55 @@ if not cfg.exists():
     sys.exit(3)
 
 from openminion.api.runtime import APIRuntime
+from openminion.services.runtime import daemon
+from openminion.services.runtime.turn_handle import TurnHandle
 
-runtime = APIRuntime.from_config_path(str(cfg.resolve()))
-try:
-    session = runtime.sessions.resolve_session(agent_id="main", channel="console", target="cli-user")
-    sid = session.id
-    now = datetime.now(timezone.utc)
-    base = {"approval_id": "apr-910", "session_id": sid, "trace_id": "trace-910", "agent_id": "main",
-            "tool_name": "file.write", "consent_preview": "Write notes.txt"}
-    runtime.sessions.append_event(
-        session_id=sid, event_type="approval.requested", canonical_event_id="approval:apr-910:requested",
-        payload={**base, "phase": "requested", "requested_at": now.isoformat(),
-                 "expires_at": (now + timedelta(hours=1)).isoformat()})
-    before = list_pending_approvals(None, session_id=sid, runtime=runtime)
-    runtime.sessions.append_event(
-        session_id=sid, event_type="approval.resolved", canonical_event_id="approval:apr-910:resolved",
-        payload={**base, "phase": "resolved", "decision": "deny", "outcome": "denied",
-                 "resolved_at": now.isoformat(), "live": False})
-    after = list_pending_approvals(None, session_id=sid, runtime=runtime)
-finally:
-    runtime.close()
+TRACE = "trace-910"
 
 
 def ids(payload):
     return [str(a.get("approval_id")) for a in payload.get("approvals", [])]
 
 
-if ids(before) == ["apr-910"] and ids(after) == []:
-    print(f"FIXED: pending before resolve={ids(before)}, after={ids(after)}")
+runtime = APIRuntime.from_config_path(str(cfg.resolve()))
+reader = None
+try:
+    sid = runtime.sessions.resolve_session(agent_id="main", channel="console", target="cli-user").id
+    handle = TurnHandle(trace_id=TRACE, on_cancel=lambda _t: True, agent_id="main", session_id=sid)
+    manager = getattr(runtime, "runtime_manager", None)
+    if manager is None:
+        runtime.runtime_manager = SimpleNamespace(get_turn_handle=lambda t: handle if t == TRACE else None)
+    else:
+        manager.get_turn_handle = lambda t: handle if t == TRACE else None
+    callback = daemon._approval_callback_for_turn(
+        runtime=runtime, request=SimpleNamespace(trace_id=TRACE, session_id=sid), timeout_seconds=60)
+    if callback is None:
+        print("approval callback not built for the test handle")
+        sys.exit(3)
+    result = {}
+    worker = threading.Thread(target=lambda: result.setdefault("approved", asyncio.run(
+        callback("file.write", {"path": "notes.txt", "content": "x"}, "cb-910", {}))), daemon=True)
+    worker.start()
+    deadline = time.monotonic() + 15
+    while handle._pending_approval is None and time.monotonic() < deadline:
+        time.sleep(0.05)
+    pending = handle._pending_approval
+    if pending is None:
+        print("TurnHandle never raised the approval request")
+        sys.exit(3)
+    reader = APIRuntime.from_config_path(str(cfg.resolve()))  # fresh runtime: no live handle
+    before = list_pending_approvals(None, session_id=sid, runtime=reader)
+    handle.resolve_approval(approval_id=pending.approval_id, decision="deny")
+    worker.join(timeout=15)
+    after = list_pending_approvals(None, session_id=sid, runtime=reader)
+finally:
+    if reader is not None:
+        reader.close()
+    runtime.close()
+
+if ids(before) == [pending.approval_id] and ids(after) == []:
+    print(f"FIXED: producer-written request listed by a fresh runtime while pending, gone after deny "
+          f"(approved={result.get('approved')})")
     sys.exit(0)
-print(f"BUG: pending list wrong: before={ids(before)} after={ids(after)}")
+print(f"BUG: pending list wrong: before={ids(before)} after={ids(after)} expected [{pending.approval_id}] then []")
 sys.exit(1)

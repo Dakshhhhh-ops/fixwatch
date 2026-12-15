@@ -5,7 +5,8 @@ field while security_repair_child_scope is entering; entering the scope erases t
 Fixed: the peer field survives entry and exit, and exit still removes the binding.
 Source: written from issue text. The peer commit is injected at the scope's
 get_latest_checkpoint call (after the old owner's read, before its write); the checkpoint itself is
-stubbed because it is irrelevant to the metadata race. Only the entry interleaving is checked.
+stubbed because it is irrelevant to the metadata race. A second peer field is committed inside the
+scope; cleanup on exit must keep it (accepted fix PR #964, merged 2026-12-03; the scope itself came in #860).
 """
 import os
 import sys
@@ -44,6 +45,7 @@ policy.ProjectCheckpoint = SimpleNamespace(model_validate=lambda d: SimpleNamesp
 
 with scope(Proxy(), task.task_id, "parent", "child", Path(".")):
     inside = dict(manager.get_task(task.task_id).metadata)
+    peer.mutate_task_metadata(task_id=task.task_id, mutate=lambda m: {**m, "peer_exit": "kept"})
 after = dict(manager.get_task(task.task_id).metadata)
 
 if "security_repair_child" not in inside:
@@ -52,8 +54,11 @@ if "security_repair_child" not in inside:
 if "peer_field" not in inside:
     print(f"BUG: entering the scope erased the peer's committed field; keys={sorted(inside)}")
     sys.exit(1)
+if "peer_exit" not in after:
+    print(f"BUG: cleanup erased a peer field committed inside the scope; keys={sorted(after)}")
+    sys.exit(1)
 if "security_repair_child" in after or "peer_field" not in after:
     print(f"BUG: exit lost the peer field or kept the binding; keys={sorted(after)}")
     sys.exit(1)
-print(f"FIXED: peer field kept inside and after; binding cleared; keys={sorted(after)}")
+print(f"FIXED: peer fields kept on entry and exit; binding cleared; keys={sorted(after)}")
 sys.exit(0)
