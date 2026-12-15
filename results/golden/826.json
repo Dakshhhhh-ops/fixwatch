@@ -1,0 +1,183 @@
+{
+  "issue": 826,
+  "check": "checks\\826.py",
+  "check_sha": "dfac9e27fb7e79c4",
+  "runs": {
+    "0.1.23": [
+      {
+        "version": "0.1.23",
+        "rc": 1,
+        "seconds": 2.12,
+        "stdout_tail": "BUG: empty-vs-empty={'summary': 'changed', 'working_state': 'same', 'message_refs': 'same'} source-vs-child={'summary': 'changed', 'working_state': 'changed', 'message_refs': 'same'}\n",
+        "stderr_tail": "",
+        "output_sha256": "64f181ee488eb55e"
+      },
+      {
+        "version": "0.1.23",
+        "rc": 1,
+        "seconds": 2.09,
+        "stdout_tail": "BUG: empty-vs-empty={'summary': 'changed', 'working_state': 'same', 'message_refs': 'same'} source-vs-child={'summary': 'changed', 'working_state': 'changed', 'message_refs': 'same'}\n",
+        "stderr_tail": "",
+        "output_sha256": "64f181ee488eb55e"
+      },
+      {
+        "version": "0.1.23",
+        "rc": 1,
+        "seconds": 2.47,
+        "stdout_tail": "BUG: empty-vs-empty={'summary': 'changed', 'working_state': 'same', 'message_refs': 'same'} source-vs-child={'summary': 'changed', 'working_state': 'changed', 'message_refs': 'same'}\n",
+        "stderr_tail": "",
+        "output_sha256": "64f181ee488eb55e"
+      }
+    ],
+    "0.1.24": [
+      {
+        "version": "0.1.24",
+        "rc": 0,
+        "seconds": 4.94,
+        "stdout_tail": "FIXED: empty-vs-empty={'summary': 'same', 'working_state': 'same', 'message_refs': 'same'} source-vs-child={'summary': 'same', 'working_state': 'same', 'message_refs': 'same'}\n",
+        "stderr_tail": "",
+        "output_sha256": "5cb886605f754fc1"
+      },
+      {
+        "version": "0.1.24",
+        "rc": 0,
+        "seconds": 6.06,
+        "stdout_tail": "FIXED: empty-vs-empty={'summary': 'same', 'working_state': 'same', 'message_refs': 'same'} source-vs-child={'summary': 'same', 'working_state': 'same', 'message_refs': 'same'}\n",
+        "stderr_tail": "",
+        "output_sha256": "5cb886605f754fc1"
+      },
+      {
+        "version": "0.1.24",
+        "rc": 0,
+        "seconds": 7.92,
+        "stdout_tail": "FIXED: empty-vs-empty={'summary': 'same', 'working_state': 'same', 'message_refs': 'same'} source-vs-child={'summary': 'same', 'working_state': 'same', 'message_refs': 'same'}\n",
+        "stderr_tail": "",
+        "output_sha256": "5cb886605f754fc1"
+      }
+    ],
+    "0.1.25": [
+      {
+        "version": "0.1.25",
+        "rc": 0,
+        "seconds": 8.11,
+        "stdout_tail": "FIXED: empty-vs-empty={'summary': 'same', 'working_state': 'same', 'message_refs': 'same'} source-vs-child={'summary': 'same', 'working_state': 'same', 'message_refs': 'same'}\n",
+        "stderr_tail": "",
+        "output_sha256": "5cb886605f754fc1"
+      },
+      {
+        "version": "0.1.25",
+        "rc": 0,
+        "seconds": 6.56,
+        "stdout_tail": "FIXED: empty-vs-empty={'summary': 'same', 'working_state': 'same', 'message_refs': 'same'} source-vs-child={'summary': 'same', 'working_state': 'same', 'message_refs': 'same'}\n",
+        "stderr_tail": "",
+        "output_sha256": "5cb886605f754fc1"
+      },
+      {
+        "version": "0.1.25",
+        "rc": 0,
+        "seconds": 6.12,
+        "stdout_tail": "FIXED: empty-vs-empty={'summary': 'same', 'working_state': 'same', 'message_refs': 'same'} source-vs-child={'summary': 'same', 'working_state': 'same', 'message_refs': 'same'}\n",
+        "stderr_tail": "",
+        "output_sha256": "5cb886605f754fc1"
+      }
+    ],
+    "0.1.26": [
+      {
+        "version": "0.1.26",
+        "rc": 0,
+        "seconds": 19.08,
+        "stdout_tail": "FIXED: empty-vs-empty={'summary': 'same', 'working_state': 'same', 'message_refs': 'same'} source-vs-child={'summary': 'same', 'working_state': 'same', 'message_refs': 'same'}\n",
+        "stderr_tail": "",
+        "output_sha256": "5cb886605f754fc1"
+      },
+      {
+        "version": "0.1.26",
+        "rc": 0,
+        "seconds": 7.72,
+        "stdout_tail": "FIXED: empty-vs-empty={'summary': 'same', 'working_state': 'same', 'message_refs': 'same'} source-vs-child={'summary': 'same', 'working_state': 'same', 'message_refs': 'same'}\n",
+        "stderr_tail": "",
+        "output_sha256": "5cb886605f754fc1"
+      },
+      {
+        "version": "0.1.26",
+        "rc": 0,
+        "seconds": 10.2,
+        "stdout_tail": "FIXED: empty-vs-empty={'summary': 'same', 'working_state': 'same', 'message_refs': 'same'} source-vs-child={'summary': 'same', 'working_state': 'same', 'message_refs': 'same'}\n",
+        "stderr_tail": "",
+        "output_sha256": "5cb886605f754fc1"
+      }
+    ],
+    "0.1.27": [
+      {
+        "version": "0.1.27",
+        "rc": 0,
+        "seconds": 6.64,
+        "stdout_tail": "FIXED: empty-vs-empty={'summary': 'same', 'working_state': 'same', 'message_refs': 'same'} source-vs-child={'summary': 'same', 'working_state': 'same', 'message_refs': 'same'}\n",
+        "stderr_tail": "",
+        "output_sha256": "5cb886605f754fc1"
+      },
+      {
+        "version": "0.1.27",
+        "rc": 0,
+        "seconds": 6.48,
+        "stdout_tail": "FIXED: empty-vs-empty={'summary': 'same', 'working_state': 'same', 'message_refs': 'same'} source-vs-child={'summary': 'same', 'working_state': 'same', 'message_refs': 'same'}\n",
+        "stderr_tail": "",
+        "output_sha256": "5cb886605f754fc1"
+      },
+      {
+        "version": "0.1.27",
+        "rc": 0,
+        "seconds": 6.28,
+        "stdout_tail": "FIXED: empty-vs-empty={'summary': 'same', 'working_state': 'same', 'message_refs': 'same'} source-vs-child={'summary': 'same', 'working_state': 'same', 'message_refs': 'same'}\n",
+        "stderr_tail": "",
+        "output_sha256": "5cb886605f754fc1"
+      }
+    ],
+    "dev": [
+      {
+        "version": "dev",
+        "rc": 0,
+        "seconds": 8.44,
+        "stdout_tail": "FIXED: empty-vs-empty={'summary': 'same', 'working_state': 'same', 'message_refs': 'same'} source-vs-child={'summary': 'same', 'working_state': 'same', 'message_refs': 'same'}\n",
+        "stderr_tail": "",
+        "output_sha256": "5cb886605f754fc1"
+      },
+      {
+        "version": "dev",
+        "rc": 0,
+        "seconds": 8.19,
+        "stdout_tail": "FIXED: empty-vs-empty={'summary': 'same', 'working_state': 'same', 'message_refs': 'same'} source-vs-child={'summary': 'same', 'working_state': 'same', 'message_refs': 'same'}\n",
+        "stderr_tail": "",
+        "output_sha256": "5cb886605f754fc1"
+      },
+      {
+        "version": "dev",
+        "rc": 0,
+        "seconds": 7.06,
+        "stdout_tail": "FIXED: empty-vs-empty={'summary': 'same', 'working_state': 'same', 'message_refs': 'same'} source-vs-child={'summary': 'same', 'working_state': 'same', 'message_refs': 'same'}\n",
+        "stderr_tail": "",
+        "output_sha256": "5cb886605f754fc1"
+      }
+    ]
+  },
+  "outcome": {
+    "0.1.23": "BUG",
+    "0.1.24": "FIXED",
+    "0.1.25": "FIXED",
+    "0.1.26": "FIXED",
+    "0.1.27": "FIXED",
+    "dev": "FIXED"
+  },
+  "host": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.12 (uv)",
+    "runner_python": "3.12.15"
+  },
+  "verdict": {
+    "verdict": "FIXED",
+    "first_fixed_in": "0.1.24",
+    "regressed": null
+  },
+  "updated": "2026-12-15T13:48:44+00:00",
+  "dev_version": "0.1.27"
+}

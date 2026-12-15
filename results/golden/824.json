@@ -1,0 +1,183 @@
+{
+  "issue": 824,
+  "check": "checks\\824.py",
+  "check_sha": "9232caa397e6264d",
+  "runs": {
+    "0.1.23": [
+      {
+        "version": "0.1.23",
+        "rc": 1,
+        "seconds": 7.28,
+        "stdout_tail": "BUG: wrong purge result {'future_neg_offset': False, 'past_pos_offset': True, 'non_expiry_bang': False, 'invalid_date': False}\n",
+        "stderr_tail": "",
+        "output_sha256": "236235c5fec19264"
+      },
+      {
+        "version": "0.1.23",
+        "rc": 1,
+        "seconds": 6.67,
+        "stdout_tail": "BUG: wrong purge result {'future_neg_offset': False, 'past_pos_offset': True, 'non_expiry_bang': False, 'invalid_date': False}\n",
+        "stderr_tail": "",
+        "output_sha256": "236235c5fec19264"
+      },
+      {
+        "version": "0.1.23",
+        "rc": 1,
+        "seconds": 6.09,
+        "stdout_tail": "BUG: wrong purge result {'future_neg_offset': False, 'past_pos_offset': True, 'non_expiry_bang': False, 'invalid_date': False}\n",
+        "stderr_tail": "",
+        "output_sha256": "236235c5fec19264"
+      }
+    ],
+    "0.1.24": [
+      {
+        "version": "0.1.24",
+        "rc": 0,
+        "seconds": 8.5,
+        "stdout_tail": "FIXED: purge kept live/non-expiry rows and removed expired one {'future_neg_offset': True, 'past_pos_offset': False, 'non_expiry_bang': True, 'invalid_date': True}\n",
+        "stderr_tail": "",
+        "output_sha256": "8d4dd25b958498b6"
+      },
+      {
+        "version": "0.1.24",
+        "rc": 0,
+        "seconds": 7.28,
+        "stdout_tail": "FIXED: purge kept live/non-expiry rows and removed expired one {'future_neg_offset': True, 'past_pos_offset': False, 'non_expiry_bang': True, 'invalid_date': True}\n",
+        "stderr_tail": "",
+        "output_sha256": "8d4dd25b958498b6"
+      },
+      {
+        "version": "0.1.24",
+        "rc": 0,
+        "seconds": 6.23,
+        "stdout_tail": "FIXED: purge kept live/non-expiry rows and removed expired one {'future_neg_offset': True, 'past_pos_offset': False, 'non_expiry_bang': True, 'invalid_date': True}\n",
+        "stderr_tail": "",
+        "output_sha256": "8d4dd25b958498b6"
+      }
+    ],
+    "0.1.25": [
+      {
+        "version": "0.1.25",
+        "rc": 0,
+        "seconds": 9.8,
+        "stdout_tail": "FIXED: purge kept live/non-expiry rows and removed expired one {'future_neg_offset': True, 'past_pos_offset': False, 'non_expiry_bang': True, 'invalid_date': True}\n",
+        "stderr_tail": "",
+        "output_sha256": "8d4dd25b958498b6"
+      },
+      {
+        "version": "0.1.25",
+        "rc": 0,
+        "seconds": 9.7,
+        "stdout_tail": "FIXED: purge kept live/non-expiry rows and removed expired one {'future_neg_offset': True, 'past_pos_offset': False, 'non_expiry_bang': True, 'invalid_date': True}\n",
+        "stderr_tail": "",
+        "output_sha256": "8d4dd25b958498b6"
+      },
+      {
+        "version": "0.1.25",
+        "rc": 0,
+        "seconds": 9.31,
+        "stdout_tail": "FIXED: purge kept live/non-expiry rows and removed expired one {'future_neg_offset': True, 'past_pos_offset': False, 'non_expiry_bang': True, 'invalid_date': True}\n",
+        "stderr_tail": "",
+        "output_sha256": "8d4dd25b958498b6"
+      }
+    ],
+    "0.1.26": [
+      {
+        "version": "0.1.26",
+        "rc": 0,
+        "seconds": 6.56,
+        "stdout_tail": "FIXED: purge kept live/non-expiry rows and removed expired one {'future_neg_offset': True, 'past_pos_offset': False, 'non_expiry_bang': True, 'invalid_date': True}\n",
+        "stderr_tail": "",
+        "output_sha256": "8d4dd25b958498b6"
+      },
+      {
+        "version": "0.1.26",
+        "rc": 0,
+        "seconds": 6.84,
+        "stdout_tail": "FIXED: purge kept live/non-expiry rows and removed expired one {'future_neg_offset': True, 'past_pos_offset': False, 'non_expiry_bang': True, 'invalid_date': True}\n",
+        "stderr_tail": "",
+        "output_sha256": "8d4dd25b958498b6"
+      },
+      {
+        "version": "0.1.26",
+        "rc": 0,
+        "seconds": 8.22,
+        "stdout_tail": "FIXED: purge kept live/non-expiry rows and removed expired one {'future_neg_offset': True, 'past_pos_offset': False, 'non_expiry_bang': True, 'invalid_date': True}\n",
+        "stderr_tail": "",
+        "output_sha256": "8d4dd25b958498b6"
+      }
+    ],
+    "0.1.27": [
+      {
+        "version": "0.1.27",
+        "rc": 0,
+        "seconds": 6.86,
+        "stdout_tail": "FIXED: purge kept live/non-expiry rows and removed expired one {'future_neg_offset': True, 'past_pos_offset': False, 'non_expiry_bang': True, 'invalid_date': True}\n",
+        "stderr_tail": "",
+        "output_sha256": "8d4dd25b958498b6"
+      },
+      {
+        "version": "0.1.27",
+        "rc": 0,
+        "seconds": 9.77,
+        "stdout_tail": "FIXED: purge kept live/non-expiry rows and removed expired one {'future_neg_offset': True, 'past_pos_offset': False, 'non_expiry_bang': True, 'invalid_date': True}\n",
+        "stderr_tail": "",
+        "output_sha256": "8d4dd25b958498b6"
+      },
+      {
+        "version": "0.1.27",
+        "rc": 0,
+        "seconds": 7.16,
+        "stdout_tail": "FIXED: purge kept live/non-expiry rows and removed expired one {'future_neg_offset': True, 'past_pos_offset': False, 'non_expiry_bang': True, 'invalid_date': True}\n",
+        "stderr_tail": "",
+        "output_sha256": "8d4dd25b958498b6"
+      }
+    ],
+    "dev": [
+      {
+        "version": "dev",
+        "rc": 0,
+        "seconds": 10.94,
+        "stdout_tail": "FIXED: purge kept live/non-expiry rows and removed expired one {'future_neg_offset': True, 'past_pos_offset': False, 'non_expiry_bang': True, 'invalid_date': True}\n",
+        "stderr_tail": "",
+        "output_sha256": "8d4dd25b958498b6"
+      },
+      {
+        "version": "dev",
+        "rc": 0,
+        "seconds": 9.59,
+        "stdout_tail": "FIXED: purge kept live/non-expiry rows and removed expired one {'future_neg_offset': True, 'past_pos_offset': False, 'non_expiry_bang': True, 'invalid_date': True}\n",
+        "stderr_tail": "",
+        "output_sha256": "8d4dd25b958498b6"
+      },
+      {
+        "version": "dev",
+        "rc": 0,
+        "seconds": 7.12,
+        "stdout_tail": "FIXED: purge kept live/non-expiry rows and removed expired one {'future_neg_offset': True, 'past_pos_offset': False, 'non_expiry_bang': True, 'invalid_date': True}\n",
+        "stderr_tail": "",
+        "output_sha256": "8d4dd25b958498b6"
+      }
+    ]
+  },
+  "outcome": {
+    "0.1.23": "BUG",
+    "0.1.24": "FIXED",
+    "0.1.25": "FIXED",
+    "0.1.26": "FIXED",
+    "0.1.27": "FIXED",
+    "dev": "FIXED"
+  },
+  "host": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.12 (uv)",
+    "runner_python": "3.12.15"
+  },
+  "verdict": {
+    "verdict": "FIXED",
+    "first_fixed_in": "0.1.24",
+    "regressed": null
+  },
+  "updated": "2026-12-15T13:45:00+00:00",
+  "dev_version": "0.1.27"
+}

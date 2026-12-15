@@ -1,0 +1,183 @@
+{
+  "issue": 821,
+  "check": "checks\\821.py",
+  "check_sha": "c7dfea9a4ff58ce5",
+  "runs": {
+    "0.1.23": [
+      {
+        "version": "0.1.23",
+        "rc": 1,
+        "seconds": 4.73,
+        "stdout_tail": "BUG: http://127.0.0.1:abc/x crashed InvalidURL; http://127.0.0.1:8080/a b crashed InvalidURL; http://[::1/x crashed ValueError; https://example.com:99999/x -> SSRF_BLOCKED\n",
+        "stderr_tail": "",
+        "output_sha256": "cfe4b9e8b7302bb5"
+      },
+      {
+        "version": "0.1.23",
+        "rc": 1,
+        "seconds": 4.08,
+        "stdout_tail": "BUG: http://127.0.0.1:abc/x crashed InvalidURL; http://127.0.0.1:8080/a b crashed InvalidURL; http://[::1/x crashed ValueError; https://example.com:99999/x -> SSRF_BLOCKED\n",
+        "stderr_tail": "",
+        "output_sha256": "cfe4b9e8b7302bb5"
+      },
+      {
+        "version": "0.1.23",
+        "rc": 1,
+        "seconds": 4.34,
+        "stdout_tail": "BUG: http://127.0.0.1:abc/x crashed InvalidURL; http://127.0.0.1:8080/a b crashed InvalidURL; http://[::1/x crashed ValueError; https://example.com:99999/x -> SSRF_BLOCKED\n",
+        "stderr_tail": "",
+        "output_sha256": "cfe4b9e8b7302bb5"
+      }
+    ],
+    "0.1.24": [
+      {
+        "version": "0.1.24",
+        "rc": 0,
+        "seconds": 4.31,
+        "stdout_tail": "FIXED: all malformed URLs return INVALID_URL\n",
+        "stderr_tail": "",
+        "output_sha256": "b9f9fdb734292a22"
+      },
+      {
+        "version": "0.1.24",
+        "rc": 0,
+        "seconds": 4.44,
+        "stdout_tail": "FIXED: all malformed URLs return INVALID_URL\n",
+        "stderr_tail": "",
+        "output_sha256": "b9f9fdb734292a22"
+      },
+      {
+        "version": "0.1.24",
+        "rc": 0,
+        "seconds": 4.58,
+        "stdout_tail": "FIXED: all malformed URLs return INVALID_URL\n",
+        "stderr_tail": "",
+        "output_sha256": "b9f9fdb734292a22"
+      }
+    ],
+    "0.1.25": [
+      {
+        "version": "0.1.25",
+        "rc": 0,
+        "seconds": 6.66,
+        "stdout_tail": "FIXED: all malformed URLs return INVALID_URL\n",
+        "stderr_tail": "",
+        "output_sha256": "b9f9fdb734292a22"
+      },
+      {
+        "version": "0.1.25",
+        "rc": 0,
+        "seconds": 6.12,
+        "stdout_tail": "FIXED: all malformed URLs return INVALID_URL\n",
+        "stderr_tail": "",
+        "output_sha256": "b9f9fdb734292a22"
+      },
+      {
+        "version": "0.1.25",
+        "rc": 0,
+        "seconds": 5.92,
+        "stdout_tail": "FIXED: all malformed URLs return INVALID_URL\n",
+        "stderr_tail": "",
+        "output_sha256": "b9f9fdb734292a22"
+      }
+    ],
+    "0.1.26": [
+      {
+        "version": "0.1.26",
+        "rc": 0,
+        "seconds": 7.14,
+        "stdout_tail": "FIXED: all malformed URLs return INVALID_URL\n",
+        "stderr_tail": "",
+        "output_sha256": "b9f9fdb734292a22"
+      },
+      {
+        "version": "0.1.26",
+        "rc": 0,
+        "seconds": 6.92,
+        "stdout_tail": "FIXED: all malformed URLs return INVALID_URL\n",
+        "stderr_tail": "",
+        "output_sha256": "b9f9fdb734292a22"
+      },
+      {
+        "version": "0.1.26",
+        "rc": 0,
+        "seconds": 11.34,
+        "stdout_tail": "FIXED: all malformed URLs return INVALID_URL\n",
+        "stderr_tail": "",
+        "output_sha256": "b9f9fdb734292a22"
+      }
+    ],
+    "0.1.27": [
+      {
+        "version": "0.1.27",
+        "rc": 0,
+        "seconds": 8.42,
+        "stdout_tail": "FIXED: all malformed URLs return INVALID_URL\n",
+        "stderr_tail": "",
+        "output_sha256": "b9f9fdb734292a22"
+      },
+      {
+        "version": "0.1.27",
+        "rc": 0,
+        "seconds": 7.83,
+        "stdout_tail": "FIXED: all malformed URLs return INVALID_URL\n",
+        "stderr_tail": "",
+        "output_sha256": "b9f9fdb734292a22"
+      },
+      {
+        "version": "0.1.27",
+        "rc": 0,
+        "seconds": 8.0,
+        "stdout_tail": "FIXED: all malformed URLs return INVALID_URL\n",
+        "stderr_tail": "",
+        "output_sha256": "b9f9fdb734292a22"
+      }
+    ],
+    "dev": [
+      {
+        "version": "dev",
+        "rc": 0,
+        "seconds": 10.48,
+        "stdout_tail": "FIXED: all malformed URLs return INVALID_URL\n",
+        "stderr_tail": "",
+        "output_sha256": "b9f9fdb734292a22"
+      },
+      {
+        "version": "dev",
+        "rc": 0,
+        "seconds": 8.61,
+        "stdout_tail": "FIXED: all malformed URLs return INVALID_URL\n",
+        "stderr_tail": "",
+        "output_sha256": "b9f9fdb734292a22"
+      },
+      {
+        "version": "dev",
+        "rc": 0,
+        "seconds": 10.34,
+        "stdout_tail": "FIXED: all malformed URLs return INVALID_URL\n",
+        "stderr_tail": "",
+        "output_sha256": "b9f9fdb734292a22"
+      }
+    ]
+  },
+  "outcome": {
+    "0.1.23": "BUG",
+    "0.1.24": "FIXED",
+    "0.1.25": "FIXED",
+    "0.1.26": "FIXED",
+    "0.1.27": "FIXED",
+    "dev": "FIXED"
+  },
+  "host": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.12 (uv)",
+    "runner_python": "3.12.15"
+  },
+  "verdict": {
+    "verdict": "FIXED",
+    "first_fixed_in": "0.1.24",
+    "regressed": null
+  },
+  "updated": "2026-12-15T13:40:54+00:00",
+  "dev_version": "0.1.27"
+}

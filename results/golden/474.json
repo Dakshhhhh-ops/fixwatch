@@ -1,0 +1,426 @@
+{
+  "issue": 474,
+  "check": "checks\\474.py",
+  "check_sha": "4dc8bc84fc8b8a6c",
+  "runs": {
+    "0.1.14": [
+      {
+        "version": "0.1.14",
+        "rc": 1,
+        "seconds": 10.84,
+        "stdout_tail": "BUG: handler raised TypeError: add() got some positional-only arguments passed as keyword arguments: 'a, b'\n",
+        "stderr_tail": "",
+        "output_sha256": "0ba5d502e1988455"
+      },
+      {
+        "version": "0.1.14",
+        "rc": 1,
+        "seconds": 4.55,
+        "stdout_tail": "BUG: handler raised TypeError: add() got some positional-only arguments passed as keyword arguments: 'a, b'\n",
+        "stderr_tail": "",
+        "output_sha256": "0ba5d502e1988455"
+      },
+      {
+        "version": "0.1.14",
+        "rc": 1,
+        "seconds": 3.86,
+        "stdout_tail": "BUG: handler raised TypeError: add() got some positional-only arguments passed as keyword arguments: 'a, b'\n",
+        "stderr_tail": "",
+        "output_sha256": "0ba5d502e1988455"
+      }
+    ],
+    "0.1.15": [
+      {
+        "version": "0.1.15",
+        "rc": 1,
+        "seconds": 4.88,
+        "stdout_tail": "BUG: handler raised TypeError: add() got some positional-only arguments passed as keyword arguments: 'a, b'\n",
+        "stderr_tail": "",
+        "output_sha256": "0ba5d502e1988455"
+      },
+      {
+        "version": "0.1.15",
+        "rc": 1,
+        "seconds": 4.62,
+        "stdout_tail": "BUG: handler raised TypeError: add() got some positional-only arguments passed as keyword arguments: 'a, b'\n",
+        "stderr_tail": "",
+        "output_sha256": "0ba5d502e1988455"
+      },
+      {
+        "version": "0.1.15",
+        "rc": 1,
+        "seconds": 3.83,
+        "stdout_tail": "BUG: handler raised TypeError: add() got some positional-only arguments passed as keyword arguments: 'a, b'\n",
+        "stderr_tail": "",
+        "output_sha256": "0ba5d502e1988455"
+      }
+    ],
+    "0.1.16": [
+      {
+        "version": "0.1.16",
+        "rc": 1,
+        "seconds": 4.83,
+        "stdout_tail": "BUG: handler raised TypeError: add() got some positional-only arguments passed as keyword arguments: 'a, b'\n",
+        "stderr_tail": "",
+        "output_sha256": "0ba5d502e1988455"
+      },
+      {
+        "version": "0.1.16",
+        "rc": 1,
+        "seconds": 5.38,
+        "stdout_tail": "BUG: handler raised TypeError: add() got some positional-only arguments passed as keyword arguments: 'a, b'\n",
+        "stderr_tail": "",
+        "output_sha256": "0ba5d502e1988455"
+      },
+      {
+        "version": "0.1.16",
+        "rc": 1,
+        "seconds": 3.97,
+        "stdout_tail": "BUG: handler raised TypeError: add() got some positional-only arguments passed as keyword arguments: 'a, b'\n",
+        "stderr_tail": "",
+        "output_sha256": "0ba5d502e1988455"
+      }
+    ],
+    "0.1.17": [
+      {
+        "version": "0.1.17",
+        "rc": 1,
+        "seconds": 6.69,
+        "stdout_tail": "BUG: handler raised TypeError: add() got some positional-only arguments passed as keyword arguments: 'a, b'\n",
+        "stderr_tail": "",
+        "output_sha256": "0ba5d502e1988455"
+      },
+      {
+        "version": "0.1.17",
+        "rc": 1,
+        "seconds": 4.12,
+        "stdout_tail": "BUG: handler raised TypeError: add() got some positional-only arguments passed as keyword arguments: 'a, b'\n",
+        "stderr_tail": "",
+        "output_sha256": "0ba5d502e1988455"
+      },
+      {
+        "version": "0.1.17",
+        "rc": 1,
+        "seconds": 4.48,
+        "stdout_tail": "BUG: handler raised TypeError: add() got some positional-only arguments passed as keyword arguments: 'a, b'\n",
+        "stderr_tail": "",
+        "output_sha256": "0ba5d502e1988455"
+      }
+    ],
+    "0.1.18": [
+      {
+        "version": "0.1.18",
+        "rc": 0,
+        "seconds": 8.58,
+        "stdout_tail": "FIXED: handler returned 5\n",
+        "stderr_tail": "",
+        "output_sha256": "a9c523195608b351"
+      },
+      {
+        "version": "0.1.18",
+        "rc": 0,
+        "seconds": 4.36,
+        "stdout_tail": "FIXED: handler returned 5\n",
+        "stderr_tail": "",
+        "output_sha256": "a9c523195608b351"
+      },
+      {
+        "version": "0.1.18",
+        "rc": 0,
+        "seconds": 3.16,
+        "stdout_tail": "FIXED: handler returned 5\n",
+        "stderr_tail": "",
+        "output_sha256": "a9c523195608b351"
+      }
+    ],
+    "0.1.19": [
+      {
+        "version": "0.1.19",
+        "rc": 0,
+        "seconds": 12.05,
+        "stdout_tail": "FIXED: handler returned 5\n",
+        "stderr_tail": "",
+        "output_sha256": "a9c523195608b351"
+      },
+      {
+        "version": "0.1.19",
+        "rc": 0,
+        "seconds": 5.17,
+        "stdout_tail": "FIXED: handler returned 5\n",
+        "stderr_tail": "",
+        "output_sha256": "a9c523195608b351"
+      },
+      {
+        "version": "0.1.19",
+        "rc": 0,
+        "seconds": 7.5,
+        "stdout_tail": "FIXED: handler returned 5\n",
+        "stderr_tail": "",
+        "output_sha256": "a9c523195608b351"
+      }
+    ],
+    "0.1.20": [
+      {
+        "version": "0.1.20",
+        "rc": 0,
+        "seconds": 4.42,
+        "stdout_tail": "FIXED: handler returned 5\n",
+        "stderr_tail": "",
+        "output_sha256": "a9c523195608b351"
+      },
+      {
+        "version": "0.1.20",
+        "rc": 0,
+        "seconds": 3.23,
+        "stdout_tail": "FIXED: handler returned 5\n",
+        "stderr_tail": "",
+        "output_sha256": "a9c523195608b351"
+      },
+      {
+        "version": "0.1.20",
+        "rc": 0,
+        "seconds": 3.47,
+        "stdout_tail": "FIXED: handler returned 5\n",
+        "stderr_tail": "",
+        "output_sha256": "a9c523195608b351"
+      }
+    ],
+    "0.1.21": [
+      {
+        "version": "0.1.21",
+        "rc": 0,
+        "seconds": 3.67,
+        "stdout_tail": "FIXED: handler returned 5\n",
+        "stderr_tail": "",
+        "output_sha256": "a9c523195608b351"
+      },
+      {
+        "version": "0.1.21",
+        "rc": 0,
+        "seconds": 7.48,
+        "stdout_tail": "FIXED: handler returned 5\n",
+        "stderr_tail": "",
+        "output_sha256": "a9c523195608b351"
+      },
+      {
+        "version": "0.1.21",
+        "rc": 0,
+        "seconds": 4.05,
+        "stdout_tail": "FIXED: handler returned 5\n",
+        "stderr_tail": "",
+        "output_sha256": "a9c523195608b351"
+      }
+    ],
+    "0.1.22": [
+      {
+        "version": "0.1.22",
+        "rc": 0,
+        "seconds": 4.0,
+        "stdout_tail": "FIXED: handler returned 5\n",
+        "stderr_tail": "",
+        "output_sha256": "a9c523195608b351"
+      },
+      {
+        "version": "0.1.22",
+        "rc": 0,
+        "seconds": 3.22,
+        "stdout_tail": "FIXED: handler returned 5\n",
+        "stderr_tail": "",
+        "output_sha256": "a9c523195608b351"
+      },
+      {
+        "version": "0.1.22",
+        "rc": 0,
+        "seconds": 4.28,
+        "stdout_tail": "FIXED: handler returned 5\n",
+        "stderr_tail": "",
+        "output_sha256": "a9c523195608b351"
+      }
+    ],
+    "0.1.23": [
+      {
+        "version": "0.1.23",
+        "rc": 0,
+        "seconds": 10.24,
+        "stdout_tail": "FIXED: handler returned 5\n",
+        "stderr_tail": "",
+        "output_sha256": "a9c523195608b351"
+      },
+      {
+        "version": "0.1.23",
+        "rc": 0,
+        "seconds": 5.91,
+        "stdout_tail": "FIXED: handler returned 5\n",
+        "stderr_tail": "",
+        "output_sha256": "a9c523195608b351"
+      },
+      {
+        "version": "0.1.23",
+        "rc": 0,
+        "seconds": 8.11,
+        "stdout_tail": "FIXED: handler returned 5\n",
+        "stderr_tail": "",
+        "output_sha256": "a9c523195608b351"
+      }
+    ],
+    "0.1.24": [
+      {
+        "version": "0.1.24",
+        "rc": 0,
+        "seconds": 10.98,
+        "stdout_tail": "FIXED: handler returned 5\n",
+        "stderr_tail": "",
+        "output_sha256": "a9c523195608b351"
+      },
+      {
+        "version": "0.1.24",
+        "rc": 0,
+        "seconds": 5.16,
+        "stdout_tail": "FIXED: handler returned 5\n",
+        "stderr_tail": "",
+        "output_sha256": "a9c523195608b351"
+      },
+      {
+        "version": "0.1.24",
+        "rc": 0,
+        "seconds": 4.38,
+        "stdout_tail": "FIXED: handler returned 5\n",
+        "stderr_tail": "",
+        "output_sha256": "a9c523195608b351"
+      }
+    ],
+    "0.1.25": [
+      {
+        "version": "0.1.25",
+        "rc": 0,
+        "seconds": 7.25,
+        "stdout_tail": "FIXED: handler returned 5\n",
+        "stderr_tail": "",
+        "output_sha256": "a9c523195608b351"
+      },
+      {
+        "version": "0.1.25",
+        "rc": 0,
+        "seconds": 4.53,
+        "stdout_tail": "FIXED: handler returned 5\n",
+        "stderr_tail": "",
+        "output_sha256": "a9c523195608b351"
+      },
+      {
+        "version": "0.1.25",
+        "rc": 0,
+        "seconds": 4.88,
+        "stdout_tail": "FIXED: handler returned 5\n",
+        "stderr_tail": "",
+        "output_sha256": "a9c523195608b351"
+      }
+    ],
+    "0.1.26": [
+      {
+        "version": "0.1.26",
+        "rc": 0,
+        "seconds": 8.23,
+        "stdout_tail": "FIXED: handler returned 5\n",
+        "stderr_tail": "",
+        "output_sha256": "a9c523195608b351"
+      },
+      {
+        "version": "0.1.26",
+        "rc": 0,
+        "seconds": 5.31,
+        "stdout_tail": "FIXED: handler returned 5\n",
+        "stderr_tail": "",
+        "output_sha256": "a9c523195608b351"
+      },
+      {
+        "version": "0.1.26",
+        "rc": 0,
+        "seconds": 6.11,
+        "stdout_tail": "FIXED: handler returned 5\n",
+        "stderr_tail": "",
+        "output_sha256": "a9c523195608b351"
+      }
+    ],
+    "0.1.27": [
+      {
+        "version": "0.1.27",
+        "rc": 0,
+        "seconds": 9.94,
+        "stdout_tail": "FIXED: handler returned 5\n",
+        "stderr_tail": "",
+        "output_sha256": "a9c523195608b351"
+      },
+      {
+        "version": "0.1.27",
+        "rc": 0,
+        "seconds": 5.89,
+        "stdout_tail": "FIXED: handler returned 5\n",
+        "stderr_tail": "",
+        "output_sha256": "a9c523195608b351"
+      },
+      {
+        "version": "0.1.27",
+        "rc": 0,
+        "seconds": 5.53,
+        "stdout_tail": "FIXED: handler returned 5\n",
+        "stderr_tail": "",
+        "output_sha256": "a9c523195608b351"
+      }
+    ],
+    "dev": [
+      {
+        "version": "dev",
+        "rc": 0,
+        "seconds": 11.0,
+        "stdout_tail": "FIXED: handler returned 5\n",
+        "stderr_tail": "",
+        "output_sha256": "a9c523195608b351"
+      },
+      {
+        "version": "dev",
+        "rc": 0,
+        "seconds": 9.75,
+        "stdout_tail": "FIXED: handler returned 5\n",
+        "stderr_tail": "",
+        "output_sha256": "a9c523195608b351"
+      },
+      {
+        "version": "dev",
+        "rc": 0,
+        "seconds": 5.28,
+        "stdout_tail": "FIXED: handler returned 5\n",
+        "stderr_tail": "",
+        "output_sha256": "a9c523195608b351"
+      }
+    ]
+  },
+  "outcome": {
+    "0.1.14": "BUG",
+    "0.1.15": "BUG",
+    "0.1.16": "BUG",
+    "0.1.17": "BUG",
+    "0.1.18": "FIXED",
+    "0.1.19": "FIXED",
+    "0.1.20": "FIXED",
+    "0.1.21": "FIXED",
+    "0.1.22": "FIXED",
+    "0.1.23": "FIXED",
+    "0.1.24": "FIXED",
+    "0.1.25": "FIXED",
+    "0.1.26": "FIXED",
+    "0.1.27": "FIXED",
+    "dev": "FIXED"
+  },
+  "host": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.12 (uv)",
+    "runner_python": "3.12.15"
+  },
+  "verdict": {
+    "verdict": "FIXED",
+    "first_fixed_in": "0.1.18",
+    "regressed": null
+  },
+  "updated": "2026-12-15T13:28:39+00:00",
+  "dev_version": "0.1.27"
+}

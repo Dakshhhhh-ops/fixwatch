@@ -1,0 +1,129 @@
+{
+  "issue": 1029,
+  "check": "checks\\1029.py",
+  "check_sha": "fa4c628987689fc7",
+  "runs": {
+    "0.1.25": [
+      {
+        "version": "0.1.25",
+        "rc": 1,
+        "seconds": 4.31,
+        "stdout_tail": "BUG: kinds={'approval.requested': 'event', 'approval.resolved': 'event'}\n",
+        "stderr_tail": "",
+        "output_sha256": "3d6cd986ca0562b5"
+      },
+      {
+        "version": "0.1.25",
+        "rc": 1,
+        "seconds": 3.59,
+        "stdout_tail": "BUG: kinds={'approval.requested': 'event', 'approval.resolved': 'event'}\n",
+        "stderr_tail": "",
+        "output_sha256": "3d6cd986ca0562b5"
+      },
+      {
+        "version": "0.1.25",
+        "rc": 1,
+        "seconds": 3.51,
+        "stdout_tail": "BUG: kinds={'approval.requested': 'event', 'approval.resolved': 'event'}\n",
+        "stderr_tail": "",
+        "output_sha256": "3d6cd986ca0562b5"
+      }
+    ],
+    "0.1.26": [
+      {
+        "version": "0.1.26",
+        "rc": 0,
+        "seconds": 11.34,
+        "stdout_tail": "FIXED: kinds={'approval.requested': 'approval', 'approval.resolved': 'approval'}\n",
+        "stderr_tail": "",
+        "output_sha256": "78cd74035b87953e"
+      },
+      {
+        "version": "0.1.26",
+        "rc": 0,
+        "seconds": 8.62,
+        "stdout_tail": "FIXED: kinds={'approval.requested': 'approval', 'approval.resolved': 'approval'}\n",
+        "stderr_tail": "",
+        "output_sha256": "78cd74035b87953e"
+      },
+      {
+        "version": "0.1.26",
+        "rc": 0,
+        "seconds": 5.58,
+        "stdout_tail": "FIXED: kinds={'approval.requested': 'approval', 'approval.resolved': 'approval'}\n",
+        "stderr_tail": "",
+        "output_sha256": "78cd74035b87953e"
+      }
+    ],
+    "0.1.27": [
+      {
+        "version": "0.1.27",
+        "rc": 0,
+        "seconds": 2.86,
+        "stdout_tail": "FIXED: kinds={'approval.requested': 'approval', 'approval.resolved': 'approval'}\n",
+        "stderr_tail": "",
+        "output_sha256": "78cd74035b87953e"
+      },
+      {
+        "version": "0.1.27",
+        "rc": 0,
+        "seconds": 2.66,
+        "stdout_tail": "FIXED: kinds={'approval.requested': 'approval', 'approval.resolved': 'approval'}\n",
+        "stderr_tail": "",
+        "output_sha256": "78cd74035b87953e"
+      },
+      {
+        "version": "0.1.27",
+        "rc": 0,
+        "seconds": 3.06,
+        "stdout_tail": "FIXED: kinds={'approval.requested': 'approval', 'approval.resolved': 'approval'}\n",
+        "stderr_tail": "",
+        "output_sha256": "78cd74035b87953e"
+      }
+    ],
+    "dev": [
+      {
+        "version": "dev",
+        "rc": 0,
+        "seconds": 11.38,
+        "stdout_tail": "FIXED: kinds={'approval.requested': 'approval', 'approval.resolved': 'approval'}\n",
+        "stderr_tail": "",
+        "output_sha256": "78cd74035b87953e"
+      },
+      {
+        "version": "dev",
+        "rc": 0,
+        "seconds": 8.62,
+        "stdout_tail": "FIXED: kinds={'approval.requested': 'approval', 'approval.resolved': 'approval'}\n",
+        "stderr_tail": "",
+        "output_sha256": "78cd74035b87953e"
+      },
+      {
+        "version": "dev",
+        "rc": 0,
+        "seconds": 6.17,
+        "stdout_tail": "FIXED: kinds={'approval.requested': 'approval', 'approval.resolved': 'approval'}\n",
+        "stderr_tail": "",
+        "output_sha256": "78cd74035b87953e"
+      }
+    ]
+  },
+  "outcome": {
+    "0.1.25": "BUG",
+    "0.1.26": "FIXED",
+    "0.1.27": "FIXED",
+    "dev": "FIXED"
+  },
+  "host": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.12 (uv)",
+    "runner_python": "3.12.15"
+  },
+  "verdict": {
+    "verdict": "FIXED",
+    "first_fixed_in": "0.1.26",
+    "regressed": null
+  },
+  "updated": "2026-12-15T13:55:36+00:00",
+  "dev_version": "0.1.27"
+}
