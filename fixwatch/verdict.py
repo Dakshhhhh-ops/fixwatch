@@ -1,9 +1,12 @@
 """Turn a row of per-version outcomes into one verdict per issue. Pure, no I/O."""
 from __future__ import annotations
 
+import re
+
 
 def vkey(v: str) -> tuple:
-    return (1, ()) if v == "dev" else (0, tuple(int(x) for x in v.split(".")))
+    # shortcut: only the leading numeric part counts, so 0.1.28rc1 sorts with 0.1.28; use packaging if pre-releases matter
+    return (1, ()) if v == "dev" else (0, tuple(int(x) for x in re.match(r"\d+(?:\.\d+)*", v).group().split(".")))
 
 
 def verdict(row: dict[str, str]) -> dict:
@@ -34,18 +37,27 @@ def verdict(row: dict[str, str]) -> dict:
             return {"verdict": "FIXED_ON_DEV_NOT_IN_WHEEL", "latest": latest}
         return {"verdict": "STILL_REPRODUCES", "latest": latest, "regressed": regressed}
 
-    # last == FIXED: first version of the final unbroken FIXED streak.
-    first = latest
-    for v, o in reversed(seq):
-        if o != "FIXED":
+    # last == FIXED: the final streak runs back from latest to the last BUG; ERROR/FLAKY cells in it are gaps.
+    streak = []
+    for v in reversed(released):
+        if row[v] == "BUG":
             break
-        first = v
-    bug_seen = any(o == "BUG" for _, o in seq)
+        streak.insert(0, v)
+    last_bug = released[-len(streak) - 1] if len(streak) < len(released) else None
+    first = next(v for v in streak if row[v] == "FIXED")
+    gaps = [v for v in streak if row[v] not in ("FIXED", "BUG")]
     out = {"verdict": "REGRESSED_THEN_FIXED" if regressed else "FIXED",
            "first_fixed_in": first, "regressed": regressed}
-    if not bug_seen:
+    if last_bug is None:
         # Never reproduced inside the tested range: fixed at or before the oldest version tested.
         out["first_fixed_in"] = f"<={first}"
         out["note"] = "bug not reproduced on any tested version"
+    elif streak[0] != first:
+        # Cells between the last BUG and the first FIXED could not run: the fix landed somewhere in that range.
+        out["first_fixed_in"] = f">{last_bug},<={first}"
+    if gaps:
+        out["gaps"] = {v: row[v] for v in gaps}
+    if dev == "BUG":
+        out["verdict"] = "FIXED_IN_WHEEL_REGRESSED_ON_DEV"
     return out
 

@@ -8,8 +8,11 @@ Check contract (every script in checks/ follows it):
 from __future__ import annotations
 
 import hashlib
+import json
 import os
 import platform
+import re
+import signal
 import subprocess
 import sys
 import tempfile
@@ -36,12 +39,12 @@ def _python(venv: Path) -> Path:
     return venv / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
 
 
-def ensure_env(version: str) -> Path:
-    """One cached venv per version. `dev` installs the dev branch HEAD."""
+def ensure_env(version: str, refresh: bool = False) -> Path:
+    """One cached venv per version. `dev` installs the dev branch HEAD; refresh=True reinstalls it."""
     venv = CACHE / "venvs" / version
     py = _python(venv)
     done = venv / ".fixwatch-ready"
-    if done.exists():
+    if done.exists() and not refresh:
         return py
     venv.parent.mkdir(parents=True, exist_ok=True)
     lock = venv.parent / f"{version}.lock"
@@ -50,15 +53,22 @@ def ensure_env(version: str) -> Path:
             fd = os.open(lock, os.O_CREAT | os.O_EXCL)
             break
         except FileExistsError:
-            if time.time() - lock.stat().st_mtime > 600:
+            try:
+                stale = time.time() - lock.stat().st_mtime > 1800  # a slow dev git install can take >10 min
+            except FileNotFoundError:
+                continue  # holder released it between our open and stat
+            if stale:
                 lock.unlink(missing_ok=True)  # stale lock from a killed process
             time.sleep(2)
     try:
-        if not done.exists():
+        if refresh or not done.exists():
+            done.unlink(missing_ok=True)
             if not py.exists():
-                subprocess.run(["uv", "venv", "-q", "-p", "3.12", str(venv)], check=True)
+                subprocess.run(["uv", "venv", "-q", "-p", "3.12", str(venv)], check=True, capture_output=True, text=True)
             spec = DEV_SPEC if version == "dev" else f"openminion=={version}"
-            subprocess.run(["uv", "pip", "install", "-q", "--python", str(py), spec], check=True)
+            again = ["--refresh-package", "openminion", "--reinstall-package", "openminion"] if refresh else []
+            subprocess.run(["uv", "pip", "install", "-q", "--python", str(py), *again, spec],
+                           check=True, capture_output=True, text=True)
             done.touch()
     finally:
         os.close(fd)
@@ -72,18 +82,53 @@ def installed_version(py: Path) -> str:
     return out.stdout.strip() or "unknown"
 
 
+def dev_commit(py: Path) -> str | None:
+    """Commit the dev venv was installed from (PEP 610 direct_url.json)."""
+    for f in py.parent.parent.glob("**/site-packages/openminion-*.dist-info/direct_url.json"):
+        return json.loads(f.read_text(encoding="utf-8")).get("vcs_info", {}).get("commit_id")
+    return None
+
+
+KEEP_ENV = ("PATH", "PATHEXT", "SYSTEMROOT", "WINDIR", "COMSPEC", "LANG")
+
+
+def check_env(tmp: str) -> dict:
+    """Allowlisted env for untrusted check code: no secrets, no OPENMINION_*/PYTHON* overrides, home is tmp."""
+    env = {k: os.environ[k] for k in KEEP_ENV if k in os.environ}
+    for k in ("TEMP", "TMP", "TMPDIR", "HOME", "USERPROFILE", "APPDATA", "LOCALAPPDATA", "OPENMINION_HOME"):
+        env[k] = tmp
+    env.update(PYTHONUTF8="1", PYTHONDONTWRITEBYTECODE="1")
+    return env
+
+
+def _kill_tree(p: subprocess.Popen) -> None:
+    if os.name == "nt":
+        subprocess.run(["taskkill", "/T", "/F", "/PID", str(p.pid)], capture_output=True)
+    else:
+        try:
+            os.killpg(p.pid, signal.SIGKILL)
+        except ProcessLookupError:
+            pass
+
+
 def run_once(script: Path, version: str, timeout: int = 120) -> Run:
     py = ensure_env(version)
     with tempfile.TemporaryDirectory(prefix="fixwatch-", ignore_cleanup_errors=True) as tmp:  # Windows: sqlite -shm may still be locked
-        # Fresh home per run so no state leaks between versions or repeats.
-        env = {**os.environ, "OPENMINION_HOME": tmp, "PYTHONUTF8": "1", "PYTHONDONTWRITEBYTECODE": "1"}
+        # Fresh home per run so no state leaks between versions or repeats; -I drops PYTHON* vars, user site, script dir.
         t = time.monotonic()
+        p = subprocess.Popen([str(py), "-I", str(script.resolve())], cwd=tmp, env=check_env(tmp),
+                             stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, encoding="utf-8",
+                             errors="replace", start_new_session=os.name != "nt")
         try:
-            p = subprocess.run([str(py), str(script.resolve())], cwd=tmp, env=env,
-                               capture_output=True, text=True, timeout=timeout, encoding="utf-8", errors="replace")
-            rc, out, err = p.returncode, p.stdout, p.stderr
-        except subprocess.TimeoutExpired as e:
-            rc, out, err = 124, (e.stdout or b"").decode(errors="replace") if isinstance(e.stdout, bytes) else (e.stdout or ""), "TIMEOUT"
+            out, err = p.communicate(timeout=timeout)
+            rc = p.returncode
+        except subprocess.TimeoutExpired:
+            _kill_tree(p)  # kill grandchildren too, or they keep the pipes open and communicate() never returns
+            try:
+                out, _ = p.communicate(timeout=10)
+            except subprocess.TimeoutExpired:
+                out = ""
+            rc, err = 124, "TIMEOUT"
     return Run(version, rc, round(time.monotonic() - t, 2), out[-TAIL:], err[-TAIL:],
                hashlib.sha256((out + err).encode()).hexdigest()[:16])
 
@@ -92,10 +137,15 @@ def run_check(script: Path, version: str, repeats: int = 3, timeout: int = 120) 
     return [run_once(script, version, timeout) for _ in range(repeats)]
 
 
+def has_marker(text: str, kind: str) -> bool:
+    """True if a line starts with `KIND:` (so "DEBUG:" is not BUG and "UNFIXED:" is not FIXED)."""
+    return re.search(rf"(?m)^{re.escape(kind)}:", text) is not None
+
+
 def classify(r: Run) -> str:
-    if r.rc == 0 and "FIXED:" in r.stdout_tail:
+    if r.rc == 0 and has_marker(r.stdout_tail, "FIXED"):
         return "FIXED"
-    if r.rc == 1 and "BUG:" in r.stdout_tail:
+    if r.rc == 1 and has_marker(r.stdout_tail, "BUG"):
         return "BUG"
     return "ERROR"
 
@@ -103,7 +153,7 @@ def classify(r: Run) -> str:
 def outcome(runs: list[Run]) -> str:
     """Collapse repeats: all FIXED, all BUG, FIXED/BUG mix is FLAKY, any ERROR is ERROR."""
     kinds = {classify(r) for r in runs}
-    if "ERROR" in kinds:
+    if not kinds or "ERROR" in kinds:
         return "ERROR"
     return kinds.pop() if len(kinds) == 1 else "FLAKY"
 

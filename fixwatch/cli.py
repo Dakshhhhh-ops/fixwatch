@@ -40,6 +40,9 @@ def cmd_extract(a) -> None:
         target = SOURCES["agent"] / f"{n}.py"
         if not a.issue and (target.exists() or n in refusals):
             continue  # resume: already decided
+        if n not in issues:
+            print(f"#{n}: not in {ISSUES.name} (closed or relabelled?), run `fixwatch fetch`")
+            continue
         res = extract(issues[n], auto_approve=a.auto_approve, agent_id=a.agent)
         if res.status == "READY" and res.code:
             target.write_text(res.code, encoding="utf-8")
@@ -52,12 +55,20 @@ def cmd_extract(a) -> None:
 
 def cmd_matrix(a) -> None:
     from .extract import reported_version
+    from . import runner
     from .matrix import released_from, run_issue
+    if a.repeats < 1:
+        raise SystemExit("--repeats must be >= 1")
+    if a.refresh_dev:
+        runner.ensure_env("dev", refresh=True)  # run_issue sees the new commit and reruns each dev cell
     issues = load_issues()
     folder = SOURCES[a.source]
     scripts = sorted(folder.glob("*.py"), key=lambda p: int(p.stem)) if not a.issue else [folder / f"{a.issue}.py"]
     for s in scripts:
         n = int(s.stem)
+        if n not in issues and not a.versions:
+            print(f"#{n}: skipped, not in {ISSUES.name} (closed or relabelled?); pass --versions to run anyway")
+            continue
         versions = a.versions.split(",") if a.versions else released_from(reported_version(issues[n]["createdAt"])) + ["dev"]
         rec = run_issue(n, s, versions, a.source, repeats=a.repeats)
         print(f"#{n}: {rec['verdict']}")
@@ -68,6 +79,8 @@ def cmd_report(a) -> None:
     skips = load_refusals(REFUSALS if a.source == "agent" else GOLDEN_SKIPS)
     text = build(load_issues(), skips, a.source)
     out = ROOT / ("REPORT.md" if a.source == "agent" else "REPORT_GOLDEN.md")
+    if not any((ROOT / "results" / a.source).glob("*.json")):
+        print(f"warning: no results in results/{a.source}/, run `fixwatch matrix --source {a.source}` first")
     out.write_text(text, encoding="utf-8")
     print(f"wrote {out.name}")
 
@@ -86,6 +99,7 @@ def main() -> None:
     m.add_argument("--versions", help="comma list, e.g. 0.1.26,0.1.27,dev")
     m.add_argument("--repeats", type=int, default=3)
     m.add_argument("--source", choices=SOURCES, default="agent")
+    m.add_argument("--refresh-dev", action="store_true", help="reinstall dev from the branch HEAD and rerun dev cells")
     m.set_defaults(fn=cmd_matrix)
     r = sub.add_parser("report", help="write REPORT.md")
     r.add_argument("--source", choices=SOURCES, default="agent")
