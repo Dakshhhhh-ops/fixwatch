@@ -107,7 +107,7 @@ def make_try_check(log: list[dict]):
             r = runner.run_once(Path(f.name), version, timeout=90)
         finally:
             Path(f.name).unlink(missing_ok=True)
-        log.append({"version": version, "rc": r.rc, "code": code, "stdout": r.stdout_tail[-300:],
+        log.append({"by": "agent", "version": version, "rc": r.rc, "code": code, "stdout": r.stdout_tail[-300:],
                     "stderr": r.stderr_tail[-300:]})
         return {"exit_code": r.rc, "stdout": r.stdout_tail[-800:], "stderr": r.stderr_tail[-800:]}
     return try_check
@@ -116,7 +116,7 @@ def make_try_check(log: list[dict]):
 def decide(number: int, version: str, log: list[dict], reply: str, replies: list[str] = ()) -> CheckScript:
     """Status comes from recorded tool runs, not from what the model says."""
     proven = [c for c in log if c["version"] == version and c["rc"] == 1 and "BUG:" in c["stdout"]]
-    trail = [{k: c[k] for k in ("version", "rc", "stdout", "stderr")} for c in log]
+    trail = [{k: c.get(k) for k in ("by", "version", "rc", "stdout", "stderr")} for c in log]
     kw = {"attempts": trail, "replies": [r[-400:] for r in replies]}
     if proven:
         return CheckScript(issue=number, status="READY", reason=f"exit 1 on {version}", code=proven[-1]["code"], **kw)
@@ -144,6 +144,22 @@ def trim_body(body: str, limit: int = 4000) -> str:
     return "".join(out).strip()[:limit]
 
 
+CODE_BLOCK = re.compile(r"```(?:python|py)?\s*\n(.*?)```", re.S)
+
+
+def run_reply_code(reply: str, version: str, log: list[dict], approve, try_check) -> None:
+    """The model sometimes writes the fixed script into its reply instead of calling try_check.
+    Run the last such script through the same approval gate and recorded tool path, marked by=fixwatch."""
+    blocks = [b for b in CODE_BLOCK.findall(reply) if "sys.exit" in b]
+    if not blocks or any(c["code"] == blocks[-1] for c in log):
+        return
+    code = blocks[-1]
+    if approve("try_check", {"code": code, "version": version}, "fixwatch-reply"):
+        n = len(log)
+        try_check(code=code, version=version)
+        log[n]["by"] = "fixwatch"
+
+
 def feedback(last: dict, version: str) -> str:
     if last["rc"] == 1 and "BUG:" not in last["stdout"]:
         return (f"Your check exited 1 on {version} but printed no 'BUG:' line, so it crashed or did not decide. "
@@ -164,22 +180,27 @@ def extract(issue: dict, auto_approve: bool = False, agent_id: str | None = None
     reply = ""
     replies: list[str] = []
     try:
-        with Agent(instructions=INSTRUCTIONS, tools=[make_try_check(log)], agent_id=agent_id,
+        try_check = make_try_check(log)
+        with Agent(instructions=INSTRUCTIONS, tools=[try_check], agent_id=agent_id,
                    session_id=f"fixwatch-extract-{issue['number']}") as agent:
             result = agent.run(message, approval_callback=approve, timeout_seconds=1200)
             reply = result.text
             replies.append(reply)
+            run_reply_code(reply, version, log, approve, try_check)
             for _ in range(FEEDBACK_ROUNDS):
                 if not log or decide(issue["number"], version, log, reply).status == "READY" or "REFUSE" in reply:
                     break
                 last = log[-1]
-                # Same thread: the agent sees its own script and the real evidence.
+                # A fresh turn, not thread_id=: continuing the thread returns the canned
+                # "could not safely update the task conditions" reply on 0.1.27 (see BUILDING_BLOCKS_TESTED.md).
                 result = agent.run(
-                    feedback(last, version) + f"\nstdout:\n{last['stdout']}\nstderr:\n{last['stderr']}\n"
+                    message + "\n\nYour previous check was:\n```python\n" + last["code"] + "\n```\n"
+                    + feedback(last, version) + f"\nstdout:\n{last['stdout']}\nstderr:\n{last['stderr']}\n"
                     f"Fix the check and call try_check again with version='{version}'.",
-                    thread_id=result.thread_id, approval_callback=approve, timeout_seconds=1200)
+                    approval_callback=approve, timeout_seconds=1200)
                 reply = result.text
                 replies.append(reply)
+                run_reply_code(reply, version, log, approve, try_check)
     except ProviderError as e:
         reply = f"provider error: {e.code}"
     return decide(issue["number"], version, log, reply, replies)

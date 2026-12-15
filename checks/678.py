@@ -1,16 +1,15 @@
 """#678 destructive-action approval gate is unwired dead code and hardcodes a vendor model.
 
-Bug signal: modules.brain.runtime.approval exists, ActionApprovalConfig().model_name defaults to
-the vendor id "claude-haiku-3.5", and no openminion module outside the approval package
-references gate_destructive_action / LLMActionApprovalVerifier.
-Fixed: the gate is removed, or it is wired into production code with no hardcoded vendor model.
-Source: written from issue text (static probe of the installed package, as the reporter did).
+What the maintainer accepted as the fix (#690, #723; they declined removing or wiring the gate):
+the package documents that it has no in-tree production caller, and its criteria files ship in the
+wheel so default_criteria_registry() loads all four git criteria.
+Bug signal: the docstring lacks that statement, or the registry fails to load / misses a key.
+Source: written from issue text and the merged fix PRs (corrected after reading #690 and #723).
 """
 import importlib
 import sys
-from pathlib import Path
 
-import openminion
+KEYS = {("git", "reset_hard"), ("git", "branch_force_delete"), ("git", "stash_clear"), ("git", "stash_drop")}
 
 try:
     approval = importlib.import_module("openminion.modules.brain.runtime.approval")
@@ -18,23 +17,20 @@ except ImportError as exc:
     print(f"FIXED: approval gate package removed ({exc})")
     sys.exit(0)
 
-cfg_cls = getattr(approval, "ActionApprovalConfig", None)
-model = getattr(cfg_cls(), "model_name", None) if cfg_cls else None
-hardcoded = isinstance(model, str) and "claude" in model.lower()
+problems = []
+if "no in-tree production caller" not in (approval.__doc__ or ""):
+    problems.append("package docstring does not state it has no production caller")
+try:
+    from openminion.modules.brain.runtime.approval.registry import default_criteria_registry
+    loaded = {tuple(k) for k in default_criteria_registry().keys()}
+    missing = KEYS - loaded
+    if missing:
+        problems.append(f"criteria missing: {sorted(missing)}")
+except Exception as exc:  # FileNotFoundError on wheels that did not package criteria/*.md
+    problems.append(f"default_criteria_registry() raised {type(exc).__name__}: {exc}")
 
-root = Path(openminion.__file__).parent
-pkg = Path(approval.__file__).parent
-callers = []
-for f in root.rglob("*.py"):
-    if pkg in f.parents:
-        continue
-    text = f.read_text(encoding="utf-8", errors="ignore")
-    if "gate_destructive_action" in text or "LLMActionApprovalVerifier" in text:
-        callers.append(str(f.relative_to(root)))
-
-desc = f"default model_name={model!r} production_callers={callers[:5]}"
-if hardcoded or not callers:
-    print(f"BUG: {desc}")
+if problems:
+    print("BUG: " + "; ".join(problems))
     sys.exit(1)
-print(f"FIXED: {desc}")
+print("FIXED: documented as having no production caller; all 4 git criteria load from the wheel")
 sys.exit(0)

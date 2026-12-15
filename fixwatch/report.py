@@ -20,7 +20,7 @@ def build(issues: dict[int, dict], refusals: dict[int, dict], source: str) -> st
 
     lines = ["# Fixwatch report", "",
              f"Open `status:awaiting-release` issues in OpenMinion/openminion: **{len(issues)}**. "
-             f"Checks that ran: **{len(recs)}**. No check, with a typed reason: **{len(refusals)}**.", "",
+             f"Checks that ran: **{len(recs)}**. Not in the matrix, with a typed reason: **{len(refusals)}**.", "",
              "| Verdict | Issues |", "|---|---|"]
     lines += [f"| {k} | {n} |" for k, n in counts.most_common()]
     stale = [r for r in recs if r["verdict"]["verdict"] in ("FIXED", "REGRESSED_THEN_FIXED")]
@@ -39,7 +39,7 @@ def build(issues: dict[int, dict], refusals: dict[int, dict], source: str) -> st
                      f"| {v['verdict']} | {v.get('first_fixed_in', '')} | {cells} |")
 
     if refusals:
-        lines += ["", "## No check written", "", "| Issue | Reason type | Why |", "|---|---|---|"]
+        lines += ["", "## Not in the matrix, with a typed reason", "", "| Issue | Reason type | Why |", "|---|---|---|"]
         lines += [f"| #{n} | {f['status']} | {f['reason'][:120].replace('|', '/')} |" for n, f in sorted(refusals.items())]
 
     lines += ["", "## Evidence", "", "Every cell's exit codes, durations, output tails and output hashes are in "

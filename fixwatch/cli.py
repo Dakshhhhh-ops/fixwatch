@@ -9,6 +9,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 ISSUES = ROOT / "data" / "issues.json"
 REFUSALS = ROOT / "data" / "refusals.json"
+GOLDEN_SKIPS = ROOT / "data" / "golden_skips.json"
 SOURCES = {"agent": ROOT / "checks" / "agent", "golden": ROOT / "checks"}
 
 
@@ -16,8 +17,8 @@ def load_issues() -> dict[int, dict]:
     return {i["number"]: i for i in json.loads(ISSUES.read_text(encoding="utf-8"))}
 
 
-def load_refusals() -> dict[int, dict]:
-    return {int(k): v for k, v in json.loads(REFUSALS.read_text()).items()} if REFUSALS.exists() else {}
+def load_refusals(path: Path = REFUSALS) -> dict[int, dict]:
+    return {int(k): v for k, v in json.loads(path.read_text()).items()} if path.exists() else {}
 
 
 def cmd_fetch(a) -> None:
@@ -64,7 +65,8 @@ def cmd_matrix(a) -> None:
 
 def cmd_report(a) -> None:
     from .report import build
-    text = build(load_issues(), load_refusals() if a.source == "agent" else {}, a.source)
+    skips = load_refusals(REFUSALS if a.source == "agent" else GOLDEN_SKIPS)
+    text = build(load_issues(), skips, a.source)
     out = ROOT / ("REPORT.md" if a.source == "agent" else "REPORT_GOLDEN.md")
     out.write_text(text, encoding="utf-8")
     print(f"wrote {out.name}")
