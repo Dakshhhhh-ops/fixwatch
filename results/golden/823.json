@@ -1,162 +1,160 @@
 {
   "issue": 823,
-  "check": "checks\\823.py",
-  "check_sha": "fd9b5b7f6f7de7f3",
   "runs": {
     "0.1.23": [
       {
         "version": "0.1.23",
         "rc": 1,
-        "seconds": 8.31,
-        "stdout_tail": "BUG: success_no_rc stdout='None'; success_no_rc rc=0; cancelled_none_rc raised TypeError; failed_rc0 rc=0; missing_status raised KeyError\n",
+        "seconds": 0.65,
+        "stdout_tail": "BUG: success_no_rc stdout='None'; success_no_rc rc=0; cancelled_none_rc raised TypeError; failed_rc0 rc=0; missing_status raised KeyError; failed_rc_minus1 reported as exit -1\n",
         "stderr_tail": "",
-        "output_sha256": "c965436b3b7fe951"
+        "output_sha256": "abb109ab6412546b"
       },
       {
         "version": "0.1.23",
         "rc": 1,
-        "seconds": 7.28,
-        "stdout_tail": "BUG: success_no_rc stdout='None'; success_no_rc rc=0; cancelled_none_rc raised TypeError; failed_rc0 rc=0; missing_status raised KeyError\n",
+        "seconds": 0.66,
+        "stdout_tail": "BUG: success_no_rc stdout='None'; success_no_rc rc=0; cancelled_none_rc raised TypeError; failed_rc0 rc=0; missing_status raised KeyError; failed_rc_minus1 reported as exit -1\n",
         "stderr_tail": "",
-        "output_sha256": "c965436b3b7fe951"
+        "output_sha256": "abb109ab6412546b"
       },
       {
         "version": "0.1.23",
         "rc": 1,
-        "seconds": 6.01,
-        "stdout_tail": "BUG: success_no_rc stdout='None'; success_no_rc rc=0; cancelled_none_rc raised TypeError; failed_rc0 rc=0; missing_status raised KeyError\n",
+        "seconds": 0.64,
+        "stdout_tail": "BUG: success_no_rc stdout='None'; success_no_rc rc=0; cancelled_none_rc raised TypeError; failed_rc0 rc=0; missing_status raised KeyError; failed_rc_minus1 reported as exit -1\n",
         "stderr_tail": "",
-        "output_sha256": "c965436b3b7fe951"
+        "output_sha256": "abb109ab6412546b"
       }
     ],
     "0.1.24": [
       {
         "version": "0.1.24",
         "rc": 0,
-        "seconds": 6.95,
-        "stdout_tail": "FIXED: malformed/contradictory SSM invocations handled without crash or invented rc=0\n",
+        "seconds": 0.65,
+        "stdout_tail": "FIXED: all 5 malformed/contradictory SSM invocations raise the SSM invalid/unknown-outcome RuntimeError\n",
         "stderr_tail": "",
-        "output_sha256": "1129f399554245a1"
+        "output_sha256": "1b7a399234a73ac9"
       },
       {
         "version": "0.1.24",
         "rc": 0,
-        "seconds": 5.76,
-        "stdout_tail": "FIXED: malformed/contradictory SSM invocations handled without crash or invented rc=0\n",
+        "seconds": 0.65,
+        "stdout_tail": "FIXED: all 5 malformed/contradictory SSM invocations raise the SSM invalid/unknown-outcome RuntimeError\n",
         "stderr_tail": "",
-        "output_sha256": "1129f399554245a1"
+        "output_sha256": "1b7a399234a73ac9"
       },
       {
         "version": "0.1.24",
         "rc": 0,
-        "seconds": 5.77,
-        "stdout_tail": "FIXED: malformed/contradictory SSM invocations handled without crash or invented rc=0\n",
+        "seconds": 0.65,
+        "stdout_tail": "FIXED: all 5 malformed/contradictory SSM invocations raise the SSM invalid/unknown-outcome RuntimeError\n",
         "stderr_tail": "",
-        "output_sha256": "1129f399554245a1"
+        "output_sha256": "1b7a399234a73ac9"
       }
     ],
     "0.1.25": [
       {
         "version": "0.1.25",
         "rc": 0,
-        "seconds": 4.31,
-        "stdout_tail": "FIXED: malformed/contradictory SSM invocations handled without crash or invented rc=0\n",
+        "seconds": 0.67,
+        "stdout_tail": "FIXED: all 5 malformed/contradictory SSM invocations raise the SSM invalid/unknown-outcome RuntimeError\n",
         "stderr_tail": "",
-        "output_sha256": "1129f399554245a1"
+        "output_sha256": "1b7a399234a73ac9"
       },
       {
         "version": "0.1.25",
         "rc": 0,
-        "seconds": 4.08,
-        "stdout_tail": "FIXED: malformed/contradictory SSM invocations handled without crash or invented rc=0\n",
+        "seconds": 0.66,
+        "stdout_tail": "FIXED: all 5 malformed/contradictory SSM invocations raise the SSM invalid/unknown-outcome RuntimeError\n",
         "stderr_tail": "",
-        "output_sha256": "1129f399554245a1"
+        "output_sha256": "1b7a399234a73ac9"
       },
       {
         "version": "0.1.25",
         "rc": 0,
-        "seconds": 4.0,
-        "stdout_tail": "FIXED: malformed/contradictory SSM invocations handled without crash or invented rc=0\n",
+        "seconds": 0.65,
+        "stdout_tail": "FIXED: all 5 malformed/contradictory SSM invocations raise the SSM invalid/unknown-outcome RuntimeError\n",
         "stderr_tail": "",
-        "output_sha256": "1129f399554245a1"
+        "output_sha256": "1b7a399234a73ac9"
       }
     ],
     "0.1.26": [
       {
         "version": "0.1.26",
         "rc": 0,
-        "seconds": 4.2,
-        "stdout_tail": "FIXED: malformed/contradictory SSM invocations handled without crash or invented rc=0\n",
+        "seconds": 0.67,
+        "stdout_tail": "FIXED: all 5 malformed/contradictory SSM invocations raise the SSM invalid/unknown-outcome RuntimeError\n",
         "stderr_tail": "",
-        "output_sha256": "1129f399554245a1"
+        "output_sha256": "1b7a399234a73ac9"
       },
       {
         "version": "0.1.26",
         "rc": 0,
-        "seconds": 4.23,
-        "stdout_tail": "FIXED: malformed/contradictory SSM invocations handled without crash or invented rc=0\n",
+        "seconds": 0.66,
+        "stdout_tail": "FIXED: all 5 malformed/contradictory SSM invocations raise the SSM invalid/unknown-outcome RuntimeError\n",
         "stderr_tail": "",
-        "output_sha256": "1129f399554245a1"
+        "output_sha256": "1b7a399234a73ac9"
       },
       {
         "version": "0.1.26",
         "rc": 0,
-        "seconds": 6.69,
-        "stdout_tail": "FIXED: malformed/contradictory SSM invocations handled without crash or invented rc=0\n",
+        "seconds": 0.66,
+        "stdout_tail": "FIXED: all 5 malformed/contradictory SSM invocations raise the SSM invalid/unknown-outcome RuntimeError\n",
         "stderr_tail": "",
-        "output_sha256": "1129f399554245a1"
+        "output_sha256": "1b7a399234a73ac9"
       }
     ],
     "0.1.27": [
       {
         "version": "0.1.27",
         "rc": 0,
-        "seconds": 5.09,
-        "stdout_tail": "FIXED: malformed/contradictory SSM invocations handled without crash or invented rc=0\n",
+        "seconds": 0.69,
+        "stdout_tail": "FIXED: all 5 malformed/contradictory SSM invocations raise the SSM invalid/unknown-outcome RuntimeError\n",
         "stderr_tail": "",
-        "output_sha256": "1129f399554245a1"
+        "output_sha256": "1b7a399234a73ac9"
       },
       {
         "version": "0.1.27",
         "rc": 0,
-        "seconds": 4.72,
-        "stdout_tail": "FIXED: malformed/contradictory SSM invocations handled without crash or invented rc=0\n",
+        "seconds": 0.66,
+        "stdout_tail": "FIXED: all 5 malformed/contradictory SSM invocations raise the SSM invalid/unknown-outcome RuntimeError\n",
         "stderr_tail": "",
-        "output_sha256": "1129f399554245a1"
+        "output_sha256": "1b7a399234a73ac9"
       },
       {
         "version": "0.1.27",
         "rc": 0,
-        "seconds": 4.56,
-        "stdout_tail": "FIXED: malformed/contradictory SSM invocations handled without crash or invented rc=0\n",
+        "seconds": 0.66,
+        "stdout_tail": "FIXED: all 5 malformed/contradictory SSM invocations raise the SSM invalid/unknown-outcome RuntimeError\n",
         "stderr_tail": "",
-        "output_sha256": "1129f399554245a1"
+        "output_sha256": "1b7a399234a73ac9"
       }
     ],
     "dev": [
       {
         "version": "dev",
         "rc": 0,
-        "seconds": 5.27,
-        "stdout_tail": "FIXED: malformed/contradictory SSM invocations handled without crash or invented rc=0\n",
+        "seconds": 0.66,
+        "stdout_tail": "FIXED: all 5 malformed/contradictory SSM invocations raise the SSM invalid/unknown-outcome RuntimeError\n",
         "stderr_tail": "",
-        "output_sha256": "1129f399554245a1"
+        "output_sha256": "1b7a399234a73ac9"
       },
       {
         "version": "dev",
         "rc": 0,
-        "seconds": 5.53,
-        "stdout_tail": "FIXED: malformed/contradictory SSM invocations handled without crash or invented rc=0\n",
+        "seconds": 0.65,
+        "stdout_tail": "FIXED: all 5 malformed/contradictory SSM invocations raise the SSM invalid/unknown-outcome RuntimeError\n",
         "stderr_tail": "",
-        "output_sha256": "1129f399554245a1"
+        "output_sha256": "1b7a399234a73ac9"
       },
       {
         "version": "dev",
         "rc": 0,
-        "seconds": 6.14,
-        "stdout_tail": "FIXED: malformed/contradictory SSM invocations handled without crash or invented rc=0\n",
+        "seconds": 0.65,
+        "stdout_tail": "FIXED: all 5 malformed/contradictory SSM invocations raise the SSM invalid/unknown-outcome RuntimeError\n",
         "stderr_tail": "",
-        "output_sha256": "1129f399554245a1"
+        "output_sha256": "1b7a399234a73ac9"
       }
     ]
   },
@@ -168,16 +166,19 @@
     "0.1.27": "FIXED",
     "dev": "FIXED"
   },
+  "check_sha": "53f2c93f5e886e73",
+  "check": "checks/823.py",
   "host": {
-    "os": "Windows-11-10.0.26300-SP0",
+    "os": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
     "python": "3.12 (uv)",
-    "runner_python": "3.12.15"
+    "runner_python": "3.12.16"
   },
   "verdict": {
     "verdict": "FIXED",
     "first_fixed_in": "0.1.24",
     "regressed": null
   },
-  "updated": "2026-12-15T13:42:34+00:00",
-  "dev_version": "0.1.27"
+  "updated": "2026-12-15T16:46:48+00:00",
+  "dev_version": "0.1.27",
+  "dev_commit": "9240d6d7673e79846eb6714c0e7451fc4306984f"
 }

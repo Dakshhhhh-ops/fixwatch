@@ -1,13 +1,11 @@
 {
   "issue": 825,
-  "check": "checks\\825.py",
-  "check_sha": "186ec29f66b64cdf",
   "runs": {
     "0.1.23": [
       {
         "version": "0.1.23",
         "rc": 1,
-        "seconds": 2.86,
+        "seconds": 0.45,
         "stdout_tail": "BUG: refresh=['top_fn'] loaded_refresh=[]\n",
         "stderr_tail": "",
         "output_sha256": "fe2df2ec99844b27"
@@ -15,7 +13,7 @@
       {
         "version": "0.1.23",
         "rc": 1,
-        "seconds": 3.62,
+        "seconds": 0.44,
         "stdout_tail": "BUG: refresh=['top_fn'] loaded_refresh=[]\n",
         "stderr_tail": "",
         "output_sha256": "fe2df2ec99844b27"
@@ -23,7 +21,7 @@
       {
         "version": "0.1.23",
         "rc": 1,
-        "seconds": 5.81,
+        "seconds": 0.45,
         "stdout_tail": "BUG: refresh=['top_fn'] loaded_refresh=[]\n",
         "stderr_tail": "",
         "output_sha256": "fe2df2ec99844b27"
@@ -33,7 +31,7 @@
       {
         "version": "0.1.24",
         "rc": 1,
-        "seconds": 10.56,
+        "seconds": 0.48,
         "stdout_tail": "BUG: refresh=['top_fn'] loaded_refresh=[]\n",
         "stderr_tail": "",
         "output_sha256": "fe2df2ec99844b27"
@@ -41,7 +39,7 @@
       {
         "version": "0.1.24",
         "rc": 1,
-        "seconds": 7.34,
+        "seconds": 0.48,
         "stdout_tail": "BUG: refresh=['top_fn'] loaded_refresh=[]\n",
         "stderr_tail": "",
         "output_sha256": "fe2df2ec99844b27"
@@ -49,7 +47,7 @@
       {
         "version": "0.1.24",
         "rc": 1,
-        "seconds": 6.17,
+        "seconds": 0.48,
         "stdout_tail": "BUG: refresh=['top_fn'] loaded_refresh=[]\n",
         "stderr_tail": "",
         "output_sha256": "fe2df2ec99844b27"
@@ -59,7 +57,7 @@
       {
         "version": "0.1.25",
         "rc": 0,
-        "seconds": 10.22,
+        "seconds": 1.03,
         "stdout_tail": "FIXED: refresh=['SubClass', 'top_fn'] loaded_refresh=['SubClass', 'top_fn']\n",
         "stderr_tail": "",
         "output_sha256": "01905254547e869b"
@@ -67,7 +65,7 @@
       {
         "version": "0.1.25",
         "rc": 0,
-        "seconds": 7.33,
+        "seconds": 1.02,
         "stdout_tail": "FIXED: refresh=['SubClass', 'top_fn'] loaded_refresh=['SubClass', 'top_fn']\n",
         "stderr_tail": "",
         "output_sha256": "01905254547e869b"
@@ -75,7 +73,7 @@
       {
         "version": "0.1.25",
         "rc": 0,
-        "seconds": 4.94,
+        "seconds": 1.02,
         "stdout_tail": "FIXED: refresh=['SubClass', 'top_fn'] loaded_refresh=['SubClass', 'top_fn']\n",
         "stderr_tail": "",
         "output_sha256": "01905254547e869b"
@@ -85,7 +83,7 @@
       {
         "version": "0.1.26",
         "rc": 0,
-        "seconds": 5.02,
+        "seconds": 1.03,
         "stdout_tail": "FIXED: refresh=['SubClass', 'top_fn'] loaded_refresh=['SubClass', 'top_fn']\n",
         "stderr_tail": "",
         "output_sha256": "01905254547e869b"
@@ -93,7 +91,7 @@
       {
         "version": "0.1.26",
         "rc": 0,
-        "seconds": 4.89,
+        "seconds": 1.04,
         "stdout_tail": "FIXED: refresh=['SubClass', 'top_fn'] loaded_refresh=['SubClass', 'top_fn']\n",
         "stderr_tail": "",
         "output_sha256": "01905254547e869b"
@@ -101,7 +99,7 @@
       {
         "version": "0.1.26",
         "rc": 0,
-        "seconds": 4.69,
+        "seconds": 1.02,
         "stdout_tail": "FIXED: refresh=['SubClass', 'top_fn'] loaded_refresh=['SubClass', 'top_fn']\n",
         "stderr_tail": "",
         "output_sha256": "01905254547e869b"
@@ -111,7 +109,7 @@
       {
         "version": "0.1.27",
         "rc": 0,
-        "seconds": 3.41,
+        "seconds": 1.02,
         "stdout_tail": "FIXED: refresh=['SubClass', 'top_fn'] loaded_refresh=['SubClass', 'top_fn']\n",
         "stderr_tail": "",
         "output_sha256": "01905254547e869b"
@@ -119,7 +117,7 @@
       {
         "version": "0.1.27",
         "rc": 0,
-        "seconds": 3.17,
+        "seconds": 1.03,
         "stdout_tail": "FIXED: refresh=['SubClass', 'top_fn'] loaded_refresh=['SubClass', 'top_fn']\n",
         "stderr_tail": "",
         "output_sha256": "01905254547e869b"
@@ -127,7 +125,7 @@
       {
         "version": "0.1.27",
         "rc": 0,
-        "seconds": 3.38,
+        "seconds": 1.01,
         "stdout_tail": "FIXED: refresh=['SubClass', 'top_fn'] loaded_refresh=['SubClass', 'top_fn']\n",
         "stderr_tail": "",
         "output_sha256": "01905254547e869b"
@@ -137,7 +135,7 @@
       {
         "version": "dev",
         "rc": 0,
-        "seconds": 4.05,
+        "seconds": 1.03,
         "stdout_tail": "FIXED: refresh=['SubClass', 'top_fn'] loaded_refresh=['SubClass', 'top_fn']\n",
         "stderr_tail": "",
         "output_sha256": "01905254547e869b"
@@ -145,7 +143,7 @@
       {
         "version": "dev",
         "rc": 0,
-        "seconds": 4.2,
+        "seconds": 1.01,
         "stdout_tail": "FIXED: refresh=['SubClass', 'top_fn'] loaded_refresh=['SubClass', 'top_fn']\n",
         "stderr_tail": "",
         "output_sha256": "01905254547e869b"
@@ -153,7 +151,7 @@
       {
         "version": "dev",
         "rc": 0,
-        "seconds": 4.33,
+        "seconds": 1.02,
         "stdout_tail": "FIXED: refresh=['SubClass', 'top_fn'] loaded_refresh=['SubClass', 'top_fn']\n",
         "stderr_tail": "",
         "output_sha256": "01905254547e869b"
@@ -168,16 +166,19 @@
     "0.1.27": "FIXED",
     "dev": "FIXED"
   },
+  "check_sha": "186ec29f66b64cdf",
+  "check": "checks/825.py",
   "host": {
-    "os": "Windows-11-10.0.26300-SP0",
+    "os": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
     "python": "3.12 (uv)",
-    "runner_python": "3.12.15"
+    "runner_python": "3.12.16"
   },
   "verdict": {
     "verdict": "FIXED",
     "first_fixed_in": "0.1.25",
     "regressed": null
   },
-  "updated": "2026-12-15T13:46:37+00:00",
-  "dev_version": "0.1.27"
+  "updated": "2026-12-15T16:47:19+00:00",
+  "dev_version": "0.1.27",
+  "dev_commit": "9240d6d7673e79846eb6714c0e7451fc4306984f"
 }

@@ -1,13 +1,11 @@
 {
   "issue": 950,
-  "check": "checks\\950.py",
-  "check_sha": "0774a8b78d9c1b1e",
   "runs": {
     "0.1.24": [
       {
         "version": "0.1.24",
         "rc": 1,
-        "seconds": 11.62,
+        "seconds": 0.82,
         "stdout_tail": "BUG: sqlite3.IntegrityError - UNIQUE constraint failed: memory_records.scope, memory_records.type, memory_records.key\n",
         "stderr_tail": "",
         "output_sha256": "928ba2363af4ff8a"
@@ -15,7 +13,7 @@
       {
         "version": "0.1.24",
         "rc": 1,
-        "seconds": 10.7,
+        "seconds": 0.82,
         "stdout_tail": "BUG: sqlite3.IntegrityError - UNIQUE constraint failed: memory_records.scope, memory_records.type, memory_records.key\n",
         "stderr_tail": "",
         "output_sha256": "928ba2363af4ff8a"
@@ -23,7 +21,7 @@
       {
         "version": "0.1.24",
         "rc": 1,
-        "seconds": 17.84,
+        "seconds": 0.85,
         "stdout_tail": "BUG: sqlite3.IntegrityError - UNIQUE constraint failed: memory_records.scope, memory_records.type, memory_records.key\n",
         "stderr_tail": "",
         "output_sha256": "928ba2363af4ff8a"
@@ -33,7 +31,7 @@
       {
         "version": "0.1.25",
         "rc": 1,
-        "seconds": 31.23,
+        "seconds": 0.86,
         "stdout_tail": "BUG: sqlite3.IntegrityError - UNIQUE constraint failed: memory_records.scope, memory_records.type, memory_records.key\n",
         "stderr_tail": "",
         "output_sha256": "928ba2363af4ff8a"
@@ -41,7 +39,7 @@
       {
         "version": "0.1.25",
         "rc": 1,
-        "seconds": 11.47,
+        "seconds": 0.87,
         "stdout_tail": "BUG: sqlite3.IntegrityError - UNIQUE constraint failed: memory_records.scope, memory_records.type, memory_records.key\n",
         "stderr_tail": "",
         "output_sha256": "928ba2363af4ff8a"
@@ -49,7 +47,7 @@
       {
         "version": "0.1.25",
         "rc": 1,
-        "seconds": 12.12,
+        "seconds": 0.84,
         "stdout_tail": "BUG: sqlite3.IntegrityError - UNIQUE constraint failed: memory_records.scope, memory_records.type, memory_records.key\n",
         "stderr_tail": "",
         "output_sha256": "928ba2363af4ff8a"
@@ -59,7 +57,7 @@
       {
         "version": "0.1.26",
         "rc": 0,
-        "seconds": 15.77,
+        "seconds": 0.86,
         "stdout_tail": "FIXED: InvalidArgumentError - supersession records are stale: already superseded, deleted, or invalidated\n",
         "stderr_tail": "",
         "output_sha256": "957589ead29da1d9"
@@ -67,7 +65,7 @@
       {
         "version": "0.1.26",
         "rc": 0,
-        "seconds": 10.58,
+        "seconds": 0.9,
         "stdout_tail": "FIXED: InvalidArgumentError - supersession records are stale: already superseded, deleted, or invalidated\n",
         "stderr_tail": "",
         "output_sha256": "957589ead29da1d9"
@@ -75,7 +73,7 @@
       {
         "version": "0.1.26",
         "rc": 0,
-        "seconds": 10.17,
+        "seconds": 0.91,
         "stdout_tail": "FIXED: InvalidArgumentError - supersession records are stale: already superseded, deleted, or invalidated\n",
         "stderr_tail": "",
         "output_sha256": "957589ead29da1d9"
@@ -85,7 +83,7 @@
       {
         "version": "0.1.27",
         "rc": 0,
-        "seconds": 15.59,
+        "seconds": 0.86,
         "stdout_tail": "FIXED: InvalidArgumentError - supersession records are stale: already superseded, deleted, or invalidated\n",
         "stderr_tail": "",
         "output_sha256": "957589ead29da1d9"
@@ -93,7 +91,7 @@
       {
         "version": "0.1.27",
         "rc": 0,
-        "seconds": 8.3,
+        "seconds": 0.86,
         "stdout_tail": "FIXED: InvalidArgumentError - supersession records are stale: already superseded, deleted, or invalidated\n",
         "stderr_tail": "",
         "output_sha256": "957589ead29da1d9"
@@ -101,7 +99,7 @@
       {
         "version": "0.1.27",
         "rc": 0,
-        "seconds": 7.3,
+        "seconds": 0.87,
         "stdout_tail": "FIXED: InvalidArgumentError - supersession records are stale: already superseded, deleted, or invalidated\n",
         "stderr_tail": "",
         "output_sha256": "957589ead29da1d9"
@@ -111,7 +109,7 @@
       {
         "version": "dev",
         "rc": 0,
-        "seconds": 13.77,
+        "seconds": 0.84,
         "stdout_tail": "FIXED: InvalidArgumentError - supersession records are stale: already superseded, deleted, or invalidated\n",
         "stderr_tail": "",
         "output_sha256": "957589ead29da1d9"
@@ -119,7 +117,7 @@
       {
         "version": "dev",
         "rc": 0,
-        "seconds": 7.98,
+        "seconds": 0.87,
         "stdout_tail": "FIXED: InvalidArgumentError - supersession records are stale: already superseded, deleted, or invalidated\n",
         "stderr_tail": "",
         "output_sha256": "957589ead29da1d9"
@@ -127,7 +125,7 @@
       {
         "version": "dev",
         "rc": 0,
-        "seconds": 9.45,
+        "seconds": 0.85,
         "stdout_tail": "FIXED: InvalidArgumentError - supersession records are stale: already superseded, deleted, or invalidated\n",
         "stderr_tail": "",
         "output_sha256": "957589ead29da1d9"
@@ -141,16 +139,19 @@
     "0.1.27": "FIXED",
     "dev": "FIXED"
   },
+  "check_sha": "0774a8b78d9c1b1e",
+  "check": "checks/950.py",
   "host": {
-    "os": "Windows-11-10.0.26300-SP0",
+    "os": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
     "python": "3.12 (uv)",
-    "runner_python": "3.12.15"
+    "runner_python": "3.12.16"
   },
   "verdict": {
     "verdict": "FIXED",
     "first_fixed_in": "0.1.26",
     "regressed": null
   },
-  "updated": "2026-12-15T13:54:22+00:00",
-  "dev_version": "0.1.27"
+  "updated": "2026-12-15T16:56:22+00:00",
+  "dev_version": "0.1.27",
+  "dev_commit": "9240d6d7673e79846eb6714c0e7451fc4306984f"
 }

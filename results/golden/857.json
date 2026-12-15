@@ -1,39 +1,37 @@
 {
   "issue": 857,
-  "check": "checks\\857.py",
-  "check_sha": "0b8f07a4c2c3bb42",
   "runs": {
     "0.1.24": [
       {
         "version": "0.1.24",
         "rc": 1,
-        "seconds": 4.49,
-        "stdout_tail": "BUG: temp dir still exists after close: openminion-session-store-9qzw033s\n",
+        "seconds": 0.59,
+        "stdout_tail": "BUG: temp dir still exists after close: openminion-session-store-n6i8h6z3\n",
         "stderr_tail": "",
-        "output_sha256": "840d5b1d74f8d33d"
+        "output_sha256": "b02e8b8efb019893"
       },
       {
         "version": "0.1.24",
         "rc": 1,
-        "seconds": 4.31,
-        "stdout_tail": "BUG: temp dir still exists after close: openminion-session-store-a1rrxw8x\n",
+        "seconds": 0.58,
+        "stdout_tail": "BUG: temp dir still exists after close: openminion-session-store-6fecnbxs\n",
         "stderr_tail": "",
-        "output_sha256": "6b28a3c962e29ead"
+        "output_sha256": "74ba6a85ec951d53"
       },
       {
         "version": "0.1.24",
         "rc": 1,
-        "seconds": 4.77,
-        "stdout_tail": "BUG: temp dir still exists after close: openminion-session-store-9vtizumd\n",
+        "seconds": 0.59,
+        "stdout_tail": "BUG: temp dir still exists after close: openminion-session-store-_ydhmdl1\n",
         "stderr_tail": "",
-        "output_sha256": "e83d39194e4f9a67"
+        "output_sha256": "3225d5b982c68b4b"
       }
     ],
     "0.1.25": [
       {
         "version": "0.1.25",
         "rc": 0,
-        "seconds": 4.81,
+        "seconds": 0.58,
         "stdout_tail": "FIXED: temp dir removed on close\n",
         "stderr_tail": "",
         "output_sha256": "022f87fae79bd9e7"
@@ -41,7 +39,7 @@
       {
         "version": "0.1.25",
         "rc": 0,
-        "seconds": 4.36,
+        "seconds": 0.58,
         "stdout_tail": "FIXED: temp dir removed on close\n",
         "stderr_tail": "",
         "output_sha256": "022f87fae79bd9e7"
@@ -49,7 +47,7 @@
       {
         "version": "0.1.25",
         "rc": 0,
-        "seconds": 9.86,
+        "seconds": 0.58,
         "stdout_tail": "FIXED: temp dir removed on close\n",
         "stderr_tail": "",
         "output_sha256": "022f87fae79bd9e7"
@@ -59,7 +57,7 @@
       {
         "version": "0.1.26",
         "rc": 0,
-        "seconds": 12.81,
+        "seconds": 0.59,
         "stdout_tail": "FIXED: temp dir removed on close\n",
         "stderr_tail": "",
         "output_sha256": "022f87fae79bd9e7"
@@ -67,7 +65,7 @@
       {
         "version": "0.1.26",
         "rc": 0,
-        "seconds": 12.39,
+        "seconds": 0.58,
         "stdout_tail": "FIXED: temp dir removed on close\n",
         "stderr_tail": "",
         "output_sha256": "022f87fae79bd9e7"
@@ -75,7 +73,7 @@
       {
         "version": "0.1.26",
         "rc": 0,
-        "seconds": 12.66,
+        "seconds": 0.59,
         "stdout_tail": "FIXED: temp dir removed on close\n",
         "stderr_tail": "",
         "output_sha256": "022f87fae79bd9e7"
@@ -85,7 +83,7 @@
       {
         "version": "0.1.27",
         "rc": 0,
-        "seconds": 9.56,
+        "seconds": 0.61,
         "stdout_tail": "FIXED: temp dir removed on close\n",
         "stderr_tail": "",
         "output_sha256": "022f87fae79bd9e7"
@@ -93,7 +91,7 @@
       {
         "version": "0.1.27",
         "rc": 0,
-        "seconds": 11.28,
+        "seconds": 0.64,
         "stdout_tail": "FIXED: temp dir removed on close\n",
         "stderr_tail": "",
         "output_sha256": "022f87fae79bd9e7"
@@ -101,7 +99,7 @@
       {
         "version": "0.1.27",
         "rc": 0,
-        "seconds": 9.52,
+        "seconds": 0.59,
         "stdout_tail": "FIXED: temp dir removed on close\n",
         "stderr_tail": "",
         "output_sha256": "022f87fae79bd9e7"
@@ -111,7 +109,7 @@
       {
         "version": "dev",
         "rc": 0,
-        "seconds": 12.98,
+        "seconds": 0.59,
         "stdout_tail": "FIXED: temp dir removed on close\n",
         "stderr_tail": "",
         "output_sha256": "022f87fae79bd9e7"
@@ -119,7 +117,7 @@
       {
         "version": "dev",
         "rc": 0,
-        "seconds": 12.08,
+        "seconds": 0.58,
         "stdout_tail": "FIXED: temp dir removed on close\n",
         "stderr_tail": "",
         "output_sha256": "022f87fae79bd9e7"
@@ -127,7 +125,7 @@
       {
         "version": "dev",
         "rc": 0,
-        "seconds": 11.78,
+        "seconds": 0.58,
         "stdout_tail": "FIXED: temp dir removed on close\n",
         "stderr_tail": "",
         "output_sha256": "022f87fae79bd9e7"
@@ -141,16 +139,19 @@
     "0.1.27": "FIXED",
     "dev": "FIXED"
   },
+  "check_sha": "fe67b3e85736c7f9",
+  "check": "checks/857.py",
   "host": {
-    "os": "Windows-11-10.0.26300-SP0",
+    "os": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
     "python": "3.12 (uv)",
-    "runner_python": "3.12.15"
+    "runner_python": "3.12.16"
   },
   "verdict": {
     "verdict": "FIXED",
     "first_fixed_in": "0.1.25",
     "regressed": null
   },
-  "updated": "2026-12-15T13:51:05+00:00",
-  "dev_version": "0.1.27"
+  "updated": "2026-12-15T16:47:43+00:00",
+  "dev_version": "0.1.27",
+  "dev_commit": "9240d6d7673e79846eb6714c0e7451fc4306984f"
 }
