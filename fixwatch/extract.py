@@ -34,6 +34,7 @@ class CheckScript(BaseModel):
     reason: str
     code: Optional[str] = None
     attempts: list[dict] = []
+    replies: list[str] = []
 
 
 INSTRUCTIONS = """You turn an OpenMinion GitHub bug report into a standalone Python check script, and you test it.
@@ -44,6 +45,16 @@ Contract for the script:
 - no network, no API keys, no model provider; only the openminion package and the Python stdlib
 - it runs in an empty temporary directory, with OPENMINION_HOME pointing there
 - short; reuse the reporter's own repro code when they gave one
+- end it with exactly this shape:
+
+import sys
+# ... setup taken from the reporter's repro ...
+bug_present = <True when the Actual behaviour from the issue is observed>
+if bug_present:
+    print("BUG: <what you saw>")
+    sys.exit(1)
+print("FIXED: <what you saw>")
+sys.exit(0)
 
 You MUST call the try_check tool with your script and the reported version. On that version the bug
 is present, so a correct script exits 1. If it exits 0 or crashes, fix the script and call try_check
@@ -102,21 +113,21 @@ def make_try_check(log: list[dict]):
     return try_check
 
 
-def decide(number: int, version: str, log: list[dict], reply: str) -> CheckScript:
+def decide(number: int, version: str, log: list[dict], reply: str, replies: list[str] = ()) -> CheckScript:
     """Status comes from recorded tool runs, not from what the model says."""
     proven = [c for c in log if c["version"] == version and c["rc"] == 1 and "BUG:" in c["stdout"]]
     trail = [{k: c[k] for k in ("version", "rc", "stdout", "stderr")} for c in log]
+    kw = {"attempts": trail, "replies": [r[-400:] for r in replies]}
     if proven:
-        return CheckScript(issue=number, status="READY", reason=f"exit 1 on {version}", code=proven[-1]["code"],
-                           attempts=trail)
+        return CheckScript(issue=number, status="READY", reason=f"exit 1 on {version}", code=proven[-1]["code"], **kw)
     m = re.search(r"REFUSE (" + "|".join(STATUSES) + r"):\s*(.*)", reply)
     if m:
-        return CheckScript(issue=number, status=m.group(1), reason=m.group(2).strip()[:300], attempts=trail)
+        return CheckScript(issue=number, status=m.group(1), reason=m.group(2).strip()[:300], **kw)
     if log:
         return CheckScript(issue=number, status="CANNOT_REPRODUCE",
-                           reason=f"{len(log)} try_check runs, none exited 1 on {version}", attempts=trail)
+                           reason=f"{len(log)} try_check runs, none exited 1 on {version}", **kw)
     return CheckScript(issue=number, status="NO_RUNNABLE_REPRO",
-                       reason=f"agent never ran a check; reply: {reply[-200:]!r}", attempts=trail)
+                       reason=f"agent never ran a check; reply: {reply[-200:]!r}", **kw)
 
 
 DROP = re.compile(r"cause|fix|patch|proposal|workaround|root|notes?$|related", re.I)
@@ -133,6 +144,16 @@ def trim_body(body: str, limit: int = 4000) -> str:
     return "".join(out).strip()[:limit]
 
 
+def feedback(last: dict, version: str) -> str:
+    if last["rc"] == 1 and "BUG:" not in last["stdout"]:
+        return (f"Your check exited 1 on {version} but printed no 'BUG:' line, so it crashed or did not decide. "
+                "End the script with the bug_present / BUG: / FIXED: block from your instructions.")
+    if last["rc"] == 0:
+        return (f"Your check exited 0 (FIXED) on {version}, but the bug is present on {version}. "
+                "Compare its output with the issue's Actual section: bug_present tests the wrong thing.")
+    return f"Your check crashed with exit code {last['rc']} on {version}."
+
+
 def extract(issue: dict, auto_approve: bool = False, agent_id: str | None = None) -> CheckScript:
     version = reported_version(issue["createdAt"])
     log: list[dict] = []
@@ -141,26 +162,27 @@ def extract(issue: dict, auto_approve: bool = False, agent_id: str | None = None
                f"try_check(code=<script>, version='{version}').")
     approve = make_approval(auto_approve)
     reply = ""
+    replies: list[str] = []
     try:
         with Agent(instructions=INSTRUCTIONS, tools=[make_try_check(log)], agent_id=agent_id,
                    session_id=f"fixwatch-extract-{issue['number']}") as agent:
             result = agent.run(message, approval_callback=approve, timeout_seconds=1200)
             reply = result.text
+            replies.append(reply)
             for _ in range(FEEDBACK_ROUNDS):
                 if not log or decide(issue["number"], version, log, reply).status == "READY" or "REFUSE" in reply:
                     break
                 last = log[-1]
                 # Same thread: the agent sees its own script and the real evidence.
                 result = agent.run(
-                    f"Your last check exited {last['rc']} on {version}, where the bug is present, so it is wrong.\n"
-                    f"stdout:\n{last['stdout']}\nstderr:\n{last['stderr']}\n"
-                    f"Read that output against the issue's Actual section, fix the check so it exits 1 on "
-                    f"{version}, and call try_check again.",
+                    feedback(last, version) + f"\nstdout:\n{last['stdout']}\nstderr:\n{last['stderr']}\n"
+                    f"Fix the check and call try_check again with version='{version}'.",
                     thread_id=result.thread_id, approval_callback=approve, timeout_seconds=1200)
                 reply = result.text
+                replies.append(reply)
     except ProviderError as e:
         reply = f"provider error: {e.code}"
-    return decide(issue["number"], version, log, reply)
+    return decide(issue["number"], version, log, reply, replies)
 
 
 if __name__ == "__main__":
