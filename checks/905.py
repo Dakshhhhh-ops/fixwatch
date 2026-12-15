@@ -68,6 +68,9 @@ for p in patches:
 try:
     r = fin.ActLoopFinalizationMixin._finalize_success(me, ctx, loop_outcome=outcome)
 except ReachedDone as done:
+    if "done" not in str(done).lower():  # respond(status=error) etc. is not the swallowed-exception bug
+        print(f"unexpected respond status {done}")
+        sys.exit(3)
     bugs.append(f"success path: judge exception swallowed, turn finished as {done}")
 else:
     a = r.action_result

@@ -71,6 +71,7 @@ if rep1 is not None and rep1.success:
     with sqlite3.connect(str(root / "kw_out.db")) as conn:
         got = conn.execute('SELECT "order" FROM items').fetchall()
     (fixed if got == [(10,)] else bugs).append(f"1:keyword rows={got}")
+elif "syntax" not in msg1.lower() and "order" not in msg1: undecided(f"case 1 failed for another reason: {msg1[:160]}")
 else:
     bugs.append(f"1:keyword failed: {msg1[:100]}")
 

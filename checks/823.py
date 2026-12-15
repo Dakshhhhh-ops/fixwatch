@@ -32,7 +32,7 @@ target = OpsConfig.model_validate(
     }]}
 ).targets[0]
 
-bugs = []
+bugs, raised = [], set()
 for label, invocation in [
     ("success_no_rc", {"Status": "Success", "StandardOutputContent": None, "StandardErrorContent": None}),
     ("cancelled_none_rc", {"Status": "Cancelled", "ResponseCode": None}),
@@ -54,11 +54,15 @@ for label, invocation in [
     try:
         res = transport.run(target, ("true",), timeout_seconds=1)
     except (TypeError, KeyError) as exc:
+        if "ssm" not in traceback.extract_tb(exc.__traceback__)[-1].filename.lower():
+            print(f"unexpected {type(exc).__name__} for {label} outside the SSM transport: {exc}")
+            sys.exit(3)  # e.g. a changed run() signature, not the malformed-invocation bug
         bugs.append(f"{label} raised {type(exc).__name__}")
         continue
     except RuntimeError as exc:
         msg = str(exc)
         if "SSM" in msg and ("invalid" in msg or "unknown" in msg):
+            raised.add(label)
             continue  # the #828 bounded failure OpsService handles
         print(f"unexpected RuntimeError for {label}: {msg[:200]}")
         sys.exit(3)
@@ -72,5 +76,8 @@ for label, invocation in [
 if bugs:
     print("BUG: " + "; ".join(bugs))
     sys.exit(1)
+if len(raised) != 5:
+    print(f"no bug seen, but only {sorted(raised)} raised the SSM RuntimeError")
+    sys.exit(3)
 print("FIXED: all 5 malformed/contradictory SSM invocations raise the SSM invalid/unknown-outcome RuntimeError")
 sys.exit(0)

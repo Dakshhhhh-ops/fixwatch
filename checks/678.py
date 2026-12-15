@@ -18,9 +18,9 @@ KEYS = {("git", "reset_hard"), ("git", "branch_force_delete"), ("git", "stash_cl
 
 try:
     approval = importlib.import_module("openminion.modules.brain.runtime.approval")
-except ImportError as exc:
-    print(f"FIXED: approval gate package removed ({exc})")
-    sys.exit(0)
+except ImportError as exc:  # maintainer declined removal, so a missing package is a move, not a fix
+    print(f"approval package not importable: {exc}")
+    sys.exit(3)
 
 problems = []
 if "no in-tree production caller" not in (approval.__doc__ or ""):
