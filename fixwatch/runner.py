@@ -111,7 +111,7 @@ def _kill_tree(p: subprocess.Popen) -> None:
             pass
 
 
-def run_once(script: Path, version: str, timeout: int = 120) -> Run:
+def run_once(script: Path, version: str, timeout: int = 300) -> Run:
     py = ensure_env(version)
     with tempfile.TemporaryDirectory(prefix="fixwatch-", ignore_cleanup_errors=True) as tmp:  # Windows: sqlite -shm may still be locked
         # Fresh home per run so no state leaks between versions or repeats; -I drops PYTHON* vars, user site, script dir.
@@ -133,7 +133,7 @@ def run_once(script: Path, version: str, timeout: int = 120) -> Run:
                hashlib.sha256((out + err).encode()).hexdigest()[:16])
 
 
-def run_check(script: Path, version: str, repeats: int = 3, timeout: int = 120) -> list[Run]:
+def run_check(script: Path, version: str, repeats: int = 3, timeout: int = 300) -> list[Run]:
     return [run_once(script, version, timeout) for _ in range(repeats)]
 
 

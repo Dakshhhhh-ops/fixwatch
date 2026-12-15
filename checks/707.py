@@ -1,68 +1,63 @@
 """#707 cli: `/model setup` asks for a connection number without showing the provider list.
 
-Bug signal: _prompt_setup_selection prints the preset menu via console.print and passes the overlay
-prompt only "Connection number or id: ", so the prompt the Focus overlay shows has no provider list.
-Fixed: the overlay prompt string itself carries every numbered preset (also on re-prompt).
-Source: written from issue text. Fake runtime presets and a recording overlay; real prompt code.
+Accepted fix: PR #818 (show the /model setup review inside the save-confirmation prompt), merged
+2026-11-21. The provider menu fix #708 (0.1.20) was already accepted ("please do not redo"); the
+awaiting-release label now tracks the remaining gap: the redacted review was printed to a buffered
+console and only appeared after "Save and use this connection now?" was answered.
+Tested: the real handle_model_setup with a fake runtime and a recording overlay (pick preset 1,
+default model, cancel at present_confirm_async). BUG if the confirm prompt lacks any of Review,
+the label, the model, <redacted> or "Current agent default: unchanged", or if cancelling saved.
+Source: written from the maintainer's 0.1.20 acceptance comment and #818.
 """
-import sys
-import traceback
-
-
-def _crash(t, v, tb):  # crash = could not run (exit 3), never a false BUG
-    traceback.print_exception(t, v, tb)
-    sys.stdout.flush()
-    sys.stderr.flush()
-    import os as _os
-    _os._exit(3)
-
-
-sys.excepthook = _crash
-
 import asyncio
 import io
+import os
+import sys
+import traceback
 from types import SimpleNamespace as NS
+
+sys.excepthook = lambda t, v, tb: (traceback.print_exception(t, v, tb), sys.stderr.flush(), os._exit(3))
 
 from rich.console import Console
 
-from openminion.cli.interactive.terminal.shell.model_setup import _prompt_setup_selection
+from openminion.cli.interactive.terminal.shell.model_setup import handle_model_setup
 
-presets = [
-    NS(preset_id="alpha", display_label="Alpha Cloud", api_format_label="OpenAI-compatible",
-       recommended_models=("a-1",), requires_base_url=False),
-    NS(preset_id="beta", display_label="Beta Local", api_format_label="Ollama",
-       recommended_models=("b-1",), requires_base_url=False),
-]
-
-
-class RecordingOverlay:
-    def __init__(self, answers):
-        self.answers = list(answers)
-        self.prompts = []
-
-    async def present_prompt_async(self, prompt, *args, **kwargs):
-        self.prompts.append(str(prompt))
-        return self.answers.pop(0) if self.answers else ""
+preset = NS(preset_id="alpha", display_label="Alpha Cloud", api_format_label="OpenAI-compatible",
+            recommended_models=("a-1",), requires_base_url=False)
+preview = NS(display_label="Alpha Cloud", connection_id="alpha", api_format_label="OpenAI-compatible",
+             model="a-1", base_url="", credential="<redacted>", config_path="agents.json")
+saved = []
+runtime = NS(model_setup_presets=lambda: [preset],
+             build_model_setup=lambda **kw: NS(preview=preview),
+             apply_model_setup=lambda result: saved.append(result))
 
 
-overlay = RecordingOverlay(["nope", ""])  # bad entry, then cancel
-asyncio.run(_prompt_setup_selection(
-    runtime=NS(model_setup_presets=lambda: presets),
-    console=Console(file=io.StringIO(), force_terminal=False),
-    overlay=overlay,
-))
-number_prompts = [p for p in overlay.prompts if "Connection number or id" in p]
-if len(number_prompts) < 2:
-    print(f"unexpected prompts: {overlay.prompts!r}")
-    sys.exit(2)
+class Overlay:
+    def __init__(self):
+        self.answers = ["1", ""]  # pick preset 1, accept default model
+        self.confirms = []
+
+    async def present_prompt_async(self, prompt, *a, **k):
+        return self.answers.pop(0) if self.answers else None
+
+    async def present_confirm_async(self, prompt, *a, **k):
+        self.confirms.append(str(prompt))
+        return False  # cancel at the save confirmation
 
 
-def has_menu(p):
-    return all(f"{i}." in p and s.display_label in p for i, s in enumerate(presets, start=1))
-
-
-if not all(has_menu(p) for p in number_prompts):
-    print(f"BUG: overlay prompt lacks the provider list: {number_prompts[0]!r}")
+ov = Overlay()
+asyncio.run(handle_model_setup(runtime=runtime, console=Console(file=io.StringIO(), force_terminal=False), overlay=ov))
+if not ov.confirms:
+    print("save confirmation was never reached; cannot decide")
+    sys.exit(3)
+p = ov.confirms[-1]
+need = ["Review", "Alpha Cloud", "a-1", "<redacted>", "Current agent default: unchanged"]
+missing = [s for s in need if s not in p]
+if saved:
+    print(f"BUG: cancel at confirmation still saved the connection; prompt={p!r}")
     sys.exit(1)
-print(f"FIXED: overlay prompt carries the menu ({len(number_prompts)} prompts incl. re-prompt)")
+if missing:
+    print(f"BUG: save confirmation prompt lacks the review {missing}: {p!r}")
+    sys.exit(1)
+print("FIXED: save confirmation prompt carries the redacted review; cancel saved nothing")
 sys.exit(0)
