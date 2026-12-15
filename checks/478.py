@@ -1,34 +1,36 @@
-"""#478 Freshness/grounding guard requires no live evidence for news/finance/regulation/shopping/sports domains.
+"""#478: the label tracks #796 (record a security event only for a real policy decision).
 
-Bug signal: verify_freshness_answer(news contract, require_live_data, ActionResult with only a stale
-memory_ref) returns [] (passes). Fixed: it returns a missing live-data evidence reason.
-Source: written from issue text.
+The freshness-guard title bug was left unapproved by the maintainer (checks/not_in_wheel/478.py).
+Bug signal: an ordinary failed tool result (NOT_FOUND, TIMEOUT, RATE_LIMITED, UPSTREAM_ERROR) is projected
+as a policy_denied security event. Fixed: no event for those; a legacy policy_denied code still gives one.
+Source: #796 acceptance comment (2026-11-19).
 """
+import os
 import sys
 import traceback
 
+sys.excepthook = lambda t, v, tb: (traceback.print_exception(t, v, tb), sys.stderr.flush(), os._exit(3))
 
-def _crash(t, v, tb):  # crash = could not run (exit 3), never a false BUG
-    traceback.print_exception(t, v, tb)
-    sys.stdout.flush()
-    sys.stderr.flush()
-    import os as _os
-    _os._exit(3)
+from openminion.services.brain.post_execution.postprocess_metadata import _security_events_from_tool_results
 
 
-sys.excepthook = _crash
+def events(code):
+    item = {"tool_name": "file.read", "call_id": f"c-{code}", "ok": False, "error_code": code, "data": {}}
+    found, _ = _security_events_from_tool_results(tool_results_payload=[item])
+    return [(e["event_kind"], e["source"]) for e in found]
 
-from openminion.modules.brain.runtime.verification.policy import verify_freshness_answer
-from openminion.modules.brain.schemas import ActionResult, FreshnessContract, FreshnessObligations
 
-reasons = verify_freshness_answer(
-    contract=FreshnessContract(domain="news", time_sensitive=True, needs_live_data=True),
-    obligations=FreshnessObligations(require_live_data=True),
-    answer="Here are today's headlines.",
-    action_result=ActionResult(command_id="cmd-1", status="success", memory_refs=["stale-memory-rec-1"]),
-)
-if not reasons:
-    print("BUG: news answer backed only by a stale memory_ref passed verification (reasons=[])")
+control = events("policy_denied")
+if control != [("policy_denied", "policy")]:
+    print(f"control: legacy policy_denied code gave {control}")
+    sys.exit(3)
+ordinary = {code: events(code) for code in ("NOT_FOUND", "TIMEOUT", "RATE_LIMITED", "UPSTREAM_ERROR")}
+wrong = {code: ev for code, ev in ordinary.items() if ev}
+if not wrong:
+    print(f"FIXED: ordinary failures give no security event; control={control}")
+    sys.exit(0)
+if all(ev == [("policy_denied", "policy")] for ev in wrong.values()):
+    print(f"BUG: ordinary failures recorded as policy denials: {wrong}")
     sys.exit(1)
-print(f"FIXED: reasons={reasons}")
-sys.exit(0)
+print(f"unexpected events: {wrong}")
+sys.exit(3)

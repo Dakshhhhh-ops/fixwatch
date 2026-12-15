@@ -11,18 +11,6 @@
     "status": "FLAKY_UPSTREAM",
     "reason": "race that reproduces in about half of submit_turn + cancel runs; no reliable offline check within budget"
   },
-  "557": {
-    "status": "NOT_IN_WHEEL",
-    "reason": "hosted Python 3.11 CI failure in the repo's own tests, not package behaviour"
-  },
-  "639": {
-    "status": "NO_PASS_FAIL",
-    "reason": "design / feature request with no concrete pass or fail behaviour"
-  },
-  "654": {
-    "status": "NEEDS_SERVICE",
-    "reason": "needs the Kubernetes client and an exec stream"
-  },
   "709": {
     "status": "NOT_IN_WHEEL",
     "reason": "the validator script and its TSV baseline live only in the repo"
@@ -48,8 +36,8 @@
     "reason": "about the repo checkout and its test setup, not the installed package"
   },
   "1054": {
-    "status": "NEEDS_SERVICE",
-    "reason": "needs a real auto-started daemon on fixed port 18789 plus a provider stub; the issue also asks what the lifecycle should be"
+    "status": "FIX_NOT_IN_WHEEL",
+    "reason": "fix PR #1079 documents SDK runtime ownership and daemon lifecycle and adds tests; no src change, so no installed version can show it"
   },
   "1107": {
     "status": "NOT_IN_WHEEL",

@@ -18,8 +18,11 @@ om = [sys.executable, "-m", "openminion"]
 help_ = subprocess.run(om + ["sessions", "timeline", "--help"], capture_output=True, text=True, encoding="utf-8", errors="replace",
                        timeout=60, stdin=subprocess.DEVNULL)
 if help_.returncode != 0:
-    print(f"BUG: `sessions timeline` not a command: {help_.stderr.strip().splitlines()[-1][:140]}")
-    sys.exit(1)
+    if "invalid choice" in help_.stderr and "timeline" in help_.stderr:
+        print(f"BUG: `sessions timeline` not a command: {help_.stderr.strip().splitlines()[-1][:140]}")
+        sys.exit(1)
+    print(f"could not run: rc={help_.returncode} {help_.stderr[-200:]!r}")
+    sys.exit(3)
 alias = subprocess.run(om + ["session", "timeline", "--help"], capture_output=True, text=True, encoding="utf-8", errors="replace",
                        timeout=60, stdin=subprocess.DEVNULL)
 flags = all(f in help_.stdout for f in ("--limit", "--json"))
@@ -31,5 +34,5 @@ unknown_ok = "unknown session" in (run.stdout + run.stderr).lower() and "Traceba
 if alias.returncode == 0 and flags and unknown_ok:
     print(f"FIXED: sessions/session timeline parse, --limit/--json present, unknown session rc={run.returncode}")
     sys.exit(0)
-print(f"BUG: partial: alias rc={alias.returncode} flags={flags} unknown_ok={unknown_ok} {run.stderr[-120:]}")
-sys.exit(1)
+print(f"unexpected partial: alias rc={alias.returncode} flags={flags} unknown_ok={unknown_ok} {run.stderr[-120:]}")
+sys.exit(3)

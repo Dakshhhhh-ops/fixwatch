@@ -13,13 +13,18 @@ readme = metadata("openminion").get_payload() or ""
 m = re.search(r"^(@tool[^\n]*)\n\s*def lookup_order\b", readme, re.M)
 if not m:
     print("README has no lookup_order snippet on this version")
-    sys.exit(2)
+    sys.exit(3)
 deco = m.group(1).strip()
 if deco == "@tool" or deco == "@tool()":
     print(f"BUG: README lookup_order is declared with bare {deco!r}")
     sys.exit(1)
 if "min_scope" in deco:
-    print(f"FIXED: README lookup_order declared {deco!r}")
+    from openminion.tools.decorator import tool as _tool  # #747's second item: tool() docstring maps risk options
+    doc = _tool.__doc__ or ""
+    if not all(k in doc for k in ("min_scope", "idempotent", "READ_ONLY")):
+        print(f"BUG: README fixed but tool() docstring has no risk mapping ({len(doc)} chars)")
+        sys.exit(1)
+    print(f"FIXED: README lookup_order declared {deco!r}; tool() docstring maps risk ({len(doc)} chars)")
     sys.exit(0)
 print(f"unexpected decorator {deco!r}")
-sys.exit(2)
+sys.exit(3)

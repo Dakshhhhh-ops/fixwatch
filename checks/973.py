@@ -36,7 +36,7 @@ p = subprocess.run([sys.executable, "-m", "openminion", "config", "init", "--pro
 cfg = (Path(".openminion") / "agents.json").resolve()
 if not cfg.exists():
     print(f"config init failed rc={p.returncode}: {(p.stdout + p.stderr)[-200:]}")
-    sys.exit(2)
+    sys.exit(3)
 
 rt = APIRuntime.from_config_path(str(cfg))
 try:
@@ -51,6 +51,9 @@ try:
                 c_names, c_profiles = child._register_tools_for_run(registry, child_scope)
                 Agent._unregister_tools(registry, c_names, c_profiles)
         except ToolRuntimeError as exc:
+            if "already registered" not in str(exc).lower():
+                print(f"unexpected ToolRuntimeError: {exc}")
+                sys.exit(3)
             print(f"BUG: child registration raised ToolRuntimeError: {exc}")
             sys.exit(1)
         still = registry.get("lookup_price") is not None
@@ -72,4 +75,4 @@ if "lookup_price" not in c_names and still and distinct_raises:
     print(f"FIXED: {desc}")
     sys.exit(0)
 print(f"unexpected: {desc}")
-sys.exit(2)
+sys.exit(3)

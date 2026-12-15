@@ -11,7 +11,7 @@ if not help_ok:
     print(f"BUG: --demo help still promises a demo provider (run rc={p.returncode} config_not_found={run_ok})")
     sys.exit(1)
 if not run_ok:
-    print(f"BUG: help fixed but `--demo run` without config gave rc={p.returncode}: {p.stderr[-200:]!r}")
-    sys.exit(1)
+    print(f"control failed: help fixed but `--demo run` without config gave rc={p.returncode}: {p.stderr[-200:]!r}")
+    sys.exit(3)
 print("FIXED: help describes bare launch only; --demo run without config -> rc=2 config file not found")
 sys.exit(0)
