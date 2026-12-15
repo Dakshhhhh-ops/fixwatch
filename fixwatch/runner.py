@@ -1,9 +1,9 @@
 """Run one check script against one OpenMinion version, N times, in clean isolation.
 
 Check contract (every script in checks/ follows it):
-  exit 0  -> the fixed behaviour is observed
-  exit 1  -> the reported bug reproduces
-  other   -> setup error / crash / timeout (never counted as fixed or broken)
+  exit 0 and a "FIXED:" line -> the fixed behaviour is observed
+  exit 1 and a "BUG:" line   -> the reported bug reproduces
+  anything else              -> setup error / crash / timeout (a crash also exits 1, hence the marker)
 """
 from __future__ import annotations
 
@@ -40,12 +40,29 @@ def ensure_env(version: str) -> Path:
     """One cached venv per version. `dev` installs the dev branch HEAD."""
     venv = CACHE / "venvs" / version
     py = _python(venv)
-    if py.exists():
+    done = venv / ".fixwatch-ready"
+    if done.exists():
         return py
     venv.parent.mkdir(parents=True, exist_ok=True)
-    subprocess.run(["uv", "venv", "-q", "-p", "3.12", str(venv)], check=True)
-    spec = DEV_SPEC if version == "dev" else f"openminion=={version}"
-    subprocess.run(["uv", "pip", "install", "-q", "--python", str(py), spec], check=True)
+    lock = venv.parent / f"{version}.lock"
+    while True:  # several fixwatch processes may share the cache
+        try:
+            fd = os.open(lock, os.O_CREAT | os.O_EXCL)
+            break
+        except FileExistsError:
+            if time.time() - lock.stat().st_mtime > 600:
+                lock.unlink(missing_ok=True)  # stale lock from a killed process
+            time.sleep(2)
+    try:
+        if not done.exists():
+            if not py.exists():
+                subprocess.run(["uv", "venv", "-q", "-p", "3.12", str(venv)], check=True)
+            spec = DEV_SPEC if version == "dev" else f"openminion=={version}"
+            subprocess.run(["uv", "pip", "install", "-q", "--python", str(py), spec], check=True)
+            done.touch()
+    finally:
+        os.close(fd)
+        lock.unlink(missing_ok=True)
     return py
 
 
@@ -75,16 +92,20 @@ def run_check(script: Path, version: str, repeats: int = 3, timeout: int = 120) 
     return [run_once(script, version, timeout) for _ in range(repeats)]
 
 
-def outcome(runs: list[Run]) -> str:
-    """Collapse repeats: all-0 FIXED, all-1 BUG, 0/1 mix FLAKY, anything else ERROR."""
-    rcs = {r.rc for r in runs}
-    if rcs == {0}:
+def classify(r: Run) -> str:
+    if r.rc == 0 and "FIXED:" in r.stdout_tail:
         return "FIXED"
-    if rcs == {1}:
+    if r.rc == 1 and "BUG:" in r.stdout_tail:
         return "BUG"
-    if rcs <= {0, 1}:
-        return "FLAKY"
     return "ERROR"
+
+
+def outcome(runs: list[Run]) -> str:
+    """Collapse repeats: all FIXED, all BUG, FIXED/BUG mix is FLAKY, any ERROR is ERROR."""
+    kinds = {classify(r) for r in runs}
+    if "ERROR" in kinds:
+        return "ERROR"
+    return kinds.pop() if len(kinds) == 1 else "FLAKY"
 
 
 def host() -> dict:

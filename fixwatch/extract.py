@@ -1,19 +1,22 @@
 """Extractor agent: issue prose -> a check script that follows the exit-code contract.
 
-The agent writes the script, then must prove it with the `try_check` tool on the
-version the bug was reported against (exit 1 there). `try_check` runs untrusted
-code taken from a public issue, so it is a dangerous tool behind approval.
+The agent writes a script and must run it with the `try_check` tool on the version
+the bug was reported against. `try_check` runs untrusted code taken from a public
+issue, so it is a dangerous tool behind approval. Fixwatch records every call and
+accepts a script only if a recorded run of that exact script exited 1 on the
+reported version: the model's own claim of success is never used.
 """
 from __future__ import annotations
 
 import hashlib
 import json
+import re
 import sys
 import tempfile
 from pathlib import Path
 from typing import Literal, Optional
 
-from openminion import Agent, AgentOutputValidationError, ProviderError, tool
+from openminion import Agent, ProviderError, tool
 from pydantic import BaseModel
 
 from . import runner
@@ -21,6 +24,8 @@ from . import runner
 ROOT = Path(__file__).resolve().parent.parent
 APPROVED = ROOT / ".fixwatch" / "approved.json"
 RELEASES = json.loads((ROOT / "releases.json").read_text())
+STATUSES = ("NO_RUNNABLE_REPRO", "NEEDS_SECRET", "NEEDS_SERVICE")
+FEEDBACK_ROUNDS = 2
 
 
 class CheckScript(BaseModel):
@@ -28,35 +33,34 @@ class CheckScript(BaseModel):
     status: Literal["READY", "NO_RUNNABLE_REPRO", "NEEDS_SECRET", "NEEDS_SERVICE", "CANNOT_REPRODUCE"]
     reason: str
     code: Optional[str] = None
+    attempts: list[dict] = []
 
 
-INSTRUCTIONS = """You turn an OpenMinion GitHub bug report into a standalone Python check script.
+INSTRUCTIONS = """You turn an OpenMinion GitHub bug report into a standalone Python check script, and you test it.
 
 Contract for the script:
 - exit code 1 when the reported bug is present (print "BUG: <what you saw>")
 - exit code 0 when the fixed behaviour is observed (print "FIXED: <what you saw>")
-- it must not need network, API keys or a model provider; use only the openminion package and the stdlib
+- no network, no API keys, no model provider; only the openminion package and the Python stdlib
 - it runs in an empty temporary directory, with OPENMINION_HOME pointing there
-- keep it short; reuse the reporter's own repro code when they gave one
+- short; reuse the reporter's own repro code when they gave one
 
-Steps:
-1. Write the script.
-2. Call try_check with the script and the reported version given in the message. It must exit 1 there.
-3. If it crashed (exit code other than 0 or 1) or exited 0, fix the script and try again, at most 3 times.
-4. Reply with ONLY a JSON object: {"issue": N, "status": "READY", "reason": "...", "code": "<final script>"}.
-   If the bug cannot be checked offline, reply with status NO_RUNNABLE_REPRO, NEEDS_SECRET or NEEDS_SERVICE and no code.
-   If your script never exits 1 on the reported version, use CANNOT_REPRODUCE.
-Never invent behaviour the issue does not describe."""
+You MUST call the try_check tool with your script and the reported version. On that version the bug
+is present, so a correct script exits 1. If it exits 0 or crashes, fix the script and call try_check
+again (at most 3 calls).
+
+Last line of your reply: DONE when a try_check run exited 1, or one of
+REFUSE NO_RUNNABLE_REPRO: <why> / REFUSE NEEDS_SECRET: <why> / REFUSE NEEDS_SERVICE: <why>
+when the bug cannot be checked offline. Never invent behaviour the issue does not describe."""
+
+
+def vkey(v: str) -> tuple:
+    return tuple(int(x) for x in v.split("."))
 
 
 def reported_version(created_at: str) -> str:
     """Latest PyPI release uploaded before the issue was opened."""
-    before = [v for v, t in RELEASES.items() if t < created_at[:19]]
-    return max(before, key=runner_key)
-
-
-def runner_key(v: str) -> tuple:
-    return tuple(int(x) for x in v.split("."))
+    return max((v for v, t in RELEASES.items() if t < created_at[:19]), key=vkey)
 
 
 def _approved() -> set[str]:
@@ -69,41 +73,94 @@ def make_approval(auto: bool):
         digest = hashlib.sha256(code.encode()).hexdigest()
         if digest in _approved():
             return True
-        if auto:
-            ok = True
-        else:
+        if not auto:
             print(f"\n--- {tool_name} wants to run this script on openminion=={args.get('version')} ---\n{code}\n---")
-            ok = input("allow once? [y/N] ").strip().lower() == "y"
-        if ok:
-            APPROVED.parent.mkdir(exist_ok=True)
-            APPROVED.write_text(json.dumps(sorted(_approved() | {digest})))
-        return ok
+            if input("allow once? [y/N] ").strip().lower() != "y":
+                return False
+        APPROVED.parent.mkdir(exist_ok=True)
+        APPROVED.write_text(json.dumps(sorted(_approved() | {digest})))
+        return True
     return approve
 
 
-@tool(dangerous=True, description="Run a check script once on an exact openminion version. Returns exit code and output tails.")
-def try_check(code: str, version: str) -> dict:
-    with tempfile.NamedTemporaryFile("w", suffix=".py", delete=False, encoding="utf-8") as f:
-        f.write(code)
-    r = runner.run_once(Path(f.name), version, timeout=90)
-    Path(f.name).unlink(missing_ok=True)
-    return {"exit_code": r.rc, "stdout": r.stdout_tail[-800:], "stderr": r.stderr_tail[-800:]}
+def make_try_check(log: list[dict]):
+    @tool(dangerous=True, description="Run a check script once on an exact openminion version "
+                                      "(for example '0.1.18'). Returns exit_code, stdout and stderr.")
+    def try_check(code: str, version: str) -> dict:
+        if "\n" not in code and "\\n" in code:
+            # shortcut: small models sometimes send the script JSON-escaped twice; undo that one case only
+            code = code.encode().decode("unicode_escape")
+        with tempfile.NamedTemporaryFile("w", suffix=".py", delete=False, encoding="utf-8") as f:
+            f.write(code)
+        try:
+            r = runner.run_once(Path(f.name), version, timeout=90)
+        finally:
+            Path(f.name).unlink(missing_ok=True)
+        log.append({"version": version, "rc": r.rc, "code": code, "stdout": r.stdout_tail[-300:],
+                    "stderr": r.stderr_tail[-300:]})
+        return {"exit_code": r.rc, "stdout": r.stdout_tail[-800:], "stderr": r.stderr_tail[-800:]}
+    return try_check
+
+
+def decide(number: int, version: str, log: list[dict], reply: str) -> CheckScript:
+    """Status comes from recorded tool runs, not from what the model says."""
+    proven = [c for c in log if c["version"] == version and c["rc"] == 1 and "BUG:" in c["stdout"]]
+    trail = [{k: c[k] for k in ("version", "rc", "stdout", "stderr")} for c in log]
+    if proven:
+        return CheckScript(issue=number, status="READY", reason=f"exit 1 on {version}", code=proven[-1]["code"],
+                           attempts=trail)
+    m = re.search(r"REFUSE (" + "|".join(STATUSES) + r"):\s*(.*)", reply)
+    if m:
+        return CheckScript(issue=number, status=m.group(1), reason=m.group(2).strip()[:300], attempts=trail)
+    if log:
+        return CheckScript(issue=number, status="CANNOT_REPRODUCE",
+                           reason=f"{len(log)} try_check runs, none exited 1 on {version}", attempts=trail)
+    return CheckScript(issue=number, status="NO_RUNNABLE_REPRO",
+                       reason=f"agent never ran a check; reply: {reply[-200:]!r}", attempts=trail)
+
+
+DROP = re.compile(r"cause|fix|patch|proposal|workaround|root|notes?$|related", re.I)
+
+
+def trim_body(body: str, limit: int = 4000) -> str:
+    """Keep what a check needs (summary, repro, expected, actual); drop fix proposals,
+    which pull a small model into writing a patch instead of a test."""
+    parts = re.split(r"(?m)^(#{1,4} .*)$", body)
+    out = [parts[0]]
+    for head, text in zip(parts[1::2], parts[2::2]):
+        if not DROP.search(head.lstrip("# ")):
+            out.append(head + text)
+    return "".join(out).strip()[:limit]
 
 
 def extract(issue: dict, auto_approve: bool = False, agent_id: str | None = None) -> CheckScript:
     version = reported_version(issue["createdAt"])
-    message = (f"Issue #{issue['number']}: {issue['title']}\n"
-               f"Reported version: {version}\n\n{issue['body'][:6000]}")
-    with Agent(instructions=INSTRUCTIONS, tools=[try_check], output_type=CheckScript,
-               agent_id=agent_id, session_id=f"fixwatch-extract-{issue['number']}") as agent:
-        try:
-            result = agent.run(message, approval_callback=make_approval(auto_approve), timeout_seconds=900)
-        except AgentOutputValidationError as e:
-            return CheckScript(issue=issue["number"], status="NO_RUNNABLE_REPRO",
-                               reason=f"agent output did not validate: {e.raw_text[:200]!r}")
-        except ProviderError as e:
-            return CheckScript(issue=issue["number"], status="NO_RUNNABLE_REPRO", reason=f"provider error: {e.code}")
-    return result.output
+    log: list[dict] = []
+    message = (f"Issue #{issue['number']}: {issue['title']}\nReported version: {version}\n\n"
+               f"{trim_body(issue['body'])}\n\nDo not propose a fix. Write the check script, then call "
+               f"try_check(code=<script>, version='{version}').")
+    approve = make_approval(auto_approve)
+    reply = ""
+    try:
+        with Agent(instructions=INSTRUCTIONS, tools=[make_try_check(log)], agent_id=agent_id,
+                   session_id=f"fixwatch-extract-{issue['number']}") as agent:
+            result = agent.run(message, approval_callback=approve, timeout_seconds=1200)
+            reply = result.text
+            for _ in range(FEEDBACK_ROUNDS):
+                if not log or decide(issue["number"], version, log, reply).status == "READY" or "REFUSE" in reply:
+                    break
+                last = log[-1]
+                # Same thread: the agent sees its own script and the real evidence.
+                result = agent.run(
+                    f"Your last check exited {last['rc']} on {version}, where the bug is present, so it is wrong.\n"
+                    f"stdout:\n{last['stdout']}\nstderr:\n{last['stderr']}\n"
+                    f"Read that output against the issue's Actual section, fix the check so it exits 1 on "
+                    f"{version}, and call try_check again.",
+                    thread_id=result.thread_id, approval_callback=approve, timeout_seconds=1200)
+                reply = result.text
+    except ProviderError as e:
+        reply = f"provider error: {e.code}"
+    return decide(issue["number"], version, log, reply)
 
 
 if __name__ == "__main__":

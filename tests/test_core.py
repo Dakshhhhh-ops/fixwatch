@@ -3,8 +3,15 @@ from fixwatch.runner import Run, outcome
 from fixwatch.verdict import verdict
 
 
+MARK = {0: "FIXED: ok", 1: "BUG: seen"}
+
+
 def runs(*rcs):
-    return [Run("0.1.27", rc, 0.1, "", "", "x") for rc in rcs]
+    return [Run("0.1.27", rc, 0.1, MARK.get(rc, ""), "", "x") for rc in rcs]
+
+
+def test_crash_exit_1_without_marker_is_error_not_bug():
+    assert outcome([Run("0.1.27", 1, 0.1, "", "SyntaxError", "x")] * 3) == "ERROR"
 
 
 def test_outcome_needs_all_repeats_to_agree():
@@ -48,3 +55,17 @@ def test_never_reproduced_is_marked_upper_bound():
 def test_flaky_and_error_on_latest():
     assert verdict({"0.1.26": "BUG", "0.1.27": "FLAKY"})["verdict"] == "FLAKY"
     assert verdict({"0.1.26": "BUG", "0.1.27": "ERROR"})["verdict"] == "INCONCLUSIVE"
+
+
+def test_extract_status_comes_from_recorded_runs_not_model_claims():
+    from fixwatch.extract import decide
+    ok = [{"version": "0.1.18", "rc": 0, "code": "a", "stdout": "", "stderr": ""},
+          {"version": "0.1.18", "rc": 1, "code": "b", "stdout": "BUG: coroutine", "stderr": ""},
+          {"version": "0.1.18", "rc": 1, "code": "crash", "stdout": "", "stderr": "SyntaxError"}]
+    r = decide(612, "0.1.18", ok, "DONE")
+    assert r.status == "READY" and r.code == "b"  # the later crash (exit 1, no BUG: line) is not proof
+    # A claimed DONE with no exit-1 run on the reported version is not accepted.
+    wrong_version = [{"version": "0.1.27", "rc": 1, "code": "c", "stdout": "BUG: x", "stderr": ""}]
+    assert decide(612, "0.1.18", wrong_version, "DONE").status == "CANNOT_REPRODUCE"
+    assert decide(612, "0.1.18", [], "REFUSE NEEDS_SECRET: needs a GitHub token").status == "NEEDS_SECRET"
+    assert decide(612, "0.1.18", [], "sure, done!").status == "NO_RUNNABLE_REPRO"

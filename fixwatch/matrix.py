@@ -41,6 +41,8 @@ def run_issue(issue: int, script: Path, versions: list[str], source: str, repeat
     if rec.get("check_sha") != sha:  # check changed: old results no longer apply
         rec = {"issue": issue, "check": str(script.relative_to(ROOT)), "check_sha": sha, "runs": {}, "outcome": {}}
     rec["host"] = runner.host()
+    for v, saved in rec["runs"].items():  # re-judge stored runs if the outcome rules changed
+        rec["outcome"][v] = runner.outcome([runner.Run(**r) for r in saved])
     for v in versions:
         if v in rec["outcome"]:
             continue

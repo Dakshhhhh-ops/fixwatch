@@ -1,0 +1,42 @@
+name: matrix
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  golden:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+
+      - name: Install
+        run: |
+          uv venv
+          uv pip install -e . pytest
+
+      - name: Tests
+        run: .venv/bin/python -m pytest -q tests
+
+      - name: Golden matrix
+        run: |
+          rm -rf results/golden  # fresh Linux run, not cells resumed from a committed Windows run
+          .venv/bin/python -m fixwatch.cli matrix --source golden --repeats 3
+
+      - name: Report
+        if: always()
+        run: .venv/bin/python -m fixwatch.cli report --source golden
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fixwatch-golden
+          path: |
+            results/
+            REPORT_GOLDEN.md
