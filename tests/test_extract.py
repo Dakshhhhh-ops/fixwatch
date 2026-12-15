@@ -1,0 +1,108 @@
+"""Offline extractor tests: no model, no network, no openminion venvs."""
+import json
+
+import pytest
+
+from fixwatch import agree, extract
+from fixwatch.extract import add_usage, decide, digest, fix_not_in_wheel, make_approval, make_try_check, normalise
+
+
+def test_proof_needs_bug_marker_at_line_start():
+    debug = [{"version": "0.1.18", "rc": 1, "stdout": "DEBUG: loading config\n", "code": "x"}]
+    assert decide(1, "0.1.18", debug, "").status == "CANNOT_REPRODUCE"
+    bug = [{"version": "0.1.18", "rc": 1, "stdout": "loading\nBUG: seen\n", "code": "x"}]
+    assert decide(1, "0.1.18", bug, "").status == "READY"
+
+
+@pytest.fixture
+def gate(tmp_path, monkeypatch):
+    monkeypatch.setattr(extract, "APPROVED", tmp_path / "approved.json")
+    shown, answers = [], []
+    monkeypatch.setattr("builtins.print", lambda *a, **k: shown.append(" ".join(map(str, a))))
+    monkeypatch.setattr("builtins.input", lambda _: answers.pop(0))
+    return shown, answers
+
+
+RAW = 'import sys\\nprint("café")\\nsys.exit(1)'  # one line with literal \n, as small models send it
+
+
+def test_approved_string_is_the_executed_string(gate, monkeypatch):
+    shown, answers = gate
+    ran = []
+    monkeypatch.setattr(extract.runner, "run_once",
+                        lambda p, v, timeout: ran.append(p.read_text(encoding="utf-8")) or
+                        extract.runner.Run(v, 1, 0, "BUG: x", "", ""))
+    answers.append("y")
+    assert make_approval(False)("try_check", {"code": RAW, "version": "0.1.18"}, "id")
+    log = []
+    make_try_check(log)(code=RAW, version="0.1.18")
+    code = normalise(RAW)
+    assert code == 'import sys\nprint("café")\nsys.exit(1)'  # non-ASCII survives the decode
+    assert ran == [code] and log[0]["code"] == code and code in shown[0]
+    assert digest(code, "0.1.18") in json.loads(extract.APPROVED.read_text())
+
+
+def test_version_is_validated_and_part_of_the_hash(gate, monkeypatch):
+    shown, answers = gate
+    approve = make_approval(False)
+    answers += ["y", "n"]
+    assert approve("try_check", {"code": "x", "version": "0.1.18"}, "a")
+    assert not approve("try_check", {"code": "x", "version": "0.1.19"}, "b")  # asked again, human said no
+    assert not approve("try_check", {"code": "x", "version": "../../x"}, "c")  # denied without asking
+    assert answers == []
+    monkeypatch.setattr(extract.runner, "run_once", lambda *a, **k: pytest.fail("must not run"))
+    assert "error" in make_try_check([])(code="x", version="9.9.9")
+
+
+def test_auto_approval_does_not_count_as_human(gate):
+    shown, answers = gate
+    assert make_approval(True)("try_check", {"code": "x", "version": "dev"}, "a")
+    assert json.loads(extract.APPROVED.read_text()) == {digest("x", "dev"): {"by": "auto"}}
+    answers.append("n")
+    assert not make_approval(False)("try_check", {"code": "x", "version": "dev"}, "b")
+    assert answers == []  # the human was asked
+
+
+def test_fix_not_in_wheel_rule():
+    docs = {"prs": [{"number": 656, "files": ["examples/sdk/a.py", "CHANGELOG.md"]},
+                    {"number": 728, "files": ["tests/x.py", "docs/y.md"]}]}
+    assert "#656, #728" in fix_not_in_wheel(docs)
+    docs["prs"][1]["files"].append("src/openminion/x.py")
+    assert fix_not_in_wheel(docs) is None
+    assert fix_not_in_wheel({"prs": []}) is None and fix_not_in_wheel(None) is None
+    assert fix_not_in_wheel({"prs": [{"number": 1, "files": []}]}) is None  # unknown files: let the agent look
+
+
+def test_fix_not_in_wheel_skips_the_model(monkeypatch):
+    monkeypatch.setattr(extract, "Agent", lambda *a, **k: pytest.fail("model must not be called"))
+    issue = {"number": 526, "title": "t", "body": "b", "createdAt": "2026-11-01T00:00:00Z"}
+    res = extract.extract(issue, fix={"prs": [{"number": 656, "files": ["examples/a.py"]}]})
+    assert res.status == "FIX_NOT_IN_WHEEL" and res.usage["llm_calls"] == 0
+
+
+def test_usage_sums_turns():
+    u = add_usage({}, {"input_tokens": 10, "llm_calls": 2, "duration_ms": 5})
+    add_usage(u, {"input_tokens": 1, "output_tokens": 3, "cache_read_tokens": 9})
+    assert u == {"input_tokens": 11, "output_tokens": 3, "llm_calls": 2, "tool_calls": 0, "tool_errors": 0,
+                 "duration_ms": 5, "turns": 2}
+
+
+def rec(verdict, fixed_in, outcome):
+    return {"verdict": {"verdict": verdict, "first_fixed_in": fixed_in}, "outcome": outcome}
+
+
+def test_agree_counts_and_lists_disagreements():
+    agent = {1: rec("FIXED", "0.1.18", {"0.1.17": "BUG", "0.1.18": "FIXED"}),
+             2: rec("FIXED", "0.1.19", {"0.1.18": "BUG", "0.1.19": "FIXED"}),
+             3: rec("STILL_REPRODUCES", None, {"0.1.18": "BUG"})}
+    golden = {1: agent[1], 2: rec("FIXED", "0.1.18", {"0.1.18": "FIXED"}),
+              3: rec("FIXED", "0.1.18", {"0.1.18": "FIXED"})}
+    s = agree.compare(agent, golden, {4: {"status": "NEEDS_SERVICE"}, 5: {"status": "CANNOT_REPRODUCE"}},
+                      {4: {"status": "NEEDS_SERVICE"}, 6: {"status": "FIX_NOT_IN_WHEEL"}},
+                      [{"llm_calls": 3, "input_tokens": 100}, {"llm_calls": 2, "input_tokens": 50}])
+    assert (s["compared"], s["agree"], s["fixed_in_agree"]) == (3, 2, 1)
+    assert [n for n, _, _ in s["disagree"]] == [2, 3]
+    assert s["confusion"] == {("CHECK_RAN", "CHECK_RAN"): 3, ("NEEDS_SERVICE", "NEEDS_SERVICE"): 1}
+    assert s["usage"] == {"llm_calls": 5, "input_tokens": 150}
+    md = agree.render(s)
+    assert "2/3 (67%)" in md and "### #3: agent STILL_REPRODUCES" in md and "| agent | BUG |" in md

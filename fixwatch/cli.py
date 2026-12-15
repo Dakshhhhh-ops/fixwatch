@@ -1,4 +1,4 @@
-"""fixwatch fetch | extract | matrix | report"""
+"""fixwatch fetch | extract | matrix | report | agree"""
 from __future__ import annotations
 
 import argparse
@@ -8,6 +8,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 ISSUES = ROOT / "data" / "issues.json"
+ISSUES_FULL = ROOT / "data" / "issues_full.json"  # with third-party issue bodies: gitignored
+FIXES = ROOT / "data" / "fixes.json"
+EXTRACT_LOG = ROOT / "data" / "extract_log.json"
+REPO = "OpenMinion/openminion"
+MAINTAINERS = ("OWNER", "MEMBER", "COLLABORATOR")
 REFUSALS = ROOT / "data" / "refusals.json"
 GOLDEN_SKIPS = ROOT / "data" / "golden_skips.json"
 SOURCES = {"agent": ROOT / "checks" / "agent", "golden": ROOT / "checks"}
@@ -21,19 +26,70 @@ def load_refusals(path: Path = REFUSALS) -> dict[int, dict]:
     return {int(k): v for k, v in json.loads(path.read_text()).items()} if path.exists() else {}
 
 
+def gh(*args: str) -> str:
+    return subprocess.run(["gh", *args], capture_output=True, text=True, encoding="utf-8", check=True).stdout
+
+
+def load_json(path: Path, default):
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else default
+
+
+def fetch_fix(n: int) -> dict:
+    """Merged PRs that cross-reference issue n (with changed files) and the last maintainer comment."""
+    events = [json.loads(line) for line in gh(
+        "api", f"repos/{REPO}/issues/{n}/timeline", "--paginate", "-q",
+        '.[] | select(.event=="cross-referenced" or .event=="commented") | '
+        '{event, pr: ((.source.issue // {} | select(.pull_request.merged_at != null) | '
+        '{number, title, merged_at: .pull_request.merged_at, repo: .repository.full_name}) // null), '
+        'author: .user.login, assoc: .author_association, at: .created_at, body}').splitlines() if line]
+    prs = {e["pr"]["number"]: e["pr"] for e in events
+           if e["event"] == "cross-referenced" and e["pr"] and (e["pr"]["repo"] or "").lower() == REPO.lower()}
+    for pr in prs.values():
+        pr.pop("repo")
+        pr["files"] = [f["path"] for f in json.loads(gh("pr", "view", str(pr["number"]), "-R", REPO,
+                                                         "--json", "files"))["files"]]
+    said = [e for e in events if e["event"] == "commented" and e["assoc"] in MAINTAINERS]
+    last = said[-1] if said else None
+    return {"prs": sorted(prs.values(), key=lambda p: p["merged_at"]),
+            "maintainer_comment": last and {"author": last["author"], "at": last["at"],
+                                            "text": (last["body"] or "")[:600]}}
+
+
 def cmd_fetch(a) -> None:
-    out = subprocess.run(["gh", "issue", "list", "-R", "OpenMinion/openminion", "-l", "status:awaiting-release",
-                          "-L", "500", "--json", "number,title,body,labels,createdAt,updatedAt,author"],
-                         capture_output=True, text=True, encoding="utf-8", check=True).stdout
+    issues = json.loads(gh("issue", "list", "-R", REPO, "-l", "status:awaiting-release", "-L", "500",
+                           "--json", "number,title,body,labels,createdAt,updatedAt,author"))
     ISSUES.parent.mkdir(exist_ok=True)
-    ISSUES.write_text(out, encoding="utf-8")
-    print(f"{len(json.loads(out))} awaiting-release issues -> {ISSUES.relative_to(ROOT)}")
+    ISSUES_FULL.write_text(json.dumps(issues, ensure_ascii=False), encoding="utf-8")
+    ISSUES.write_text(json.dumps([{k: v for k, v in i.items() if k != "body"} for i in issues], indent=1,
+                                 ensure_ascii=False), encoding="utf-8")
+    print(f"{len(issues)} awaiting-release issues -> {ISSUES.relative_to(ROOT)} (bodies in {ISSUES_FULL.name})")
+    fixes = load_json(FIXES, {})
+    for i in sorted(issues, key=lambda i: i["number"]):
+        key = str(i["number"])
+        if fixes.get(key, {}).get("prs"):
+            continue  # cached; issues awaiting release already have their merged fix
+        try:
+            fixes[key] = fetch_fix(i["number"])
+        except subprocess.CalledProcessError as e:  # rate limit or network: keep what we have, retry next fetch
+            print(f"#{key}: fix lookup failed, kept cached entry: {(e.stderr or '').strip()[:120]}")
+            continue
+        FIXES.write_text(json.dumps(fixes, indent=1, sort_keys=True, ensure_ascii=False), encoding="utf-8")
+    print(f"{sum(bool(f.get('prs')) for f in fixes.values())} issues with a merged fix PR -> {FIXES.relative_to(ROOT)}")
+
+
+def issue_body(n: int, full: dict[int, dict]) -> str:
+    if n in full:
+        return full[n].get("body") or ""
+    return json.loads(gh("issue", "view", str(n), "-R", REPO, "--json", "body"))["body"] or ""
 
 
 def cmd_extract(a) -> None:
     from .extract import extract  # imports openminion; keep other commands light
     issues = load_issues()
     refusals = load_refusals()
+    full = {i["number"]: i for i in load_json(ISSUES_FULL, [])}
+    fixes = load_json(FIXES, {})
+    log = {int(k): v for k, v in load_json(EXTRACT_LOG, {}).items()}
     todo = [a.issue] if a.issue else sorted(issues)
     SOURCES["agent"].mkdir(parents=True, exist_ok=True)
     for n in todo:
@@ -43,13 +99,17 @@ def cmd_extract(a) -> None:
         if n not in issues:
             print(f"#{n}: not in {ISSUES.name} (closed or relabelled?), run `fixwatch fetch`")
             continue
-        res = extract(issues[n], auto_approve=a.auto_approve, agent_id=a.agent)
+        issue = {**issues[n], "body": issue_body(n, full)}
+        res = extract(issue, auto_approve=a.auto_approve, agent_id=a.agent, fix=fixes.get(str(n)))
         if res.status == "READY" and res.code:
             target.write_text(res.code, encoding="utf-8")
             refusals.pop(n, None)
         else:
-            refusals[n] = {"status": res.status, "reason": res.reason}
+            refusals[n] = {"status": res.status, "reason": res.reason, "usage": res.usage}
+        log[n] = {"status": res.status, "usage": res.usage,
+                  "tools": [c.get("by") for c in res.attempts]}  # who ran each try_check: agent or fixwatch
         REFUSALS.write_text(json.dumps({str(k): v for k, v in sorted(refusals.items())}, indent=2))
+        EXTRACT_LOG.write_text(json.dumps({str(k): v for k, v in sorted(log.items())}, indent=2))
         print(f"#{n}: {res.status} - {res.reason[:100]}")
 
 
@@ -85,6 +145,16 @@ def cmd_report(a) -> None:
     print(f"wrote {out.name}")
 
 
+def cmd_agree(a) -> None:
+    from .agree import compare, render
+    res = {s: {int(p.stem): json.loads(p.read_text(encoding="utf-8")) for p in (ROOT / "results" / s).glob("*.json")}
+           for s in ("agent", "golden")}
+    usage = [v.get("usage") or {} for v in load_json(EXTRACT_LOG, {}).values()]
+    stats = compare(res["agent"], res["golden"], load_refusals(), load_refusals(GOLDEN_SKIPS), usage)
+    (ROOT / "AGREEMENT.md").write_text(render(stats), encoding="utf-8")
+    print(f"wrote AGREEMENT.md: {stats['agree']}/{stats['compared']} verdicts agree")
+
+
 def main() -> None:
     p = argparse.ArgumentParser(prog="fixwatch", description=__doc__)
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -104,6 +174,7 @@ def main() -> None:
     r = sub.add_parser("report", help="write REPORT.md")
     r.add_argument("--source", choices=SOURCES, default="agent")
     r.set_defaults(fn=cmd_report)
+    sub.add_parser("agree", help="agent checks vs golden checks -> AGREEMENT.md").set_defaults(fn=cmd_agree)
     a = p.parse_args()
     a.fn(a)
 

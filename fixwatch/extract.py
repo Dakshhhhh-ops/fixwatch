@@ -11,7 +11,6 @@ from __future__ import annotations
 import hashlib
 import json
 import re
-import sys
 import tempfile
 from pathlib import Path
 from typing import Literal, Optional
@@ -30,11 +29,13 @@ FEEDBACK_ROUNDS = 2
 
 class CheckScript(BaseModel):
     issue: int
-    status: Literal["READY", "NO_RUNNABLE_REPRO", "NEEDS_SECRET", "NEEDS_SERVICE", "CANNOT_REPRODUCE"]
+    status: Literal["READY", "NO_RUNNABLE_REPRO", "NEEDS_SECRET", "NEEDS_SERVICE", "CANNOT_REPRODUCE",
+                    "FIX_NOT_IN_WHEEL"]
     reason: str
     code: Optional[str] = None
     attempts: list[dict] = []
     replies: list[str] = []
+    usage: dict = {}
 
 
 INSTRUCTIONS = """You turn an OpenMinion GitHub bug report into a standalone Python check script, and you test it.
@@ -56,6 +57,10 @@ if bug_present:
 print("FIXED: <what you saw>")
 sys.exit(0)
 
+First call read_fix. It returns the merged fix PR(s) for this issue (title, changed files) and the
+maintainer's last comment. Test the behaviour that fix ACCEPTED, which can differ from the fix the reporter
+proposed: a check for a fix that was never accepted is wrong.
+
 You MUST call the try_check tool with your script and the reported version. On that version the bug
 is present, so a correct script exits 1. If it exits 0 or crashes, fix the script and call try_check
 again (at most 3 calls).
@@ -74,22 +79,44 @@ def reported_version(created_at: str) -> str:
     return max((v for v, t in RELEASES.items() if t < created_at[:19]), key=vkey)
 
 
-def _approved() -> set[str]:
-    return set(json.loads(APPROVED.read_text())) if APPROVED.exists() else set()
+def normalise(code: str) -> str:
+    """The exact script that runs. Approval shows and hashes this same string."""
+    if "\n" not in code and "\\n" in code:
+        # shortcut: small models sometimes send the script JSON-escaped twice; undo that one case only.
+        # backslashreplace keeps non-latin-1 text intact through unicode_escape.
+        code = code.encode("latin-1", "backslashreplace").decode("unicode_escape")
+    return code
+
+
+def known_version(version: str) -> bool:
+    return version == "dev" or version in RELEASES
+
+
+def digest(code: str, version: str) -> str:
+    return hashlib.sha256(f"{version}\n{code}".encode()).hexdigest()
+
+
+def _approved() -> dict[str, dict]:
+    data = json.loads(APPROVED.read_text()) if APPROVED.exists() else {}
+    return data if isinstance(data, dict) else {}  # old list format hashed code only, without the version: drop it
 
 
 def make_approval(auto: bool):
     def approve(tool_name: str, args: dict, approval_id: str) -> bool:
-        code = str(args.get("code", ""))
-        digest = hashlib.sha256(code.encode()).hexdigest()
-        if digest in _approved():
+        code, version = normalise(str(args.get("code", ""))), str(args.get("version", ""))
+        if not known_version(version):
+            print(f"denied {tool_name}: unknown version {version!r}")
+            return False
+        d = digest(code, version)
+        seen = _approved().get(d)
+        if seen and (auto or seen.get("by") == "human"):  # an auto approval never stands in for a human one
             return True
         if not auto:
-            print(f"\n--- {tool_name} wants to run this script on openminion=={args.get('version')} ---\n{code}\n---")
+            print(f"\n--- {tool_name} wants to run this script on openminion=={version} ---\n{code}\n---")
             if input("allow once? [y/N] ").strip().lower() != "y":
                 return False
         APPROVED.parent.mkdir(exist_ok=True)
-        APPROVED.write_text(json.dumps(sorted(_approved() | {digest})))
+        APPROVED.write_text(json.dumps({**_approved(), d: {"by": "auto" if auto else "human"}}, indent=0))
         return True
     return approve
 
@@ -98,9 +125,9 @@ def make_try_check(log: list[dict]):
     @tool(dangerous=True, description="Run a check script once on an exact openminion version "
                                       "(for example '0.1.18'). Returns exit_code, stdout and stderr.")
     def try_check(code: str, version: str) -> dict:
-        if "\n" not in code and "\\n" in code:
-            # shortcut: small models sometimes send the script JSON-escaped twice; undo that one case only
-            code = code.encode().decode("unicode_escape")
+        if not known_version(version):
+            return {"error": f"unknown version {version!r}; use one of the released versions, e.g. the reported one"}
+        code = normalise(code)
         with tempfile.NamedTemporaryFile("w", suffix=".py", delete=False, encoding="utf-8") as f:
             f.write(code)
         try:
@@ -113,9 +140,39 @@ def make_try_check(log: list[dict]):
     return try_check
 
 
+def make_read_fix(fix: dict | None, calls: list):
+    @tool(min_scope="READ_ONLY", idempotent=True,
+          description="Return the merged fix PR(s) for the issue being checked (number, title, merged date, "
+                      "changed files) and the maintainer's last comment on the issue. Call it first.")
+    def read_fix(issue: int = 0) -> dict:
+        calls.append(issue)  # the issue being extracted is answered whatever number the model passes
+        return fix or {"prs": [], "maintainer_comment": None, "note": "no fix data; run `fixwatch fetch`"}
+    return read_fix
+
+
+def fix_not_in_wheel(fix: dict | None) -> str | None:
+    """Reason when every merged fix PR changes only files outside src/ (docs, examples, tests), else None."""
+    prs = (fix or {}).get("prs") or []
+    if prs and all(p.get("files") and not any(f.startswith("src/") for f in p["files"]) for p in prs):
+        files = sorted({f.split("/")[0] if "/" in f else f for p in prs for f in p["files"]})
+        return (f"fix PR(s) {', '.join('#' + str(p['number']) for p in prs)} change only {', '.join(files)}; "
+                "the wheel ships src/ only, so no installed version can show the fix")
+    return None
+
+
+USAGE_KEYS = ("input_tokens", "output_tokens", "llm_calls", "tool_calls", "tool_errors", "duration_ms")
+
+
+def add_usage(total: dict, stats: dict | None) -> dict:
+    for k in USAGE_KEYS:
+        total[k] = total.get(k, 0) + int((stats or {}).get(k) or 0)
+    total["turns"] = total.get("turns", 0) + 1
+    return total
+
+
 def decide(number: int, version: str, log: list[dict], reply: str, replies: list[str] = ()) -> CheckScript:
     """Status comes from recorded tool runs, not from what the model says."""
-    proven = [c for c in log if c["version"] == version and c["rc"] == 1 and "BUG:" in c["stdout"]]
+    proven = [c for c in log if c["version"] == version and c["rc"] == 1 and runner.has_marker(c["stdout"], "BUG")]
     trail = [{k: c.get(k) for k in ("by", "version", "rc", "stdout", "stderr")} for c in log]
     kw = {"attempts": trail, "replies": [r[-400:] for r in replies]}
     if proven:
@@ -157,11 +214,12 @@ def run_reply_code(reply: str, version: str, log: list[dict], approve, try_check
     if approve("try_check", {"code": code, "version": version}, "fixwatch-reply"):
         n = len(log)
         try_check(code=code, version=version)
-        log[n]["by"] = "fixwatch"
+        if len(log) > n:
+            log[n]["by"] = "fixwatch"
 
 
 def feedback(last: dict, version: str) -> str:
-    if last["rc"] == 1 and "BUG:" not in last["stdout"]:
+    if last["rc"] == 1 and not runner.has_marker(last["stdout"], "BUG"):
         return (f"Your check exited 1 on {version} but printed no 'BUG:' line, so it crashed or did not decide. "
                 "End the script with the bug_present / BUG: / FIXED: block from your instructions.")
     if last["rc"] == 0:
@@ -170,20 +228,27 @@ def feedback(last: dict, version: str) -> str:
     return f"Your check crashed with exit code {last['rc']} on {version}."
 
 
-def extract(issue: dict, auto_approve: bool = False, agent_id: str | None = None) -> CheckScript:
+def extract(issue: dict, auto_approve: bool = False, agent_id: str | None = None,
+            fix: dict | None = None) -> CheckScript:
     version = reported_version(issue["createdAt"])
+    usage = {k: 0 for k in USAGE_KEYS} | {"turns": 0, "read_fix_calls": 0}
+    why = fix_not_in_wheel(fix)
+    if why:  # decided from the fix PRs alone: no model call
+        return CheckScript(issue=issue["number"], status="FIX_NOT_IN_WHEEL", reason=why, usage=usage)
     log: list[dict] = []
+    reads: list = []
     message = (f"Issue #{issue['number']}: {issue['title']}\nReported version: {version}\n\n"
-               f"{trim_body(issue['body'])}\n\nDo not propose a fix. Write the check script, then call "
+               f"{trim_body(issue['body'])}\n\nDo not propose a fix. Call read_fix first, then write the check script and call "
                f"try_check(code=<script>, version='{version}').")
     approve = make_approval(auto_approve)
     reply = ""
     replies: list[str] = []
     try:
         try_check = make_try_check(log)
-        with Agent(instructions=INSTRUCTIONS, tools=[try_check], agent_id=agent_id,
+        with Agent(instructions=INSTRUCTIONS, tools=[make_read_fix(fix, reads), try_check], agent_id=agent_id,
                    session_id=f"fixwatch-extract-{issue['number']}") as agent:
             result = agent.run(message, approval_callback=approve, timeout_seconds=1200)
+            add_usage(usage, result.stats)
             reply = result.text
             replies.append(reply)
             run_reply_code(reply, version, log, approve, try_check)
@@ -198,15 +263,13 @@ def extract(issue: dict, auto_approve: bool = False, agent_id: str | None = None
                     + feedback(last, version) + f"\nstdout:\n{last['stdout']}\nstderr:\n{last['stderr']}\n"
                     f"Fix the check and call try_check again with version='{version}'.",
                     approval_callback=approve, timeout_seconds=1200)
+                add_usage(usage, result.stats)
                 reply = result.text
                 replies.append(reply)
                 run_reply_code(reply, version, log, approve, try_check)
     except ProviderError as e:
         reply = f"provider error: {e.code}"
-    return decide(issue["number"], version, log, reply, replies)
-
-
-if __name__ == "__main__":
-    issues = {i["number"]: i for i in json.loads((ROOT / "data" / "issues.json").read_text(encoding="utf-8"))}
-    out = extract(issues[int(sys.argv[1])], auto_approve="--auto-approve" in sys.argv)
-    print(out.model_dump_json(indent=2))
+    except Exception as e:  # e.g. a uv install failure inside try_check: keep the runs already recorded
+        reply = f"error: {type(e).__name__}: {e}"
+    usage["read_fix_calls"] = len(reads)
+    return decide(issue["number"], version, log, reply, replies).model_copy(update={"usage": usage})
