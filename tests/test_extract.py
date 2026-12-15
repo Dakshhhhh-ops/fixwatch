@@ -100,9 +100,52 @@ def test_agree_counts_and_lists_disagreements():
     s = agree.compare(agent, golden, {4: {"status": "NEEDS_SERVICE"}, 5: {"status": "CANNOT_REPRODUCE"}},
                       {4: {"status": "NEEDS_SERVICE"}, 6: {"status": "FIX_NOT_IN_WHEEL"}},
                       [{"llm_calls": 3, "input_tokens": 100}, {"llm_calls": 2, "input_tokens": 50}])
-    assert (s["compared"], s["agree"], s["fixed_in_agree"]) == (3, 2, 1)
+    assert (s["compared"], s["agree"], s["fixed_in_compared"], s["fixed_in_agree"]) == (3, 2, 2, 1)
     assert [n for n, _, _ in s["disagree"]] == [2, 3]
     assert s["confusion"] == {("CHECK_RAN", "CHECK_RAN"): 3, ("NEEDS_SERVICE", "NEEDS_SERVICE"): 1}
     assert s["usage"] == {"llm_calls": 5, "input_tokens": 150}
     md = agree.render(s)
-    assert "2/3 (67%)" in md and "### #3: agent STILL_REPRODUCES" in md and "| agent | BUG |" in md
+    assert "2/3 (67%)" in md and "1/2 (50%)" in md and "### #3: agent STILL_REPRODUCES" in md and "| agent | BUG |" in md
+
+
+def test_packaging_only_fix_changes_the_wheel():
+    pr723 = {"prs": [{"number": 723, "files": ["CHANGELOG.md", "pyproject.toml"]}]}  # data/fixes.json #678
+    assert fix_not_in_wheel(pr723) is None
+    assert fix_not_in_wheel({"prs": [{"number": 2, "files": ["src_legacy/a.py", "src/other/b.py"]}]})
+
+
+GOOD = 'import sys\nr = f()\nbug_present = r is None\nif bug_present:\n    print("BUG: none")\n    sys.exit(1)\nprint("FIXED: ok")\n'
+TAUT = 'import sys\nbug_present = True\nif bug_present:\n    print(f"BUG: {1}")\n    sys.exit(1)\nprint("FIXED: ok")\n'
+BARE = 'import sys\nprint("BUG: always")\nsys.exit(1)\n'
+
+
+def test_tautological_check_is_not_ready():
+    assert not extract.unconditional_bug(GOOD) and extract.unconditional_bug(TAUT) and extract.unconditional_bug(BARE)
+    assert extract.unconditional_bug('if True:\n    print("BUG: x")\n')
+    run = lambda code, v="0.1.18", by="agent", out="BUG: x": {"by": by, "version": v, "rc": 1, "stdout": out, "code": code}
+    assert decide(1, "0.1.18", [run(GOOD)], "").status == "READY"
+    for code in (TAUT, BARE):
+        assert decide(1, "0.1.18", [run(code)], "").status == "CANNOT_REPRODUCE"  # no control run
+        assert decide(1, "0.1.18", [run(code), run(code, "0.1.27", "control")], "").status == "CANNOT_REPRODUCE"
+    # a control run that did not print BUG shows the script does depend on the version
+    fixed = dict(run(BARE, "0.1.27", "control", "FIXED: ok"), rc=0)
+    assert decide(1, "0.1.18", [run(BARE), fixed], "").status == "READY"
+    assert "without testing" in extract.feedback(run(TAUT), "0.1.18")
+
+
+def test_control_version_and_rc_releases(monkeypatch):
+    monkeypatch.setattr(extract, "RELEASES", {"0.1.27": "2026-11-01T00:00:00", "0.1.28rc1": "2026-12-01T00:00:00"})
+    assert extract.reported_version("2026-12-10T00:00:00Z") == "0.1.28rc1"  # used to crash on int("28rc1")
+    assert extract.control_version("0.1.27") == "0.1.28rc1" and extract.control_version("0.1.28rc1") == "dev"
+
+
+def test_agree_fixed_in_ranges_and_missing_versions():
+    agent = {1: rec("FIXED", ">0.1.20,<=0.1.23", {}), 2: rec("STILL_REPRODUCES", None, {}),
+             3: rec("FIXED", "<=0.1.21", {})}
+    golden = {1: rec("FIXED", "0.1.21", {}), 2: rec("STILL_REPRODUCES", None, {}), 3: rec("FIXED", "0.1.20", {})}
+    s = agree.compare(agent, golden, {}, {}, [])
+    assert (s["agree"], s["fixed_in_compared"], s["fixed_in_agree"], s["fixed_in_exact"]) == (3, 2, 2, 0)
+    assert s["disagree"] == []
+    assert not agree.fixed_in_consistent(">0.1.21,<=0.1.23", "0.1.21")
+    assert agree.fixed_in_consistent(">0.1.20,<=0.1.22", ">0.1.21,<=0.1.25")
+    assert not agree.fixed_in_consistent("<=0.1.20", ">0.1.20,<=0.1.22")

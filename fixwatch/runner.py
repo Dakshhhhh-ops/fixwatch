@@ -39,6 +39,24 @@ def _python(venv: Path) -> Path:
     return venv / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
 
 
+def tail(s: str, n: int = TAIL) -> str:
+    """Last n chars, minus the cut first line, so a cut inside "DEBUG: ..." cannot start a line with "BUG:"."""
+    return s[-n:].partition("\n")[2] if len(s) > n else s
+
+
+def _run_holding(cmd: list[str], lock: Path) -> None:
+    """subprocess.run(check=True), touching the lock every minute so a long install never looks stale."""
+    p = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+    while True:
+        try:
+            out, err = p.communicate(timeout=60)
+            break
+        except subprocess.TimeoutExpired:
+            os.utime(lock)
+    if p.returncode:
+        raise subprocess.CalledProcessError(p.returncode, cmd, out, err)
+
+
 def ensure_env(version: str, refresh: bool = False) -> Path:
     """One cached venv per version. `dev` installs the dev branch HEAD; refresh=True reinstalls it."""
     venv = CACHE / "venvs" / version
@@ -54,7 +72,7 @@ def ensure_env(version: str, refresh: bool = False) -> Path:
             break
         except FileExistsError:
             try:
-                stale = time.time() - lock.stat().st_mtime > 1800  # a slow dev git install can take >10 min
+                stale = time.time() - lock.stat().st_mtime > 1800  # the holder touches it every minute while installing
             except FileNotFoundError:
                 continue  # holder released it between our open and stat
             if stale:
@@ -64,11 +82,10 @@ def ensure_env(version: str, refresh: bool = False) -> Path:
         if refresh or not done.exists():
             done.unlink(missing_ok=True)
             if not py.exists():
-                subprocess.run(["uv", "venv", "-q", "-p", "3.12", str(venv)], check=True, capture_output=True, text=True)
+                _run_holding(["uv", "venv", "-q", "-p", "3.12", str(venv)], lock)
             spec = DEV_SPEC if version == "dev" else f"openminion=={version}"
             again = ["--refresh-package", "openminion", "--reinstall-package", "openminion"] if refresh else []
-            subprocess.run(["uv", "pip", "install", "-q", "--python", str(py), *again, spec],
-                           check=True, capture_output=True, text=True)
+            _run_holding(["uv", "pip", "install", "-q", "--python", str(py), *again, spec], lock)
             done.touch()
     finally:
         os.close(fd)
@@ -123,13 +140,14 @@ def run_once(script: Path, version: str, timeout: int = 300) -> Run:
             out, err = p.communicate(timeout=timeout)
             rc = p.returncode
         except subprocess.TimeoutExpired:
+            exited = p.poll()  # not None: the check itself finished, a leftover grandchild held the pipe
             _kill_tree(p)  # kill grandchildren too, or they keep the pipes open and communicate() never returns
             try:
-                out, _ = p.communicate(timeout=10)
+                out, err = p.communicate(timeout=10)
             except subprocess.TimeoutExpired:
-                out = ""
-            rc, err = 124, "TIMEOUT"
-    return Run(version, rc, round(time.monotonic() - t, 2), out[-TAIL:], err[-TAIL:],
+                out, err = "", ""
+            rc, err = (124, "TIMEOUT") if exited is None else (exited, err)
+    return Run(version, rc, round(time.monotonic() - t, 2), tail(out), tail(err),
                hashlib.sha256((out + err).encode()).hexdigest()[:16])
 
 

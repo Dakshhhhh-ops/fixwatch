@@ -46,8 +46,8 @@ def fetch_fix(n: int) -> dict:
            if e["event"] == "cross-referenced" and e["pr"] and (e["pr"]["repo"] or "").lower() == REPO.lower()}
     for pr in prs.values():
         pr.pop("repo")
-        pr["files"] = [f["path"] for f in json.loads(gh("pr", "view", str(pr["number"]), "-R", REPO,
-                                                         "--json", "files"))["files"]]
+        pr["files"] = gh("api", f"repos/{REPO}/pulls/{pr['number']}/files", "--paginate",  # pr view caps at 100
+                         "-q", ".[].filename").splitlines()
     said = [e for e in events if e["event"] == "commented" and e["assoc"] in MAINTAINERS]
     last = said[-1] if said else None
     return {"prs": sorted(prs.values(), key=lambda p: p["merged_at"]),
@@ -66,10 +66,10 @@ def cmd_fetch(a) -> None:
     fixes = load_json(FIXES, {})
     for i in sorted(issues, key=lambda i: i["number"]):
         key = str(i["number"])
-        if fixes.get(key, {}).get("prs"):
-            continue  # cached; issues awaiting release already have their merged fix
+        if fixes.get(key, {}).get("prs") and fixes[key].get("updatedAt") == i["updatedAt"]:
+            continue  # cached and the issue has not changed since (a new PR or comment bumps updatedAt)
         try:
-            fixes[key] = fetch_fix(i["number"])
+            fixes[key] = {**fetch_fix(i["number"]), "updatedAt": i["updatedAt"]}
         except subprocess.CalledProcessError as e:  # rate limit or network: keep what we have, retry next fetch
             print(f"#{key}: fix lookup failed, kept cached entry: {(e.stderr or '').strip()[:120]}")
             continue
@@ -105,6 +105,7 @@ def cmd_extract(a) -> None:
             target.write_text(res.code, encoding="utf-8")
             refusals.pop(n, None)
         else:
+            target.unlink(missing_ok=True)  # an older check for this issue must not keep standing in for it
             refusals[n] = {"status": res.status, "reason": res.reason, "usage": res.usage}
         log[n] = {"status": res.status, "usage": res.usage,
                   "tools": [c.get("by") for c in res.attempts]}  # who ran each try_check: agent or fixwatch

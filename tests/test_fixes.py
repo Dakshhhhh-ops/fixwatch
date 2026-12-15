@@ -74,3 +74,20 @@ def test_check_sha_ignores_crlf(tmp_path):
     lf.write_bytes(b"print(1)\nprint(2)\n")
     crlf.write_bytes(b"print(1)\r\nprint(2)\r\n")
     assert check_sha(lf) == check_sha(crlf)
+
+
+def test_tail_drops_the_cut_first_line():
+    assert runner.tail("DEBUG: x\nok", 9) == "ok"  # the cut landed in "DEBUG:" -> "EBUG: x" must not survive
+    assert not has_marker(runner.tail("DEBUG: abc\nFIXED: y", 15), "BUG")
+    assert runner.tail("short") == "short"
+
+
+def test_install_failure_raises_called_process_error(tmp_path):
+    lock = tmp_path / "x.lock"
+    lock.touch()
+    try:
+        runner._run_holding([sys.executable, "-c", "import sys;sys.stderr.write('nope');sys.exit(3)"], lock)
+    except subprocess.CalledProcessError as e:
+        assert e.returncode == 3 and e.stderr == "nope"
+    else:
+        raise AssertionError("no error")

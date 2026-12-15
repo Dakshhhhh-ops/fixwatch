@@ -8,6 +8,7 @@ reported version: the model's own claim of success is never used.
 """
 from __future__ import annotations
 
+import ast
 import hashlib
 import json
 import re
@@ -19,6 +20,7 @@ from openminion import Agent, ProviderError, tool
 from pydantic import BaseModel
 
 from . import runner
+from .verdict import vkey
 
 ROOT = Path(__file__).resolve().parent.parent
 APPROVED = ROOT / ".fixwatch" / "approved.json"
@@ -70,8 +72,10 @@ REFUSE NO_RUNNABLE_REPRO: <why> / REFUSE NEEDS_SECRET: <why> / REFUSE NEEDS_SERV
 when the bug cannot be checked offline. Never invent behaviour the issue does not describe."""
 
 
-def vkey(v: str) -> tuple:
-    return tuple(int(x) for x in v.split("."))
+def control_version(version: str) -> str:
+    """Where a READY check is run once more: the newest release, or dev when that is the reported one."""
+    latest = max(RELEASES, key=vkey)
+    return "dev" if version == latest else latest
 
 
 def reported_version(created_at: str) -> str:
@@ -134,9 +138,9 @@ def make_try_check(log: list[dict]):
             r = runner.run_once(Path(f.name), version, timeout=90)
         finally:
             Path(f.name).unlink(missing_ok=True)
-        log.append({"by": "agent", "version": version, "rc": r.rc, "code": code, "stdout": r.stdout_tail[-300:],
-                    "stderr": r.stderr_tail[-300:]})
-        return {"exit_code": r.rc, "stdout": r.stdout_tail[-800:], "stderr": r.stderr_tail[-800:]}
+        log.append({"by": "agent", "version": version, "rc": r.rc, "code": code, "stdout": runner.tail(r.stdout_tail, 300),
+                    "stderr": runner.tail(r.stderr_tail, 300)})
+        return {"exit_code": r.rc, "stdout": runner.tail(r.stdout_tail, 800), "stderr": runner.tail(r.stderr_tail, 800)}
     return try_check
 
 
@@ -150,13 +154,16 @@ def make_read_fix(fix: dict | None, calls: list):
     return read_fix
 
 
+WHEEL = ("src/openminion/", "pyproject.toml", "setup.py", "setup.cfg", "MANIFEST.in")  # packaging files change the wheel too
+
+
 def fix_not_in_wheel(fix: dict | None) -> str | None:
-    """Reason when every merged fix PR changes only files outside src/ (docs, examples, tests), else None."""
+    """Reason when every merged fix PR changes only files the wheel does not ship (docs, examples, tests), else None."""
     prs = (fix or {}).get("prs") or []
-    if prs and all(p.get("files") and not any(f.startswith("src/") for f in p["files"]) for p in prs):
+    if prs and all(p.get("files") and not any(f.startswith(WHEEL) for f in p["files"]) for p in prs):
         files = sorted({f.split("/")[0] if "/" in f else f for p in prs for f in p["files"]})
         return (f"fix PR(s) {', '.join('#' + str(p['number']) for p in prs)} change only {', '.join(files)}; "
-                "the wheel ships src/ only, so no installed version can show the fix")
+                "the wheel ships src/openminion/ only, so no installed version can show the fix")
     return None
 
 
@@ -170,13 +177,48 @@ def add_usage(total: dict, stats: dict | None) -> dict:
     return total
 
 
+def _bug_print(node: ast.AST) -> bool:
+    if not (isinstance(node, ast.Call) and getattr(node.func, "id", None) == "print" and node.args):
+        return False
+    a = node.args[0]
+    first = a.values[0] if isinstance(a, ast.JoinedStr) and a.values else a
+    return isinstance(first, ast.Constant) and str(first.value).startswith("BUG")
+
+
+def unconditional_bug(code: str) -> bool:
+    """True when the script prints BUG but no BUG print sits under an `if` that tests something
+    (a literal, or a name only ever bound to literals like `bug_present = True`, tests nothing)."""
+    try:
+        tree = ast.parse(code)
+    except SyntaxError:
+        return False
+    binds: dict[str, list] = {}
+    for n in ast.walk(tree):
+        if isinstance(n, (ast.Assign, ast.AnnAssign, ast.AugAssign)):
+            for t in (n.targets if isinstance(n, ast.Assign) else [n.target]):
+                if isinstance(t, ast.Name):
+                    binds.setdefault(t.id, []).append(n.value)
+    literal = lambda t: isinstance(t, ast.Constant) or (
+        isinstance(t, ast.Name) and t.id in binds and all(isinstance(v, ast.Constant) for v in binds[t.id]))
+    if not any(_bug_print(n) for n in ast.walk(tree)):
+        return False
+    return not any(_bug_print(n) for i in ast.walk(tree) if isinstance(i, ast.If) and not literal(i.test)
+                   for b in i.body + i.orelse for n in ast.walk(b))
+
+
 def decide(number: int, version: str, log: list[dict], reply: str, replies: list[str] = ()) -> CheckScript:
     """Status comes from recorded tool runs, not from what the model says."""
     proven = [c for c in log if c["version"] == version and c["rc"] == 1 and runner.has_marker(c["stdout"], "BUG")]
     trail = [{k: c.get(k) for k in ("by", "version", "rc", "stdout", "stderr")} for c in log]
     kw = {"attempts": trail, "replies": [r[-400:] for r in replies]}
     if proven:
-        return CheckScript(issue=number, status="READY", reason=f"exit 1 on {version}", code=proven[-1]["code"], **kw)
+        code = proven[-1]["code"]
+        ctl = [c for c in log if c.get("by") == "control" and c["code"] == code]
+        # M9: a BUG print under no real `if` is accepted only if a control run on a newer version did not print BUG.
+        if unconditional_bug(code) and (not ctl or runner.has_marker(ctl[-1]["stdout"], "BUG")):
+            return CheckScript(issue=number, status="CANNOT_REPRODUCE", **kw,
+                               reason=f"check prints BUG without testing anything (control: {ctl[-1]['rc'] if ctl else 'not run'})")
+        return CheckScript(issue=number, status="READY", reason=f"exit 1 on {version}", code=code, **kw)
     m = re.search(r"REFUSE (" + "|".join(STATUSES) + r"):\s*(.*)", reply)
     if m:
         return CheckScript(issue=number, status=m.group(1), reason=m.group(2).strip()[:300], **kw)
@@ -218,7 +260,21 @@ def run_reply_code(reply: str, version: str, log: list[dict], approve, try_check
             log[n]["by"] = "fixwatch"
 
 
+def run_control(version: str, log: list[dict], approve, try_check) -> None:
+    """Run the proven script once on control_version(version), recorded as by=control (M9 guard in decide)."""
+    proven = [c for c in log if c["version"] == version and c["rc"] == 1 and runner.has_marker(c["stdout"], "BUG")]
+    ctl = control_version(version)
+    if proven and approve("try_check", {"code": proven[-1]["code"], "version": ctl}, "fixwatch-control"):
+        n = len(log)
+        try_check(code=proven[-1]["code"], version=ctl)
+        if len(log) > n:
+            log[n]["by"] = "control"
+
+
 def feedback(last: dict, version: str) -> str:
+    if last["rc"] == 1 and runner.has_marker(last["stdout"], "BUG") and unconditional_bug(last["code"]):
+        return ("Your check prints BUG without testing anything. bug_present must be computed from the "
+                "behaviour you observe, not set to a literal.")
     if last["rc"] == 1 and not runner.has_marker(last["stdout"], "BUG"):
         return (f"Your check exited 1 on {version} but printed no 'BUG:' line, so it crashed or did not decide. "
                 "End the script with the bug_present / BUG: / FIXED: block from your instructions.")
@@ -267,6 +323,7 @@ def extract(issue: dict, auto_approve: bool = False, agent_id: str | None = None
                 reply = result.text
                 replies.append(reply)
                 run_reply_code(reply, version, log, approve, try_check)
+            run_control(version, log, approve, try_check)
     except ProviderError as e:
         reply = f"provider error: {e.code}"
     except Exception as e:  # e.g. a uv install failure inside try_check: keep the runs already recorded

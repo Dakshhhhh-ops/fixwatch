@@ -14,6 +14,8 @@ from .verdict import verdict, vkey
 ROOT = Path(__file__).resolve().parent.parent
 RESULTS = ROOT / "results"
 RELEASES = json.loads((ROOT / "releases.json").read_text())
+INSTALL_ERRORS = (subprocess.CalledProcessError, OSError)  # OSError: uv missing, venv path problems
+_dev_error: list[Exception] = []  # a failed dev install is not retried for every issue in this process
 
 
 def released_from(start: str) -> list[str]:
@@ -47,10 +49,11 @@ def run_issue(issue: int, script: Path, versions: list[str], source: str, repeat
     rec["check"] = script.relative_to(ROOT).as_posix()
     rec["host"] = runner.host()
     errors = rec.get("install_error", {})
-    if "dev" in versions:
+    if "dev" in versions and not _dev_error:
         try:
             commit = runner.dev_commit(runner.ensure_env("dev"))
-        except subprocess.CalledProcessError:
+        except INSTALL_ERRORS as e:
+            _dev_error.append(e)
             commit = None  # the dev cell below records the install error
         if commit and rec.get("dev_commit") != commit:  # dev moved (or was never recorded): its cell is stale
             rec["runs"].pop("dev", None)
@@ -61,10 +64,14 @@ def run_issue(issue: int, script: Path, versions: list[str], source: str, repeat
         if v in rec["outcome"] and len(rec["runs"].get(v, [])) >= repeats:
             continue  # install-error cells have no runs, so they retry
         try:
+            if v == "dev" and _dev_error:
+                raise _dev_error[0]
             runs = runner.run_check(script, v, repeats=repeats)
-        except subprocess.CalledProcessError as e:  # one bad install must not abort the whole matrix
+        except INSTALL_ERRORS as e:  # one bad install must not abort the whole matrix
+            if v == "dev" and not _dev_error:
+                _dev_error.append(e)
             rec["install_error"] = errors
-            errors[v] = ((e.stderr or "") + (e.stdout or ""))[-runner.TAIL:] or str(e)
+            errors[v] = ((getattr(e, "stderr", "") or "") + (getattr(e, "stdout", "") or ""))[-runner.TAIL:] or str(e)
             rec["runs"].pop(v, None)
             rec["outcome"][v] = "ERROR"
             log(f"#{issue} {v:>7} ERROR  install failed: {errors[v].strip()[-200:]}")
