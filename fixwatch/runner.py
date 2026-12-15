@@ -74,7 +74,7 @@ def installed_version(py: Path) -> str:
 
 def run_once(script: Path, version: str, timeout: int = 120) -> Run:
     py = ensure_env(version)
-    with tempfile.TemporaryDirectory(prefix="fixwatch-") as tmp:
+    with tempfile.TemporaryDirectory(prefix="fixwatch-", ignore_cleanup_errors=True) as tmp:  # Windows: sqlite -shm may still be locked
         # Fresh home per run so no state leaks between versions or repeats.
         env = {**os.environ, "OPENMINION_HOME": tmp, "PYTHONUTF8": "1", "PYTHONDONTWRITEBYTECODE": "1"}
         t = time.monotonic()
