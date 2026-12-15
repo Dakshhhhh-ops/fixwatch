@@ -2,7 +2,11 @@
 
 Bug signal: a provider answer with finish_reason "length" / "content_filter" comes back from
 Agent.run with turn metadata finish_reason="stop" (indistinguishable from a finished answer).
-Fixed: the turn metadata carries a non-"stop" finish reason (or termination reason) for both.
+Accepted fix: PR #694 (merged to dev 2026-11-16, 81567d8): the accepted answer's provider finish
+reason reaches turn metadata (reporter re-verified on published 0.1.23).
+Fixed: for both reasons run_state == "completed" and metadata finish_reason equals the provider reason,
+and an unpatched control turn still reports "stop" (otherwise exit 3: no verdict).
+Not checked: the replacement family (freshness rewrite, meta overrides keep "stop").
 Source: written from issue text. No provider/network: the built-in echo provider is patched
 in-process to report the truncated finish reason (the reporter used a local OpenAI-compatible stub).
 """
@@ -41,8 +45,14 @@ def scripted_complete(self, request, config):
                                    "output_text": "partial answer that got cut off"})
 
 
-echo.EchoProvider.complete = scripted_complete
+with Agent(session_id="s-control") as agent:
+    ctrl = agent.run("hello", timeout_seconds=60)
+ctrl_fr = dict(ctrl.metadata or {}).get("finish_reason")
+if ctrl.run_state != "completed" or ctrl_fr != "stop":
+    print(f"unexpected control turn: run_state={ctrl.run_state!r} finish_reason={ctrl_fr!r}")
+    sys.exit(3)
 
+echo.EchoProvider.complete = scripted_complete
 seen = {}
 for reason in ("length", "content_filter"):
     provider_reason["value"] = reason
@@ -51,11 +61,11 @@ for reason in ("length", "content_filter"):
     md = dict(res.metadata or {})
     seen[reason] = (res.run_state, md.get("finish_reason"), md.get("tool_loop_termination_reason"))
 
-if any(fr is None for _, fr, _ in seen.values()):
-    print(f"unexpected: no finish_reason in metadata {seen}")
-    sys.exit(2)
-if any(fr == "stop" and term in (None, "model_final") for _, fr, term in seen.values()):
+if all(st == "completed" and fr == reason for reason, (st, fr, _) in seen.items()):
+    print(f"FIXED: (run_state, finish_reason, termination) = {seen}; control stop")
+    sys.exit(0)
+if all(st == "completed" and fr == "stop" for st, fr, _ in seen.values()):
     print(f"BUG: (run_state, finish_reason, termination) = {seen}")
     sys.exit(1)
-print(f"FIXED: (run_state, finish_reason, termination) = {seen}")
-sys.exit(0)
+print(f"unexpected: (run_state, finish_reason, termination) = {seen}")
+sys.exit(3)

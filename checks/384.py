@@ -2,7 +2,11 @@
 
 Bug signal: an Agent turn whose @tool returns a non-JSON-serializable object yields
 run_state="completed" with "State machine error: RUNTIME_ERROR ..." as the reply text.
-Fixed: run_state="failed" (or a typed exception is raised from Agent.run).
+Accepted fix: PR #405 (merged to dev 2026-10-25, f9c4f65; maintainer confirmed it ships in 0.1.12).
+Fixed: run_state="failed" with metadata error_code="RUNTIME_ERROR". Any exception from Agent.run, or a
+failure for another reason, exits 3 (no verdict).
+Note: #384 stays open (awaiting-release) for the #527 approval-wait cancellation race, not for #405;
+that race is not tested here.
 Source: written from issue text. No provider/network: the built-in echo provider is patched
 in-process to emit one tool call for bad_return (the reporter used a scripted local server).
 """
@@ -62,23 +66,18 @@ def bad_return() -> str:
 
 
 with Agent(tools=[bad_return], session_id="repro") as agent:
-    try:
-        res = agent.run("call the tool", timeout_seconds=60)
-    except Exception as exc:
-        if not state["emitted"]:
-            raise
-        print(f"FIXED: Agent.run raised {type(exc).__name__}: {str(exc)[:120]}")
-        sys.exit(0)
+    res = agent.run("call the tool", timeout_seconds=60)
 
 if not state["emitted"]:
     print("scripted tool call was never offered/emitted")
-    sys.exit(2)
+    sys.exit(3)
 text = str(getattr(res, "text", "") or "")
 if res.run_state == "completed" and ("RUNTIME_ERROR" in text or "serializ" in text.lower()):
     print(f"BUG: run_state={res.run_state!r} text={text[:120]!r}")
     sys.exit(1)
-if res.run_state == "failed":
-    print(f"FIXED: run_state={res.run_state!r} text={text[:120]!r}")
+code = dict(res.metadata or {}).get("error_code")
+if res.run_state == "failed" and code == "RUNTIME_ERROR":
+    print(f"FIXED: run_state={res.run_state!r} error_code={code!r}")
     sys.exit(0)
-print(f"unexpected: run_state={res.run_state!r} text={text[:120]!r}")
-sys.exit(2)
+print(f"unexpected: run_state={res.run_state!r} error_code={code!r} text={text[:120]!r}")
+sys.exit(3)
