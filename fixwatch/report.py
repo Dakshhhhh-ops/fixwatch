@@ -1,0 +1,50 @@
+"""REPORT.md + verdicts.json from results/."""
+from __future__ import annotations
+
+import json
+from collections import Counter
+from pathlib import Path
+
+from .verdict import vkey
+
+ROOT = Path(__file__).resolve().parent.parent
+SYMBOL = {"FIXED": "ok", "BUG": "BUG", "FLAKY": "~", "ERROR": "err"}
+
+
+def build(issues: dict[int, dict], refusals: dict[int, dict], source: str) -> str:
+    recs = [json.loads(p.read_text(encoding="utf-8")) for p in sorted((ROOT / "results" / source).glob("*.json"))]
+    recs.sort(key=lambda r: r["issue"])
+    counts = Counter(r["verdict"]["verdict"] for r in recs)
+    counts.update(f["status"] for f in refusals.values())
+    versions = sorted({v for r in recs for v in r["outcome"]}, key=vkey)
+
+    lines = ["# Fixwatch report", "",
+             f"Open `status:awaiting-release` issues in OpenMinion/openminion: **{len(issues)}**. "
+             f"Checks that ran: **{len(recs)}**. No check, with a typed reason: **{len(refusals)}**.", "",
+             "| Verdict | Issues |", "|---|---|"]
+    lines += [f"| {k} | {n} |" for k, n in counts.most_common()]
+    stale = [r for r in recs if r["verdict"]["verdict"] in ("FIXED", "REGRESSED_THEN_FIXED")]
+    if stale:
+        lines += ["", f"**Fixed in a released wheel but still labelled awaiting-release: {len(stale)}.**"]
+
+    lines += ["", "## Matrix", "", "Each cell is 3 runs: ok = fixed behaviour all 3 times, BUG = bug all 3 times, "
+              "~ = runs disagreed, err = check could not run, blank = not tested.", "",
+              "| Issue | Verdict | First fixed in | " + " | ".join(versions) + " |",
+              "|---|---|---|" + "---|" * len(versions)]
+    for r in recs:
+        v = r["verdict"]
+        title = issues.get(r["issue"], {}).get("title", "")[:60].replace("|", "/")
+        cells = " | ".join(SYMBOL.get(r["outcome"].get(x, ""), "") for x in versions)
+        lines.append(f"| [#{r['issue']}](https://github.com/OpenMinion/openminion/issues/{r['issue']}) {title} "
+                     f"| {v['verdict']} | {v.get('first_fixed_in', '')} | {cells} |")
+
+    if refusals:
+        lines += ["", "## No check written", "", "| Issue | Reason type | Why |", "|---|---|---|"]
+        lines += [f"| #{n} | {f['status']} | {f['reason'][:120].replace('|', '/')} |" for n, f in sorted(refusals.items())]
+
+    lines += ["", "## Evidence", "", "Every cell's exit codes, durations, output tails and output hashes are in "
+              f"`results/{source}/<issue>.json`, with the check script's hash. Re-run any cell: "
+              "`fixwatch matrix --issue N --versions X`."]
+    host = recs[0]["host"] if recs else {}
+    lines += ["", f"Host: {host.get('os', '?')}, checks run on Python {host.get('python', '?')}."]
+    return "\n".join(lines) + "\n"
