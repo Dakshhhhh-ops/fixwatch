@@ -1,10 +1,13 @@
 [project]
 name = "fixwatch"
 version = "0.1.0"
-description = "Checks OpenMinion's awaiting-release fix claims by running each issue's repro on every released wheel."
+description = "Checks OpenMinion's awaiting-release issues by running a check script for each on every released wheel."
 requires-python = ">=3.11"
 license = "MIT"
 dependencies = ["openminion==0.1.27", "pydantic>=2"]
+
+[project.optional-dependencies]
+test = ["pytest"]
 
 [project.scripts]
 fixwatch = "fixwatch.cli:main"

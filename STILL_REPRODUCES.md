@@ -1,6 +1,28 @@
-# Still reproduces on 0.1.27 and dev HEAD: why
+# Checks that disagreed with the label: what the accepted fix was
 
 Checked 15 Dec 2026. Read-only: `gh` reads of issues, PRs, commits and file contents, plus the local fixwatch venvs.
+
+Each issue below had a first-draft check that still reported BUG on 0.1.27 and dev HEAD. The cause was the same every time: the check tested the issue title, while the label tracks a narrower fix accepted by the maintainer.
+
+| Issue | Category | What happened to the check |
+|---|---|---|
+| #1133 | (b) + (e) | moved to `checks/not_in_wheel/`, listed as `FIX_NOT_IN_WHEEL` |
+| #478 | (d) + (e) | kept: it correctly reports the title bug as unfixed |
+| #526 | (b) + (e) | moved to `checks/not_in_wheel/`, listed as `FIX_NOT_IN_WHEEL` |
+| #678 | (a) | rewritten to test the #690/#723 fix |
+| #779 | (b) + (e) | moved to `checks/not_in_wheel/`, listed as `FIX_NOT_IN_WHEEL` |
+| #790 | (a) | rewritten to test the #802 truncation facts |
+| #968 | (a) | rewritten to test the #983 help text |
+| #1005 | (b) + (e) | moved to `checks/not_in_wheel/`, listed as `FIX_NOT_IN_WHEEL` |
+
+Categories:
+- (a) the fix is in the wheel, but the check tested a fix the maintainer rejected;
+- (b) the fix lives only outside the wheel (`docs/`, `examples/`);
+- (c) the dev venv is stale;
+- (d) the title bug was never fixed;
+- (e) the label tracks something other than the title.
+
+None of the "Finding (maintainer-facing)" notes below have been posted upstream.
 
 Common facts:
 - dev HEAD is `9240d6d7673e79846eb6714c0e7451fc4306984f` (committed 2026-12-15T10:41Z). The dev venv's `openminion-0.1.27.dist-info/direct_url.json` records `commit_id` with that same sha, so the dev install is current. Category (c) does not apply to any issue below.
@@ -22,6 +44,8 @@ Common facts:
 
 **Check needs fixing: yes.** Point the check at the docs instead of runtime. Fetch `docs/getting-started.md` at the release tag (`gh api repos/OpenMinion/openminion/contents/docs/getting-started.md?ref=v<ver>`). Report FIXED when the file contains both the "defaults to `1`" explanation and "does not establish that a session exists". Or mark the issue as not checkable from the wheel. Do not keep checking runtime.
 
+**Done:** the runtime check moved to `checks/not_in_wheel/1133.py`, outside the matrix. #1133 is listed in `data/golden_skips.json` as `FIX_NOT_IN_WHEEL`.
+
 **Finding (maintainer-facing):** The #1156 doc text is in the `v0.1.27` tag (`docs/getting-started.md` L315-321), but docs are not in the wheel or sdist. Doctor still reports `ok` for the default session 1, which this issue now treats as intended.
 
 ---
@@ -37,6 +61,8 @@ Common facts:
 - `status:awaiting-release` was applied for #796, which fixes a different defect found in the same thread. That fix is in the wheel: `postprocess_metadata.py:193-197` reads `blocked_kind`/`denial_source` in the dev venv, and the 0.1.27 venv has the same code.
 
 **Check needs fixing: no.** It tracks the title bug correctly. If fixwatch also wants to check what the label refers to, add a second check for #796. Feed `_security_events_from_tool_results` a `NOT_FOUND` tool result. Expect no `policy_denied` event (FIXED), against one `policy_denied`/`policy` event (BUG).
+
+**Done:** check kept as is. The matrix gives STILL_REPRODUCES on 0.1.27 and dev. The second check for #796 has not been written.
 
 **Finding (maintainer-facing):** `status:awaiting-release` here tracks #796 (the security-event projection). The freshness-guard gap in the title is unchanged on dev `9240d6d` (`verification/policy.py:221-222`), and no PR addresses it.
 
@@ -59,6 +85,8 @@ Common facts:
 
 **Check needs fixing: yes.** Replace the policy-decision probe with the actual acceptance point: deny output has no pause or waiting-thread guidance, and the target does not run. That needs `examples/sdk/delegation.py` from the release tag, run against the installed wheel with a scripted provider and `--approval deny`. Report BUG if the output contains "paused: the policy asks the operator". Report FIXED if it does not and the researcher ran 0 times. If that harness is too heavy, mark #526 as not checkable from the wheel.
 
+**Done:** marked not checkable from the wheel. The old check is in `checks/not_in_wheel/526.py`, and #526 is listed as `FIX_NOT_IN_WHEEL`.
+
 **Finding (maintainer-facing):** The #656/#728 fixes are only in `examples/` (not shipped in the wheel or sdist), and #728's deny branch was later removed by `6753cf5df4` (#879). Whether the released example's deny output is correct depends on #879's runtime change. A wheel-only probe cannot confirm it.
 
 ---
@@ -75,7 +103,7 @@ Common facts:
 - #723 "fix(packaging): ship the approval criteria resources". Base `dev`, merged 2026-11-11T10:42Z, merge `060ec95d5690f81e7263c6b3d5d1c36a398d0b75`. Files: `CHANGELOG.md`, `pyproject.toml`. At `v0.1.27`, `pyproject.toml:215-221` has `"openminion.modules.brain.runtime.approval" = ["criteria/*.md"]`.
 
 **Category: (a). The fixes are in the wheel, but the check tests a fix the maintainer rejected.**
-- `checks/678.py` reports BUG while `ActionApprovalConfig().model_name` contains "claude" (still `gate.py:18` `"claude-haiku-3.5"`, intentionally kept) or there are no production callers (intentionally none). Both are retained by maintainer decision, so the check cannot flip.
+- `checks/678.py` reports BUG while `ActionApprovalConfig().model_name` is a hardcoded vendor model id (`gate.py:18`, intentionally kept) or there are no production callers (intentionally none). Both are retained by maintainer decision, so the check cannot flip.
 - The fixes that were actually accepted are visible in the installed package. Local probes:
 
 | venv | `__doc__` contains "no in-tree production caller" | `default_criteria_registry()` |
@@ -93,6 +121,8 @@ Common facts:
 
 This flips at the first release containing `060ec95d`. The tracker says that is 0.1.21. 0.1.20 is confirmed BUG above.
 
+**Done in 1ef4a71:** `checks/678.py` now tests the #690 docstring and the 4 #723 criteria keys. Matrix verdict: <!-- RESULTS -->.
+
 **Finding (maintainer-facing):** On 0.1.27 and dev `9240d6d`, the installed package has the #690 docstring qualifier and all 4 #723 criteria resources, and `default_criteria_registry()` loads 4 keys. What #678 now waits on (published-package acceptance) can be shown from the wheel.
 
 ---
@@ -109,6 +139,8 @@ This flips at the first release containing `060ec95d`. The tracker says that is 
 - The docs fix is in the release source. `docs/configuration-compatibility.md` at `v0.1.27` has both field sections, `CONTEXT_IMPROVEMENT_NOTE_LIMIT = 6` (L19) and "no current in-tree runtime note-selection path reads it" (L35).
 
 **Check needs fixing: yes.** Point it at the docs instead of runtime. Fetch `docs/configuration-compatibility.md` at the release tag. Report FIXED when it contains `self_improvement.max_applied_notes`, `self_improvement.min_token_overlap`, `CONTEXT_IMPROVEMENT_NOTE_LIMIT` and "no current in-tree runtime note-selection path reads it". Or mark #779 as not checkable from the wheel.
+
+**Done:** marked not checkable from the wheel. The old check is in `checks/not_in_wheel/779.py`, and #779 is listed as `FIX_NOT_IN_WHEEL`.
 
 **Finding (maintainer-facing):** #781's page is in the `v0.1.23`+ tags (the maintainer already accepted v0.1.23). Docs are not in the wheel. Both fields remain parser-only on dev `9240d6d`, as documented.
 
@@ -138,6 +170,8 @@ Verified with a corrected copy run through `runner.run_once`:
 | 0.1.27 | 0 | same |
 | dev | 0 | same |
 
+**Done in 1ef4a71:** `checks/790.py` now tests the #802 truncation facts. Matrix verdict: FIXED, first fixed in 0.1.24.
+
 **Finding (maintainer-facing):** From 0.1.24 the installed `action_result_to_tool_message` reports `truncation.fields[0] = {path: outputs.stdout, kept: 1200, total: 359999}` for the issue's payload, and none for an untruncated one. The provider-request and image/approval neighbour controls in the acceptance list were not run.
 
 ---
@@ -165,6 +199,8 @@ Verified with a corrected copy run through `runner.run_once`:
 | 0.1.27 | 0 | same |
 | dev | 0 | same |
 
+**Done in 1ef4a71:** `checks/968.py` now tests the #983 help text and the `--demo run` config error. Matrix verdict: <!-- RESULTS -->.
+
 **Finding (maintainer-facing):** On 0.1.26, 0.1.27 and dev `9240d6d` the installed `--help` carries the #983 text, and `--demo --no-interactive run` with no config exits 2 with "config file not found". The getting-started text is in the tag (docs are not in the wheel).
 
 ---
@@ -180,5 +216,7 @@ Verified with a corrected copy run through `runner.run_once`:
 - The docs are in the release source. `docs/runtime-surfaces.md` at `v0.1.27` L261-265: "An omitted or empty `include_tools` places no include restriction ..." (absent at `v0.1.26`).
 
 **Check needs fixing: yes.** Invert it to pin the accepted contract, or check the docs. Contract version: FIXED (exit 0) if omitted, `[]` and `["*"]` publish the same set, `["time.*"]` publishes only `time.*`, an exclude pattern removes a matched tool, and `enabled: false` with a non-empty include publishes nothing. That passes on every version that has this code, so it only shows "no regression". To track the label, check `docs/runtime-surfaces.md` at the release tag for "An omitted or empty `include_tools` places no include restriction" instead. That gives BUG on ≤0.1.26 and FIXED on 0.1.27.
+
+**Done:** marked not checkable from the wheel. The old check is in `checks/not_in_wheel/1005.py`, and #1005 is listed as `FIX_NOT_IN_WHEEL`.
 
 **Finding (maintainer-facing):** #1085's guidance is in the `v0.1.27` tag (`docs/runtime-surfaces.md` L261-265) but not in the wheel. Runtime is unchanged by design (empty include = every eligible tool). Part 2 is not delivered.

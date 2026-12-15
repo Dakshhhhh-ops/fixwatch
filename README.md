@@ -1,55 +1,127 @@
 # Fixwatch
 
-Fixwatch checks whether OpenMinion's "fixed, awaiting release" bugs are actually fixed in the wheels people install. For each issue it runs a small check script on every released `openminion` wheel from the version the bug was reported against up to 0.1.27, plus the `dev` branch, and gives the issue a verdict backed by recorded exit codes. Maintainers get a list of labels that can be cleared (and the release that fixed each one), and users get a straight answer to "is my bug fixed in the version I have?".
+Fixwatch checks OpenMinion's `status:awaiting-release` issues against the wheels people actually install. Each issue gets a small check script. Fixwatch runs it 3 times on every released `openminion` wheel, from the version the bug was reported against up to 0.1.27, plus the `dev` branch. It records which release first shows the fixed behaviour.
+
+<!-- HEADLINE -->
 
 Built with the OpenMinion Python SDK (`openminion==0.1.27`) for Cortensor Hackathon #5.
 
 ## The problem
 
-OpenMinion labels a bug `status:awaiting-release` when its fix is merged. The label is never cleared after the release ships, so the list only grows: 68 issues are open under it today.
+OpenMinion applies `status:awaiting-release` when a fix is merged to `dev`. The issue stays open until the fix is accepted from a published package. On 2026-12-15, 68 issues were open under that label:
 
 https://github.com/openminion/openminion/issues?q=label%3Astatus%3Aawaiting-release
 
-Nobody can tell from that list which fixes already shipped, which shipped in which version, which are merged on `dev` but missing from every wheel, and which still reproduce.
+The list doesn't tell you which fixes have already reached a wheel, which release they arrived in, which are on `dev` only, and which still reproduce. Fixwatch provides the published-package evidence that acceptance is waiting on. Closing an issue stays the maintainer's decision.
 
-## Quickstart
+The title is not always what the label tracks. For 8 of the 68 issues, the fix the maintainer accepted is narrower than the issue title, or it lives only in `docs/` or `examples/`. Neither folder ships in the wheel or the sdist. See [STILL_REPRODUCES.md](STILL_REPRODUCES.md).
 
-Needs [uv](https://docs.astral.sh/uv/) and, for `fetch`, the GitHub CLI (`gh`). The matrix needs no API key and no model.
+## Results
 
-```bash
-git clone https://github.com/Dakshhhhh-ops/fixwatch && cd fixwatch
-uv venv
-uv pip install -e .
+<!-- RESULTS -->
 
-fixwatch fetch                      # open awaiting-release issues -> data/issues.json
-fixwatch matrix --source golden     # run the hand-verified checks on every version, 3 repeats each
-fixwatch report --source golden     # -> REPORT_GOLDEN.md
+Full matrix: [REPORT_GOLDEN.md](REPORT_GOLDEN.md). Every run's exit code, duration, output tail and output hash is in `results/golden/<issue>.json`, along with the check script's hash and the `dev` commit it ran against.
+
+## Run it
+
+You need [uv](https://docs.astral.sh/uv/) and git. You don't need an API key or a model. `uv run` builds the project venv on first use, so there is nothing to activate. Every command below works as written in Windows PowerShell and in a Linux or macOS shell.
+
+```
+git clone https://github.com/Dakshhhhh-ops/fixwatch
+cd fixwatch
+uv run --extra test pytest -q tests
+uv run fixwatch report --source golden
 ```
 
-The extractor agent (writes checks for issues that have none) runs on a local model:
+The tests run offline (no network, no model) and take about 30 to 60 s, mostly spent importing openminion. `report` rebuilds `REPORT_GOLDEN.md` from the committed runs in under a second.
 
-```bash
-ollama pull qwen3:8b
-openminion setup --provider ollama --model qwen3:8b --no-chat
-fixwatch extract --issue 612        # asks before every new script it wants to run
-fixwatch matrix --issue 612         # agent-written checks live in checks/agent/
-fixwatch report                     # -> REPORT.md
+### Quick check: one issue, fresh evidence
+
+A stored cell is never re-run unless its check script changes, so delete the issue's result file first. `git checkout -- results/golden/612.json` brings it back.
+
+```
+rm results/golden/612.json
+uv run fixwatch matrix --source golden --issue 612 --versions 0.1.24,0.1.25,0.1.27 --repeats 1
+uv run fixwatch report --source golden
 ```
 
-`fixwatch extract` without `--issue` walks every issue and resumes where it stopped. `--auto-approve` skips the prompt; only use it in a throwaway sandbox, because the scripts come from public issue text.
+On a cold cache this takes about 3 minutes. Each version needs a venv (30 to 60 s the first time), and each run takes 25 to 60 s on Windows, mostly openminion's import time. It prints one line per version, for example `#612  0.1.25 FIXED  rc=[0]`, and then the verdict.
+
+### Full golden matrix
+
+```
+uv run fixwatch matrix --source golden
+```
+
+This runs 50 checks x (reported version .. 0.1.27, plus `dev`) x 3 repeats. It takes about 40 minutes on Linux CI and several hours on Windows. Nothing prints until the first version of the first issue finishes. Results are saved after every version, so if you stop it, the next run resumes. Useful flags:
+
+- `--issue N` runs one issue.
+- `--versions 0.1.26,0.1.27,dev` limits the columns.
+- `--repeats 1` runs once per cell.
+- `--refresh-dev` reinstalls `dev` from the branch HEAD and re-runs only the `dev` cells.
+
+Venvs are cached in `~/.cache/fixwatch/venvs/<version>`. Set `FIXWATCH_CACHE` to put them somewhere else, for example a throwaway folder.
+
+`uv run fixwatch fetch` refreshes `data/issues.json` from GitHub. It needs `gh`. Once you run it, the counts above stop matching. A check whose issue has since closed is skipped unless you pass `--versions`.
 
 ## How it works
 
-Each check script follows one contract: exit 1 = the reported bug is present, exit 0 = the fixed behaviour is observed, anything else (crash, timeout, missing dependency) = could not run. A check never counts as fixed or broken when it could not run.
+**Check contract.** Every check script decides with one rule, enforced in `fixwatch/runner.py`:
 
-Every cell of the matrix is 3 runs in a cached uv venv for that exact version, each in a fresh temporary directory with `OPENMINION_HOME` pointing at it, so no state leaks between runs or versions. The reported version is the newest PyPI release uploaded before the issue was opened (`releases.json`). Results are saved per issue after every version, so a killed run resumes and a new release only adds its own column.
+| Run result | Counts as |
+|---|---|
+| exit 1 and a line that starts with `BUG:` | the reported bug is present |
+| exit 0 and a line that starts with `FIXED:` | the fixed behaviour is observed |
+| anything else: crash, timeout, missing marker, exit 3 | could not run (`err`) |
 
-Checks come from two places:
+A Python crash also exits 1, which is why the marker is required. An unmarked exit 1 never counts as BUG. The marker has to start the line, so `DEBUG:` doesn't count as `BUG:` and `UNFIXED:` doesn't count as `FIXED:`. Golden checks also set `sys.excepthook` to exit 3, so an import error on an old version reads as "could not run".
 
-- **Golden checks** (`checks/*.py`): written and verified by hand against the issue. `checks/GOLDEN_NOTES.md` lists, for each one, the exit code on the reported version and on 0.1.27, a confidence level, and what part of the issue it does not cover.
-- **Agent checks** (`checks/agent/*.py`): written by the extractor agent below. A script is accepted only if a recorded `try_check` run of that exact script exited 1 on the reported version. What the model says about its own script is never used.
+**Cells.** A cell is one check on one version, run 3 times. All 3 FIXED gives `ok`, all 3 BUG gives `BUG`, a FIXED/BUG mix gives `~` (flaky), and any run that could not run gives `err`.
 
-### OpenMinion SDK workflow (extractor)
+**Isolation.** Each version gets its own cached uv venv. `dev` is installed from the branch HEAD, and its commit is recorded from the wheel's `direct_url.json`. Each run happens in a fresh temporary directory, which also serves as `HOME`, `TEMP` and `OPENMINION_HOME`. The environment is allowlisted: `PATH` and a few OS variables, with no tokens, no `OPENMINION_*` and no `PYTHON*`. Runs use `python -I`, so user site-packages and the script's directory are not on the import path. A run that hits the timeout has its whole process tree killed.
+
+**Resume and re-runs.** Results are stored per issue, keyed by the check script's sha256 (with line endings normalised, so a Windows checkout matches). A stored cell is kept until the script changes. If the script changes, that issue's cells are discarded and run again. When `dev` moves to a new commit, only the `dev` cell is re-run. A new release only adds its own column.
+
+**Reported version.** This is the newest PyPI release uploaded before the issue was opened (`releases.json`). It is inferred from the date, not taken from what the reporter had installed. A golden check must give BUG there. That is the negative control for every FIXED verdict.
+
+**Accepted-fix scoping.** A check tests the fix the label tracks, not always the bug in the title. Golden checks are written against the fix PR and the maintainer's last scope comment. In #790, for example, the 1200-character cap was kept on purpose, and the accepted fix was the truncation facts added to the tool message. The check tests for those facts. Where the accepted fix is docs-only, no wheel can show it, so the issue is listed with a typed reason instead of being checked (see below).
+
+## Checks
+
+- **Golden checks** (`checks/*.py`, 50). Written by hand from the issue, the fix PR and the maintainer's comments. Each one was verified on the reported version and on 0.1.27. [checks/GOLDEN_NOTES.md](checks/GOLDEN_NOTES.md) gives each check's exit codes, a confidence level, and what it does not cover.
+- **Not in the matrix** (18 issues, `data/golden_skips.json`), each with a typed reason:
+
+  | Reason | Issues | Meaning |
+  |---|---|---|
+  | `NOT_IN_WHEEL` | 8 | the bug is in repo files, CI or docs that the wheel doesn't contain |
+  | `FIX_NOT_IN_WHEEL` | 4 | the accepted fix is docs/examples only (#526, #779, #1005, #1133) |
+  | `NEEDS_SERVICE` | 3 | needs PostgreSQL, Kubernetes or a real daemon |
+  | `NEEDS_MODEL` | 1 | needs a provider that makes a real tool call |
+  | `FLAKY_UPSTREAM` | 1 | a race that reproduces in about half of runs |
+  | `NO_PASS_FAIL` | 1 | a design request with no pass/fail behaviour |
+
+  For the 4 `FIX_NOT_IN_WHEEL` issues, the first-draft check tested the title bug. That check is kept in `checks/not_in_wheel/` for reference and stays out of the matrix, because the behaviour it looks for was ruled out of scope by the maintainer.
+- **Agent checks** (`checks/agent/*.py`). Written by the extractor below, and judged by the same runner and contract.
+
+Some golden checks call private functions (`_coerce_output`, `_register_tools_for_run`, `_direct_tool_request_name`, ...) or stub a missing dependency (#663 stubs web3). If a later release renames those, the check gives "could not run", not BUG.
+
+## Verdicts
+
+`fixwatch/verdict.py` computes one verdict per issue from the row of cells. It is a pure function with no I/O.
+
+| Verdict | Meaning |
+|---|---|
+| `FIXED` | The latest wheel shows the behaviour the check tests. `first_fixed_in` is where the final unbroken fixed streak starts. `<=X` means the bug never reproduced on any tested version. `>A,<=B` means the cells between the last BUG (A) and the first FIXED (B) could not run, so the fix landed somewhere in that range. Any such cells are listed under `gaps`. This is evidence for the published-package acceptance the label waits on. Closing the issue is the maintainer's call. |
+| `REGRESSED_THEN_FIXED` | It was fixed, broke again in a later release, and is fixed on the latest wheel. Both versions are recorded. |
+| `FIXED_IN_WHEEL_REGRESSED_ON_DEV` | The latest wheel is fixed, but `dev` shows the bug again. |
+| `STILL_REPRODUCES` | The bug is present on the latest wheel, and `dev` does not show the fix (BUG, could not run, or not run). |
+| `FIXED_ON_DEV_NOT_IN_WHEEL` | The bug is present on the latest wheel and fixed on `dev`. The fix has not shipped yet. |
+| `FLAKY` | The 3 runs on the latest wheel disagreed. |
+| `INCONCLUSIVE` | The check could not run on the latest wheel, or no released version ran. |
+
+## OpenMinion SDK workflow: the extractor
+
+`fixwatch extract` uses an OpenMinion agent to write a check for an issue, and accepts it only on recorded evidence.
 
 ```
  data/issues.json
@@ -69,61 +141,85 @@ Checks come from two places:
  |                                    |                        |
  |                                    v                        |
  |                     runner.run_once(script, version)        |
- |                     clean venv + fresh OPENMINION_HOME      |
+ |                     same isolation as the matrix            |
  |                                    |                        |
  |             exit code, stdout, stderr appended to log       |
  |                                    |                        |
- |   not exit 1? up to 2 feedback turns on the same thread_id  |
- |   with the real output: "your check exited 0, fix it"       |
+ |   not proven? up to 2 fresh turns that carry the previous   |
+ |   script and its real output ("your check exited 0 on X")   |
  +-------------------------------------------------------------+
        |
        v
  decide(issue, version, log, reply)      pure function, no model
-   a logged run exited 1 on the reported version -> READY, script saved
-   reply ends "REFUSE NEEDS_SECRET|NEEDS_SERVICE|NO_RUNNABLE_REPRO" -> typed refusal
-   ran, never exited 1                           -> CANNOT_REPRODUCE
-   never ran a check                             -> NO_RUNNABLE_REPRO
+   a logged run exited 1 with a BUG: line on the reported version -> READY, script saved
+   reply says "REFUSE NEEDS_SECRET|NEEDS_SERVICE|NO_RUNNABLE_REPRO" -> typed refusal
+   ran, never proven                                               -> CANNOT_REPRODUCE
+   never ran a check                                               -> NO_RUNNABLE_REPRO
        |
        v
- fixwatch matrix -> results/<source>/<issue>.json -> verdict() -> REPORT.md
+ fixwatch matrix --source agent -> results/agent/<issue>.json -> verdict() -> REPORT.md
 ```
 
-Approved script hashes are stored in `.fixwatch/approved.json`, so re-running an issue does not ask again for a script you already allowed. A `ProviderError` ends the issue with whatever the log holds; it is not retried blindly.
+- The feedback turns are fresh `agent.run` calls, not `thread_id=` follow-ups. On 0.1.27, continuing the thread returned a canned "could not safely update the task conditions" reply (see [BUILDING_BLOCKS_TESTED.md](BUILDING_BLOCKS_TESTED.md)).
+- What the model says about its own script is never used.
+- Sometimes the model pastes the script into its reply instead of calling `try_check`. In that case Fixwatch runs that script through the same approval gate and records it with `by: fixwatch`. This works around the model not calling the tool. It is not SDK behaviour.
+- Approved script hashes are stored in `.fixwatch/approved.json`, so you aren't asked again about a script you already allowed.
+- A `ProviderError` ends the issue with whatever the log holds.
 
-## Verdicts
+<!-- EXTRACTOR -->
 
-Computed by `fixwatch/verdict.py` from the per-version outcomes (all 3 runs exit 0 = FIXED, all exit 1 = BUG, a 0/1 mix = FLAKY, anything else = ERROR):
+### Extractor setup (local Ollama)
 
-| Verdict | Meaning |
-|---|---|
-| `FIXED` | The latest wheel shows the fixed behaviour. `first_fixed_in` is the first version of the final unbroken fixed streak. `<=X` means the bug never reproduced on any tested version. The label can be cleared. |
-| `STILL_REPRODUCES` | The bug is present on the latest wheel and not fixed on `dev` either. |
-| `FIXED_ON_DEV_NOT_IN_WHEEL` | The bug is present on the latest wheel but fixed on `dev`. The label is correct: the fix has not shipped yet. |
-| `REGRESSED_THEN_FIXED` | Fixed, broke again in a later release, fixed again on the latest wheel. Both versions are recorded. |
-| `FLAKY` | The 3 runs on the latest wheel disagreed. |
-| `INCONCLUSIVE` | The check could not run on the latest wheel, or no released version ran. |
+```
+ollama pull qwen3:8b
+uv run openminion setup --provider ollama --model qwen3:8b --no-chat
+```
 
-## How this differs from
+`setup` writes to `~/.openminion` by default. To leave an existing setup alone, set `OPENMINION_HOME` to a new folder first (`export OPENMINION_HOME=$PWD/.omhome`, or `$env:OPENMINION_HOME="$PWD\.omhome"` in PowerShell).
 
-- **openminion-veritas** (LBCron): verifies patches for its own targets. Fixwatch does not pick targets; it takes OpenMinion's own awaiting-release backlog.
-- **minion-qa** (driftwork-dev): regression verification of behaviour it defines. Fixwatch starts from the bug reports and asks whether each one is fixed in a shipped wheel.
-- **pinbump** ([community-projects #150](https://github.com/cortensor/community-projects/pull/150)): reads the changelog to suggest a version bump. Fixwatch runs code on each wheel instead of trusting release notes.
-- **repro-check** ([community-projects #130](https://github.com/cortensor/community-projects/pull/130)): checks a bug-report draft before it is filed. Fixwatch works after the fix is merged.
+On a local model, two timeouts must be raised in the `agents.json` that `openminion setup` writes. Without this, the first run ends with `ProviderError TIMEOUT`:
 
-None of them runs the upstream awaiting-release backlog across every released wheel.
+- `provider_config_overrides.timeout_seconds`: `600`. The Ollama default is 60 s (openminion#898).
+- `brain_turn_timeout_seconds`: `1200`. The default of 300 s is not extended by `Agent.run(timeout_seconds=...)` (openminion#770).
 
-## Results
+Then:
 
-<!-- RESULTS -->
+```
+uv run fixwatch extract --issue 474
+uv run fixwatch matrix --source agent --issue 474
+uv run fixwatch report
+```
+
+`extract` without `--issue` walks every issue and resumes where it stopped.
+
+**The approval gate is not a sandbox.** The prompt shows you each script before it runs. Every run (extractor or matrix) gets an allowlisted environment, `python -I` and a fresh temporary home, so it sees no tokens and no existing OpenMinion state. The code still has full network and filesystem access as your user. Scripts come from public issue text. Run untrusted batches, and anything with `--auto-approve`, inside a VM or a container.
+
+## CI
+
+`.github/workflows/matrix.yml` runs on every push to `main` and on manual dispatch, on Ubuntu with Python 3.12. It installs the project, runs the tests, deletes `results/golden/` so that nothing is resumed from a committed Windows run, runs the full golden matrix with 3 repeats, and uploads `results/` and `REPORT_GOLDEN.md` as the `fixwatch-golden` artifact. A newer push cancels a run that's still in progress.
+
+## How this differs from related projects
+
+- **openminion-veritas** ([LBCron/openminion-veritas](https://github.com/LBCron/openminion-veritas)) wrote and merged the fix PRs for #821, #823, #824, #825 and #826. Fixwatch independently confirms that those fixes shipped, and in which wheel. It doesn't verify patches of its own.
+- **minion-qa** ([driftwork-dev/minion-qa](https://github.com/driftwork-dev/minion-qa), [community-projects #200](https://github.com/cortensor/community-projects/pull/200)) audits a repo for release readiness. Fixwatch starts from OpenMinion's own bug backlog.
+- **pinbump** ([community-projects #150](https://github.com/cortensor/community-projects/pull/150)) reads the changelog to suggest a version bump. Fixwatch runs code on each wheel instead.
+- **repro-check** ([community-projects #130](https://github.com/cortensor/community-projects/pull/130)) checks a bug-report draft before it is filed. Fixwatch works after the fix is merged.
+- **minionprobe** ([community-projects #138](https://github.com/cortensor/community-projects/pull/138)) re-runs its author's own fixes on two releases, with the old release as a control. Fixwatch uses the same old-versus-new control, but runs it across every wheel in between, on other people's issues.
 
 ## Limitations
 
-- Developed and run on Windows 11. The GitHub Actions workflow (`.github/workflows/matrix.yml`) runs the golden matrix on Linux; a check that touches paths or processes can behave differently between the two.
-- The extractor runs on a local 8B model (Ollama `qwen3:8b`). It times out on long tool-using turns and often writes a check that does not exit 1. The accept rule keeps bad checks out, but it also means many issues end with no check. See `BUILDING_BLOCKS_TESTED.md`.
-- The Cortensor Portal was not tested: no Portal key.
-- A check encodes our reading of one issue. Some cover only part of it (listed in `checks/GOLDEN_NOTES.md`). A FIXED verdict means "the behaviour this check looks for is fixed", not that every symptom in the thread is gone.
-- Issues that need a live model provider, a secret or an outside service are not checked; the extractor refuses them with a typed reason.
-- The reported version is inferred from the issue date, not from what the reporter had installed.
+- The committed results come from Windows 11. CI re-runs the golden matrix on Linux, and a check that touches paths or processes can behave differently on the two.
+- A check encodes one reading of the accepted fix. Some cover only part of an issue (see `checks/GOLDEN_NOTES.md`). A FIXED verdict means the behaviour this check looks for is fixed, not that every symptom in the thread is gone. Acceptance can need more than one check. #790's acceptance list, for example, includes neighbour controls that the check does not run.
+- The reported version comes from the issue date.
+- Golden checks that use private APIs can stop running on a later release (they give "could not run", not a verdict).
+- The extractor runs on a local 8B model (Ollama `qwen3:8b`, 6 GB GPU). It is slow on long tool-using turns and often writes a check that doesn't prove the bug. The accept rule keeps those checks out, so many issues end without an agent check. The 50 matrix checks are hand-written.
+- The Cortensor Portal was not tested (no Portal key).
+- Issues that need a live provider, a secret or an outside service are listed with a typed reason, not checked.
+- Checks run untrusted code without a sandbox (see above).
+
+## Docs
+
+[STATUS.md](STATUS.md) · [RELEASE.md](RELEASE.md) · [BUILDING_BLOCKS_TESTED.md](BUILDING_BLOCKS_TESTED.md) · [WHAT_WE_LEARNED.md](WHAT_WE_LEARNED.md) · [STILL_REPRODUCES.md](STILL_REPRODUCES.md) · [checks/GOLDEN_NOTES.md](checks/GOLDEN_NOTES.md)
 
 ## License
 

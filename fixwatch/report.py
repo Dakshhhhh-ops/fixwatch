@@ -47,8 +47,8 @@ def build(issues: dict[int, dict], refusals: dict[int, dict], source: str) -> st
         lines += [f"| #{n} | {f['status']} | {f['reason'][:120].replace('|', '/')} |" for n, f in sorted(refusals.items())]
 
     lines += ["", "## Evidence", "", "Every cell's exit codes, durations, output tails and output hashes are in "
-              f"`results/{source}/<issue>.json`, with the check script's hash. Re-run any cell: "
-              "`fixwatch matrix --issue N --versions X`."]
+              f"`results/{source}/<issue>.json`, with the check script's hash. Stored cells are reused, so to re-run one, delete "
+              f"`results/{source}/<issue>.json` and run `uv run fixwatch matrix --source {source} --issue N --versions X`."]
     hosts = sorted({r["host"].get("os", "?") for r in recs if r.get("host")}) or ["?"]
     py = recs[0]["host"].get("python", "?") if recs and recs[0].get("host") else "?"
     lines += ["", f"Host{'s (mixed)' if len(hosts) > 1 else ''}: {', '.join(hosts)}, checks run on Python {py}."]
