@@ -3,7 +3,9 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import subprocess
+import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -81,8 +83,42 @@ def issue_body(n: int, full: dict[int, dict]) -> str:
     return json.loads(gh("issue", "view", str(n), "-R", REPO, "--json", "body"))["body"] or ""
 
 
+MIN_CTX = 8192
+
+
+def ollama_ctx(model: str, base: str) -> int:
+    """num_ctx the Ollama model runs with; OpenMinion cannot set it (upstream #725)."""
+    req = urllib.request.Request(f"{base.rstrip('/')}/api/show", data=json.dumps({"model": model}).encode(),
+                                 headers={"Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=10) as r:
+        params = json.load(r).get("parameters") or ""
+    for line in params.splitlines():
+        if line.split()[:1] == ["num_ctx"]:
+            return int(line.split()[1])
+    return 4096  # Ollama's own default when the Modelfile sets none (VRAM-based, 4096 on a 6 GB GPU)
+
+
+def preflight() -> None:
+    """Refuse to run when Ollama would silently truncate the prompt."""
+    home = Path(os.environ.get("OPENMINION_HOME") or Path.home())
+    cfg = load_json(home / ".openminion" / "agents.json", {}).get("providers", {}).get("ollama")
+    if not cfg:
+        return  # not an Ollama setup: nothing to check
+    model, base = cfg.get("model", ""), cfg.get("base_url") or "http://127.0.0.1:11434"
+    try:
+        ctx = ollama_ctx(model, base)
+    except OSError as e:
+        raise SystemExit(f"cannot read Ollama model {model!r} at {base}: {e}")
+    if ctx < MIN_CTX:
+        raise SystemExit(f"Ollama model {model!r} has num_ctx {ctx} < {MIN_CTX}: prompts would be truncated. "
+                         "Build a bigger-context model with ollama/Modelfile (`ollama create ... -f ollama/Modelfile`) "
+                         "and set it in agents.json.")
+    print(f"preflight: {model} num_ctx {ctx}")
+
+
 def cmd_extract(a) -> None:
     from .extract import extract  # imports openminion; keep other commands light
+    preflight()
     issues = load_issues()
     refusals = load_refusals()
     full = {i["number"]: i for i in load_json(ISSUES_FULL, [])}
@@ -107,7 +143,7 @@ def cmd_extract(a) -> None:
             (ROOT / "results" / "agent" / f"{n}.json").unlink(missing_ok=True)  # nor its stored verdict
             refusals[n] = {"status": res.status, "reason": res.reason, "usage": res.usage}
         log[n] = {"status": res.status, "usage": res.usage,
-                  "tools": [c.get("by") for c in res.attempts]}  # who ran each try_check: agent or fixwatch
+                  "attempts": res.attempts}  # by (agent/fixwatch/control), version, rc, scrubbed output tails
         REFUSALS.write_text(json.dumps({str(k): v for k, v in sorted(refusals.items())}, indent=2))
         EXTRACT_LOG.write_text(json.dumps({str(k): v for k, v in sorted(log.items())}, indent=2))
         print(f"#{n}: {res.status} - {res.reason[:100]}")
@@ -135,7 +171,7 @@ def cmd_matrix(a) -> None:
 
 
 def cmd_report(a) -> None:
-    from .report import build
+    from .report import acceptance, build, load_current
     skips = load_refusals(REFUSALS if a.source == "agent" else GOLDEN_SKIPS)
     text = build(load_issues(), skips, a.source)
     out = ROOT / ("REPORT.md" if a.source == "agent" else "REPORT_GOLDEN.md")
@@ -143,6 +179,12 @@ def cmd_report(a) -> None:
         print(f"warning: no results in results/{a.source}/, run `fixwatch matrix --source {a.source}` first")
     out.write_text(text, encoding="utf-8")
     print(f"wrote {out.name}")
+    _, dropped = load_current(a.source)
+    if dropped:
+        print(f"warning: {dropped} stored results were left out because their check changed; re-run them with `fixwatch matrix`")
+    if a.source == "golden":
+        (ROOT / "ACCEPTANCE.md").write_text(acceptance(load_issues(), load_json(FIXES, {})), encoding="utf-8")
+        print("wrote ACCEPTANCE.md")
 
 
 def cmd_agree(a) -> None:

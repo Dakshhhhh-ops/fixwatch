@@ -92,6 +92,15 @@ def test_report_marks_incomplete_rows_and_install_errors(tmp_path, monkeypatch):
     assert "| inst |" in text and "inst = install failed" in text
 
 
+def test_acceptance_lists_fixed_rows_with_fix_prs_and_bug_control(tmp_path, monkeypatch):
+    _results(tmp_path, monkeypatch, {1: {"0.1.25": "BUG", "0.1.26": "BUG", "0.1.27": "FIXED", "dev": "FIXED"},
+                                     2: {"0.1.27": "BUG", "dev": "BUG"}}, source="golden")
+    text = report.acceptance({1: {"title": "t"}}, {"1": {"prs": [{"number": 10}, {"number": 12}]}})
+    assert "## First shipped in 0.1.27 (1)" in text
+    assert "| #10, #12 | 0.1.27 | 0.1.25 to 0.1.26 | `results/golden/1.json` |" in text
+    assert "#2](" not in text  # STILL_REPRODUCES is not acceptance evidence
+
+
 def test_fetch_refetches_cached_issues(tmp_path, monkeypatch):  # M2
     from fixwatch import cli
     for k in ("ISSUES", "ISSUES_FULL", "FIXES"):

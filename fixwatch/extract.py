@@ -24,6 +24,7 @@ from .verdict import vkey
 
 ROOT = Path(__file__).resolve().parent.parent
 APPROVED = ROOT / ".fixwatch" / "approved.json"
+TRACES = ROOT / "data" / "traces"
 RELEASES = json.loads((ROOT / "releases.json").read_text())
 STATUSES = ("NO_RUNNABLE_REPRO", "NEEDS_SECRET", "NEEDS_SERVICE")
 FEEDBACK_ROUNDS = 2
@@ -59,8 +60,8 @@ if bug_present:
 print("FIXED: <what you saw>")
 sys.exit(0)
 
-First call read_fix. It returns the merged fix PR(s) for this issue (title, changed files) and the
-maintainer's last comment. Test the behaviour that fix ACCEPTED, which can differ from the fix the reporter
+The message lists the merged fix PR(s) for this issue (title, changed files). Call read_fix if you need
+the maintainer's last comment. Test the behaviour that fix ACCEPTED, which can differ from the fix the reporter
 proposed: a check for a fix that was never accepted is wrong.
 
 You MUST call the try_check tool with your script and the reported version. On that version the bug
@@ -70,6 +71,68 @@ again (at most 3 calls).
 Last line of your reply: DONE when a try_check run exited 1, or one of
 REFUSE NO_RUNNABLE_REPRO: <why> / REFUSE NEEDS_SECRET: <why> / REFUSE NEEDS_SERVICE: <why>
 when the bug cannot be checked offline. Never invent behaviour the issue does not describe."""
+
+
+# One-shot examples of the contract, each about a different issue than the ones extracted here.
+EXAMPLES = {
+    "positional": '''Example check (issue: @tool crashes with TypeError for positional-only parameters):
+import sys
+from openminion import tool
+
+@tool
+def add(a: int, b: int, /) -> int:
+    return a + b
+
+try:
+    add.tool_decl.handler({"a": 2, "b": 3})
+    bug_present, seen = False, "add(2, 3) ran"
+except TypeError as e:
+    bug_present, seen = True, f"TypeError: {e}"
+if bug_present:
+    print(f"BUG: {seen}")
+    sys.exit(1)
+print(f"FIXED: {seen}")
+sys.exit(0)''',
+    "annotations": '''Example check (issue: @tool fails when the module uses `from __future__ import annotations`):
+from __future__ import annotations
+import sys
+from openminion import tool
+
+@tool
+def greet(name: str) -> str:
+    return "hi " + name
+
+try:
+    greet.tool_decl.handler({"name": "x"})
+    bug_present, seen = False, "greet ran"
+except Exception as e:
+    bug_present, seen = True, f"{type(e).__name__}: {e}"
+if bug_present:
+    print(f"BUG: {seen}")
+    sys.exit(1)
+print(f"FIXED: {seen}")
+sys.exit(0)''',
+}
+
+
+def instructions_for(n: int) -> str:
+    return INSTRUCTIONS + "\n\n" + EXAMPLES["annotations" if n == 474 else "positional"]  # never the issue being extracted
+
+
+def fix_facts(fix: dict | None, limit: int = 5) -> str:
+    """One line per merged fix PR: number, title and the shipped files it changes."""
+    prs = (fix or {}).get("prs") or []
+    lines = [f'#{p["number"]} "{p["title"]}" ({", ".join([f for f in p.get("files") or [] if f.startswith("src/")][:4]) or "no src files"})'
+             for p in prs[-limit:]]
+    return "Merged fix PR(s):\n" + "\n".join(lines) if lines else "No merged fix PR is recorded."
+
+
+HOME = str(Path.home())
+
+
+def scrub(s: str) -> str:
+    """Drop the local home path (it carries the user name) from logged output."""
+    return (s or "").replace(HOME, "~").replace(HOME.replace("\\", "/"), "~")
 
 
 def control_version(version: str) -> str:
@@ -147,7 +210,7 @@ def make_try_check(log: list[dict]):
 def make_read_fix(fix: dict | None, calls: list):
     @tool(min_scope="READ_ONLY", idempotent=True,
           description="Return the merged fix PR(s) for the issue being checked (number, title, merged date, "
-                      "changed files) and the maintainer's last comment on the issue. Call it first.")
+                      "changed files) and the maintainer's last comment on the issue.")
     def read_fix(issue: int = 0) -> dict:
         calls.append(issue)  # the issue being extracted is answered whatever number the model passes
         return fix or {"prs": [], "maintainer_comment": None, "note": "no fix data; run `fixwatch fetch`"}
@@ -210,7 +273,8 @@ def unconditional_bug(code: str) -> bool:
 def decide(number: int, version: str, log: list[dict], reply: str, replies: list[str] = ()) -> CheckScript:
     """Status comes from recorded tool runs, not from what the model says."""
     proven = [c for c in log if c["version"] == version and c["rc"] == 1 and runner.has_marker(c["stdout"], "BUG")]
-    trail = [{k: c.get(k) for k in ("by", "version", "rc", "stdout", "stderr")} | {"stdout": runner.tail(c.get("stdout") or "", 300)}
+    trail = [{k: c.get(k) for k in ("by", "version", "rc")} | {"stdout": scrub(runner.tail(c.get("stdout") or "", 300)),
+                                                                "stderr": scrub(runner.tail(c.get("stderr") or "", 300))}
              for c in log]
     kw = {"attempts": trail, "replies": [r[-400:] for r in replies]}
     if proven:
@@ -278,6 +342,9 @@ def feedback(last: dict, version: str) -> str:
     if last["rc"] == 1 and runner.has_marker(last["stdout"], "BUG") and unconditional_bug(last["code"]):
         return ("Your check prints BUG without testing anything. bug_present must be computed from the "
                 "behaviour you observe, not set to a literal.")
+    if not runner.has_marker(last["stdout"], "BUG") and re.search(r"ModuleNotFoundError|ImportError|AttributeError", last.get("stderr") or ""):
+        return (f"Your check crashed on {version}: it uses a module or name that does not exist in openminion=={version}. "
+                "Use only the imports and names that appear in the issue's repro code.")
     if last["rc"] == 1 and not runner.has_marker(last["stdout"], "BUG"):
         return (f"Your check exited 1 on {version} but printed no 'BUG:' line, so it crashed or did not decide. "
                 "End the script with the bug_present / BUG: / FIXED: block from your instructions.")
@@ -297,16 +364,24 @@ def extract(issue: dict, auto_approve: bool = False, agent_id: str | None = None
     log: list[dict] = []
     reads: list = []
     message = (f"Issue #{issue['number']}: {issue['title']}\nReported version: {version}\n\n"
-               f"{trim_body(issue['body'])}\n\nDo not propose a fix. Call read_fix first, then write the check script and call "
+               f"{trim_body(issue['body'])}\n\n{fix_facts(fix)}\n\nDo not propose a fix. Write the check script and call "
                f"try_check(code=<script>, version='{version}').")
     approve = make_approval(auto_approve)
     reply = ""
     replies: list[str] = []
+    TRACES.mkdir(parents=True, exist_ok=True)
+    trace = (TRACES / f"{issue['number']}.jsonl").open("w", encoding="utf-8")
+    turn = [0]
+
+    def on_delta(ev: object) -> None:  # payload shape is not documented: log it generically, trimmed
+        d = ev if isinstance(ev, dict) else getattr(ev, "model_dump", lambda: {"repr": repr(ev)})()
+        trace.write(json.dumps({"turn": turn[0]} | {str(k): scrub(str(v))[:200] for k, v in d.items() if v not in (None, "", [], {})}) + "\n")
+
     try:
         try_check = make_try_check(log)
-        with Agent(instructions=INSTRUCTIONS, tools=[make_read_fix(fix, reads), try_check], agent_id=agent_id,
+        with Agent(instructions=instructions_for(issue["number"]), tools=[make_read_fix(fix, reads), try_check], agent_id=agent_id,
                    session_id=f"fixwatch-extract-{issue['number']}") as agent:
-            result = agent.run(message, approval_callback=approve, timeout_seconds=1200)
+            result = agent.run_stream(message, on_delta=on_delta, approval_callback=approve, timeout_seconds=1200)
             add_usage(usage, result.stats)
             reply = result.text
             replies.append(reply)
@@ -315,13 +390,14 @@ def extract(issue: dict, auto_approve: bool = False, agent_id: str | None = None
                 if not log or decide(issue["number"], version, log, reply).status == "READY" or "REFUSE" in reply:
                     break
                 last = log[-1]
+                turn[0] += 1
                 # A fresh turn, not thread_id=: continuing the thread returns the canned
                 # "could not safely update the task conditions" reply on 0.1.27 (see BUILDING_BLOCKS_TESTED.md).
-                result = agent.run(
+                result = agent.run_stream(
                     message + "\n\nYour previous check was:\n```python\n" + last["code"] + "\n```\n"
                     + feedback(last, version) + f"\nstdout:\n{runner.tail(last['stdout'], 300)}\nstderr:\n{last['stderr']}\n"
                     f"Fix the check and call try_check again with version='{version}'.",
-                    approval_callback=approve, timeout_seconds=1200)
+                    on_delta=on_delta, approval_callback=approve, timeout_seconds=1200)
                 add_usage(usage, result.stats)
                 reply = result.text
                 replies.append(reply)
@@ -331,5 +407,7 @@ def extract(issue: dict, auto_approve: bool = False, agent_id: str | None = None
         reply = f"provider error: {e.code}"
     except Exception as e:  # e.g. a uv install failure inside try_check: keep the runs already recorded
         reply = f"error: {type(e).__name__}: {e}"
+    finally:
+        trace.close()
     usage["read_fix_calls"] = len(reads)
     return decide(issue["number"], version, log, reply, replies).model_copy(update={"usage": usage})

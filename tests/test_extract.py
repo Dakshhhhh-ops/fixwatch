@@ -163,3 +163,31 @@ def test_agree_fixed_in_ranges_and_missing_versions():
     assert not agree.fixed_in_consistent(">0.1.21,<=0.1.23", "0.1.21")
     assert agree.fixed_in_consistent(">0.1.20,<=0.1.22", ">0.1.21,<=0.1.25")
     assert not agree.fixed_in_consistent("<=0.1.20", ">0.1.20,<=0.1.22")
+
+
+def test_prompt_parts_fix_facts_example_and_import_hint():
+    fix = {"prs": [{"number": 500, "title": "fix(sdk): x", "files": ["src/openminion/tools/decorator.py", "tests/t.py"]}]}
+    assert extract.fix_facts(fix) == 'Merged fix PR(s):\n#500 "fix(sdk): x" (src/openminion/tools/decorator.py)'
+    assert extract.fix_facts(None) == "No merged fix PR is recorded."
+    assert "positional-only" not in extract.instructions_for(474) and "positional-only" in extract.instructions_for(612)
+    last = {"rc": 1, "stdout": "", "stderr": "ModuleNotFoundError: No module named 'openminion.freshness'", "code": "x"}
+    assert "issue's repro code" in extract.feedback(last, "0.1.14")
+
+
+def test_attempts_are_scrubbed_of_home_path():
+    log = [{"by": "agent", "version": "0.1.14", "rc": 2, "code": "x", "stdout": "",
+            "stderr": f"File {extract.HOME}\\x.py, line 1"}]
+    trail = decide(1, "0.1.14", log, "").attempts
+    assert trail[0]["stderr"] == "File ~\\x.py, line 1" and trail[0]["rc"] == 2
+
+
+def test_ollama_preflight_refuses_small_context(monkeypatch, tmp_path):
+    from fixwatch import cli
+    (tmp_path / ".openminion").mkdir()
+    (tmp_path / ".openminion" / "agents.json").write_text(json.dumps({"providers": {"ollama": {"model": "m"}}}))
+    monkeypatch.setenv("OPENMINION_HOME", str(tmp_path))
+    monkeypatch.setattr(cli, "ollama_ctx", lambda m, b: 4096)
+    with pytest.raises(SystemExit, match="num_ctx 4096"):
+        cli.preflight()
+    monkeypatch.setattr(cli, "ollama_ctx", lambda m, b: 12288)
+    cli.preflight()
