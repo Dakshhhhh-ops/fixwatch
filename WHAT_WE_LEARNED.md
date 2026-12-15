@@ -11,10 +11,13 @@ These notes come from building Fixwatch on OpenMinion 0.1.27 (Windows 11, Python
    - #968: `--demo run` keeps the configured provider, and the accepted fix is the help text from #983.
    - #478: the label tracks #796, a different defect found in the same thread.
 
+   A second review of all 50 checks found 23 more that tested a rejected or incomplete fix, or let a broad `except` decide the verdict. Once rewritten to the accepted fix, four first-fixed releases moved later: #474 from 0.1.18 to 0.1.25 (the async half waited on #833), #612 from 0.1.19 to 0.1.25 (#614 was judged incomplete), and #483 and #484 from 0.1.17 to 0.1.24 (#816 and #800 completed them). An early check gives an early FIXED. <!-- MATRIX -->
+
    Lesson: write each check against the fix PR and the maintainer's last scope comment, not the title. Evidence: `STILL_REPRODUCES.md`.
 3. **`docs/` and `examples/` are in neither the wheel nor the sdist.** 4 issues (#526, #779, #1005, #1133) have fixes that live only there, so no installed package can show them. Their docs text is in the release tag (for example `docs/getting-started.md` L315-321 at `v0.1.27` for #1133). Fixwatch lists them as `FIX_NOT_IN_WHEEL` and keeps their old runtime checks in `checks/not_in_wheel/`. Evidence: `STILL_REPRODUCES.md`, `data/golden_skips.json`.
-4. **An exit code alone is not evidence.** A Python crash exits 1, exactly like a check that found the bug. Fixwatch counts BUG only for exit 1 with a line that starts with `BUG:`, and FIXED only for exit 0 with a line that starts with `FIXED:`. Golden checks also set `sys.excepthook` to exit 3. Matching only at the start of a line matters too: a substring match would read `DEBUG:` as `BUG:` and `UNFIXED:` as `FIXED:`. A blanket `except Exception` that prints a marker defeats the whole rule, so a check should catch only the exception the issue names. A review of our own golden checks found several that didn't, and they were rewritten. Evidence: `fixwatch/runner.py` (`has_marker`, `classify`), `tests/`.
-5. **Hand-written checks did the work. The local extractor did not.** <!-- EXTRACTOR --> All 50 matrix checks are hand-written. Evidence: `data/refusals.json`, `checks/agent/`.
+4. **An exit code alone is not evidence.** A Python crash exits 1, exactly like a check that found the bug. Fixwatch counts BUG only for exit 1 with a line that starts with `BUG:`, and FIXED only for exit 0 with a line that starts with `FIXED:`. 38 of the 50 golden checks also set `sys.excepthook` to exit 3. Matching only at the start of a line matters too: a substring match would read `DEBUG:` as `BUG:` and `UNFIXED:` as `FIXED:`. A blanket `except Exception` that prints a marker defeats the whole rule, so a check should catch only the exception the issue names. A review found 23 of our 50 golden checks with a wrong fix scope or an exception path that could decide the verdict, and all 23 were rewritten. Evidence: `fixwatch/runner.py` (`has_marker`, `classify`), `tests/`.
+5. **Hand-written checks did the work. The local extractor did not.** <!-- EXTRACTOR --> All 50 matrix checks are hand-written. Evidence: `AGREEMENT.md`, `data/extract_log.json`, `data/refusals.json`.
+6. **Closed fixes held.** 21 bugs closed between 12 Oct and 11 Nov, each checked from its fix PR's tests, still show the fix on 0.1.27 and dev, so this sweep found no regressions. Evidence: `checks_closed/FINDINGS.md`.
 
 ## Actionable feedback for OpenMinion
 
@@ -29,6 +32,6 @@ These notes come from building Fixwatch on OpenMinion 0.1.27 (Windows 11, Python
 ## What we would do next
 
 - Re-run on each release. Only the new column runs.
-- Run the extractor on all 68 issues and measure how often it agrees with the golden checks on every version.
+- Run `fixwatch extract` on all 68 issues and report `fixwatch agree` (verdict and first-fixed-release agreement with the golden checks).
 - Add a Portal provider run if a key is granted.
 - Offer the per-issue evidence upstream as one consolidated report, only where the check matches the accepted scope.

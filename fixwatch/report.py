@@ -1,4 +1,4 @@
-"""REPORT.md + verdicts.json from results/."""
+"""REPORT.md / REPORT_GOLDEN.md from results/."""
 from __future__ import annotations
 
 import json

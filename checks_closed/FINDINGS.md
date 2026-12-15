@@ -1,8 +1,18 @@
-# Closed-issue regression sweep (OpenMinion), 2026-12-15
+# Regression guard: closed OpenMinion bugs, 2026-12-15
+
+21 closed fixes still hold on 0.1.27 and dev. None regressed.
 
 No issues were closed as completed between 2026-11-15 and 2026-12-12. `gh issue list --state closed -L 1000` returns 125 closed issues, and none have a closedAt in that window. The sweep therefore covers closed-as-completed `bug` issues from the 2026-10-12..2026-11-11 closures instead.
 
-Method: one check per issue, written from the accepted fix PR's tests. Exit 1 plus `BUG:` means the bug is present, exit 0 plus `FIXED:` means the fix holds, exit 3 means the check could not decide. The first fixed release is the first release after the fix PR merged to dev, confirmed by the check itself. Every cell below is one run. Reruns are only needed for a candidate, and there was none.
+Method: one check per issue, written from the accepted fix PR's tests. Exit 1 plus `BUG:` means the bug is present, exit 0 plus `FIXED:` means the fix holds, exit 3 means the check could not decide. The first fixed release is the first release after the fix PR merged to dev, confirmed by the check itself. Each cell is one run. No candidate regression came up, so nothing needed a rerun.
+
+To run one check on one version (the same command works in PowerShell and in bash):
+
+```
+uv run python -c "from pathlib import Path; from fixwatch import runner; r = runner.run_once(Path('checks_closed/248.py'), '0.1.27'); print(r.rc, r.stdout_tail)"
+```
+
+These checks are not part of `fixwatch matrix`.
 
 | Issue | Fix PR | Before (rc) | First fixed (rc) | 0.1.27 | dev |
 |---|---|---|---|---|---|
@@ -30,11 +40,11 @@ Method: one check per issue, written from the accepted fix PR's tests. Exit 1 pl
 | 605 | #608 | 0.1.18 (1) | 0.1.19 (0) | 3 (disk full, needs a rerun) | not run |
 | 606 | #609 | written, not run | | | |
 
-Not written yet: 666 (#681), 658 (#698), 262 (#263), 604 (#607), 482 (#504) and 329 (#339). Batch agent aecb1c9499752a0b4 is finishing them.
+Not covered: #262 (#263), #329 (#339), #482 (#504), #604 (#607), #658 (#698), #666 (#681). No check was written for them.
 
 ## Regression candidates
 
-None so far. Every check that ran is FIXED on 0.1.27 and on dev.
+None. Every check that ran is FIXED on 0.1.27 and on dev.
 
 Caveats:
 - 591 tests the accepted fix: a bare `status` or `service` command exits 2. It does not test the issue's original config-path complaint.

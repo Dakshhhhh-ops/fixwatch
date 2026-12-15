@@ -121,7 +121,7 @@ Common facts:
 
 This flips at the first release containing `060ec95d`. The tracker says that is 0.1.21. 0.1.20 is confirmed BUG above.
 
-**Done in 1ef4a71:** `checks/678.py` now tests the #690 docstring and the 4 #723 criteria keys. Matrix verdict: <!-- RESULTS -->.
+**Done in 1ef4a71:** `checks/678.py` now tests the #690 docstring and the 4 #723 criteria keys. Matrix verdict: FIXED, first fixed in 0.1.21.
 
 **Finding (maintainer-facing):** On 0.1.27 and dev `9240d6d`, the installed package has the #690 docstring qualifier and all 4 #723 criteria resources, and `default_criteria_registry()` loads 4 keys. What #678 now waits on (published-package acceptance) can be shown from the wheel.
 
@@ -199,7 +199,7 @@ Verified with a corrected copy run through `runner.run_once`:
 | 0.1.27 | 0 | same |
 | dev | 0 | same |
 
-**Done in 1ef4a71:** `checks/968.py` now tests the #983 help text and the `--demo run` config error. Matrix verdict: <!-- RESULTS -->.
+**Done in 1ef4a71:** `checks/968.py` now tests the #983 help text and the `--demo run` config error. Matrix verdict: <!-- MATRIX --> (expected FIXED, first fixed in 0.1.26).
 
 **Finding (maintainer-facing):** On 0.1.26, 0.1.27 and dev `9240d6d` the installed `--help` carries the #983 text, and `--demo --no-interactive run` with no config exits 2 with "config file not found". The getting-started text is in the tag (docs are not in the wheel).
 
