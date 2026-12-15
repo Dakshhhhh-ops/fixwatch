@@ -7,7 +7,7 @@ Each issue below had a first-draft check that still reported BUG on 0.1.27 and d
 | Issue | Category | What happened to the check |
 |---|---|---|
 | #1133 | (b) + (e) | moved to `checks/not_in_wheel/`, listed as `FIX_NOT_IN_WHEEL` |
-| #478 | (d) + (e) | kept: it correctly reports the title bug as unfixed |
+| #478 | (d) + (e) | title check moved to `checks/not_in_wheel/`; new `checks/478.py` tests the #796 fix |
 | #526 | (b) + (e) | moved to `checks/not_in_wheel/`, listed as `FIX_NOT_IN_WHEEL` |
 | #678 | (a) | rewritten to test the #690/#723 fix |
 | #779 | (b) + (e) | moved to `checks/not_in_wheel/`, listed as `FIX_NOT_IN_WHEEL` |
@@ -57,12 +57,12 @@ Common facts:
 **Fix PR.** #796 "fix(brain): record a security event only for a real policy decision". Base `dev`, merged 2026-11-19T13:38Z, merge `99a9a699e53f75dee24d1473e88522413acc7db4`. Files: `CHANGELOG.md`, `src/openminion/services/brain/post_execution/postprocess_metadata.py`, and three test files. No PR touches `modules/brain/runtime/verification/policy.py`.
 
 **Category: (d) for the bug in the title, (e) for the label.**
-- The freshness-guard fix was never merged. On dev, `modules/brain/runtime/verification/policy.py:215-226` `_has_freshness_domain_evidence` still returns `True` for any domain without a canonical tool (L221-222). `checks/478.py` is therefore right to report BUG.
+- The freshness-guard fix was never merged. On dev, `modules/brain/runtime/verification/policy.py:215-226` `_has_freshness_domain_evidence` still returns `True` for any domain without a canonical tool (L221-222). The title-bug check is therefore right to report BUG.
 - `status:awaiting-release` was applied for #796, which fixes a different defect found in the same thread. That fix is in the wheel: `postprocess_metadata.py:193-197` reads `blocked_kind`/`denial_source` in the dev venv, and the 0.1.27 venv has the same code.
 
-**Check needs fixing: no.** It tracks the title bug correctly. If fixwatch also wants to check what the label refers to, add a second check for #796. Feed `_security_events_from_tool_results` a `NOT_FOUND` tool result. Expect no `policy_denied` event (FIXED), against one `policy_denied`/`policy` event (BUG).
+**Check needs fixing: yes.** The label tracks #796, so the matrix check must test #796 and not the unapproved title bug.
 
-**Done:** check kept as is. The matrix gives STILL_REPRODUCES on 0.1.27 and dev. The second check for #796 has not been written.
+**Done:** the title-bug check moved to `checks/not_in_wheel/478.py` (it still reports BUG on 0.1.27 and dev). The new `checks/478.py` feeds `_security_events_from_tool_results` NOT_FOUND/TIMEOUT/RATE_LIMITED/UPSTREAM_ERROR results and checks that a legacy `policy_denied` code still records a policy event. Verified: 0.1.23 rc 1, 0.1.24 rc 0, 0.1.27 rc 0.
 
 **Finding (maintainer-facing):** `status:awaiting-release` here tracks #796 (the security-event projection). The freshness-guard gap in the title is unchanged on dev `9240d6d` (`verification/policy.py:221-222`), and no PR addresses it.
 
@@ -199,7 +199,7 @@ Verified with a corrected copy run through `runner.run_once`:
 | 0.1.27 | 0 | same |
 | dev | 0 | same |
 
-**Done in 1ef4a71:** `checks/968.py` now tests the #983 help text and the `--demo run` config error. Matrix verdict: <!-- MATRIX --> (expected FIXED, first fixed in 0.1.26).
+**Done in 1ef4a71:** `checks/968.py` now tests the #983 help text and the `--demo run` config error. Matrix verdict: FIXED, first fixed in 0.1.26 (BUG on 0.1.25), CI run 49585007238.
 
 **Finding (maintainer-facing):** On 0.1.26, 0.1.27 and dev `9240d6d` the installed `--help` carries the #983 text, and `--demo --no-interactive run` with no config exits 2 with "config file not found". The getting-started text is in the tag (docs are not in the wheel).
 

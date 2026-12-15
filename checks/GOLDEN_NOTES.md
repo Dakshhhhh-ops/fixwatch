@@ -6,28 +6,31 @@ Contract: exit 1 with a line starting `BUG:` means bug. Exit 0 with a line start
 
 The Status column says whether a check is final. 23 checks were rewritten after a review found that they tested a fix the maintainer didn't accept, or that a broad exception path could decide the verdict. Their rows describe the rewritten check. "Could not decide" exits 3 in all of them.
 
-## In the matrix (50)
+## In the matrix (53)
 
 | issue | reported | rc on reported | rc on 0.1.27 | confidence | status | note |
 |---|---|---|---|---|---|---|
 | 384 | 0.1.10 | 1 | 0 | high | final | Agent.run with a @tool that returns a non-JSON object; the echo provider is patched in-process to emit the tool call. FIXED needs `run_state == "failed"` and `metadata.error_code == "RUNTIME_ERROR"`; anything else exits 3. Accepted fix #405: 0.1.11 gives 1, 0.1.12 gives 0. The label is held for the #527 cancellation race (FLAKY_UPSTREAM, not checked), not for #405. |
 | 474 | 0.1.14 | 1 | 0 | high | final | Two echo `Agent.run` turns with positional-only tools called by name: sync `def add(a, b, /)` and async `async def add(a, b, /)`. FIXED only if both complete with the handler run once. Sync half fixed by #500 (0.1.18), async half by #833 (0.1.25), so 0.1.18 to 0.1.24 give 1 and the BUG line names the async half. Rejection at decoration time is BUG. About 25 to 60 s per run. |
-| 478 | 0.1.14 | 1 | 1 | high | final | Still BUG on 0.1.27 and dev: `_has_freshness_domain_evidence` is unchanged. The label tracks #796, a different defect (see STILL_REPRODUCES.md). |
+| 478 | 0.1.14 | 1 | 0 | high | final | Tests #796, the fix the label tracks: `_security_events_from_tool_results` fed ordinary failed results (NOT_FOUND, TIMEOUT, RATE_LIMITED, UPSTREAM_ERROR) must give no security event, while a legacy `policy_denied` code still gives one `policy_denied`/`policy` event (control, else exit 3). Accepted fix #796: 0.1.23 gives 1, 0.1.24 gives 0. The freshness-guard title gap is unchanged and unapproved, and is kept in `checks/not_in_wheel/478.py`. |
 | 483 | 0.1.14 | 1 | 0 | high | final | `segments_to_messages` must put memory/self_awareness before turn_input (#505), and every rendered block_kind must be accepted by `llm.schemas.TextContentPart` (#816; a pydantic ValidationError is BUG). 0.1.14 fails the order, 0.1.23 fails the schema, 0.1.24 gives 0. |
 | 484 | 0.1.14 | 1 | 0 | high | final | A second put of the same content must be idempotent, with stat matching the first `.txt` write (#523). Then an unrelated `<digest>backup` file plus `delete(hash)`: `exists` must be False, `open` must raise FileNotFoundError, and the unrelated file must survive (#800). 0.1.14 fails the second put, 0.1.23 still reports exists through the backup file, 0.1.24 gives 0. |
 | 490 | 0.1.14 | 1 | 0 | high | final | `0 ** -1` and `(-1) ** 0.5`. Control first: `2 ** -1` must return 0.5, else exit 3. Only ZeroDivisionError/TypeError count as BUG. Fix #512: 0.1.17 gives 1, 0.1.18 gives 0. |
 | 492 | 0.1.14 | 1 | 0 | high | final | Covers both find and search. |
 | 556 | 0.1.16 | 1 | 0 | high | final | Echo provider through the CLI. The second `run --session s1` echoes the first turn on 0.1.16 and the new message on 0.1.27. |
+| 557 | 0.1.16 | 1 | 0 | med | final | Static: `EXEC_SAFE_BIN_TRUSTED_DIRS_DEFAULT` must gain `/usr/lib/cargo/bin/coreutils` (where Ubuntu 26.04's `whoami`/`echo` symlinks resolve) and keep `/bin`, `/usr/bin`, `/usr/local/bin`. This host can't reproduce the Ubuntu symlink layout, so the check reads the default. Accepted fix #558: 0.1.16 gives 1, 0.1.17 gives 0. |
 | 564 | 0.1.17 | 1 | 0 | med | final | Static check. The local SQLite is newer than 3.33, so it scans the `DEFAULT_MIGRATIONS` SQL for a top-level `UPDATE ... FROM` instead of running on an old SQLite. |
 | 602 | 0.1.17 | 1 | 0 | med | final | Echo provider patched to report finish_reason `length` and `content_filter`. FIXED needs `run_state == "completed"` and `finish_reason` equal to the injected reason, for both. An unpatched control turn must give completed/`stop`, else exit 3. BUG only when both give completed/`stop`. Fix #694: 0.1.22 gives 1, 0.1.23 gives 0. |
 | 612 | 0.1.18 | 1 | 0 | high | final | Echo-provider `Agent.run`; the scripted reply calls an async `@tool` with {"a": 2, "b": 3}. BUG if "coroutine" is in the answer or metadata, or the run fails with 0 handler calls. FIXED if it completes with the handler run once. Tests #833 (#614 was judged incomplete): 0.1.24 gives 1, 0.1.25 gives 0. Uses keyword params, so it doesn't depend on #474. |
+| 639 | 0.1.18 | pending CI | 0 | high | final | Tests #794, the fix the label tracks: a failed result whose producer set `denial_source="budget"`/`blocked_kind="policy_denied"` with a non-legacy error code must be classed `denied`, not `error`. Controls: legacy `policy_denied` code gives denied, NOT_FOUND gives error, success gives ok, and a non-string `denial_source` must not raise. 0.1.23 gives 1, 0.1.24 gives 0. |
+| 654 | 0.1.18 | pending CI | 0 | med | final | Tests #798 with a fake client and stream (`client_factory`), no cluster: `KubernetesTransport.run` must turn a missing, non-int or unreadable exit status into `RuntimeError("Kubernetes exec terminal status invalid: ...")`. A raw TypeError, or None/"7" turned into an exit code, is BUG. Controls: exit 0 and exit 7 come back unchanged. OpsService attempt persistence is not checked. 0.1.23 gives 1, 0.1.24 gives 0. |
 | 663 | 0.1.18 | 1 | 0 | med | final | Fake Web3-shaped client; web3 and eth_abi are stubbed because they aren't installed. Six malformed nonces: `_build_prepared_transaction` with true, 1.75, None and -1, and the pre-sign `_validate_send_state` with pending nonce true and 1.75. Only `bc._RpcFailure` with operation `chain_read` counts as a rejection. Controls: prepare with nonce 9, and a send check with a matching nonce. FIXED only if all 6 are rejected. Fix #799: 0.1.23 gives 1, 0.1.24 gives 0. |
 | 677 | 0.1.18 | 1 | 0 | high | final | Real SQLiteMemoryStore with an expired record and a live control record. |
 | 678 | 0.1.18 | 1 | 0 | high | final | Tests the accepted fixes #690/#723: the package docstring says it has no in-tree production caller, and `default_criteria_registry()` loads all 4 git criteria. An ImportError of `.registry` exits 3, and only FileNotFoundError/OSError/KeyError from the registry count as BUG. 0.1.20 gives 1 (criteria files missing), 0.1.21 gives 0. The gate staying unwired with a hardcoded vendor model id is intended. |
 | 679 | 0.1.18 | 1 | 0 | med | final | The real unforced loop and its counter/recovery code run. The executor, finish_iteration and the terminal builders are faked. Control: two consecutive failures must still end the turn. |
 | 707 | 0.1.19 | 1 | 0 | high | final | Real `handle_model_setup` with a fake runtime and an overlay that records prompts (pick 1, default model, cancel at confirm). BUG if the confirm prompt lacks Review, the label, the model, `<redacted>` or "Current agent default: unchanged", or if cancel saved anything. Fix #818 (#708's menu was already accepted): 0.1.23 gives 1, 0.1.24 gives 0. |
 | 717 | 0.1.20 | 1 | 0 | high | final | A fake OpenAI server on 127.0.0.1 sends 429 + Retry-After: 2. The check prints the gap before the retry: 0.30 s on 0.1.20 and 2.00 s on 0.1.27 in CI run 49585007238 (`results/golden/717.json`). Uses `config init`, because `setup` is slow. |
-| 745 | 0.1.21 | 1 | 0 | high | final | Reads the decorator on `lookup_order` in the README inside the wheel METADATA (cause 1 only). |
+| 745 | 0.1.21 | 1 | 0 | high | final | Reads the decorator on `lookup_order` in the README inside the wheel METADATA (cause 1). A bare `@tool` is BUG. When it declares `min_scope`, the `tool()` docstring must also map the risk options (`min_scope`, `idempotent`, `READ_ONLY`, #747's second item). First fixed in 0.1.22. |
 | 751 | 0.1.21 | 1 | 0 | high | final | In-process `APIRuntime.tool_schema_report("time.now")`: None on 0.1.21, resolves on 0.1.27. No daemon or port. |
 | 752 | 0.1.21 | 1 | 0 | high | final | AttributeError traceback on 0.1.21. rc=2 usage on 0.1.27. |
 | 766 | 0.1.22 | 1 | 0 | high | final | `resolve_database_path("")` against `resolve_database_path(None)`. Whitespace-only paths are not checked. |
@@ -48,7 +51,7 @@ The Status column says whether a check is final. 23 checks were rewritten after 
 | 857 | 0.1.24 | 1 | 0 | high | final | Finds the temp dir by listing the temp folder, not through private `_temp_root`. `tempfile.tempdir` points at a private dir inside the cwd before the import, so parallel runs can't cause a false BUG. Fix #871: 0.1.25 gives 0. |
 | 868 | 0.1.24 | 3 | 0 | med | final | The scope function arrived with #860 (merged after 0.1.24), so rc=3 on 0.1.24 is correct. A peer write inside the `with` block must survive cleanup (`peer_exit`). Fix #964: 0.1.25 gives 1, 0.1.26 and 0.1.27 give 0. Only the entry case is checked. |
 | 874 | 0.1.24 | 1 | 0 | high | final | Parsing first: an omitted `default_channel` gives "console" and an explicit "" stays "". Then an echo `Agent.run` with `default_channel` removed. Only the "inbound authenticity denied" RuntimeError counts as BUG; a run that passes while parsing differs exits 3. Fix #864: 0.1.25 gives 0. |
-| 891 | 0.1.24 | 1 | 0 | high | final | `sessions timeline` parse, `session` alias, --limit/--json and the unknown-session message. `/timeline` slash not checked. |
+| 891 | 0.1.24 | 1 | 0 | high | final | `sessions timeline` parse, `session` alias, --limit/--json and the unknown-session message. `/timeline` slash not checked. Failures that are not the bug signal exit 3. |
 | 905 | 0.1.24 | 1 | 0 | med | final | Two paths with a raising judge. Blocked outcome: `_maybe_close_from_blocked_outcome` must give `closure.verdict=unverified`. Success path: `_finalize_success` with a stub ctx, its six pre-judge helpers patched to no-ops with `patch.object` (a rename exits 3); FIXED needs status error, code `act_closure_unverified` and `closure.verdict=unverified`, and reaching `respond(status=done)` is BUG. Both require that the judge was called and that the raw exception text is absent. Fix #906: 0.1.25 gives 0. |
 | 907 | 0.1.24 | 1 | 0 | high | final | The factory rejects "pyodide", neither package exports it, and untrusted/none/False markers are set. |
 | 910 | 0.1.24 | 1 | 0 | high | final | Real producer: the daemon's `_approval_callback_for_turn` drives a real `TurnHandle`, whose `on_event` writes the events. A second fresh APIRuntime must list the request while it is pending and not after deny. Only the manager's `get_turn_handle` lookup is redirected. Not covered: a model-driven tool call reaching the callback, and the HTTP route. Fix #911: 0.1.25 gives 0. |
@@ -57,11 +60,11 @@ The Status column says whether a check is final. 23 checks were rewritten after 
 | 941 | 0.1.24 | 1 | 0 | high | final | Echo provider with recorded requests. FIXED needs the run with `resume=True` to get the first run's thread_id and to send the first message (`orchid_staging`) in its request. Control: a third Agent without resume must get a different thread_id, else exit 3. Fix #942 (#1041 is docs only): 0.1.25 gives 1, 0.1.26 gives 0. |
 | 947 | 0.1.24 | 1 | 0 | high | final | `--last` must appear as an option line in help (`^\s+--last`), and a source plus `--last` must be refused with the #948 text "without a source session". rc 0 for source plus `--last` is BUG; any other refusal exits 3. Which session `--last` picks is not checked. Fix #948: 0.1.25 gives 1, 0.1.26 gives 0. |
 | 950 | 0.1.24 | 1 | 0 | high | final | IntegrityError on 0.1.24, InvalidArgumentError on 0.1.27. |
-| 968 | 0.1.25 | 1 | 0 | high | final | Corrected in 1ef4a71 to test the accepted fix (#983): `--help` describes the bare launch only, and `--demo --no-interactive run` with no config exits 2 with "config file not found". BUG on 0.1.25, FIXED from 0.1.26. Keeping the configured provider on `--demo run` is intended. |
-| 973 | 0.1.25 | 1 | 0 | med | final | Calls the private `Agent._register_tools_for_run` for parent then child on one APIRuntime. Also checks that a distinct tool with the same name still raises. |
+| 968 | 0.1.25 | 1 | 0 | high | final | Corrected in 1ef4a71 to test the accepted fix (#983): `--help` describes the bare launch only, and `--demo --no-interactive run` with no config exits 2 with "config file not found". BUG on 0.1.25, FIXED from 0.1.26. Keeping the configured provider on `--demo run` is intended. Failures that are not the bug signal exit 3. |
+| 973 | 0.1.25 | 1 | 0 | med | final | Calls the private `Agent._register_tools_for_run` for parent then child on one APIRuntime. Also checks that a distinct tool with the same name still raises. Failures that are not the bug signal exit 3. |
 | 1029 | 0.1.25 | 1 | 0 | high | final | Kind "event" on 0.1.25, "approval" on 0.1.27. |
 
-## Not in the matrix (18)
+## Not in the matrix (15)
 
 Each issue is listed with its typed reason in `data/golden_skips.json`.
 
@@ -70,15 +73,13 @@ Each issue is listed with its typed reason in `data/golden_skips.json`.
 | 446 | NEEDS_SERVICE | needs a live PostgreSQL database (Alembic ledgers, DuplicateTable) |
 | 526 | FIX_NOT_IN_WHEEL | accepted fixes #656/#728 are in `examples/` only. The title-bug check is kept in `checks/not_in_wheel/526.py` |
 | 527 | FLAKY_UPSTREAM | race that persists `completed` in about half of `submit_turn` + cancel runs. The simpler `Agent.run` path gave 4/4 `failed` on 0.1.15 |
-| 557 | NOT_IN_WHEEL | hosted Python 3.11 CI failure in the repo's own tests |
-| 639 | NO_PASS_FAIL | design / feature request with no pass or fail behaviour |
-| 654 | NEEDS_SERVICE | needs the Kubernetes client and an exec stream |
+| 478 (title bug) | not_in_wheel check | `checks/not_in_wheel/478.py`: the freshness guard still passes a news answer backed only by a stale memory_ref (BUG on 0.1.27 and dev). The maintainer left this unapproved; the label tracks #796, which `checks/478.py` tests. |
 | 709 | NOT_IN_WHEEL | the validator script and its TSV baseline are repo-only |
 | 779 | FIX_NOT_IN_WHEEL | accepted fix #781 is docs-only. The title-bug check is kept in `checks/not_in_wheel/779.py` |
 | 797 | NEEDS_MODEL | needs a provider that makes a real tool call plus a turn timeout |
 | 1005 | FIX_NOT_IN_WHEEL | accepted fix #1085 is docs and tests only. The title-bug check is kept in `checks/not_in_wheel/1005.py` |
 | 1051, 1052, 1107 | NOT_IN_WHEEL | about the repo checkout and its test setup |
-| 1054 | NEEDS_SERVICE | needs a real auto-started daemon on fixed port 18789, and the issue asks for a lifecycle decision |
+| 1054 | FIX_NOT_IN_WHEEL | fix PR #1079 documents SDK runtime ownership and daemon lifecycle and adds tests; no `src/` change, so no installed version can show it |
 | 1109, 1111, 1113 | NOT_IN_WHEEL | the doc file is not in the wheel, and the issue says the CLI behaviour is intended |
 | 1133 | FIX_NOT_IN_WHEEL | accepted fix #1156 is docs-only, and the default `session_id=1` is kept on purpose. The title-bug check is kept in `checks/not_in_wheel/1133.py` |
 

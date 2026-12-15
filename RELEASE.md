@@ -17,12 +17,12 @@
   - `dev_commit` is recorded.
 - Verdicts: FIXED, REGRESSED_THEN_FIXED, FIXED_IN_WHEEL_REGRESSED_ON_DEV, STILL_REPRODUCES, FIXED_ON_DEV_NOT_IN_WHEEL, FLAKY and INCONCLUSIVE. FIXED comes with `first_fixed_in` (exact, `<=X`, or a `>A,<=B` range across cells that could not run), and those cells are listed under `gaps`.
 - Golden checks:
-  - 50 written by hand against the fix the maintainer accepted (23 rewritten after review to test the accepted fix with narrow exception handling), with notes in `checks/GOLDEN_NOTES.md`;
-  - 18 issues listed with a typed reason in `data/golden_skips.json`;
+  - 53 written by hand against the fix the maintainer accepted (23 rewritten after review to test the accepted fix with narrow exception handling), with notes in `checks/GOLDEN_NOTES.md`;
+  - 15 issues listed with a typed reason in `data/golden_skips.json`;
   - 4 title-bug checks for docs-only fixes kept in `checks/not_in_wheel/`, outside the matrix.
 - Extractor agent: an OpenMinion `Agent` with a per-issue `session_id` and two tools: `read_fix` (READ_ONLY, idempotent; fix PRs and the maintainer's last comment) and `try_check` (`@tool(dangerous=True)` behind `approval_callback`; approvals are keyed by version plus script, and an auto approval never counts as a human one). Issues whose fix PRs change nothing under `src/` get `FIX_NOT_IN_WHEEL` without a model call. Up to 2 fresh feedback turns carry the previous script and its real output. A model-free `decide()` accepts a check only from a recorded run that exited 1 with a `BUG:` line on the reported version. Token, call and duration totals are recorded per issue. Extraction needs `gh` or `data/issues_full.json` for the issue bodies.
 - `fixwatch agree` writes `AGREEMENT.md`: agent vs golden verdict and `first_fixed_in` agreement, an outcome table, and the extractor's usage totals.
 - Regression guard: 23 checks for closed bugs in `checks_closed/`. 21 closed fixes still hold on 0.1.27 and dev (`checks_closed/FINDINGS.md`).
-- `fixwatch report` writes `REPORT.md` / `REPORT_GOLDEN.md`, with verdict counts, the issue x version matrix and the typed skips.
+- `fixwatch report` writes `REPORT.md` / `REPORT_GOLDEN.md`, with verdict counts, the issue x version matrix and the typed skips. Results whose check script changed since they ran are left out, with a warning. `--source golden` also writes `ACCEPTANCE.md`: one row per FIXED issue with its merged PRs, first wheel and BUG control, grouped by release.
 - `STILL_REPRODUCES.md` analyses every check that disagreed with the label: the fix PR, the accepted scope, and what happened to the check.
-- A GitHub Actions workflow runs the tests and the full golden matrix from scratch on Linux, and a newer push cancels a run still in progress. The last completed run covered 35 checks in about 38 minutes.
+- A GitHub Actions workflow runs the tests and the full golden matrix from scratch on Linux, and a newer push cancels a run still in progress. Run 49585007238 completed green on commit 989b9be in 50m26s over all 50 checks, and the committed results are taken from its artifact.

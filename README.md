@@ -2,7 +2,8 @@
 
 Fixwatch checks OpenMinion's `status:awaiting-release` issues against the wheels people actually install. Each issue gets a small check script. Fixwatch runs it 3 times on every released `openminion` wheel, from the version the bug was reported against up to 0.1.27, plus the `dev` branch. It records which release first shows the fixed behaviour.
 
-<!-- HEADLINE -->
+<!-- counts below come from REPORT_GOLDEN.md and ACCEPTANCE.md; update them after each CI run -->
+**Result (Linux CI run [49585007238](https://github.com/Dakshhhhh-ops/fixwatch/actions/runs/49585007238), openminion 0.1.27 and `dev` 9240d6d):** of the 68 open `status:awaiting-release` issues on 2026-12-15, 50 can be checked from a wheel. 49 already show the accepted fix in a released wheel, 38 of them first in 0.1.24, 0.1.25 or 0.1.26. 1 still reproduces on 0.1.27. The other 18 can't be checked from a wheel, and each has a typed reason. Every FIXED verdict has a BUG cell on an older release as its control. One row per fixed issue: [ACCEPTANCE.md](ACCEPTANCE.md). Since that run, 3 golden checks were added (#557, #639, #654), #478's check now tests the accepted fix #796, and #1054 moved to `FIX_NOT_IN_WHEEL`, so the tree has 53 checks and 15 typed skips. The next CI run replaces these numbers.
 
 Built with the OpenMinion Python SDK (`openminion==0.1.27`) for Cortensor Hackathon #5.
 
@@ -18,7 +19,28 @@ The title is not always what the label tracks. For 8 of the 68 issues, the fix t
 
 ## Results
 
-<!-- RESULTS -->
+From Linux CI run 49585007238 on commit 989b9be: 50 checks x 3 repeats on every release from each issue's reported version to 0.1.27, plus `dev` 9240d6d.
+
+| Verdict | Issues |
+|---|---|
+| FIXED in a released wheel, still labelled awaiting-release | 49 |
+| STILL_REPRODUCES on 0.1.27 and `dev` | 1 |
+| FLAKY or INCONCLUSIVE | 0 |
+| Not checkable from a wheel, typed reason | 18 |
+
+First fixed in: 0.1.12 (1), 0.1.18 (3), 0.1.21 (1), 0.1.22 (1), 0.1.23 (5), 0.1.24 (16), 0.1.25 (15), 0.1.26 (7). None needed 0.1.27.
+
+Some rows:
+
+- #474 first fixed in 0.1.25. The sync half was fixed earlier, but the async half waited on #833.
+- #612 first fixed in 0.1.25. #614 was judged incomplete.
+- #868 first fixed in 0.1.26. Its check can't run on the reported 0.1.24 (`err`), because the code under test arrived later, so its control is the BUG on 0.1.25.
+- #678 first fixed in 0.1.21. The gate in the title stays unwired on purpose. The check tests the accepted fixes, #690 and #723.
+- #478 is the STILL_REPRODUCES row in this run, because its check then tested the unapproved title bug. It now tests #796, the fix the label tracks ([STILL_REPRODUCES.md](STILL_REPRODUCES.md)).
+
+Testing the accepted fix rather than the first draft moved four first-fixed releases later: #474 and #612 to 0.1.25, #483 and #484 to 0.1.24.
+
+[ACCEPTANCE.md](ACCEPTANCE.md) lists each FIXED issue with its merged PRs, the first wheel that shows the fix and the releases that still give BUG, grouped by release.
 
 Full matrix: [REPORT_GOLDEN.md](REPORT_GOLDEN.md). Every run's exit code, duration, output tail and output hash is in `results/golden/<issue>.json`, along with the check script's hash and the `dev` commit it ran against.
 
@@ -33,7 +55,7 @@ uv run --extra test pytest -q tests
 uv run fixwatch report --source golden
 ```
 
-The tests run offline (no network, no model) and take about 30 to 60 s, mostly spent importing openminion. `report` rebuilds `REPORT_GOLDEN.md` from the committed runs in under a second.
+Use `--extra test`: plain `uv run pytest` fails with `Failed to spawn: pytest`, because pytest is an optional extra. The tests run offline (no network, no model). `report` rebuilds `REPORT_GOLDEN.md` and `ACCEPTANCE.md` from the committed runs. A stored result whose check script has changed since it ran is left out, and `report` prints a warning with the count.
 
 ### Quick check: one issue, fresh evidence
 
@@ -53,7 +75,7 @@ On a cold cache this takes about 3 minutes. Each version needs a venv (30 to 60 
 uv run fixwatch matrix --source golden
 ```
 
-This runs 50 checks x (reported version .. 0.1.27, plus `dev`) x 3 repeats. The last completed Linux CI run (35 checks, before the 300 s timeout) took 38 minutes. Allow up to the workflow's 120-minute limit for 50 checks, and several hours on Windows. Each run is killed after 300 s (exit 124, counted as could not run). Nothing prints until the first version of the first issue finishes. Results are saved after every version, so if you stop it, the next run resumes. Useful flags:
+This runs 53 checks x (reported version .. 0.1.27, plus `dev`) x 3 repeats. The last Linux CI run (all 50 checks, 3 repeats) took 50 minutes. Allow several hours on Windows. Each run is killed after 300 s (exit 124, counted as could not run). Nothing prints until the first version of the first issue finishes. Results are saved after every version, so if you stop it, the next run resumes. Useful flags:
 
 - `--issue N` runs one issue.
 - `--versions 0.1.26,0.1.27,dev` limits the columns.
@@ -74,7 +96,7 @@ Venvs are cached in `~/.cache/fixwatch/venvs/<version>`. Set `FIXWATCH_CACHE` to
 | exit 0 and a line that starts with `FIXED:` | the fixed behaviour is observed |
 | anything else: crash, timeout, missing marker, exit 3 | could not run (`err`) |
 
-A Python crash also exits 1, which is why the marker is required. An unmarked exit 1 never counts as BUG. The marker has to start the line, so `DEBUG:` doesn't count as `BUG:` and `UNFIXED:` doesn't count as `FIXED:`. 38 of the 50 golden checks also set `sys.excepthook` to exit 3, so an import error on an old version reads as "could not run". In the others, a crash exits 1 with no `BUG:` line and is counted the same way.
+A Python crash also exits 1, which is why the marker is required. An unmarked exit 1 never counts as BUG. The marker has to start the line, so `DEBUG:` doesn't count as `BUG:` and `UNFIXED:` doesn't count as `FIXED:`. 41 of the 53 golden checks also set `sys.excepthook` to exit 3, so an import error on an old version reads as "could not run". In the others, a crash exits 1 with no `BUG:` line and is counted the same way.
 
 **Cells.** A cell is one check on one version, run 3 times. All 3 FIXED gives `ok`, all 3 BUG gives `BUG`, a FIXED/BUG mix gives `~` (flaky), and any run that could not run gives `err`.
 
@@ -82,26 +104,25 @@ A Python crash also exits 1, which is why the marker is required. An unmarked ex
 
 **Resume and re-runs.** Results are stored per issue, keyed by the check script's sha256 (with line endings normalised, so a Windows checkout matches). A stored cell is kept until the script changes. If the script changes, that issue's cells are discarded and run again. When `dev` moves to a new commit, only the `dev` cell is re-run. A new release only adds its own column.
 
-**Reported version.** This is the newest PyPI release uploaded before the issue was opened (`releases.json`). It is inferred from the date, not taken from what the reporter had installed. A golden check must give BUG there. That is the negative control for every FIXED verdict.
+**Reported version.** This is the newest PyPI release uploaded before the issue was opened (`releases.json`). It is inferred from the date, not taken from what the reporter had installed. A golden check must give BUG there, which is the negative control for every FIXED verdict. The one exception is #868: its code under test arrived after the reported 0.1.24, so the check exits 3 there and its control is the BUG on 0.1.25.
 
 **Accepted-fix scoping.** A check tests the fix the label tracks, not always the bug in the title. Golden checks are written against the fix PR and the maintainer's last scope comment. In #790, for example, the 1200-character cap was kept on purpose, and the accepted fix was the truncation facts added to the tool message. The check tests for those facts. Where the accepted fix is docs-only, no wheel can show it, so the issue is listed with a typed reason instead of being checked (see below).
 
 ## Checks
 
-- **Golden checks** (`checks/*.py`, 50). Written by hand from the issue, the fix PR and the maintainer's comments. Each one was verified on the reported version and on 0.1.27. [checks/GOLDEN_NOTES.md](checks/GOLDEN_NOTES.md) gives each check's exit codes, a confidence level, and what it does not cover.
-- **Not in the matrix** (18 issues, `data/golden_skips.json`), each with a typed reason:
+- **Golden checks** (`checks/*.py`, 53). Written by hand from the issue, the fix PR and the maintainer's comments. Each one was run on the reported version (BUG, except #868, see above) and on 0.1.27. [checks/GOLDEN_NOTES.md](checks/GOLDEN_NOTES.md) gives each check's exit codes, a confidence level, and what it does not cover.
+- **Not in the matrix** (15 issues, `data/golden_skips.json`), each with a typed reason:
 
   | Reason | Issues | Meaning |
   |---|---|---|
-  | `NOT_IN_WHEEL` | 8 | the bug is in repo files, CI or docs that the wheel doesn't contain |
-  | `FIX_NOT_IN_WHEEL` | 4 | the accepted fix is docs/examples only (#526, #779, #1005, #1133) |
-  | `NEEDS_SERVICE` | 3 | needs PostgreSQL, Kubernetes or a real daemon |
+  | `NOT_IN_WHEEL` | 7 | the bug is in repo files, CI or docs that the wheel doesn't contain |
+  | `FIX_NOT_IN_WHEEL` | 5 | the accepted fix is docs, examples or tests only (#526, #779, #1005, #1054, #1133) |
+  | `NEEDS_SERVICE` | 1 | needs a live PostgreSQL database |
   | `NEEDS_MODEL` | 1 | needs a provider that makes a real tool call |
   | `FLAKY_UPSTREAM` | 1 | a race that reproduces in about half of runs |
-  | `NO_PASS_FAIL` | 1 | a design request with no pass/fail behaviour |
 
-  For the 4 `FIX_NOT_IN_WHEEL` issues, the first-draft check tested the title bug. That check is kept in `checks/not_in_wheel/` for reference and stays out of the matrix, because the behaviour it looks for was ruled out of scope by the maintainer.
-- **Agent checks** (`checks/agent/*.py`, created by `fixwatch extract`). Judged by the same runner and contract. `fixwatch agree` compares them with the golden checks (`AGREEMENT.md`).
+  For #526, #779, #1005 and #1133, the first-draft check tested the title bug. That check is kept in `checks/not_in_wheel/` for reference and stays out of the matrix, because the behaviour it looks for was ruled out of scope by the maintainer. The same folder holds #478's title-bug check: the label tracks #796, which `checks/478.py` tests.
+- **Agent checks** (`checks/agent/*.py`, created by `fixwatch extract`; see the extractor result below). Judged by the same runner and contract. `fixwatch agree` compares them with the golden checks (`AGREEMENT.md`).
 - **Regression guard** (`checks_closed/*.py`, 23). One check per closed `bug` issue, each written from its fix PR's tests. Each was run once per cell on the last release before the fix, the first release after it, 0.1.27 and dev. 21 closed fixes still hold on 0.1.27 and dev. #605 needs a rerun (its 0.1.27 cell failed with a full disk) and #606 has not been run. Not part of `fixwatch matrix`. Details: [checks_closed/FINDINGS.md](checks_closed/FINDINGS.md).
 
 Some golden checks call private functions (`_coerce_output`, `_register_tools_for_run`, `_direct_tool_request_name`, ...) or stub a missing dependency (#663 stubs web3). If a later release renames those, the check gives "could not run", not BUG.
@@ -160,6 +181,8 @@ Some golden checks call private functions (`_coerce_output`, `_register_tools_fo
  decide(issue, version, log, reply)      pure function, no model
    a logged run exited 1 with a BUG: line on the reported version -> READY, script saved
    reply says "REFUSE NEEDS_SECRET|NEEDS_SERVICE|NO_RUNNABLE_REPRO" -> typed refusal
+     ...but BUG printed under no real if, and a control run on a
+        newer version did not give FIXED                            -> CANNOT_REPRODUCE
    ran, never proven                                               -> CANNOT_REPRODUCE
    never ran a check                                               -> NO_RUNNABLE_REPRO
    every fix PR outside src/ (checked before the agent runs)       -> FIX_NOT_IN_WHEEL
@@ -184,8 +207,11 @@ Extraction needs the issue bodies, which are not committed. Run `uv run fixwatch
 
 ```
 ollama pull qwen3:8b
-uv run openminion setup --provider ollama --model qwen3:8b --no-chat
+ollama create qwen3-8b-12k -f ollama/Modelfile
+uv run openminion setup --provider ollama --model qwen3-8b-12k --no-chat
 ```
+
+`ollama/Modelfile` is `qwen3:8b` with `num_ctx 12288`. Without it, Ollama picks its default context from VRAM (4096 on a 6 GB GPU) and silently cuts longer prompts. OpenMinion can't set `num_ctx` itself (openminion#725). See [BUG_REPORTS.md](BUG_REPORTS.md).
 
 `setup` writes to `~/.openminion` by default. To leave an existing setup alone, set `OPENMINION_HOME` to a new folder first (`export OPENMINION_HOME=$PWD/.omhome`, or `$env:OPENMINION_HOME="$PWD\.omhome"` in PowerShell).
 
@@ -193,6 +219,13 @@ On a local model, two timeouts must be raised in the `agents.json` that `openmin
 
 - `provider_config_overrides.timeout_seconds`: `600`. The Ollama default is 60 s (openminion#898).
 - `brain_turn_timeout_seconds`: `1200`. The default of 300 s is not extended by `Agent.run(timeout_seconds=...)` (openminion#770).
+
+Two more settings in the same file:
+
+- `providers.ollama.tool_call_strategy`: `"hybrid"`. The default `"fallback"` sends no native `tools` payload, so the model sees tool names and descriptions but not their argument schemas.
+- `runtime.memory_enabled`: `false`. With memory on, the SDK writes a critique after each turn and feeds it into later turns, so notes from one issue show up in the prompt for the next.
+
+Set `providers.ollama.model` and the `ollama` entry under `agents.openminion.model_connections` to `qwen3-8b-12k`.
 
 Then:
 
@@ -211,7 +244,7 @@ uv run fixwatch agree
 
 ## CI
 
-`.github/workflows/matrix.yml` runs on every push to `main` and on manual dispatch, on Ubuntu with Python 3.12. It installs the project, runs the tests, deletes `results/golden/` so that nothing is resumed from a committed Windows run, runs the full golden matrix with 3 repeats, and uploads `results/` and `REPORT_GOLDEN.md` as the `fixwatch-golden` artifact. A newer push cancels a run that's still in progress. Every run since commit b1992e2 was cancelled by a newer push. The last completed run (49558191654, 35 checks) passed in 38 minutes.
+`.github/workflows/matrix.yml` runs on every push to `main` and on manual dispatch, on Ubuntu with Python 3.12. It installs the project, runs the tests, deletes `results/golden/` so that nothing is resumed from a committed Windows run, runs the full golden matrix with 3 repeats, and uploads `results/` and `REPORT_GOLDEN.md` as the `fixwatch-golden` artifact. A newer push cancels a run that's still in progress. Run [49585007238](https://github.com/Dakshhhhh-ops/fixwatch/actions/runs/49585007238) completed green on commit 989b9be in 50m26s over all 50 checks. The committed `results/golden/` and `REPORT_GOLDEN.md` are taken from its artifact.
 
 ## How this differs from related projects
 
@@ -223,7 +256,7 @@ uv run fixwatch agree
 
 ## Limitations
 
-- The committed results come from Windows 11. CI re-runs the golden matrix on Linux, and a check that touches paths or processes can behave differently on the two.
+- The committed results come from Linux CI. Fixwatch was built on Windows 11, and a check that touches paths, processes or text encodings can behave differently there. An earlier Windows run gave #805 no BUG cell because its check decoded child output with the Windows code page. Checks now decode subprocess output as UTF-8.
 - A check encodes one reading of the accepted fix. Some cover only part of an issue (see `checks/GOLDEN_NOTES.md`). A FIXED verdict means the behaviour this check looks for is fixed, not that every symptom in the thread is gone. Acceptance can need more than one check. #790's acceptance list, for example, includes neighbour controls that the check does not run.
 - The reported version comes from the issue date.
 - Golden checks that use private APIs can stop running on a later release (they give "could not run", not a verdict).
@@ -235,7 +268,7 @@ uv run fixwatch agree
 
 ## Docs
 
-[STATUS.md](STATUS.md) · [RELEASE.md](RELEASE.md) · [BUILDING_BLOCKS_TESTED.md](BUILDING_BLOCKS_TESTED.md) · [WHAT_WE_LEARNED.md](WHAT_WE_LEARNED.md) · [STILL_REPRODUCES.md](STILL_REPRODUCES.md) · [checks/GOLDEN_NOTES.md](checks/GOLDEN_NOTES.md) · [checks_closed/FINDINGS.md](checks_closed/FINDINGS.md)
+[ACCEPTANCE.md](ACCEPTANCE.md) · [STATUS.md](STATUS.md) · [RELEASE.md](RELEASE.md) · [BUILDING_BLOCKS_TESTED.md](BUILDING_BLOCKS_TESTED.md) · [WHAT_WE_LEARNED.md](WHAT_WE_LEARNED.md) · [STILL_REPRODUCES.md](STILL_REPRODUCES.md) · [checks/GOLDEN_NOTES.md](checks/GOLDEN_NOTES.md) · [checks_closed/FINDINGS.md](checks_closed/FINDINGS.md) · [BUG_REPORTS.md](BUG_REPORTS.md)
 
 ## Data
 

@@ -4,7 +4,7 @@
 
 No issues were closed as completed between 2026-11-15 and 2026-12-12. `gh issue list --state closed -L 1000` returns 125 closed issues, and none have a closedAt in that window. The sweep therefore covers closed-as-completed `bug` issues from the 2026-10-12..2026-11-11 closures instead.
 
-Method: one check per issue, written from the accepted fix PR's tests. Exit 1 plus `BUG:` means the bug is present, exit 0 plus `FIXED:` means the fix holds, exit 3 means the check could not decide. The first fixed release is the first release after the fix PR merged to dev, confirmed by the check itself. Each cell is one run. No candidate regression came up, so nothing needed a rerun.
+Method: one check per issue, written from the accepted fix PR's tests. Exit 1 plus `BUG:` means the bug is present, exit 0 plus `FIXED:` means the fix holds, exit 3 means the check could not decide. The first fixed release is the first release after the fix PR merged to dev, confirmed by the check itself. Each cell is one run. No check gave BUG on 0.1.27 or dev. #605's 0.1.27 cell failed with a full disk and needs a rerun, and #606 has not been run.
 
 To run one check on one version (the same command works in PowerShell and in bash):
 
