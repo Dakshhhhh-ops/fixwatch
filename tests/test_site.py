@@ -6,7 +6,7 @@ REC = {"issue": 474, "verdict": {"verdict": "FIXED", "first_fixed_in": "0.1.25"}
        "outcome": {"0.1.24": "BUG", "0.1.25": "FIXED", "0.1.27": "FIXED", "dev": "FIXED"},
        "runs": {"0.1.24": [{"rc": 1, "stdout_tail": "BUG: crashes </script>\n"}],
                 "0.1.25": [{"rc": 0, "stdout_tail": "noise\nFIXED: handler ran\n"}]}}
-ISSUES = {474: {"title": "positional-only <tools>"}, 500: {"title": "not checkable"}}
+ISSUES = {474: {"title": "positional-only <tools> <!--<script>"}, 500: {"title": "not checkable"}}
 
 
 def test_site_builds_from_fixture_results(monkeypatch, tmp_path):
@@ -22,6 +22,7 @@ def test_site_builds_from_fixture_results(monkeypatch, tmp_path):
     assert re.search(r"awaiting-release</dt><dd>2<", html) and "Fix shipped in a released wheel</dt><dd>1<" in html
     assert "#500" in html and "repo only" in html and "&lt;tools&gt;" in html
     assert html.count("</script>") == 2  # the embedded output cannot close the data block
+    assert "<!--" not in html  # a title cannot switch the parser into the double-escaped script state
     # self-contained: no external scripts, styles or fonts
     assert not re.search(r"<script[^>]+src=|<link[^>]+stylesheet|@import|url\(", html)
     assert "—" not in html

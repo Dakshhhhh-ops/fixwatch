@@ -176,6 +176,9 @@ def test_prompt_parts_fix_facts_example_and_import_hint():
               "AttributeError: module 'asyncio.coroutines' has no attribute 'Coroutine'\n"}
     msg = extract.feedback(stdlib, "0.1.18")
     assert "has no attribute 'Coroutine'" in msg and "standard library" in msg and "openminion==" not in msg
+    for err in ("AttributeError: 'Agent' object has no attribute 'run_sync'", "ModuleNotFoundError: No module named 'httpx'"):
+        msg = extract.feedback({"rc": 1, "stdout": "", "code": "x", "stderr": err + "\n"}, "0.1.18")
+        assert err in msg and "standard library" not in msg and "openminion==" not in msg
 
 
 def test_attempts_are_scrubbed_of_home_path():

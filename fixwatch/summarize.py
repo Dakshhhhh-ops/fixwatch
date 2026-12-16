@@ -17,7 +17,7 @@ from openminion import Agent, ProviderError, tool
 
 from .extract import USAGE_KEYS, add_usage, normalise, scrub
 from .report import SHIPPED, load_current
-from .verdict import vkey
+from .verdict import unverified, vkey
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
@@ -29,7 +29,7 @@ PAGE = 12  # the SDK cuts any tool-result list after 16 items and any string aft
 INSTRUCTIONS = f"""You write a short digest for the OpenMinion maintainers from fixwatch results.
 
 1. Call list_issues with filter "unverified". It returns the issues whose accepted fix already shows in a
-   released wheel but has no published-package verification in its thread, with the facts for each,
+   released wheel but has no published-package verification in its thread and is not held, with the facts for each,
    one page at a time: call it again with offset=next_offset until next_offset is null, and keep every page.
    Call read_result(issue) only if you need more detail on one issue.
 2. Call write_draft once, with path "{DRAFT}" and the whole digest as text.
@@ -72,7 +72,7 @@ def load_facts() -> dict[int, dict]:
 
 
 def targets(facts: dict[int, dict]) -> list[int]:
-    return sorted(n for n, f in facts.items() if not f["published_verification"])
+    return sorted(n for n, f in facts.items() if unverified(f))
 
 
 def validate(text: str, facts: dict[int, dict], want: list[int]) -> list[str]:
@@ -85,25 +85,34 @@ def validate(text: str, facts: dict[int, dict], want: list[int]) -> list[str]:
             reasons += [f"line {i}: version {v} is in no result" for v in vers if v not in known]
             continue
         n = nums[0]  # a digest line starts with its issue
+        if not re.match(rf"- #{n}:", line):
+            reasons.append(f"line {i}: #{n} is not in the '- #{n}: ...' line format")
+            continue
         if n not in want:
             reasons.append(f"line {i}: #{n} is not one of the {len(want)} unverified shipped issues")
             continue
         f, seen = facts[n], seen + [n]
-        own = set(VER.findall(f["first_wheel"]) + f["bug_versions"])
+        first = VER.findall(f["first_wheel"])
+        fixed_part, _, bug_part = line.partition("BUG")  # versions before BUG are the fix, after it the BUG control
+        fixed_vers, bug_vers = VER.findall(fixed_part), VER.findall(bug_part)
         reasons += [f"line {i}: #{p} is not the accepted fix of #{n} ({f['accepted_fix']})"
                     for p in nums[1:] if p != n and p not in f["accepted_fix"]]
-        reasons += [f"line {i}: version {v} is not in #{n}'s results" for v in vers if v not in own]
-        if not set(VER.findall(f["first_wheel"])) <= set(vers):
+        reasons += [f"line {i}: #{n} accepted fix #{p} missing" for p in f["accepted_fix"] if p not in nums[1:]]
+        reasons += [f"line {i}: version {v} is not #{n}'s first wheel" for v in fixed_vers if v not in first]
+        reasons += [f"line {i}: version {v} is not a BUG version of #{n}" for v in bug_vers if v not in f["bug_versions"]]
+        if not set(first) <= set(fixed_vers):
             reasons.append(f"line {i}: #{n} first wheel {f['first_wheel']} missing")
+        if f["bug_versions"] and not bug_vers:
+            reasons.append(f"line {i}: #{n} BUG control {f['bug_control']} missing")
     reasons += [f"#{n} appears {seen.count(n)} times" for n in sorted(set(seen)) if seen.count(n) > 1]
     reasons += [f"#{n} missing" for n in want if n not in seen]
     return reasons
 
 
 def draft_path(path: str) -> Path | None:
-    """Drafts go to drafts/<name>.md only, whatever path the model passes."""
+    """The digest goes to drafts/maintainer_digest.md only, whatever path the model passes."""
     name = Path(str(path).replace("\\", "/")).name
-    return DRAFTS / name if re.fullmatch(r"[\w.-]+\.md", name) else None
+    return DRAFTS / name if name == Path(DRAFT).name else None
 
 
 def sha(text: str) -> str:
@@ -114,7 +123,7 @@ def make_approval(auto: bool, approvals: list[dict]):
     def approve(tool_name: str, args: dict, approval_id: str) -> bool:
         text, target = normalise(str(args.get("text", ""))), draft_path(str(args.get("path", "")))
         if target is None:
-            print(f"denied {tool_name}: path {args.get('path')!r} is not drafts/<name>.md")
+            print(f"denied {tool_name}: path {args.get('path')!r} is not {DRAFT}")
             return False
         d = sha(text)
         if auto:
@@ -139,27 +148,34 @@ def make_tools(facts: dict[int, dict], drafts: list[dict], calls: list[str]):
 
     @tool(min_scope="READ_ONLY", idempotent=True,
           description=f"Shipped issues with their facts, {PAGE} per page. filter: 'unverified' (no published-package "
-                      "verification in the thread), 'held', or 'all'. Call again with offset=next_offset until "
+                      "verification in the thread and not held), 'held', or 'all'. Call again with offset=next_offset until "
                       "next_offset is null.")
     def list_issues(filter: str = "unverified", offset: int = 0) -> dict:
         calls.append(f"list_issues({filter}, {offset})")
         keep = {"all": lambda f: True, "held": lambda f: bool(f["held"])}.get(
-            filter, lambda f: not f["published_verification"])
+            filter, unverified)
         rows = [{k: f[k] for k in ("issue", "first_wheel", "accepted_fix", "bug_control")}
                 for f in facts.values() if keep(f)]
         offset = max(int(offset), 0)
         nxt = offset + PAGE if offset + PAGE < len(rows) else None
         return {"total": len(rows), "issues": rows[offset:offset + PAGE], "next_offset": nxt}
 
-    @tool(dangerous=True, description="Write the digest draft (markdown) to drafts/<name>.md. Needs approval.")
+    @tool(dangerous=True, description=f"Write the digest draft (markdown) to {DRAFT}. Needs approval.")
     def write_draft(path: str, text: str) -> dict:
         target, text = draft_path(path), normalise(text)
         if target is None:
-            return {"error": "path must be drafts/<name>.md"}
+            return {"error": f"path must be {DRAFT}"}
+        # check before writing: an unchecked draft never sits at the maintainer path, a rejected one
+        # never replaces the last good digest
+        reasons = validate(text, facts, targets(facts))
+        out = target.with_suffix(".rejected.md") if reasons else target
         DRAFTS.mkdir(exist_ok=True)
-        target.write_text(text, encoding="utf-8", newline="\n")
-        drafts.append({"path": target, "text": text})
-        return {"written": target.relative_to(ROOT).as_posix(), "sha256": sha(text)}
+        tmp = out.with_suffix(".tmp")
+        tmp.write_text(text, encoding="utf-8", newline="\n")
+        tmp.replace(out)  # atomic: an interrupted write leaves the old file whole
+        drafts.append({"path": out, "text": text, "reasons": reasons})
+        res = {"written": out.relative_to(ROOT).as_posix(), "sha256": sha(text)}
+        return res | {"error": "fact check failed", "reasons": reasons[:10]} if reasons else res
     return read_result, list_issues, write_draft
 
 
@@ -193,11 +209,8 @@ def summarize(auto_approve: bool = False, agent_id: str | None = None) -> dict:
     if not drafts:
         status, reasons = "NO_DRAFT", [f"agent wrote no draft; reply: {scrub(reply)[-200:]!r}"]
     else:
-        reasons = validate(drafts[-1]["text"], facts, want)
+        reasons = drafts[-1]["reasons"]  # checked in write_draft before anything was written
         status = "REJECTED" if reasons else "ACCEPTED"
-        if reasons:  # an unchecked draft must not sit at the path a maintainer would read
-            path = drafts[-1]["path"]
-            path.replace(path.with_suffix(".rejected.md"))
     rec = {"status": status, "reasons": reasons[:40], "issues": want, "draft_by": by,
            "draft_sha256": sha(drafts[-1]["text"]) if drafts else None, "approvals": approvals,
            "tool_calls": calls, "usage": usage, "wall_minutes": round((time.time() - t0) / 60, 1),

@@ -9,7 +9,7 @@ from html import escape
 from pathlib import Path
 
 from .report import ROOT, SHIPPED, SYMBOL, load_current, load_wheels, not_yet
-from .verdict import vkey
+from .verdict import unverified, vkey
 
 UPSTREAM = "https://github.com/OpenMinion/openminion"
 OUT = ROOT / "site" / "index.html"
@@ -80,7 +80,7 @@ def collect(issues: dict[int, dict], skips: dict[int, dict], source: str = "gold
         "dev_commit": next((r.get("dev_commit") for r in stored if r.get("dev_commit")), None),
         "updated": max((r.get("updated") or "" for r in stored), default="")[:10],
         "counts": {"labelled": len(issues), "checkable": len(rows), "shipped": len(shipped),
-                   "unverified": sum(not r["verified"] and not r["held"] for r in shipped)},
+                   "unverified": sum(unverified(thread.get(str(r["n"])) or {}) for r in shipped)},
         "hist": [[v, hist.get(v, 0)] for v in span],
         "skips": [{"n": n, **s} for n, s in sorted(skips.items()) if n not in ran],
         "rows": rows,
@@ -132,7 +132,7 @@ def render(d: dict) -> str:
            else "a local run")
     dev = f' and <code>dev</code> {escape(d["dev_commit"][:7])}' if d["dev_commit"] else ""
     firsts = "".join(f'<option value="{escape(v)}">{escape(v)}</option>' for v, n in d["hist"] if n)
-    data = json.dumps(d, ensure_ascii=False).replace("</", "<\\/")
+    data = json.dumps(d, ensure_ascii=False).replace("<", "\\u003c")  # no <!-- or </script> can reach the HTML parser
     subs = {
         "RUN": run, "DEV": dev, "NEWEST": escape(d["newest"]), "UPDATED": escape(d["updated"]),
         "LABELLED": str(c["labelled"]), "CHECKABLE": str(c["checkable"]), "SHIPPED": str(c["shipped"]),

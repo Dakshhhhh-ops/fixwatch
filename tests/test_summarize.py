@@ -14,6 +14,8 @@ FACTS = {
     490: {"issue": 490, "verdict": "FIXED", "first_wheel": "0.1.18", "accepted_fix": [512],
           "bug_control": "0.1.17", "bug_versions": ["0.1.17"],
           "published_verification": {"versions": ["0.1.19"]}, "held": None},
+    474: {"issue": 474, "verdict": "FIXED", "first_wheel": "0.1.25", "accepted_fix": [500],
+          "bug_control": "0.1.24", "bug_versions": ["0.1.24"], "published_verification": None, "held": "kept open"},
 }
 WANT = sm.targets(FACTS)
 GOOD = ("# Fixes shipped but not yet verified in the thread\n\nOne line per issue.\n"
@@ -21,14 +23,12 @@ GOOD = ("# Fixes shipped but not yet verified in the thread\n\nOne line per issu
         "- #557: first wheel 0.1.17; accepted fix #558; BUG on 0.1.16\n")
 
 
-def test_targets_skip_verified_issues():
+def test_targets_skip_verified_and_held_issues():
     assert WANT == [483, 557]
 
 
 def test_validator_accepts_correct_draft():
     assert sm.validate(GOOD, FACTS, WANT) == []
-    linked = GOOD.replace("- #557:", "- [#557](https://github.com/OpenMinion/openminion/issues/557):")
-    assert sm.validate(linked, FACTS, WANT) == []
 
 
 @pytest.mark.parametrize("bad, why", [
@@ -40,6 +40,13 @@ def test_validator_accepts_correct_draft():
     (GOOD + "- #557: first wheel 0.1.17; accepted fix #558\n", "appears 2 times"),
     (GOOD.replace("One line per issue.", "Checked across 0.1.99."), "version 0.1.99 is in no result"),
     (GOOD.replace("first wheel 0.1.24", "first wheel 0.1.23"), "first wheel 0.1.24 missing"),  # swapped facts
+    (GOOD.replace("BUG on 0.1.22 to 0.1.23", "BUG on 0.1.24"), "0.1.24 is not a BUG version"),  # bug on the fixed wheel
+    (GOOD.replace("first wheel 0.1.24;", "first wheel 0.1.24 (also fixed in 0.1.22);"), "0.1.22 is not #483's first wheel"),
+    (GOOD.replace("#505 + #816", "#505"), "accepted fix #816 missing"),  # dropped PR
+    (GOOD.replace("; BUG on 0.1.16", ""), "BUG control 0.1.16 missing"),  # dropped control
+    (GOOD.replace("- #557: first wheel", "Issue 557: first wheel"), "line format"),
+    (GOOD.replace("- #557:", "- [#557](https://github.com/OpenMinion/openminion/issues/557):"), "line format"),
+    (GOOD + "- #474: first wheel 0.1.25; accepted fix #500; BUG on 0.1.24\n", "#474 is not one of"),  # held
 ])
 def test_validator_rejects_invented_facts(bad, why):
     assert any(why in r for r in sm.validate(bad, FACTS, WANT))
@@ -115,6 +122,48 @@ def test_run_rejects_an_invented_pr_and_moves_the_draft(env, monkeypatch):
     assert rec["status"] == "REJECTED" and any("#817" in r for r in rec["reasons"])
     assert not (tmp / "drafts" / "maintainer_digest.md").exists()
     assert (tmp / "drafts" / "maintainer_digest.rejected.md").exists()
+
+
+def test_rejected_run_keeps_the_last_good_digest(env, monkeypatch):
+    tmp, shown, answers = env
+    (tmp / "drafts").mkdir()
+    (tmp / "drafts" / "maintainer_digest.md").write_text(GOOD, encoding="utf-8")
+    monkeypatch.setattr(sm, "Agent", type("Bad", (FakeAgent,), {"draft": GOOD.replace("#816", "#817")}))
+    assert sm.summarize(auto_approve=True)["status"] == "REJECTED"
+    assert (tmp / "drafts" / "maintainer_digest.md").read_text(encoding="utf-8") == GOOD
+
+
+def test_write_draft_checks_before_writing_and_takes_only_the_digest_name(env):
+    tmp, shown, answers = env
+    drafts = []
+    write_draft = sm.make_tools(FACTS, drafts, [])[2]
+    assert "error" in write_draft(path="drafts/notes.md", text=GOOD) and not (tmp / "drafts").exists()
+    assert not sm.make_approval(True, [])("write_draft", {"path": "drafts/notes.md", "text": GOOD}, "a")
+    res = write_draft(path=sm.DRAFT, text=GOOD.replace("#558", "#559"))
+    assert res["reasons"] and res["written"] == "drafts/maintainer_digest.rejected.md"
+    assert not (tmp / "drafts" / "maintainer_digest.md").exists()
+    assert "reasons" not in write_draft(path=sm.DRAFT, text=GOOD)
+    assert (tmp / "drafts" / "maintainer_digest.md").read_text(encoding="utf-8") == GOOD
+
+
+def test_committed_digest_passes_the_checker():
+    facts = sm.load_facts()
+    want = sm.targets(facts)
+    log = json.loads(sm.LOG.read_text(encoding="utf-8"))
+    if log["issues"] != want:  # the results changed after the last summarize run
+        pytest.skip(f"digest predates the current results ({len(log['issues'])} vs {len(want)} targets): "
+                    "re-run `fixwatch summarize`")
+    text = (sm.ROOT / sm.DRAFT).read_text(encoding="utf-8")
+    assert log["status"] == "ACCEPTED" and log["draft_sha256"] == sm.sha(text)
+    assert sm.validate(text, facts, want) == []
+
+
+def test_unverified_count_matches_thread_evidence():
+    ev = json.loads((sm.DATA / "thread_evidence.json").read_text(encoding="utf-8"))
+    facts = sm.load_facts()
+    assert sm.targets(facts) == sorted(n for n in facts if not ev[str(n)].get("published_verification")
+                                       and not ev[str(n)].get("held"))
+    assert len(sm.targets(facts)) == 36
 
 
 def test_denied_approval_writes_nothing(env, monkeypatch):

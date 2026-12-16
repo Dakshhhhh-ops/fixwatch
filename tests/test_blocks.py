@@ -10,6 +10,9 @@ def test_works_since_and_regression():
     assert report.works_since({"0.1.20": "FIXED", "0.1.24": "BUG", "0.1.27": "FIXED"}, rel) == ("0.1.27", "0.1.20 -> 0.1.24")
     assert report.works_since({"0.1.24": "FIXED", "0.1.27": "BUG"}, rel) == (None, "0.1.24 -> 0.1.27")
     assert report.works_since({"0.1.27": "ERROR"}, rel) == (None, None)
+    # err on the newest is not "works"; releases the probe never ran on are not passes
+    assert report.works_since({"0.1.20": "FIXED", "0.1.24": "ERROR", "0.1.26": "FIXED", "0.1.27": "ERROR"}, rel) == (None, None)
+    assert report.works_since({"0.1.20": "FIXED", "0.1.27": "FIXED"}, rel) == ("0.1.27", None)
 
 
 def _rec(tmp_path, probe, outcome, line="FIXED: ok"):

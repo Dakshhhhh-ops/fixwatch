@@ -7,7 +7,15 @@ on:
     paths:
       - "results/**"
       - "data/**"
+      - "checks/**"
+      - "releases.json"
+      - "README.md"
       - "fixwatch/site.py"
+      - "fixwatch/report.py"
+      - "fixwatch/verdict.py"
+      - "fixwatch/cli.py"
+      - "pyproject.toml"
+      - ".github/workflows/pages.yml"
 
 permissions:
   contents: read

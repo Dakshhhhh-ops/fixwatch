@@ -16,6 +16,7 @@ def test_accepted_fix_column_and_other_prs(monkeypatch):
     out = render(monkeypatch, {})
     assert out.startswith("# Shipped-fix evidence")
     assert "not the maintainer's full acceptance checklist" in out
+    assert "openminion/openminion#1217" in out
     assert "Verified in thread" not in out
     row = next(line for line in out.splitlines() if line.startswith("| [#474]"))
     assert "| #500 + #833 | 0.1.25 | 0.1.24 | #614 |" in row
