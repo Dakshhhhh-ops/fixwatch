@@ -1,6 +1,6 @@
 # SDK bug reports
 
-**Status: drafted, not yet filed upstream.** Reports 1 to 3 were written from what Fixwatch's extractor hit on 2026-12-15; 4 to 6 come from the building-block probes and the summarize agent on 2026-12-16. Where a related upstream issue exists it is linked, and the draft would go there as a comment rather than a new issue. The evidence files named here (the Ollama server log and the SDK's own `memory.db`) are local to the machine that ran the extractor and are not committed.
+**Status: drafted, not yet filed upstream.** The one thing posted upstream so far is a separate note with the per-wheel acceptance evidence, [openminion/openminion#1217](https://github.com/openminion/openminion/issues/1217) (16 Dec); none of the six reports below are in it. Reports 1 to 3 were written from what Fixwatch's extractor hit on 2026-12-15; 4 to 6 come from the building-block probes and the summarize agent on 2026-12-16. Where a related upstream issue exists it is linked, and the draft would go there as a comment rather than a new issue. The evidence files named here (the Ollama server log and the SDK's own `memory.db`) are local to the machine that ran the extractor and are not committed.
 
 Setup for reports 1 to 3: `openminion==0.1.27` from PyPI, Python 3.12 via uv, Windows 11, Ollama 0.40.22 with `qwen3:8b` on an RTX 4050 (6 GB). Agent config written by `openminion setup --provider ollama --model qwen3:8b --no-chat`, with the two timeouts raised as in the README.
 
@@ -25,7 +25,7 @@ Ollama logs `msg="vram-based default context" total_vram="6.0 GiB" default_num_c
 level=WARN source=llama_server.go:350 msg="truncating input prompt" limit=2050 prompt=4168 keep=4 new=2050
 ```
 
-During the extractor runs on 15 Dec, 109 of the 356 requests in that log were cut this way. Prompt sizes were about 4,100 to 9,600 tokens, and each was cut to 2,050, keeping 4 tokens from the start and dropping the middle, where the system scaffold, the instructions and the issue text sit. Nothing reaches the caller: `Agent.run` returns a normal reply and `result.stats` shows nothing unusual. On #384 the agent made 7 LLM calls with 15,529 input tokens in total (about 2,200 per call), called `read_fix` once, then answered in prose ("The bug has been confirmed and is in scope for a fix...") without ever calling `try_check`. That reply reads like a model that never saw its instructions, which fits the truncation. We count it as a symptom of this report, not as a separate SDK bug.
+During the extractor runs on 15 Dec, 109 of the 356 requests in that log were cut this way. Prompt sizes were about 4,100 to 9,600 tokens, and each was cut to 2,050, keeping 4 tokens from the start and dropping the middle, where the system scaffold, the instructions and the issue text sit. Nothing reaches the caller: `Agent.run` returns a normal reply and `result.stats` shows nothing unusual. On the first #384 run (before the 12k-context Modelfile; `data/extract_log.json` now holds a later rerun) the agent made 7 LLM calls with 15,529 input tokens in total (about 2,200 per call), called `read_fix` once, then answered in prose ("The bug has been confirmed and is in scope for a fix...") without ever calling `try_check`. That reply reads like a model that never saw its instructions, which fits the truncation. We count it as a symptom of this report, not as a separate SDK bug.
 
 The SDK has no way to pass the value: `OllamaProviderConfig` (`openminion/base/config/providers.py`) has no `num_ctx` field, and the Ollama adapter (`modules/llm/providers/ollama/adapter.py`) sends only `temperature`, `top_p`, `num_predict` and `stop` in `options`.
 
@@ -77,7 +77,11 @@ openminion 0.1.27.
 
 **Workaround**
 
-Set `"tool_call_strategy": "hybrid"` under `providers.ollama` in `agents.json`. Hybrid sends native `tools` with the schema and still parses text tool calls as a backup. We have not yet measured how much this changes the extractor's results.
+Set `"tool_call_strategy": "hybrid"` under `providers.ollama` in `agents.json`. Hybrid sends native `tools` with the schema and still parses text tool calls as a backup.
+
+**Effect**
+
+Only #384 was re-run after the change, so this is one issue, not a measurement. `data/extract_log.before.json` holds the first run and `data/extract_log.json` the rerun; the other three logged issues (#446, #474, #478) are identical in both files because they were not re-run. Before (default context and `fallback`): NO_RUNNABLE_REPRO after 7 LLM calls, 15,529 input tokens and 3.7 minutes. The agent's one tool call was `read_fix`, and it never called `try_check`. After (the README setup: the 12k Modelfile, `hybrid` and memory off): 16 LLM calls, 83,466 input tokens and 16.7 minutes. All 3 tool calls were `try_check` runs on 0.1.10, and each exited 1 with `ConfigManagerError: config file not found` and no `BUG:` line, so the result is CANNOT_REPRODUCE. The agent did start calling the tool, but because the context window and memory setting also differ between the two runs, we can't credit that to `hybrid` alone, and the yield is still 0.
 
 **Suggestion**
 
