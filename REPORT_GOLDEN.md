@@ -1,21 +1,21 @@
 # Fixwatch report
 
-Open `status:awaiting-release` issues in OpenMinion/openminion: **68**. Checks that ran: **53**. Not in the matrix, with a typed reason: **15**.
+Open `status:awaiting-release` issues in OpenMinion/openminion: **68**. Checks that ran: **52**. Not in the matrix, with a typed reason: **15**.
 
 | Verdict | Issues |
 |---|---|
-| FIXED | 53 |
+| FIXED | 52 |
 | NOT_IN_WHEEL | 7 |
 | FIX_NOT_IN_WHEEL | 5 |
 | NEEDS_SERVICE | 1 |
 | FLAKY_UPSTREAM | 1 |
 | NEEDS_MODEL | 1 |
 
-**Fixed in a released wheel but still labelled awaiting-release: 53.**
+**Fix shipped in a released wheel, issue still open under awaiting-release: 52.** The label is often kept on purpose until the maintainer's acceptance checklist is done, so this does not mean the label is stale. ACCEPTANCE.md shows which threads already have a published-package verification.
 
 ## Matrix
 
-Each cell is 3 runs: ok = fixed behaviour every time, BUG = bug every time, ~ = runs disagreed, err = check could not run, inst = install failed, blank = not tested.
+Each cell is 3 runs: ok = fixed behaviour every time, BUG = bug every time, ~ = runs disagreed, err = check could not run, n/a = the code under test is not in this release yet, inst = install failed, blank = not tested.
 
 | Issue | Verdict | First fixed in | 0.1.10 | 0.1.11 | 0.1.12 | 0.1.13 | 0.1.14 | 0.1.15 | 0.1.16 | 0.1.17 | 0.1.18 | 0.1.19 | 0.1.20 | 0.1.21 | 0.1.22 | 0.1.23 | 0.1.24 | 0.1.25 | 0.1.26 | 0.1.27 | dev |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -58,7 +58,6 @@ Each cell is 3 runs: ok = fixed behaviour every time, BUG = bug every time, ~ = 
 | [#826](https://github.com/OpenMinion/openminion/issues/826) session: diff_session_branches hashes session_id/timestamps  | FIXED | 0.1.24 |  |  |  |  |  |  |  |  |  |  |  |  |  | BUG | ok | ok | ok | ok | ok |
 | [#827](https://github.com/OpenMinion/openminion/issues/827) import_omx allows out-of-bundle table paths, drops heterogen | FIXED | 0.1.25 |  |  |  |  |  |  |  |  |  |  |  |  |  | BUG | BUG | ok | ok | ok | ok |
 | [#857](https://github.com/OpenMinion/openminion/issues/857) session: SQLiteSessionStore(":memory:").close() leaks tempor | FIXED | 0.1.25 |  |  |  |  |  |  |  |  |  |  |  |  |  |  | BUG | ok | ok | ok | ok |
-| [#868](https://github.com/OpenMinion/openminion/issues/868) Security repair child scope overwrites concurrently committe | FIXED | 0.1.26 |  |  |  |  |  |  |  |  |  |  |  |  |  |  | err | BUG | ok | ok | ok |
 | [#874](https://github.com/OpenMinion/openminion/issues/874) gateway: omitting default_channel in agents.json raises Runt | FIXED | 0.1.25 |  |  |  |  |  |  |  |  |  |  |  |  |  |  | BUG | ok | ok | ok | ok |
 | [#891](https://github.com/OpenMinion/openminion/issues/891) cli: add a compact session timeline and /timeline slash | FIXED | 0.1.25 |  |  |  |  |  |  |  |  |  |  |  |  |  |  | BUG | ok | ok | ok | ok |
 | [#905](https://github.com/OpenMinion/openminion/issues/905) brain: fail closed when the closure judge raises | FIXED | 0.1.25 |  |  |  |  |  |  |  |  |  |  |  |  |  |  | BUG | ok | ok | ok | ok |

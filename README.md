@@ -2,7 +2,9 @@
 
 Fixwatch checks OpenMinion's `status:awaiting-release` issues against the wheels people actually install. Each issue gets a small check script. Fixwatch runs it 3 times on every released `openminion` wheel, from the version the bug was reported against up to 0.1.27, plus the `dev` branch. It records which release first shows the fixed behaviour.
 
-**Result** (Linux CI run [49626545939](https://github.com/Dakshhhhh-ops/fixwatch/actions/runs/49626545939), openminion 0.1.27 and `dev` 9240d6d): 68 issues were open under `status:awaiting-release` on 2026-12-15. 53 of them can be checked from an installed wheel, and for all 53 the fix the label tracks already shows in a released wheel. 41 first show it in 0.1.24, 0.1.25 or 0.1.26, and none needed 0.1.27. So these issues are waiting on acceptance, not on a release. Each FIXED verdict rests on the same check giving BUG on an older release (the control) and FIXED on every later release and on `dev`, 3 runs per cell. A check tests the accepted fix, and for 8 issues that is narrower than the title: #478's title bug, for example, still reproduces and is not counted. The other 15 issues can't be checked from a wheel, and each has a typed reason. One row per fixed issue, with its PRs and control: [ACCEPTANCE.md](ACCEPTANCE.md).
+**Result** (Linux CI run [49626545939](https://github.com/Dakshhhhh-ops/fixwatch/actions/runs/49626545939), openminion 0.1.27 and `dev` 9240d6d): 68 issues were open under `status:awaiting-release` on 2026-12-15. 53 of them can be checked from an installed wheel, and for all 53 the fix the label tracks already shows in a released wheel. 41 first show it in 0.1.24, 0.1.25 or 0.1.26, and none needed 0.1.27. So these issues are waiting on acceptance, not on a release. Each FIXED verdict rests on the same check giving BUG on an older release (the control) and FIXED on every later release and on `dev`, 3 runs per cell. No check still reports BUG on 0.1.27, but a check tests the accepted fix, and for 9 issues that is narrower than the title. For #478 the label tracks a narrower fix (#796), and the title bug still reproduces. For #639 the label tracks #794, and the replay and failure-attribution scope in the title was ruled unapproved (see [STILL_REPRODUCES.md](STILL_REPRODUCES.md)). The other 15 issues can't be checked from a wheel, and each has a typed reason.
+
+For 36 of the 53, no published-package verification of the accepted fix is in the issue thread yet, so the per-wheel evidence here is new for them. 16 already have one, and 7 are held open for other reasons (a wider checklist, a separate race, or a closure pass). An open label is often kept on purpose and does not by itself mean the label is stale. [ACCEPTANCE.md](ACCEPTANCE.md) has one row per fixed issue with its accepted fix, its control and what the thread already shows. All 53 stay in the evidence set.
 
 Built with the OpenMinion Python SDK (`openminion==0.1.27`) for Cortensor Hackathon #5.
 
@@ -14,7 +16,7 @@ https://github.com/openminion/openminion/issues?q=label%3Astatus%3Aawaiting-rele
 
 The list doesn't tell you which fixes have already reached a wheel, which release they arrived in, which are on `dev` only, and which still reproduce. Fixwatch gathers per-wheel evidence for that acceptance. Closing an issue stays the maintainer's decision.
 
-The title is not always what the label tracks. For 8 of the 68 issues, the fix the maintainer accepted is narrower than the issue title, or it lives only in `docs/` or `examples/`. Neither folder ships in the wheel or the sdist. See [STILL_REPRODUCES.md](STILL_REPRODUCES.md).
+The title is not always what the label tracks. For 9 of the 68 issues, the fix the maintainer accepted is narrower than the issue title, or it lives only in `docs/` or `examples/`. Neither folder ships in the wheel or the sdist. See [STILL_REPRODUCES.md](STILL_REPRODUCES.md).
 
 ## Why this matters for Cortensor
 
@@ -39,13 +41,13 @@ Some rows:
 
 - #474 first fixed in 0.1.25. The sync half was fixed earlier, but the async half waited on #833.
 - #612 first fixed in 0.1.25. #614 was judged incomplete.
-- #868 first fixed in 0.1.26. Its check can't run on the reported 0.1.24 (`err`), because the code under test arrived later, so its control is the BUG on 0.1.25.
+- #868 first fixed in 0.1.26. Its check can't run on the reported 0.1.24 (`n/a` in the report), because the code under test arrived later, so its control is the BUG on 0.1.25. The check forces a peer write into both the entry and the cleanup window, and both give BUG on 0.1.25.
 - #678 first fixed in 0.1.21. The gate in the title stays unwired on purpose. The check tests the accepted fixes, #690 and #723.
 - #478 first fixed in 0.1.24, via #796, the fix the label tracks. The freshness-guard bug in the title was never approved and still reproduces on 0.1.27 and `dev`. Its check is kept in `checks/not_in_wheel/478.py`, outside the matrix ([STILL_REPRODUCES.md](STILL_REPRODUCES.md)).
 
 Testing the accepted fix rather than the first draft moved four first-fixed releases later: #474 and #612 to 0.1.25, #483 and #484 to 0.1.24.
 
-[ACCEPTANCE.md](ACCEPTANCE.md) lists each FIXED issue with its merged PRs, the first wheel that shows the fix and the releases that still give BUG, grouped by release.
+[ACCEPTANCE.md](ACCEPTANCE.md) lists each FIXED issue with its accepted fix, the first wheel that shows it, the releases that still give BUG, and any published-package verification already posted in the thread, grouped by release. Each check tests the accepted fix's code path, not the maintainer's full acceptance checklist.
 
 Full matrix: [REPORT_GOLDEN.md](REPORT_GOLDEN.md). Every run's exit code, duration, output tail and output hash is in `results/golden/<issue>.json`, along with the check script's hash and the `dev` commit it ran against.
 

@@ -1,6 +1,6 @@
 # Checks that disagreed with the label: what the accepted fix was
 
-In Linux CI run 49626545939 no checked issue still reproduces: all 53 are FIXED in a released wheel. This file records the checks whose first draft tested the issue title instead of the fix the maintainer accepted, and what changed.
+In Linux CI run 49626545939 no check still reports BUG on 0.1.27: all 53 are FIXED in a released wheel. That is a statement about what the checks test, which is the fix the label tracks. For #478 the title bug still reproduces, and for #639 the title asks for more than the accepted fix delivered. This file records those issues and the checks whose first draft tested the issue title instead of the fix the maintainer accepted, and what changed.
 
 Checked 15 Dec 2026. Read-only: `gh` reads of issues, PRs, commits and file contents, plus the local fixwatch venvs.
 
@@ -16,6 +16,7 @@ Each issue below had a first-draft check that still reported BUG on 0.1.27 and d
 | #790 | (a) | rewritten to test the #802 truncation facts |
 | #968 | (a) | rewritten to test the #983 help text |
 | #1005 | (b) + (e) | moved to `checks/not_in_wheel/`, listed as `FIX_NOT_IN_WHEEL` |
+| #639 | (e) | no change needed: `checks/639.py` already tests #794; the title scope is not tested |
 
 Categories:
 - (a) the fix is in the wheel, but the check tested a fix the maintainer rejected;
@@ -222,3 +223,17 @@ Verified with a corrected copy run through `runner.run_once`:
 **Done:** marked not checkable from the wheel. The old check is in `checks/not_in_wheel/1005.py`, and #1005 is listed as `FIX_NOT_IN_WHEEL`.
 
 **Finding (maintainer-facing):** #1085's guidance is in the `v0.1.27` tag (`docs/runtime-surfaces.md` L261-265) but not in the wheel. Runtime is unchanged by design (empty include = every eligible tool). Part 2 is not delivered.
+
+---
+
+## #639 recordings cannot be re-executed and failures have no layer attribution
+
+**Tracker claim.** The label tracks #794, the explicit-denial state fix: a failed tool result whose producer set `denial_source` or `blocked_kind` is classed `denied`, not `error`. The maintainer wrote that "no universal failure_attribution schema or replay cassette was introduced. Those broader proposals remain separate and unapproved."
+
+**Fix PR.** #794, merged 2026-11-20. First release containing it: 0.1.24 (`modules/tool/executor.py::_stamp_execution_facts`).
+
+**Category: (e).** The label tracks #794's explicit-denial state fix. The replay re-execution and failure-attribution scope in the title was ruled unapproved.
+- `checks/639.py` tests #794 only, and gives BUG on 0.1.23 and FIXED from 0.1.24.
+- Nothing in any wheel re-executes a recording or adds a per-layer failure attribution, and no check claims it does.
+
+**Finding (maintainer-facing):** none beyond the thread. A contributor already posted a published-package verification of #794 on 0.1.24.
