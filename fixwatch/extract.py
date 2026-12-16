@@ -342,9 +342,13 @@ def feedback(last: dict, version: str) -> str:
     if last["rc"] == 1 and runner.has_marker(last["stdout"], "BUG") and unconditional_bug(last["code"]):
         return ("Your check prints BUG without testing anything. bug_present must be computed from the "
                 "behaviour you observe, not set to a literal.")
-    if not runner.has_marker(last["stdout"], "BUG") and re.search(r"ModuleNotFoundError|ImportError|AttributeError", last.get("stderr") or ""):
-        return (f"Your check crashed on {version}: it uses a module or name that does not exist in openminion=={version}. "
-                "Use only the imports and names that appear in the issue's repro code.")
+    err = re.findall(r"(?m)^\w*(?:Error|Exception)\b.*$", last.get("stderr") or "")
+    if not runner.has_marker(last["stdout"], "BUG") and err and re.match(r"ModuleNotFoundError|ImportError|AttributeError", err[-1]):
+        # quote the real error: a missing stdlib name (asyncio.coroutines.Coroutine) is not an openminion problem
+        where = f"openminion=={version}" if "openminion" in err[-1] else "Python's standard library"
+        return (f"Your check crashed on {version} with `{err[-1].strip()}`: that name does not exist in {where}. "
+                "Use only the imports and names that appear in the issue's repro code, and plain checks such as "
+                "isinstance, `in` or == on the values you print.")
     if last["rc"] == 1 and not runner.has_marker(last["stdout"], "BUG"):
         return (f"Your check exited 1 on {version} but printed no 'BUG:' line, so it crashed or did not decide. "
                 "End the script with the bug_present / BUG: / FIXED: block from your instructions.")

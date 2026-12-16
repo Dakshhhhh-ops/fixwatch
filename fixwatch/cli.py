@@ -18,7 +18,8 @@ REPO = "OpenMinion/openminion"
 MAINTAINERS = ("OWNER", "MEMBER", "COLLABORATOR")
 REFUSALS = ROOT / "data" / "refusals.json"
 GOLDEN_SKIPS = ROOT / "data" / "golden_skips.json"
-SOURCES = {"agent": ROOT / "checks" / "agent", "golden": ROOT / "checks"}
+SOURCES = {"agent": ROOT / "checks" / "agent", "golden": ROOT / "checks", "blocks": ROOT / "probes"}
+BLOCKS_FROM = "0.1.10"  # oldest release the probes run on by default (earlier wheels predate the public Agent API)
 
 
 def load_issues() -> dict[int, dict]:
@@ -185,15 +186,20 @@ def cmd_matrix(a) -> None:
     from .extract import reported_version
     from . import runner
     from .matrix import released_from, run_issue
+    blocks = a.source == "blocks"  # building-block probes: ids are file names, not issue numbers
     if a.repeats < 1:
         raise SystemExit("--repeats must be >= 1")
     if a.refresh_dev:
         runner.ensure_env("dev", refresh=True)  # run_issue sees the new commit and reruns each dev cell
     issues = load_issues()
     folder = SOURCES[a.source]
-    scripts = sorted(folder.glob("*.py"), key=lambda p: int(p.stem)) if not a.issue else [folder / f"{a.issue}.py"]
+    scripts = sorted(folder.glob("*.py"), key=lambda p: p.stem if blocks else int(p.stem)) if not a.issue else [folder / f"{a.issue}.py"]
     for s in scripts:
-        n = int(s.stem)
+        n = s.stem if blocks else int(s.stem)
+        if blocks:
+            versions = a.versions.split(",") if a.versions else released_from(BLOCKS_FROM) + ["dev"]
+            print(f"{n}: {run_issue(n, s, versions, a.source, repeats=a.repeats)['outcome']}")
+            continue
         if n not in issues and not a.versions:
             print(f"#{n}: skipped, not in {ISSUES.name} (closed or relabelled?); pass --versions to run anyway")
             continue
@@ -203,7 +209,11 @@ def cmd_matrix(a) -> None:
 
 
 def cmd_report(a) -> None:
-    from .report import acceptance, build, load_current
+    from .report import acceptance, blocks_report, build, load_current
+    if a.source == "blocks":
+        (ROOT / "BLOCKS_MATRIX.md").write_text(blocks_report(), encoding="utf-8", newline="\n")
+        print("wrote BLOCKS_MATRIX.md")
+        return
     skips = load_refusals(REFUSALS if a.source == "agent" else GOLDEN_SKIPS)
     text = build(load_issues(), skips, a.source)
     out = ROOT / ("REPORT.md" if a.source == "agent" else "REPORT_GOLDEN.md")
@@ -232,6 +242,28 @@ def cmd_agree(a) -> None:
     print(f"wrote AGREEMENT.md: {stats['agree']}/{stats['compared']} verdicts agree")
 
 
+def cmd_site(a) -> None:
+    from .site import write
+    print(f"wrote {write().relative_to(ROOT)}")
+
+
+def cmd_summarize(a) -> None:
+    from .summarize import summarize  # imports openminion
+    preflight(a.agent)
+    rec = summarize(auto_approve=a.auto_approve, agent_id=a.agent)
+    u = rec["usage"]
+    print(f"{rec['status']}: {len(rec['issues'])} issues, {u['input_tokens']}+{u['output_tokens']} tokens, "
+          f"{u['llm_calls']} llm calls, {rec['wall_minutes']} min -> data/summarize_log.json")
+    for r in rec["reasons"][:10]:
+        print(f"  {r}")
+
+
+def cmd_doctor(a) -> None:
+    from .doctor import run_all
+    run_all()
+    print("wrote data/diagnostics.json")
+
+
 def main() -> None:
     p = argparse.ArgumentParser(prog="fixwatch", description=__doc__)
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -243,7 +275,7 @@ def main() -> None:
     e.add_argument("--agent", help="OpenMinion agent id (default profile if omitted)")
     e.set_defaults(fn=cmd_extract)
     m = sub.add_parser("matrix", help="run checks on every version")
-    m.add_argument("--issue", type=int)
+    m.add_argument("--issue", help="issue number, or probe id with --source blocks")
     m.add_argument("--versions", help="comma list, e.g. 0.1.26,0.1.27,dev")
     m.add_argument("--repeats", type=int, default=3)
     m.add_argument("--source", choices=SOURCES, default="agent")
@@ -253,6 +285,12 @@ def main() -> None:
     r.add_argument("--source", choices=SOURCES, default="agent")
     r.set_defaults(fn=cmd_report)
     sub.add_parser("agree", help="agent checks vs golden checks -> AGREEMENT.md").set_defaults(fn=cmd_agree)
+    sm = sub.add_parser("summarize", help="agent drafts drafts/maintainer_digest.md; every number is checked")
+    sm.add_argument("--auto-approve", action="store_true", help="approve write_draft without asking (logged as auto)")
+    sm.add_argument("--agent", help="OpenMinion agent id (default profile if omitted)")
+    sm.set_defaults(fn=cmd_summarize)
+    sub.add_parser("doctor", help="openminion doctor in each cached venv -> data/diagnostics.json").set_defaults(fn=cmd_doctor)
+    sub.add_parser("site", help="static dashboard of the golden results -> site/index.html").set_defaults(fn=cmd_site)
     a = p.parse_args()
     a.fn(a)
 
