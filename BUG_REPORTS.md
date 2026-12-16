@@ -1,6 +1,6 @@
 # SDK bug reports
 
-**Status: drafted, not yet filed upstream.** The one thing posted upstream so far is a separate note with the per-wheel acceptance evidence, [openminion/openminion#1217](https://github.com/openminion/openminion/issues/1217) (16 Dec); none of the six reports below are in it. Reports 1 to 3 were written from what Fixwatch's extractor hit on 2026-12-15; 4 to 6 come from the building-block probes and the summarize agent on 2026-12-16. Where a related upstream issue exists it is linked, and the draft would go there as a comment rather than a new issue. The evidence files named here (the Ollama server log and the SDK's own `memory.db`) are local to the machine that ran the extractor and are not committed.
+**Status: drafted, not yet filed upstream.** The one thing posted upstream so far is a separate note with the per-wheel acceptance evidence, [openminion/openminion#1217](https://github.com/openminion/openminion/issues/1217) (16 Dec); none of the seven reports below are in it. Reports 1 to 3 were written from what Fixwatch's extractor hit on 2026-12-15; 4 to 7 come from the building-block probes and the summarize agent on 2026-12-16. Where a related upstream issue exists it is linked, and the draft would go there as a comment rather than a new issue. The evidence files named here (the Ollama server log and the SDK's own `memory.db`) are local to the machine that ran the extractor and are not committed.
 
 Setup for reports 1 to 3: `openminion==0.1.27` from PyPI, Python 3.12 via uv, Windows 11, Ollama 0.40.22 with `qwen3:8b` on an RTX 4050 (6 GB). Agent config written by `openminion setup --provider ollama --model qwen3:8b --no-chat`, with the two timeouts raised as in the README.
 
@@ -184,3 +184,32 @@ Found by `fixwatch summarize` on 2026-12-16.
 **Expected:** a normal final reply.
 
 **Actual:** `result.text` is `[act] closure judgment unavailable; turn marked unverified and stopped. Inspect the closure judge before retrying; earlier tool side effects may exist.` The draft had been written and was correct. A caller that trusts the reply would think the run failed and might retry, repeating the side effect. Fixwatch is not affected because its status comes from the recorded tool call and the fact checker, not from the reply.
+
+## 7. `capability_report()` marks the provider that serves turns as disabled and blocked
+
+Found by the building-block probes on 2026-12-16.
+
+Probe: `probes/diagnostics__capability_report_selected_provider.py`
+No related upstream issue found.
+
+**Steps**
+1. `openminion config init --provider echo` (one profile, no provider allowlist anywhere in config).
+2. `rt = APIRuntime.from_config_path(cfg)`; `Agent(runtime=rt).run("hello")` completes, with metadata provider="echo".
+3. `rt.capability_report()["providers"]`.
+
+**Expected:** the selected provider (echo) has `enabled: true`, empty `blocked_reason`. With no allowlist,
+provider resolution treats every provider as allowed (`_resolve_effective_provider_order` uses
+`not allowed or item in allowed`).
+
+**Actual:** `effective_enabled: []`, and every item, including the selected echo, is
+`enabled: false, blocked_reason: "blocked by the effective provider allowlist"`. The same happens for modes:
+`modes.items` lists `act`, `respond`, ... with `enabled: false` although those modes run turns.
+Cause: `api/queries/runtime_reports.py::_build_provider_items` computes `enabled = name in effective_enabled`
+and does not treat an empty allowlist as "no restriction".
+
+**Version:** 0.1.20, 0.1.24, 0.1.27 (all the same).
+
+**Workaround:** none in the report itself. Callers should treat `effective_enabled == []` as "all allowed",
+or read the provider from a real run's `metadata["provider"]`.
+
+The same probe set also confirms upstream #949 on 0.1.20, 0.1.24 and 0.1.27: `subagent()` drops the parent's `agent_id`, so the child runs on the default profile (probe `probes/delegation__subagent_keeps_parent_profile.py`). Workaround: set `child.agent_id = parent.agent_id` before running it.
