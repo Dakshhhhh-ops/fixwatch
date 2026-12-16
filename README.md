@@ -206,7 +206,11 @@ Some golden checks call private functions (`_coerce_output`, `_register_tools_fo
 - Token, call and duration counts come from each `agent.run` result's `stats`. They are saved per issue in `data/extract_log.json` and summed in `AGREEMENT.md`.
 - A `ProviderError` ends the issue with whatever the log holds.
 
-<!-- EXTRACTOR -->
+### Extractor result so far
+
+On a 16 GB laptop with a 6 GB GPU and local `qwen3:8b` (12k context), the extractor has proved 0 issues. `data/extract_log.json` logs #384, #474 and #478 as CANNOT_REPRODUCE and #446 as NO_RUNNABLE_REPRO. Runs on #612 and #483 were stopped before a verdict when Ollama's memory use pushed the pagefile until the disk was nearly full; their traces are in `data/traces/`.
+
+Every script failed while setting itself up. The #384 repro needs a scripted model server that the issue body doesn't include. On #612 and #483 the model invented names (a standard-library type that doesn't exist, openminion classes that don't exist) and kept them after it was shown the real error. The accept rule held: no script was accepted, because none showed the bug on the reported version. Each issue took 8 to 16 model calls, 50k to 85k input tokens and 17 to 35 minutes. So all 53 matrix checks are hand-written, `checks/agent/` is empty, and `fixwatch agree` has nothing to compare yet.
 
 ### Extractor setup (local Ollama)
 
