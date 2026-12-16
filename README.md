@@ -286,6 +286,10 @@ uv run fixwatch agree
 - `data/refusals.json`, `data/extract_log.json`: extractor outcome and usage per issue (written by `extract`).
 - `data/traces/<issue>.jsonl`: the extractor's streamed SDK events per issue, trimmed to 200 characters per field (written by `extract`).
 - `releases.json`: PyPI upload time per version (sets the reported version).
+- `data/wheels.json`: filename, SHA256 and upload time of each release's `py3-none-any` wheel, from the PyPI JSON API (written by `fixwatch wheels`).
+- `data/thread_evidence.json`: what each issue thread already says, gathered by hand (see below).
+
+`data/thread_evidence.json` has no command that rebuilds it. On 2026-12-16 we read each of the 53 threads with `gh issue view --comments` and recorded four things per issue: the accepted fix PR, any published-package verification of that fix (the versions it names, whether the reporter, a maintainer or someone else posted it, and a link to the comment), any reason a maintainer gave for keeping the issue open (with a link), and the date we checked. A comment only counts as a verification if it names a released version and says the accepted fix works there. Where a thread did not say this clearly, we left the field empty instead of guessing. The "held" entries for #752, #803 and #1029 are not open problems: the fix was accepted and the issue is waiting for the maintainer's closure pass.
 
 ## License
 

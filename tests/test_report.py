@@ -7,9 +7,9 @@ ISSUES = {474: {"title": "positional-only tools"}}
 FIXES = {"474": {"prs": [{"number": 500}, {"number": 614}]}}
 
 
-def render(monkeypatch, thread):
+def render(monkeypatch, thread, wheels=None):
     monkeypatch.setattr(report, "load_current", lambda source: ([REC], 0))
-    return report.acceptance(ISSUES, FIXES, accepted={"474": [500, 833]}, thread=thread)
+    return report.acceptance(ISSUES, FIXES, accepted={"474": [500, 833]}, thread=thread, wheels=wheels or {})
 
 
 def test_accepted_fix_column_and_other_prs(monkeypatch):
@@ -43,3 +43,20 @@ def test_not_yet_cell_is_not_a_failed_control():
 def test_thread_counts_come_from_the_file(monkeypatch):
     out = render(monkeypatch, {"474": {"published_verification": None, "held": None}})
     assert "For 1 of the 1, no published-package verification" in out and "0 already have one, and 0 are held" in out
+
+
+SHA = "ab" * 32
+PYPI = {"urls": [{"packagetype": "sdist", "filename": "openminion-0.1.25.tar.gz", "digests": {"sha256": "cd" * 32}},
+                 {"packagetype": "bdist_wheel", "filename": "openminion-0.1.25-py3-none-any.whl",
+                  "digests": {"sha256": SHA}, "upload_time_iso_8601": "2026-12-03T04:48:37.1Z"}]}
+
+
+def test_wheel_sha256_from_pypi_json_into_reports(monkeypatch):
+    from fixwatch.cli import wheel_entry
+    w = wheel_entry(PYPI)
+    assert w == {"filename": "openminion-0.1.25-py3-none-any.whl", "sha256": SHA, "upload_time": "2026-12-03T04:48:37.1Z"}
+    assert wheel_entry({"urls": []}) is None
+    assert f"| 0.1.25 `{SHA[:12]}` |" in render(monkeypatch, {}, {"0.1.25": w})
+    out = "\n".join(report.wheels_section(["0.1.24", "0.1.25"], {"0.1.25": w}))
+    assert f"| 0.1.25 | {w['filename']} | `{SHA[:12]}` | 2026-12-03 04:48 |" in out
+    assert f"{SHA}  {w['filename']}" in out and "0.1.24" not in out

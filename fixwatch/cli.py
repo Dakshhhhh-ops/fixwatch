@@ -1,4 +1,4 @@
-"""fixwatch fetch | extract | matrix | report | agree"""
+"""fixwatch fetch | wheels | extract | matrix | report | agree"""
 from __future__ import annotations
 
 import argparse
@@ -76,6 +76,27 @@ def cmd_fetch(a) -> None:
             continue
         FIXES.write_text(json.dumps(fixes, indent=1, sort_keys=True, ensure_ascii=False), encoding="utf-8", newline="\n")
     print(f"{sum(bool(f.get('prs')) for f in fixes.values())} issues with a merged fix PR -> {FIXES.relative_to(ROOT)}")
+
+
+WHEELS = ROOT / "data" / "wheels.json"
+
+
+def wheel_entry(release: dict) -> dict | None:
+    """The py3-none-any wheel from one PyPI release JSON: filename, sha256, upload time."""
+    for f in release.get("urls", []):
+        if f.get("packagetype") == "bdist_wheel" and f["filename"].endswith("-py3-none-any.whl"):
+            return {"filename": f["filename"], "sha256": f["digests"]["sha256"], "upload_time": f.get("upload_time_iso_8601")}
+    return None
+
+
+def cmd_wheels(a) -> None:
+    versions = json.loads((ROOT / "releases.json").read_text())
+    wheels = load_json(WHEELS, {})
+    for v in versions:
+        with urllib.request.urlopen(f"https://pypi.org/pypi/openminion/{v}/json", timeout=30) as r:
+            wheels[v] = wheel_entry(json.load(r))
+    WHEELS.write_text(json.dumps(wheels, indent=1), encoding="utf-8", newline="\n")
+    print(f"{sum(bool(w) for w in wheels.values())} wheels -> {WHEELS.relative_to(ROOT)}")
 
 
 def issue_body(n: int, full: dict[int, dict]) -> str:
@@ -215,6 +236,7 @@ def main() -> None:
     p = argparse.ArgumentParser(prog="fixwatch", description=__doc__)
     sub = p.add_subparsers(dest="cmd", required=True)
     sub.add_parser("fetch", help="download open awaiting-release issues").set_defaults(fn=cmd_fetch)
+    sub.add_parser("wheels", help="record each release's wheel filename and SHA256 from PyPI").set_defaults(fn=cmd_wheels)
     e = sub.add_parser("extract", help="agent writes a check script per issue")
     e.add_argument("--issue", type=int)
     e.add_argument("--auto-approve", action="store_true", help="approve every try_check run (use in a sandbox)")
