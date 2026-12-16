@@ -1,6 +1,6 @@
 # Checks that disagreed with the label: what the accepted fix was
 
-In Linux CI run 49626545939 no check still reports BUG on 0.1.27: all 53 are FIXED in a released wheel. That is a statement about what the checks test, which is the fix the label tracks. For #478 the title bug still reproduces, and for #639 the title asks for more than the accepted fix delivered. This file records those issues and the checks whose first draft tested the issue title instead of the fix the maintainer accepted, and what changed.
+In Linux CI run 49826767530 no check still reports BUG on 0.1.27: all 53 are FIXED in a released wheel. That is a statement about what the checks test, which is the fix the label tracks. For #478 the title bug still reproduces, and for #639 the title asks for more than the accepted fix delivered. This file records those issues and the checks whose first draft tested the issue title instead of the fix the maintainer accepted, and what changed.
 
 Checked 15 Dec 2026. Read-only: `gh` reads of issues, PRs, commits and file contents, plus the local fixwatch venvs.
 
@@ -65,7 +65,7 @@ Common facts:
 
 **Recommendation at the time:** The label tracks #796, so the matrix check must test #796 and not the unapproved title bug.
 
-**Done:** the title-bug check moved to `checks/not_in_wheel/478.py` (it still reports BUG on 0.1.27 and dev). The new `checks/478.py` feeds `_security_events_from_tool_results` NOT_FOUND/TIMEOUT/RATE_LIMITED/UPSTREAM_ERROR results and checks that a legacy `policy_denied` code still records a policy event. Verified: 0.1.23 rc 1, 0.1.24 rc 0, 0.1.27 rc 0. Matrix verdict in CI run 49626545939: FIXED, first fixed in 0.1.24.
+**Done:** the title-bug check moved to `checks/not_in_wheel/478.py` (it still reports BUG on 0.1.27 and dev). The new `checks/478.py` feeds `_security_events_from_tool_results` NOT_FOUND/TIMEOUT/RATE_LIMITED/UPSTREAM_ERROR results and checks that a legacy `policy_denied` code still records a policy event. Verified: 0.1.23 rc 1, 0.1.24 rc 0, 0.1.27 rc 0. Matrix verdict in CI run 49826767530: FIXED, first fixed in 0.1.24.
 
 **Finding (maintainer-facing):** `status:awaiting-release` here tracks #796 (the security-event projection). The freshness-guard gap in the title is unchanged on dev `9240d6d` (`verification/policy.py:221-222`), and no PR addresses it.
 
@@ -202,7 +202,7 @@ Verified with a corrected copy run through `runner.run_once`:
 | 0.1.27 | 0 | same |
 | dev | 0 | same |
 
-**Done in 1ef4a71:** `checks/968.py` now tests the #983 help text and the `--demo run` config error. Matrix verdict: FIXED, first fixed in 0.1.26 (BUG on 0.1.25), CI runs 49585007238 and 49626545939.
+**Done in 1ef4a71:** `checks/968.py` now tests the #983 help text and the `--demo run` config error. Matrix verdict: FIXED, first fixed in 0.1.26 (BUG on 0.1.25), CI runs 49585007238 and 49826767530.
 
 **Finding (maintainer-facing):** On 0.1.26, 0.1.27 and dev `9240d6d` the installed `--help` carries the #983 text, and `--demo --no-interactive run` with no config exits 2 with "config file not found". The getting-started text is in the tag (docs are not in the wheel).
 

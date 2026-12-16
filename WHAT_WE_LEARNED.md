@@ -4,7 +4,7 @@ These notes come from building Fixwatch on OpenMinion 0.1.27 (Windows 11, Python
 
 ## About the backlog
 
-1. "Awaiting release" usually means "awaiting published-package acceptance". The label goes on when a fix merges to `dev`, and the issue stays open until someone accepts the fix from a published package. In Linux CI run 49626545939, all 53 checked issues were FIXED in a released wheel and still labelled (earliest 0.1.12, 41 of them first in 0.1.24 to 0.1.26), and none still reproduced. Each check tests the accepted fix, so this does not mean every symptom in each title is gone (#478's title bug still reproduces). Evidence: `REPORT_GOLDEN.md`, `ACCEPTANCE.md`, `results/golden/`.
+1. "Awaiting release" usually means "awaiting published-package acceptance". The label goes on when a fix merges to `dev`, and the issue stays open until someone accepts the fix from a published package. In Linux CI run 49826767530, all 53 checked issues were FIXED in a released wheel and still labelled (earliest 0.1.12, 41 of them first in 0.1.24 to 0.1.26), and none still reproduced. Each check tests the accepted fix, so this does not mean every symptom in each title is gone (#478's title bug still reproduces). Evidence: `REPORT_GOLDEN.md`, `ACCEPTANCE.md`, `results/golden/`.
 2. The accepted fix is often narrower than the issue title. For 8 of the 68 issues (#478, #526, #678, #779, #790, #968, #1005, #1133), a first-draft check tested the title bug. Those checks would have reported BUG forever, because the maintainer ruled that behaviour out of scope:
    - #678: the gate stays unwired on purpose, and the accepted fixes are #690 and #723.
    - #790: the 1200-character cap stays, and the accepted fix is the truncation facts from #802.

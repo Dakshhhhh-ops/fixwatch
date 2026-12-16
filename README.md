@@ -2,7 +2,7 @@
 
 Fixwatch checks OpenMinion's `status:awaiting-release` issues against the wheels people actually install. Each issue gets a small check script. Fixwatch runs it 3 times on every released `openminion` wheel, from the version the bug was reported against up to 0.1.27, plus the `dev` branch. It records which release first shows the fixed behaviour.
 
-**Result** (Linux CI run [49626545939](https://github.com/Dakshhhhh-ops/fixwatch/actions/runs/49626545939), openminion 0.1.27 and `dev` 9240d6d): 68 issues were open under `status:awaiting-release` on 2026-12-15. 53 of them can be checked from an installed wheel, and for all 53 the fix the label tracks already shows in a released wheel. 41 first show it in 0.1.24, 0.1.25 or 0.1.26, and none needed 0.1.27. So these issues are waiting on acceptance, not on a release. Each FIXED verdict rests on the same check giving BUG on an older release (the control) and FIXED on every later release and on `dev`, 3 runs per cell. No check still reports BUG on 0.1.27, but a check tests the accepted fix, and for 9 issues that is narrower than the title. For #478 the label tracks a narrower fix (#796), and the title bug still reproduces. For #639 the label tracks #794, and the replay and failure-attribution scope in the title was ruled unapproved (see [STILL_REPRODUCES.md](STILL_REPRODUCES.md)). The other 15 issues can't be checked from a wheel, and each has a typed reason.
+**Result** (Linux CI run [49826767530](https://github.com/Dakshhhhh-ops/fixwatch/actions/runs/49826767530), openminion 0.1.27 and `dev` 9240d6d): 68 issues were open under `status:awaiting-release` on 2026-12-15. 53 of them can be checked from an installed wheel, and for all 53 the fix the label tracks already shows in a released wheel. 41 first show it in 0.1.24, 0.1.25 or 0.1.26, and none needed 0.1.27. So these issues are waiting on acceptance, not on a release. Each FIXED verdict rests on the same check giving BUG on an older release (the control) and FIXED on every later release and on `dev`, 3 runs per cell. No check still reports BUG on 0.1.27, but a check tests the accepted fix, and for 9 issues that is narrower than the title. For #478 the label tracks a narrower fix (#796), and the title bug still reproduces. For #639 the label tracks #794, and the replay and failure-attribution scope in the title was ruled unapproved (see [STILL_REPRODUCES.md](STILL_REPRODUCES.md)). The other 15 issues can't be checked from a wheel, and each has a typed reason.
 
 For 36 of the 53, no published-package verification of the accepted fix is in the issue thread yet, so the per-wheel evidence here is new for them. 16 already have one, and 7 are held open for other reasons (a wider checklist, a separate race, or a closure pass). An open label is often kept on purpose and does not by itself mean the label is stale. [ACCEPTANCE.md](ACCEPTANCE.md) has one row per fixed issue with its accepted fix, its control and what the thread already shows. All 53 stay in the evidence set.
 
@@ -24,7 +24,7 @@ The OpenMinion SDK is Cortensor's agent stack, and builders install it from PyPI
 
 ## Results
 
-From Linux CI run 49626545939 on commit a0f2245: 53 checks x 3 repeats on every release from each issue's reported version to 0.1.27, plus `dev` 9240d6d.
+From Linux CI run 49826767530 on commit f026e8a: 53 checks x 3 repeats on every release from each issue's reported version to 0.1.27, plus `dev` 9240d6d.
 
 | Verdict | Issues |
 |---|---|
@@ -82,7 +82,7 @@ On a cold cache this takes about 3 minutes. Each version needs a venv (30 to 60 
 uv run fixwatch matrix --source golden
 ```
 
-This runs 53 checks x (reported version .. 0.1.27, plus `dev`) x 3 repeats. The last Linux CI run (all 53 checks, 3 repeats) took 43 minutes. Allow several hours on Windows. Each run is killed after 300 s (exit 124, counted as could not run). Nothing prints until the first version of the first issue finishes. Results are saved after every version, so if you stop it, the next run resumes. Useful flags:
+This runs 53 checks x (reported version .. 0.1.27, plus `dev`) x 3 repeats. The last Linux CI run (all 53 checks, 3 repeats) took 50 minutes. Allow several hours on Windows. Each run is killed after 300 s (exit 124, counted as could not run). Nothing prints until the first version of the first issue finishes. Results are saved after every version, so if you stop it, the next run resumes. Useful flags:
 
 - `--issue N` runs one issue.
 - `--versions 0.1.26,0.1.27,dev` limits the columns.
@@ -251,7 +251,7 @@ uv run fixwatch agree
 
 ## CI
 
-`.github/workflows/matrix.yml` runs on every push to `main` and on manual dispatch, on Ubuntu with Python 3.12. It installs the project, runs the tests, deletes `results/golden/` so that nothing is resumed from a committed Windows run, runs the full golden matrix with 3 repeats, and uploads `results/` and `REPORT_GOLDEN.md` as the `fixwatch-golden` artifact. A newer push cancels a run that's still in progress. Run [49626545939](https://github.com/Dakshhhhh-ops/fixwatch/actions/runs/49626545939) completed green on commit a0f2245 in 43m13s over all 53 checks. The committed `results/golden/` and `REPORT_GOLDEN.md` are taken from its artifact.
+`.github/workflows/matrix.yml` runs on every push to `main` and on manual dispatch, on Ubuntu with Python 3.12. It installs the project, runs the tests, deletes `results/golden/` so that nothing is resumed from a committed Windows run, runs the full golden matrix with 3 repeats, and uploads `results/` and `REPORT_GOLDEN.md` as the `fixwatch-golden` artifact. A newer push cancels a run that's still in progress. Run [49826767530](https://github.com/Dakshhhhh-ops/fixwatch/actions/runs/49826767530) completed green on commit f026e8a in 50m20s over all 53 checks. The committed `results/golden/` and `REPORT_GOLDEN.md` are taken from its artifact.
 
 ## How this differs from related projects
 
