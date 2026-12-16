@@ -224,6 +224,7 @@ def _cli_home(tmp_path, monkeypatch):
     monkeypatch.setitem(cli.SOURCES, "agent", tmp_path / "checks" / "agent")
     (tmp_path / "data").mkdir()
     cli.ISSUES.write_text(json.dumps([{"number": 7, "title": "t", "createdAt": "2026-01-01T00:00:00Z"}]))
+    cli.ISSUES_FULL.write_text(json.dumps([{"number": 7, "body": "b"}]))  # keeps tests offline: no gh call
     return cli
 
 
