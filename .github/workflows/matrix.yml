@@ -44,3 +44,66 @@ jobs:
           path: |
             results/
             REPORT_GOLDEN.md
+
+  blocks:
+    # one job per building block, in parallel: 36 probes x every wheel from 0.1.10 is too slow for one job
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        block: [agent, models, tools, permissions, sessions, memory, skills, tasks, delegation, diagnostics]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+
+      - name: Install
+        run: |
+          uv venv
+          uv pip install -e .
+
+      - name: Probes
+        run: |
+          rm -rf results/blocks
+          for f in probes/${{ matrix.block }}__*.py; do
+            .venv/bin/python -m fixwatch.cli matrix --source blocks --issue "$(basename "$f" .py)" --repeats 2
+          done
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fixwatch-blocks-${{ matrix.block }}
+          path: results/blocks/
+
+  blocks-report:
+    needs: blocks
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: fixwatch-blocks-*
+          path: results/blocks
+          merge-multiple: true
+
+      - name: Report
+        run: |
+          uv venv
+          uv pip install -e .
+          .venv/bin/python -m fixwatch.cli report --source blocks
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fixwatch-blocks
+          path: |
+            results/blocks/
+            BLOCKS_MATRIX.md
