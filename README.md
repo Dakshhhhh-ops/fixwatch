@@ -8,6 +8,10 @@ For 36 of the 53, no published-package verification of the accepted fix is in th
 
 FIXED is not the same as "ready to close". A FIXED verdict says the accepted fix's code path behaves on that wheel. [CHECKLIST_MAP.md](CHECKLIST_MAP.md) maps every check to what its issue's thread still asks for: of 372 checklist items, the checks cover 33, cover 127 in part, miss 201, and 11 are held in the thread. No issue is fully covered by its check. The upstream maintainer asked for this mapping on [#1217](https://github.com/openminion/openminion/issues/1217) and keeps the issue-by-issue decision.
 
+## What works and what is broken in the SDK
+
+Separately from the issue checks, 36 probes in `probes/` test one behaviour each across the 10 building blocks (agent, models, tools, permissions, sessions, memory, skills, tasks, delegation, diagnostics) on every wheel from 0.1.10 to 0.1.27 plus `dev`, 2 runs per cell, with a scripted offline provider. In Linux CI run [50053945600](https://github.com/Dakshhhhh-ops/fixwatch/actions/runs/50053945600), 33 of 36 pass on 0.1.27 and none regressed. Three fail on every release and on `dev`: a subagent loses its parent's agent profile ([#949](https://github.com/openminion/openminion/issues/949)), a provider that raises the public `ProviderError` loses its error code and is retried 9 times, and `capability_report()` marks the provider serving turns as disabled ([BUG_REPORTS.md](BUG_REPORTS.md) reports 4 and 7). Fixes show up along the way, for example scheduled tasks listed correctly from 0.1.15, positional-only tool arguments from 0.1.18 and typed handoff output from 0.1.21. Per-release table: [BLOCKS_MATRIX.md](BLOCKS_MATRIX.md). Per-block summary, workarounds and how to reproduce: [BUILDING_BLOCKS_TESTED.md](BUILDING_BLOCKS_TESTED.md).
+
 Built with the OpenMinion Python SDK (`openminion==0.1.27`) for Cortensor Hackathon #5.
 
 Live dashboard: https://dakshhhhh-ops.github.io/fixwatch/ (built from the committed results by `fixwatch site` and deployed by `.github/workflows/pages.yml`). The per-wheel evidence was posted upstream as one consolidated note, [openminion/openminion#1217](https://github.com/openminion/openminion/issues/1217).
@@ -292,6 +296,7 @@ uv run fixwatch agree
 - The Cortensor Portal was not tested (no Portal key).
 - Issues that need a live provider, a secret or an outside service are listed with a typed reason, not checked.
 - Checks run untrusted code without a sandbox (see above).
+- The building-block probes use a scripted offline provider, so a PASS says the SDK path works, not that a real model uses it well.
 - `checks_closed/` cells are single runs, not the matrix's 3.
 
 ## Docs
