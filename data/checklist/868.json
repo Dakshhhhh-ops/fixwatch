@@ -8,7 +8,7 @@
     {
       "item": "Identify an official wheel/sdist containing #964 and verify artifact/version provenance",
       "status": "partial",
-      "note": "Runs on installed wheels (FIXED from 0.1.26, BUG on 0.1.25) with version recorded; the wheel is not bound to merge c80605e1 or an artifact hash in the check."
+      "note": "The check itself prints no artifact identity; from 17 Dec the runner records the installed wheel's sha256 per run (verified against PyPI), but nothing binds that wheel to merge c80605e1. FIXED from 0.1.26, BUG on 0.1.25."
     },
     {
       "item": "Two managers on one SQLite DB: peer field preserved on entry",

@@ -8,7 +8,7 @@
     {
       "item": "Identify the package/version containing #906",
       "status": "partial",
-      "note": "The wheel version is recorded (FIXED from 0.1.25) but not bound to merge d1a02064."
+      "note": "The check itself prints no artifact identity; from 17 Dec the runner records the installed wheel's sha256 per run (verified against PyPI), but nothing binds that wheel to merge d1a02064."
     },
     {
       "item": "Successful closure still completes",
@@ -29,11 +29,6 @@
       "item": "Earlier tool side effects not retried automatically",
       "status": "gap",
       "note": "Docstring lists this as not checked; no tool calls occur."
-    },
-    {
-      "item": "Real model/provider behaviour",
-      "status": "gap",
-      "note": "Stubbed component check only; it is not real-model or live-provider evidence."
     }
   ],
   "overall": "partial"

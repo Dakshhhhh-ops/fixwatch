@@ -8,7 +8,7 @@
     {
       "item": "Identify a published version containing #753 and record the clean install's Python/OS, import path and installed version",
       "status": "partial",
-      "note": "The golden record keys each run by installed wheel version (fresh venv per release, Linux CI run 49826767530), but the check prints no __version__, import path or wheel digest of its own, and merge containment is taken from the thread, not shown."
+      "note": "The golden record keys each run by installed wheel version (fresh venv per release, Linux CI run 49826767530); the check itself prints no artifact identity, and from 17 Dec the runner records the installed wheel's sha256 per run (verified against PyPI). Python/OS and import path are not printed; binding to the merge commit is taken from the thread, not shown."
     },
     {
       "item": "Bare `openminion replay` exits 2 with usage naming `replay_command` on stderr",

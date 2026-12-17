@@ -38,7 +38,7 @@
     {
       "item": "Record package version, selected roots/backend and cleanup outcome",
       "status": "partial",
-      "note": "The golden record keys each run by installed wheel version (fresh venv per release, Linux CI run 49826767530), but the check prints no __version__, import path or wheel digest of its own, and merge containment is taken from the thread, not shown."
+      "note": "The check prints only rc and stdout, so selected roots/backend and cleanup are not recorded. The golden record keys each run by installed wheel version (fresh venv per release, Linux CI run 49826767530); the check itself prints no artifact identity, and from 17 Dec the runner records the installed wheel's sha256 per run (verified against PyPI). Binding to the merge commit is taken from the thread, not shown."
     }
   ],
   "overall": "partial"

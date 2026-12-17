@@ -6,9 +6,9 @@
   "check_tests": "Reporter's repro on the installed SQLiteMemoryStore: supersede old by new, then re-supersede old by newer with no expected_scope, and expect InvalidArgumentError instead of sqlite3.IntegrityError.",
   "items": [
     {
-      "item": "Identify the published version/artifact (and import path) that contains the fix",
+      "item": "Identify the released version and installed artifact containing this commit (merge 8f721b64)",
       "status": "partial",
-      "note": "Release identity is only the version label per run (FIXED from 0.1.26); no per-run wheel digest or import path is recorded, and PyPI metadata hashes are not proof of the installed artifact."
+      "note": "The check itself prints no artifact identity, only the version label (FIXED from 0.1.26); from 17 Dec the runner records the installed wheel's sha256 per run (verified against PyPI), but nothing binds the version to merge 8f721b64."
     },
     {
       "item": "Guarded supersession refuses an already-superseded row with a typed error",
@@ -34,11 +34,6 @@
       "item": "Exact expected-scope replay keeps original error facts and writes no duplicate",
       "status": "gap",
       "note": "expected_scope is never passed."
-    },
-    {
-      "item": "PostgreSQL supersession path",
-      "status": "hold",
-      "note": "Maintainer states PostgreSQL #955 is separate from this delivery (issuecomment-7398197098)."
     }
   ],
   "overall": "partial"

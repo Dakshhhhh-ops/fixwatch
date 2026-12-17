@@ -8,7 +8,7 @@
     {
       "item": "Use the first published version containing #830 and record package/version identity",
       "status": "partial",
-      "note": "FIXED from 0.1.25 with the wheel version recorded, but the wheel is not bound to commit 4bdc03a5."
+      "note": "The check itself prints no artifact identity; from 17 Dec the runner records the installed wheel's sha256 per run (verified against PyPI), but nothing binds that wheel to merge 4bdc03a5. Recorded per wheel version; FIXED from 0.1.25."
     },
     {
       "item": "Import through the installed entry point",

@@ -8,7 +8,7 @@
     {
       "item": "Identify the released package and import path",
       "status": "partial",
-      "note": "Golden results record the wheel version (FIXED from 0.1.24); the import path is not printed."
+      "note": "Golden results record the wheel version per run (FIXED from 0.1.24). The check itself prints no artifact identity or import path; from 17 Dec the runner records the installed wheel's sha256 per run (verified against PyPI)."
     },
     {
       "item": "Failure/success/failure/success reaches the exact final answer",
@@ -18,7 +18,7 @@
     {
       "item": "Two consecutive same-signature failures still stop",
       "status": "covered",
-      "note": "Control [OK, FAIL, FAIL, OK] returns the no-progress response on every wheel through the real counter code."
+      "note": "Control [OK, FAIL, FAIL, OK] reaches the real counter's no-progress exit on every wheel; the executor, duplicate resolver and terminal-response builder are faked, so the stop is seen as the NO_PROGRESS sentinel."
     },
     {
       "item": "Denial, recovery, threshold and step-budget neighbours intact",

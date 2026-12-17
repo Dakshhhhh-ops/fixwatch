@@ -7,8 +7,8 @@
   "items": [
     {
       "item": "Record package version and platform",
-      "status": "partial",
-      "note": "Golden results record the version (FIXED from 0.1.24); platform is not printed by the check."
+      "status": "covered",
+      "note": "Golden results record the wheel version per run (FIXED from 0.1.24); the host is recorded too (GitHub ubuntu-latest, Image ubuntu-26.04 in run 49826767530, glibc 2.43, CPython 3.12.16)."
     },
     {
       "item": "Valid zero and positive nonce serialization and digest",
@@ -18,7 +18,7 @@
     {
       "item": "Reject boolean, float, null, negative and malformed nonce in preparation with structured chain_read failure",
       "status": "partial",
-      "note": "true, 1.75, None and -1 are rejected with _RpcFailure('chain_read') in preparation; malformed strings/hex are not tried and the internal exception, not the public structured result, is checked."
+      "note": "true, 1.75, None and -1 are rejected with _RpcFailure('chain_read') in preparation; malformed strings/hex are not tried, the internal exception rather than the public structured result is checked, and the fake client bypasses Web3 JSON-RPC decoding (web3/eth_abi stubbed when absent)."
     },
     {
       "item": "Same rejections in the pre-sign send check",
@@ -34,11 +34,6 @@
       "item": "Preserved one-time authorization and terminal receipt",
       "status": "gap",
       "note": "Docstring lists receipts and grant consumption as not checked."
-    },
-    {
-      "item": "Use a controlled JSON-RPC provider (no live transaction)",
-      "status": "partial",
-      "note": "No live transaction, but the fake client bypasses Web3 JSON-RPC decoding, and web3/eth_abi are stubbed when absent, so the real provider-result path is not exercised."
     }
   ],
   "overall": "partial"

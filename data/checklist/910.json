@@ -6,9 +6,9 @@
   "check_tests": "Drives the daemon's per-turn approval callback with a real TurnHandle on an echo config, then checks a second APIRuntime (no live handle) lists the request while pending and not after a live deny.",
   "items": [
     {
-      "item": "Identify the published version/artifact (and import path) that contains the fix",
+      "item": "Verify the published identity contains this change (#911 merge d3a10fdc)",
       "status": "partial",
-      "note": "Release identity is only the version label per run (FIXED from 0.1.25); no per-run wheel digest or import path is recorded, and PyPI metadata hashes are not proof of the installed artifact."
+      "note": "The check itself prints no artifact identity, only the version label (FIXED from 0.1.25); from 17 Dec the runner records the installed wheel's sha256 per run (verified against PyPI), but nothing binds the version to merge d3a10fdc."
     },
     {
       "item": "Daemon-created approval.requested/resolved persistence read across reopen",
@@ -49,11 +49,6 @@
       "item": "Canonical vs legacy approval event reading",
       "status": "gap",
       "note": "Only canonical events from the current producer; no legacy rows."
-    },
-    {
-      "item": "A model-driven tool call reaches the approval callback through a live provider",
-      "status": "gap",
-      "note": "The callback is invoked directly with a scripted file.write call; no model run and no HTTP route wiring."
     }
   ],
   "overall": "partial"

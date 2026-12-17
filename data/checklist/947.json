@@ -6,9 +6,9 @@
   "check_tests": "Checks `sessions continue --help` defines a --last option line and that `sessions continue src-1 --last --agent main --dry-run` is refused (non-zero, no traceback) with the 'use --last without a source session' message.",
   "items": [
     {
-      "item": "Identify the published version/artifact (and import path) that contains the fix",
+      "item": "Identify the released version/artifact containing this delivery (#948, 968fe5b3)",
       "status": "partial",
-      "note": "Release identity is only the version label per run (FIXED from 0.1.26); no per-run wheel digest or import path is recorded, and PyPI metadata hashes are not proof of the installed artifact."
+      "note": "The check itself prints no artifact identity, only the version label (FIXED from 0.1.26); from 17 Dec the runner records the installed wheel's sha256 per run (verified against PyPI), but nothing binds the version to commit 968fe5b3."
     },
     {
       "item": "--last with inferred agent and with explicit --agent selects the latest active session",

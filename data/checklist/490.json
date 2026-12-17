@@ -8,15 +8,12 @@
     {"item": "Record the installed published version and import path", "status": "partial",
      "note": "Golden runs are keyed by wheel version (first FIXED 0.1.18); the check prints no import path."},
     {"item": "0 ** -1 and (-1) ** 0.5 return structured INVALID_ARGUMENT through the ordinary registered CLI/SDK tool path, no raw exception", "status": "partial",
-     "note": "From 0.1.18 both raise ToolRuntimeError(INVALID_ARGUMENT), but the check calls the handler function directly, not via registry/execute_tool_spec_call, the SDK or the CLI."},
+     "note": "From 0.1.18 both raise ToolRuntimeError(INVALID_ARGUMENT), but the check calls the handler function directly, not via registry/execute_tool_spec_call, the SDK or the CLI (the reporter notes utility.* is in no shipped exposure profile)."},
     {"item": "2 ** -1 remains 0.5", "status": "covered",
      "note": "The control asserts result == 0.5 on every run before any verdict."},
     {"item": "Ordinary supported arithmetic still works", "status": "gap",
      "note": "No other ordinary expression (e.g. (2 + 3) * 4, 7 // 2) is evaluated."},
     {"item": "Division-by-zero, excessive-exponent and unsupported-syntax restrictions remain intact", "status": "gap",
-     "note": "1/0, large exponents and unsupported syntax are not tried."},
-    {"item": "CLI leg of the registered tool path", "status": "gap",
-     "note": "Not exercised; the reporter notes utility.* is not in any shipped exposure profile, so this leg may need a maintainer decision."}
-  ],
+     "note": "1/0, large exponents and unsupported syntax are not tried."}  ],
   "overall": "partial"
 }

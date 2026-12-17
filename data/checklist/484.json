@@ -18,7 +18,7 @@
     {"item": "First-write metadata behaviour after a repeat put", "status": "partial",
      "note": "stat keeps the first path and media_type text/plain, but custom meta and created_at are not compared and put_file is not tried."},
     {"item": "Record package version and provenance", "status": "partial",
-     "note": "Golden runs are keyed by wheel version; the check records no import path or wheel hash."}
+     "note": "Golden runs are keyed by wheel version. The check itself prints no artifact identity or import path; from 17 Dec the runner records the installed wheel's sha256 per run (verified against PyPI)."}
   ],
   "overall": "partial"
 }

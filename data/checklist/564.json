@@ -6,7 +6,7 @@
   "check_tests": "Statically scans the installed DEFAULT_MIGRATIONS SQL and passes if no SQLite migration statement has a top-level UPDATE ... FROM; it executes nothing on any SQLite version.",
   "items": [
     {"item": "Fresh install on the reported Ubuntu/Python setup; record version, import path and sqlite3.sqlite_version (3.31.1)", "status": "gap",
-     "note": "The check host's SQLite is newer than 3.33 and no sqlite_version or import path is recorded; golden runs are only keyed by wheel version."},
+     "note": "The golden host is GitHub ubuntu-latest (Ubuntu 26.04), not the reported Ubuntu 20.04 setup, and its SQLite is newer than 3.33; the check prints no sqlite_version, import path or artifact identity (runs are keyed by wheel version; from 17 Dec the runner records the installed wheel's sha256)."},
     {"item": "First startup with empty storage completes migration 14 and normal session startup", "status": "gap",
      "note": "No database is created and no migration is run; only the SQL text is inspected."},
     {"item": "Upgrade a populated pre-v14 database, preserving per-session (timestamp, id) ordering incl. ties, multiple sessions, departed participants", "status": "gap",
@@ -14,9 +14,7 @@
     {"item": "Unique per-session join sequence, subsequent joins, reopen/rerun idempotency", "status": "gap",
      "note": "Not exercised."},
     {"item": "Current-engine control and any deployment-specific failure recorded", "status": "gap",
-     "note": "No migration runs on the current engine either."},
-    {"item": "Shipped migration v14 SQL no longer uses UPDATE ... FROM (the delivered change)", "status": "covered",
-     "note": "From 0.1.18 no SQLite migration has a top-level UPDATE ... FROM, while 0.1.17 flags v14; this is a static precondition, not a 3.31.1 run."}
+     "note": "No migration runs on the current engine either; the check only scans migration SQL text (no top-level UPDATE ... FROM from 0.1.18, v14 flagged on 0.1.17), which is not a listed item."}
   ],
-  "overall": "partial"
+  "overall": "gap"
 }

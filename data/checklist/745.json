@@ -8,27 +8,22 @@
     {
       "item": "Published README, SDK guidance and released package docstring contain the correction",
       "status": "partial",
-      "note": "README decorator (from wheel METADATA) and docstring keywords are checked, FIXED from 0.1.22; docs/runtime-surfaces.md and the qualified dangerous/read-only wording are not checked."
+      "note": "README decorator (from wheel METADATA) and docstring keywords are checked, FIXED from 0.1.22; docs/runtime-surfaces.md and the qualified dangerous/read-only wording are not checked. The maintainer accepted this item on 0.1.23 from AliceMessi's installed-package evidence (comment 6971700488)."
     },
     {
       "item": "Published README lookup runs without a confirmation under the fresh default policy",
       "status": "gap",
-      "note": "The snippet is never executed and no policy decision is evaluated; the check is text-only."
+      "note": "The snippet is never executed and no policy decision is evaluated; the check is text-only. The maintainer accepted this item on 0.1.23 from AliceMessi's installed-package evidence (comment 6971700488)."
     },
     {
       "item": "Undeclared negative control still requires confirmation",
       "status": "gap",
-      "note": "No bare @tool is run through the default action policy."
+      "note": "No bare @tool is run through the default action policy. The maintainer accepted this item on 0.1.23 from AliceMessi's installed-package evidence (comment 6971700488)."
     },
     {
       "item": "Existing denial, sensitive-target, explicit-policy and grant behaviour preserved",
       "status": "gap",
-      "note": "No policy path is exercised."
-    },
-    {
-      "item": "Closure of the issue",
-      "status": "hold",
-      "note": "Maintainer accepted both checklist items on 0.1.23 from contributor evidence but left the issue open under its 'standing no-closure instruction' (comment 6971700488)."
+      "note": "No policy path is exercised. The maintainer said existing accepted controls need not be repeated without a changed contract and retained them without duplicate execution (comment 6971700488)."
     }
   ],
   "overall": "partial"

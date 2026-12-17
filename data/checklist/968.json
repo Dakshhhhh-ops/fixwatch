@@ -6,9 +6,9 @@
   "check_tests": "Reads installed `openminion --help` for the corrected --demo wording and runs `openminion --demo --no-interactive run` with no config, expecting rc=2 and 'config file not found'.",
   "items": [
     {
-      "item": "Identify the published version/artifact (and import path) that contains the fix",
+      "item": "Identify a release containing this commit (#983, dev e5741fc8)",
       "status": "partial",
-      "note": "Release identity is only the version label per run (FIXED from 0.1.26); no per-run wheel digest or import path is recorded, and PyPI metadata hashes are not proof of the installed artifact."
+      "note": "The check itself prints no artifact identity, only the version label (FIXED from 0.1.26); from 17 Dec the runner records the installed wheel's sha256 per run (verified against PyPI), but nothing binds the version to commit e5741fc8."
     },
     {
       "item": "Installed `openminion --help` describes the bare interactive launch only",

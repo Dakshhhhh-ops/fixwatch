@@ -7,8 +7,8 @@
   "items": [
     {
       "item": "Identify installed version/source binding",
-      "status": "gap",
-      "note": "Only the wheel version is recorded; no binding to merge ad8b999c."
+      "status": "partial",
+      "note": "The check itself prints no artifact identity; from 17 Dec the runner records the installed wheel's sha256 per run (verified against PyPI), but nothing binds that wheel to merge ad8b999c."
     },
     {
       "item": "Child-local summary freshness after carry-forward (based_on_seq=0)",

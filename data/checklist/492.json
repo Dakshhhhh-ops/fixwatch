@@ -6,7 +6,7 @@
   "check_tests": "Creates src/a.py and src/deeper/b.py and calls the installed LocalStorageBackend.find(pattern='src/*.py') and .search(file_glob='src/*.py') directly, passing if both return only a.py.",
   "items": [
     {"item": "Record installed version/artifact and that it contains the delivered change", "status": "partial",
-     "note": "Golden runs are keyed by wheel version (first FIXED 0.1.25); the check records no artifact hash or import path."},
+     "note": "Golden runs are keyed by wheel version (first FIXED 0.1.25). The check itself prints no artifact identity or import path; from 17 Dec the runner records the installed wheel's sha256 per run (verified against PyPI). Nothing binds the wheel to the delivered dev commit."},
     {"item": "src/*.py excludes deeper directories through actual file.find and file.search", "status": "partial",
      "note": "From 0.1.25 both return only a.py, but via the storage backend class, not the registered file.find/file.search tools."},
     {"item": "src/**/*.py includes intended descendants", "status": "gap",

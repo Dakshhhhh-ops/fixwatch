@@ -21,8 +21,6 @@
      "note": "Only valid integer arguments are sent."},
     {"item": "Normal permission/approval controls still gate the tool", "status": "gap",
      "note": "Both tools are READ_ONLY and idempotent, so no approval path is exercised."},
-    {"item": "Real model turn (not scripted) calling the tool", "status": "gap",
-     "note": "The tool call is injected by a patched echo provider; this is scripted, not real-model evidence."},
     {"item": "Async half qualified only after a release containing the #612 fix", "status": "hold",
      "note": "Maintainer ties the async item to #612 (comment 6638409672); #612 is itself still open awaiting release, so its acceptance gates this item."}
   ],

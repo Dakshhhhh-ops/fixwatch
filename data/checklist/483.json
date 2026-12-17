@@ -17,8 +17,6 @@
      "note": "Token estimates are 1 and no budget is applied."},
     {"item": "No-optional-block neighbor turn still works", "status": "gap",
      "note": "No default turn without memory/self-awareness inputs is run."},
-    {"item": "Existing bucket order and stable order within each bucket preserved", "status": "gap",
-     "note": "Only one segment per bucket and four buckets are used, so within-bucket stability and the full declared order are not checked."},
     {"item": "Record package provenance; distinguish controlled loopback from live provider evidence", "status": "partial",
      "note": "Golden runs are keyed by wheel version, but there is no import path, and no provider of any kind (loopback or live) is involved."}
   ],

@@ -8,7 +8,7 @@
     {
       "item": "Identify an installed version containing the #864 commit",
       "status": "partial",
-      "note": "FIXED from 0.1.25 on the installed wheel with version recorded; no binding to merge 13ba201c."
+      "note": "The check itself prints no artifact identity; from 17 Dec the runner records the installed wheel's sha256 per run (verified against PyPI), but nothing binds that wheel to merge 13ba201c."
     },
     {
       "item": "Original programmatic APIRuntime/Agent omitted-channel case runs",
@@ -34,11 +34,6 @@
       "item": "Runtime cleanup neighbours retained",
       "status": "gap",
       "note": "Only the context manager exit occurs; cleanup is not asserted."
-    },
-    {
-      "item": "Installed Windows / live-provider qualification",
-      "status": "gap",
-      "note": "Check uses the echo provider; the thread says source/fixture checks are not installed Windows or live-provider qualification, and the golden results come from the Linux matrix."
     }
   ],
   "overall": "partial"

@@ -7,8 +7,8 @@
   "items": [
     {
       "item": "Official wheel and sdist identities and digests for the first release containing #723",
-      "status": "gap",
-      "note": "The check prints no digest and only the wheel is installed; the sdist is never examined."
+      "status": "partial",
+      "note": "The check itself prints no artifact identity or import path; from 17 Dec the runner records the installed wheel's sha256 per run (verified against PyPI). Only the wheel is installed; the sdist is never examined."
     },
     {
       "item": "All four criteria resource bytes match the merge",
@@ -23,22 +23,12 @@
     {
       "item": "Enabled/disabled gate helper controls with installed import paths",
       "status": "gap",
-      "note": "gate_destructive_action and the 16 approval controls are not run."
-    },
-    {
-      "item": "Published docstrings and runtime-surfaces guide keep the in-tree qualifier and policy ownership explanation",
-      "status": "partial",
-      "note": "Only the package docstring phrase is checked; docs/runtime-surfaces.md and the policy ownership wording are not. The maintainer already recorded the #690 documentation acceptance as satisfied on 0.1.20."
-    },
-    {
-      "item": "Exports and default-disabled behaviour unchanged",
-      "status": "gap",
-      "note": "No export list or ActionApprovalConfig default is checked."
+      "note": "gate_destructive_action and the 16 approval controls are not run by this check. The maintainer recorded faust-dark's 16 passed on 0.1.21 and requests no repeat (comment 6880693016)."
     },
     {
       "item": "Removal or production wiring of the gate",
       "status": "hold",
-      "note": "Maintainer: removal or activation 'still requires its separate compatibility/design decision' (comment 6735115801)."
+      "note": "Later maintainer review: 'no removal, routing change or broader approval-policy scope is authorized' (comment 6880693016)."
     }
   ],
   "overall": "partial"

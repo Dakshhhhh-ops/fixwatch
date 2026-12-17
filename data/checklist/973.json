@@ -6,9 +6,9 @@
   "check_tests": "On one echo-config APIRuntime, calls the private Agent._register_tools_for_run for a parent and then a child sharing the same @tool, checks the child adds nothing and the tool survives child cleanup, and that a distinct same-name tool raises ToolRuntimeError.",
   "items": [
     {
-      "item": "Identify the published version/artifact (and import path) that contains the fix",
+      "item": "Record the released/installed version containing this commit (merge 3e57d47a)",
       "status": "partial",
-      "note": "Release identity is only the version label per run (FIXED from 0.1.26); no per-run wheel digest or import path is recorded, and PyPI metadata hashes are not proof of the installed artifact."
+      "note": "The check itself prints no artifact identity, only the version label (FIXED from 0.1.26); from 17 Dec the runner records the installed wheel's sha256 per run (verified against PyPI), but nothing binds the version to merge 3e57d47a."
     },
     {
       "item": "Same-declaration tool through a parent and a same-thread handoff/subagent on one runtime",

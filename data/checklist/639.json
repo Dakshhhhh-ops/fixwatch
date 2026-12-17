@@ -8,7 +8,7 @@
     {
       "item": "Identify the release/package containing the #794 merge; record exact package/platform/source",
       "status": "partial",
-      "note": "Golden results flip to FIXED at 0.1.24 per wheel version; the check prints no platform, wheel hash or import path."
+      "note": "Golden results record the wheel version per run (FIXED from 0.1.24); the host is recorded too (GitHub ubuntu-latest, Image ubuntu-26.04 in run 49826767530, glibc 2.43, CPython 3.12.16). The check itself prints no artifact identity or import path; from 17 Dec the runner records the installed wheel's sha256 per run (verified against PyPI). No binding to the #794 merge commit."
     },
     {
       "item": "Through the actual policy/budget producer -> tool result -> terminal telemetry path, explicit denials report denied",

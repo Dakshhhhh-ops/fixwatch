@@ -6,9 +6,9 @@
   "check_tests": "Runs `memctl consolidate --help` from the installed wheel and checks it exits 0 and lists --session-id, --agent-id, --target-scope, --force and --json; it never runs a consolidation cycle.",
   "items": [
     {
-      "item": "Identify the published version/artifact (and import path) that contains the fix",
+      "item": "Verify the published identity contains this change (#916 merge b22b9181)",
       "status": "partial",
-      "note": "Release identity is only the version label per run (FIXED from 0.1.25); no per-run wheel digest or import path is recorded, and PyPI metadata hashes are not proof of the installed artifact."
+      "note": "The check itself prints no artifact identity, only the version label (FIXED from 0.1.25); from 17 Dec the runner records the installed wheel's sha256 per run (verified against PyPI), but nothing binds the version to merge b22b9181."
     },
     {
       "item": "Successful manual consolidation through the actual CLI",
@@ -31,7 +31,7 @@
       "note": "No store failure is injected."
     },
     {
-      "item": "No-write refusal and eligibility neighbors (incl. --force gate bypass reported)",
+      "item": "No-write refusal and eligibility neighbors",
       "status": "gap",
       "note": "No eligibility gate or --force run is exercised."
     },

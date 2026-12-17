@@ -8,7 +8,7 @@
     {"item": "Original title bug: a news/finance/etc. require_live_data answer backed only by stale memory_refs must fail freshness verification", "status": "hold",
      "note": "The maintainer owns the unresolved evidence contract and held the broad fix (comments 6494225103, 6719347381); checks/not_in_wheel/478.py probes it but is not in the matrix, so the FIXED verdict says nothing about freshness."},
     {"item": "Record the installed version and source binding", "status": "partial",
-     "note": "Golden runs are keyed by wheel version (first FIXED 0.1.24), but the check records no import path or source binding."},
+     "note": "Golden runs are keyed by wheel version (first FIXED 0.1.24). The check itself prints no artifact identity or import path; from 17 Dec the runner records the installed wheel's sha256 per run (verified against PyPI). No source binding to the #796 merge is recorded."},
     {"item": "Ordinary NOT_FOUND/TIMEOUT/RATE_LIMITED/upstream/exec failures create no invented policy event", "status": "partial",
      "note": "From 0.1.24 the four codes NOT_FOUND, TIMEOUT, RATE_LIMITED, UPSTREAM_ERROR give no event, but EXEC_ERROR is not tried and the input is a hand-built dict fed to a private function, not a real producer."},
     {"item": "Actual policy denials keep the correct source and facts", "status": "partial",

@@ -8,7 +8,7 @@
     {
       "item": "Record the published version, artifact identity and installed import path",
       "status": "partial",
-      "note": "Golden results record the wheel version per run (FIXED from 0.1.25 on), but the check prints neither the import path nor an artifact hash, so which artifact was installed is not shown."
+      "note": "Golden results record the wheel version per run (FIXED from 0.1.25 on). The check itself prints no artifact identity or import path; from 17 Dec the runner records the installed wheel's sha256 per run (verified against PyPI)."
     },
     {
       "item": "Async handler executes once through the ordinary brain caller and returns its resolved output, nonempty args preserved",

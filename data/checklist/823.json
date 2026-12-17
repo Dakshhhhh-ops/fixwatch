@@ -7,13 +7,13 @@
   "items": [
     {
       "item": "Bind the installed published version to the delivered #828 source",
-      "status": "gap",
-      "note": "The check imports whatever wheel is installed and records only the version string; it does not show the wheel contains merge f1eaab99."
+      "status": "partial",
+      "note": "The check itself prints no artifact identity; from 17 Dec the runner records the installed wheel's sha256 per run (verified against PyPI), but nothing binds that wheel to merge f1eaab99."
     },
     {
       "item": "Documented SSM terminal statuses handled correctly",
       "status": "partial",
-      "note": "Only malformed Success/Cancelled/Failed payloads and a missing Status are fed; well-formed Pending/InProgress/Delayed/TimedOut/Cancelling paths are not exercised."
+      "note": "Only malformed Success/Cancelled/Failed payloads and a missing Status are fed; well-formed Pending/InProgress/Delayed/TimedOut/Cancelling paths are not exercised. Fake boto client only; the thread says such fixtures do not establish live AWS delivery."
     },
     {
       "item": "Malformed/missing/contradictory response facts yield an unknown outcome",
@@ -34,11 +34,6 @@
       "item": "Repeated-plan idempotency",
       "status": "gap",
       "note": "Not exercised; the docstring lists it under not checked."
-    },
-    {
-      "item": "Live AWS delivery (beyond controlled AWS-client fixtures)",
-      "status": "gap",
-      "note": "The check uses a fake client with no network; the thread says such fixtures do not establish live AWS delivery."
     },
     {
       "item": "Preserve failure, permission, replay and cleanup neighbors",

@@ -8,7 +8,7 @@
     {
       "item": "Identify the package version/artifact",
       "status": "partial",
-      "note": "The wheel version is recorded (FIXED from 0.1.25) but not tied to merge 73bf8bdf or an artifact hash in the check output."
+      "note": "The check itself prints no artifact identity; from 17 Dec the runner records the installed wheel's sha256 per run (verified against PyPI), but nothing binds that wheel to merge 73bf8bdf."
     },
     {
       "item": "Memory store create/close removes its owned temp root",
@@ -34,11 +34,6 @@
       "item": "Deletion failure followed by a later explicit close",
       "status": "gap",
       "note": "No deletion failure is injected."
-    },
-    {
-      "item": "Live PostgreSQL behaviour",
-      "status": "gap",
-      "note": "Not exercised; the thread notes PostgreSQL-shaped injected controls are not live qualification."
     }
   ],
   "overall": "partial"

@@ -8,7 +8,7 @@
     {
       "item": "Record package/version/source identity, distinguishing installed package from source checkout",
       "status": "partial",
-      "note": "Fixwatch runs the installed wheel and records its version (FIXED from 0.1.25), but does not bind it to merge aa7d5b6b."
+      "note": "The check itself prints no artifact identity; from 17 Dec the runner records the installed wheel's sha256 per run (verified against PyPI), but nothing binds that wheel to merge aa7d5b6b."
     },
     {
       "item": "Nested subdirectory symbols returned by refresh",

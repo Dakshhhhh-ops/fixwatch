@@ -8,7 +8,7 @@
     {
       "item": "Record the released version/artifact",
       "status": "partial",
-      "note": "The golden record keys each run by installed wheel version (fresh venv per release, Linux CI run 49826767530), but the check prints no __version__, import path or wheel digest of its own, and merge containment is taken from the thread, not shown."
+      "note": "The golden record keys each run by installed wheel version (fresh venv per release, Linux CI run 49826767530); the check itself prints no artifact identity, and from 17 Dec the runner records the installed wheel's sha256 per run (verified against PyPI). Binding to the merge commit is taken from the thread, not shown."
     },
     {
       "item": "Text and JSON merge/replace previews through the actual CLI",
@@ -23,7 +23,7 @@
     {
       "item": "URL credentials, custom environment credentials, dotted headers and nested channel credentials with nonsecret neighbours",
       "status": "gap",
-      "note": "No credential fixture is used. The reporter's 0.1.23 run noted dotted headers are not reachable as a supported key."
+      "note": "No credential fixture is used. faust-dark's 0.1.23 run found dotted headers not reachable as a supported key."
     },
     {
       "item": "Missing candidate exits 2",

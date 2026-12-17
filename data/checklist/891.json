@@ -8,7 +8,7 @@
     {
       "item": "Record installed package/version",
       "status": "partial",
-      "note": "The wheel version is recorded (FIXED from 0.1.25) but not bound to merge a54d854c."
+      "note": "The check itself prints no artifact identity; from 17 Dec the runner records the installed wheel's sha256 per run (verified against PyPI), but nothing binds that wheel to merge a54d854c."
     },
     {
       "item": "`sessions timeline` and `session` alias commands exist",
@@ -31,9 +31,9 @@
       "note": "Unknown session gives a clear message, rc=1; empty sessions and storage read failures are not tested."
     },
     {
-      "item": "Bounded text/JSON without raw tool payloads (incl. limit clamping)",
+      "item": "Bounded text/JSON output without raw tool payloads",
       "status": "gap",
-      "note": "--json only runs on an unknown session; no event output, payload exclusion or limit clamping is shown."
+      "note": "--json only runs on an unknown session; no event output, payload exclusion or output bound is shown."
     },
     {
       "item": "Reported result vs actual execution distinction and outbound observation time",

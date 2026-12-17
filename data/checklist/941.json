@@ -6,9 +6,9 @@
   "check_tests": "Three Agents on an echo config and session 'demo': resume=True lands on the first run's thread and the recorded echo provider request contains the first message; a plain run gets a new thread.",
   "items": [
     {
-      "item": "Identify the published version/artifact (and import path) that contains the fix",
+      "item": "Record version/artifact/import path of a release containing #942 (merge d7e39f1e)",
       "status": "partial",
-      "note": "Release identity is only the version label per run (FIXED from 0.1.26); no per-run wheel digest or import path is recorded, and PyPI metadata hashes are not proof of the installed artifact."
+      "note": "The check itself prints no artifact identity, only the version label (FIXED from 0.1.26); from 17 Dec the runner records the installed wheel's sha256 per run (verified against PyPI), but nothing binds the version to merge d7e39f1e; no import path is printed."
     },
     {
       "item": "Resume a prior session through Agent.run",

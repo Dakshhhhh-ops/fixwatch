@@ -7,8 +7,8 @@
   "items": [
     {
       "item": "Published version contains the #829 merge",
-      "status": "gap",
-      "note": "The check records the wheel version only; it does not bind the wheel to merge 6d67500f."
+      "status": "partial",
+      "note": "The check itself prints no artifact identity; from 17 Dec the runner records the installed wheel's sha256 per run (verified against PyPI), but nothing binds that wheel to merge 6d67500f."
     },
     {
       "item": "Future and past UTC-offset expiries purged correctly",
@@ -16,9 +16,9 @@
       "note": "0.1.24+ output shows future_neg_offset kept and past_pos_offset removed through installed purge_soft_deleted on SQLite."
     },
     {
-      "item": "Fractional-second and Z-suffixed boundaries",
-      "status": "gap",
-      "note": "No fractional or Z-suffixed timestamp record is created."
+      "item": "Fractional-second boundaries",
+      "status": "partial",
+      "note": "Both offset expiries carry microsecond fractions (datetime.isoformat) and purge correctly on 0.1.24+, but they sit 4h from now; no fractional value at the now boundary is tested."
     },
     {
       "item": "Expiry equal to now is purged",

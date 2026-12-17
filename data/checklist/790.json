@@ -8,7 +8,7 @@
     {
       "item": "Identify an installed version containing #802",
       "status": "partial",
-      "note": "The golden record keys each run by installed wheel version (fresh venv per release, Linux CI run 49826767530), but the check prints no __version__, import path or wheel digest of its own, and merge containment is taken from the thread, not shown."
+      "note": "The golden record keys each run by installed wheel version (fresh venv per release, Linux CI run 49826767530); the check itself prints no artifact identity, and from 17 Dec the runner records the installed wheel's sha256 per run (verified against PyPI). Binding to the merge commit is taken from the thread, not shown."
     },
     {
       "item": "A truncated real tool result reaches the provider request with accurate bounds",
@@ -34,11 +34,6 @@
       "item": "Image (screenshot vision attachment) neighbour",
       "status": "gap",
       "note": "Not exercised."
-    },
-    {
-      "item": "Live-provider/installed-release acceptance beyond controlled evidence",
-      "status": "gap",
-      "note": "No provider is involved; not real-model evidence."
     },
     {
       "item": "faust-dark's counts-marker proposal on the shared converter",

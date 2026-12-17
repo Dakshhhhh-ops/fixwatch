@@ -8,7 +8,7 @@
     {
       "item": "Identify an artifact/version containing the #795 merge",
       "status": "partial",
-      "note": "Golden results flip to FIXED at 0.1.24 per wheel version; the check records no artifact digest or import path."
+      "note": "Golden results flip to FIXED at 0.1.24 per wheel version. The check itself prints no artifact identity or import path; from 17 Dec the runner records the installed wheel's sha256 per run (verified against PyPI)."
     },
     {
       "item": "Numeric Retry-After hint is waited when it fits the inherited deadline, via installed transport->retry->routing",

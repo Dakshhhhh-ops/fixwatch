@@ -8,7 +8,7 @@
     {
       "item": "Identify a published package containing the #798 merge commit",
       "status": "partial",
-      "note": "Golden results flip to FIXED at 0.1.24 and stay FIXED, which is behavioural evidence; the check does not tie the wheel to commit 55c3600d."
+      "note": "Golden results flip to FIXED at 0.1.24 and stay FIXED (behavioural evidence). The check itself prints no artifact identity or import path; from 17 Dec the runner records the installed wheel's sha256 per run (verified against PyPI). The wheel is not tied to merge commit 55c3600d."
     },
     {
       "item": "Exercise the transport-to-OpsService/store path for missing and malformed terminal status",

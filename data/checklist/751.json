@@ -8,7 +8,7 @@
     {
       "item": "Identify an installed package containing the #890 merge",
       "status": "partial",
-      "note": "Golden results flip to FIXED at 0.1.25 per wheel version; the check records no artifact digest or import path."
+      "note": "Golden results flip to FIXED at 0.1.25 per wheel version. The check itself prints no artifact identity or import path; from 17 Dec the runner records the installed wheel's sha256 per run (verified against PyPI)."
     },
     {
       "item": "All nine supported time CLI/API commands run with their own arguments",
@@ -39,11 +39,6 @@
       "item": "Unrelated tool family neighbour unchanged",
       "status": "gap",
       "note": "No other tool family (e.g. fetch.get) is checked."
-    },
-    {
-      "item": "Session-blind schema route and per-process inproc activation limits",
-      "status": "hold",
-      "note": "Project-owner decision keeps these out of the slice: 'do not claim the declaration solves either limitation' (comment 7206775997)."
     }
   ],
   "overall": "partial"

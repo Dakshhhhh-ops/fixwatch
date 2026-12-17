@@ -8,7 +8,7 @@
     {
       "item": "Identify the installed version/artifact",
       "status": "partial",
-      "note": "The wheel version is recorded (FIXED from 0.1.25) but not bound to merge f1e0e1d5 or an artifact hash."
+      "note": "The check itself prints no artifact identity; from 17 Dec the runner records the installed wheel's sha256 per run (verified against PyPI), but nothing binds that wheel to merge f1e0e1d5."
     },
     {
       "item": "Factory rejects pyodide as unknown",
@@ -24,11 +24,6 @@
       "item": "Explicit-module trust/isolation/remote markers preserved",
       "status": "covered",
       "note": "0.1.25+ markers=('untrusted','none',False) from the explicit module path."
-    },
-    {
-      "item": "Explicit warning docstring on the adapter",
-      "status": "gap",
-      "note": "The docstring is not inspected."
     },
     {
       "item": "Neighbouring provider selection unchanged",

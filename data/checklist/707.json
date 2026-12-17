@@ -8,7 +8,7 @@
     {
       "item": "Bind the installed version to the delivered #818 source and record terminal/platform",
       "status": "partial",
-      "note": "Golden results record the wheel version (FIXED from 0.1.24); no source binding, terminal or platform is recorded by the check."
+      "note": "Golden results record the wheel version per run (FIXED from 0.1.24); the host is recorded too (GitHub ubuntu-latest, Image ubuntu-26.04 in run 49826767530, glibc 2.43, CPython 3.12.16). The check itself prints no artifact identity or import path; from 17 Dec the runner records the installed wheel's sha256 per run (verified against PyPI). No binding to the #818 source and no terminal is recorded."
     },
     {
       "item": "Actual buffered /model setup overlay shows the redacted connection details before confirmation or cancellation",
