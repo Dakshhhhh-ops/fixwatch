@@ -1,0 +1,421 @@
+{
+  "issue": "models__oversized_request_not_retried",
+  "runs": {
+    "0.1.10": [
+      {
+        "version": "0.1.10",
+        "rc": 3,
+        "seconds": 32.59,
+        "stdout_tail": "the openai provider never reached the local server; raised TurnTimeoutError code=None status_code=None msg=Turn execution timed out after 20.00 seconds.\n",
+        "stderr_tail": "",
+        "output_sha256": "6d14f3ff75159763",
+        "installed_sha256": "c8f093890f1715d20af5a674d6c5d925438492cca40f87a98a26e5140a154a09"
+      },
+      {
+        "version": "0.1.10",
+        "rc": 3,
+        "seconds": 31.53,
+        "stdout_tail": "the openai provider never reached the local server; raised TurnTimeoutError code=None status_code=None msg=Turn execution timed out after 20.00 seconds.\n",
+        "stderr_tail": "",
+        "output_sha256": "6d14f3ff75159763",
+        "installed_sha256": "c8f093890f1715d20af5a674d6c5d925438492cca40f87a98a26e5140a154a09"
+      }
+    ],
+    "0.1.11": [
+      {
+        "version": "0.1.11",
+        "rc": 3,
+        "seconds": 32.89,
+        "stdout_tail": "the openai provider never reached the local server; raised TurnTimeoutError code=None status_code=None msg=Turn execution timed out after 20.00 seconds.\n",
+        "stderr_tail": "",
+        "output_sha256": "6d14f3ff75159763",
+        "installed_sha256": "90bbe2bc1fe0f57bc74dbe478c96411006ccc2429295e12fe0b05fd79db6e29b"
+      },
+      {
+        "version": "0.1.11",
+        "rc": 3,
+        "seconds": 32.95,
+        "stdout_tail": "the openai provider never reached the local server; raised TurnTimeoutError code=None status_code=None msg=Turn execution timed out after 20.00 seconds.\n",
+        "stderr_tail": "",
+        "output_sha256": "6d14f3ff75159763",
+        "installed_sha256": "90bbe2bc1fe0f57bc74dbe478c96411006ccc2429295e12fe0b05fd79db6e29b"
+      }
+    ],
+    "0.1.12": [
+      {
+        "version": "0.1.12",
+        "rc": 3,
+        "seconds": 35.09,
+        "stdout_tail": "the openai provider never reached the local server; raised TurnTimeoutError code=None status_code=None msg=Turn execution timed out after 20.00 seconds.\n",
+        "stderr_tail": "",
+        "output_sha256": "6d14f3ff75159763",
+        "installed_sha256": "0d9c241e8575a42d54169d50a3db112c23f9980737a593d914ce30090ca74812"
+      },
+      {
+        "version": "0.1.12",
+        "rc": 3,
+        "seconds": 40.03,
+        "stdout_tail": "the openai provider never reached the local server; raised TurnTimeoutError code=None status_code=None msg=Turn execution timed out after 20.00 seconds.\n",
+        "stderr_tail": "",
+        "output_sha256": "6d14f3ff75159763",
+        "installed_sha256": "0d9c241e8575a42d54169d50a3db112c23f9980737a593d914ce30090ca74812"
+      }
+    ],
+    "0.1.13": [
+      {
+        "version": "0.1.13",
+        "rc": 3,
+        "seconds": 49.45,
+        "stdout_tail": "the openai provider never reached the local server; raised TurnTimeoutError code=None status_code=None msg=Turn execution timed out after 20.00 seconds.\n",
+        "stderr_tail": "",
+        "output_sha256": "6d14f3ff75159763",
+        "installed_sha256": "266033a0a438b2fccc64b5ffec7a7929789108a4962347d6d57dfeb1cfd55897"
+      },
+      {
+        "version": "0.1.13",
+        "rc": 3,
+        "seconds": 47.92,
+        "stdout_tail": "the openai provider never reached the local server; raised TurnTimeoutError code=None status_code=None msg=Turn execution timed out after 20.00 seconds.\n",
+        "stderr_tail": "",
+        "output_sha256": "6d14f3ff75159763",
+        "installed_sha256": "266033a0a438b2fccc64b5ffec7a7929789108a4962347d6d57dfeb1cfd55897"
+      }
+    ],
+    "0.1.14": [
+      {
+        "version": "0.1.14",
+        "rc": 3,
+        "seconds": 48.67,
+        "stdout_tail": "the openai provider never reached the local server; raised TurnTimeoutError code=None status_code=None msg=Turn execution timed out after 20.00 seconds.\n",
+        "stderr_tail": "",
+        "output_sha256": "6d14f3ff75159763",
+        "installed_sha256": "efd06138b2f10da019954539f5e33749aea4cd81727436d659efe0821345f3c4"
+      },
+      {
+        "version": "0.1.14",
+        "rc": 3,
+        "seconds": 39.17,
+        "stdout_tail": "the openai provider never reached the local server; raised TurnTimeoutError code=None status_code=None msg=Turn execution timed out after 20.00 seconds.\n",
+        "stderr_tail": "",
+        "output_sha256": "6d14f3ff75159763",
+        "installed_sha256": "efd06138b2f10da019954539f5e33749aea4cd81727436d659efe0821345f3c4"
+      }
+    ],
+    "0.1.15": [
+      {
+        "version": "0.1.15",
+        "rc": 3,
+        "seconds": 47.44,
+        "stdout_tail": "the openai provider never reached the local server; raised TurnTimeoutError code=None status_code=None msg=Turn execution timed out after 20.00 seconds.\n",
+        "stderr_tail": "",
+        "output_sha256": "6d14f3ff75159763",
+        "installed_sha256": "133e403668f24219b66ea1789902229d225e3570fae4c5ede3644746b1594e47"
+      },
+      {
+        "version": "0.1.15",
+        "rc": 3,
+        "seconds": 39.03,
+        "stdout_tail": "the openai provider never reached the local server; raised TurnTimeoutError code=None status_code=None msg=Turn execution timed out after 20.00 seconds.\n",
+        "stderr_tail": "",
+        "output_sha256": "6d14f3ff75159763",
+        "installed_sha256": "133e403668f24219b66ea1789902229d225e3570fae4c5ede3644746b1594e47"
+      }
+    ],
+    "0.1.16": [
+      {
+        "version": "0.1.16",
+        "rc": 3,
+        "seconds": 49.12,
+        "stdout_tail": "the openai provider never reached the local server; raised TurnTimeoutError code=None status_code=None msg=Turn execution timed out after 20.00 seconds.\n",
+        "stderr_tail": "",
+        "output_sha256": "6d14f3ff75159763",
+        "installed_sha256": "d320ede956aa85f13949d157494ad822ca4ac5f0744f763099d589e9f1b8e2ca"
+      },
+      {
+        "version": "0.1.16",
+        "rc": 3,
+        "seconds": 38.16,
+        "stdout_tail": "the openai provider never reached the local server; raised TurnTimeoutError code=None status_code=None msg=Turn execution timed out after 20.00 seconds.\n",
+        "stderr_tail": "",
+        "output_sha256": "6d14f3ff75159763",
+        "installed_sha256": "d320ede956aa85f13949d157494ad822ca4ac5f0744f763099d589e9f1b8e2ca"
+      }
+    ],
+    "0.1.17": [
+      {
+        "version": "0.1.17",
+        "rc": 3,
+        "seconds": 40.22,
+        "stdout_tail": "the openai provider never reached the local server; raised TurnTimeoutError code=None status_code=None msg=Turn execution timed out after 20.00 seconds.\n",
+        "stderr_tail": "",
+        "output_sha256": "6d14f3ff75159763",
+        "installed_sha256": "84e50edf39044917df8f15d9ffb432af97a95ba5c6a88d5af60004a87bc9df2c"
+      },
+      {
+        "version": "0.1.17",
+        "rc": 3,
+        "seconds": 39.92,
+        "stdout_tail": "the openai provider never reached the local server; raised TurnTimeoutError code=None status_code=None msg=Turn execution timed out after 20.00 seconds.\n",
+        "stderr_tail": "",
+        "output_sha256": "6d14f3ff75159763",
+        "installed_sha256": "84e50edf39044917df8f15d9ffb432af97a95ba5c6a88d5af60004a87bc9df2c"
+      }
+    ],
+    "0.1.18": [
+      {
+        "version": "0.1.18",
+        "rc": 1,
+        "seconds": 23.92,
+        "stdout_tail": "BUG: HTTP 413 request-too-large is not retried and reaches the caller; server_hits=9 gaps_s=[0.3, 0.6, 0.3, 0.3, 0.6, 0.5, 0.3, 0.6] took=9.3s 413_seen=True raised ProviderError code=PROVIDER_ERROR status_code=413 msg=PROVIDER_ERROR: The configured model provider failed before it could return a decision (openai request failed with HTTP 413: Request too large for mod\n",
+        "stderr_tail": "",
+        "output_sha256": "1ea952f9a94d7b8b",
+        "installed_sha256": "3b13cba5ef9dc196c5a83126cbeed58c900367f99234478c78ef6d3577814169"
+      },
+      {
+        "version": "0.1.18",
+        "rc": 1,
+        "seconds": 24.91,
+        "stdout_tail": "BUG: HTTP 413 request-too-large is not retried and reaches the caller; server_hits=9 gaps_s=[0.3, 0.6, 0.4, 0.3, 0.6, 0.6, 0.3, 0.6] took=9.6s 413_seen=True raised ProviderError code=PROVIDER_ERROR status_code=413 msg=PROVIDER_ERROR: The configured model provider failed before it could return a decision (openai request failed with HTTP 413: Request too large for mod\n",
+        "stderr_tail": "",
+        "output_sha256": "a73860f673fa69c4",
+        "installed_sha256": "3b13cba5ef9dc196c5a83126cbeed58c900367f99234478c78ef6d3577814169"
+      }
+    ],
+    "0.1.19": [
+      {
+        "version": "0.1.19",
+        "rc": 1,
+        "seconds": 24.91,
+        "stdout_tail": "BUG: HTTP 413 request-too-large is not retried and reaches the caller; server_hits=9 gaps_s=[0.3, 0.6, 0.5, 0.3, 0.6, 0.5, 0.3, 0.6] took=9.6s 413_seen=True raised ProviderError code=PROVIDER_ERROR status_code=413 msg=PROVIDER_ERROR: The configured model provider failed before it could return a decision (openai request failed with HTTP 413: Request too large for mod\n",
+        "stderr_tail": "",
+        "output_sha256": "0b8805ce63d1b82b",
+        "installed_sha256": "186d310f1ef753b058dd6e48dfc1282bcbea0e52ba7c78314f063fafc8b27436"
+      },
+      {
+        "version": "0.1.19",
+        "rc": 1,
+        "seconds": 16.61,
+        "stdout_tail": "BUG: HTTP 413 request-too-large is not retried and reaches the caller; server_hits=9 gaps_s=[0.3, 0.6, 0.3, 0.3, 0.6, 0.5, 0.3, 0.6] took=7.7s 413_seen=True raised ProviderError code=PROVIDER_ERROR status_code=413 msg=PROVIDER_ERROR: The configured model provider failed before it could return a decision (openai request failed with HTTP 413: Request too large for mod\n",
+        "stderr_tail": "",
+        "output_sha256": "eb88daf8e0ff8195",
+        "installed_sha256": "186d310f1ef753b058dd6e48dfc1282bcbea0e52ba7c78314f063fafc8b27436"
+      }
+    ],
+    "0.1.20": [
+      {
+        "version": "0.1.20",
+        "rc": 1,
+        "seconds": 19.89,
+        "stdout_tail": "BUG: HTTP 413 request-too-large is not retried and reaches the caller; server_hits=9 gaps_s=[0.3, 0.6, 0.3, 0.3, 0.7, 0.7, 0.3, 0.6] took=8.1s 413_seen=True raised ProviderError code=PROVIDER_ERROR status_code=413 msg=PROVIDER_ERROR: The configured model provider failed before it could return a decision (openai request failed with HTTP 413: Request too large for mod\n",
+        "stderr_tail": "",
+        "output_sha256": "eef0104bf41f0264",
+        "installed_sha256": "afde81e7b3ed086b897b6a5a2850c9d274213f8444cf0a5edeb0f261cfa21e19"
+      },
+      {
+        "version": "0.1.20",
+        "rc": 1,
+        "seconds": 49.92,
+        "stdout_tail": "BUG: HTTP 413 request-too-large is not retried and reaches the caller; server_hits=9 gaps_s=[0.3, 0.6, 0.4, 0.3, 0.6, 0.6, 0.3, 0.6] took=7.2s 413_seen=True raised ProviderError code=PROVIDER_ERROR status_code=413 msg=PROVIDER_ERROR: The configured model provider failed before it could return a decision (openai request failed with HTTP 413: Request too large for mod\n",
+        "stderr_tail": "",
+        "output_sha256": "6fb8b7a527975d95",
+        "installed_sha256": "afde81e7b3ed086b897b6a5a2850c9d274213f8444cf0a5edeb0f261cfa21e19"
+      }
+    ],
+    "0.1.21": [
+      {
+        "version": "0.1.21",
+        "rc": 1,
+        "seconds": 25.16,
+        "stdout_tail": "BUG: HTTP 413 request-too-large is not retried and reaches the caller; server_hits=9 gaps_s=[0.3, 0.6, 0.3, 0.3, 0.6, 0.6, 0.3, 0.6] took=7.5s 413_seen=True raised ProviderError code=PROVIDER_ERROR status_code=413 msg=PROVIDER_ERROR: The configured model provider failed before it could return a decision (openai request failed with HTTP 413: Request too large for mod\n",
+        "stderr_tail": "",
+        "output_sha256": "9686c2643ad93cdf",
+        "installed_sha256": "6e444c362dbf880e865f278b38370a915297c457cabc145ebdc233ab93aa4833"
+      },
+      {
+        "version": "0.1.21",
+        "rc": 1,
+        "seconds": 15.53,
+        "stdout_tail": "BUG: HTTP 413 request-too-large is not retried and reaches the caller; server_hits=9 gaps_s=[0.3, 0.6, 0.2, 0.3, 0.6, 0.6, 0.3, 0.6] took=6.9s 413_seen=True raised ProviderError code=PROVIDER_ERROR status_code=413 msg=PROVIDER_ERROR: The configured model provider failed before it could return a decision (openai request failed with HTTP 413: Request too large for mod\n",
+        "stderr_tail": "",
+        "output_sha256": "364a872822e43cec",
+        "installed_sha256": "6e444c362dbf880e865f278b38370a915297c457cabc145ebdc233ab93aa4833"
+      }
+    ],
+    "0.1.22": [
+      {
+        "version": "0.1.22",
+        "rc": 1,
+        "seconds": 19.14,
+        "stdout_tail": "BUG: HTTP 413 request-too-large is not retried and reaches the caller; server_hits=9 gaps_s=[0.3, 0.6, 0.3, 0.3, 0.6, 0.5, 0.3, 0.6] took=7.6s 413_seen=True raised ProviderError code=PROVIDER_ERROR status_code=413 msg=PROVIDER_ERROR: The configured model provider failed before it could return a decision (openai request failed with HTTP 413: Request too large for mod\n",
+        "stderr_tail": "",
+        "output_sha256": "9ed0cb14885515d1",
+        "installed_sha256": "5f3ec671b74febf07818350aadcd4bfbf4c54d0706fcbfba6572605781683f4b"
+      },
+      {
+        "version": "0.1.22",
+        "rc": 1,
+        "seconds": 16.09,
+        "stdout_tail": "BUG: HTTP 413 request-too-large is not retried and reaches the caller; server_hits=9 gaps_s=[0.3, 0.6, 0.3, 0.3, 0.6, 0.5, 0.3, 0.6] took=7.4s 413_seen=True raised ProviderError code=PROVIDER_ERROR status_code=413 msg=PROVIDER_ERROR: The configured model provider failed before it could return a decision (openai request failed with HTTP 413: Request too large for mod\n",
+        "stderr_tail": "",
+        "output_sha256": "1e5905a7d6d4078a",
+        "installed_sha256": "5f3ec671b74febf07818350aadcd4bfbf4c54d0706fcbfba6572605781683f4b"
+      }
+    ],
+    "0.1.23": [
+      {
+        "version": "0.1.23",
+        "rc": 1,
+        "seconds": 18.17,
+        "stdout_tail": "BUG: HTTP 413 request-too-large is not retried and reaches the caller; server_hits=9 gaps_s=[0.3, 0.6, 0.3, 0.3, 0.6, 0.4, 0.3, 0.6] took=7.4s 413_seen=True raised ProviderError code=PROVIDER_ERROR status_code=413 msg=PROVIDER_ERROR: The configured model provider failed before it could return a decision (openai request failed with HTTP 413: Request too large for mod\n",
+        "stderr_tail": "",
+        "output_sha256": "d94180e3d3c013c4",
+        "installed_sha256": "04e5e0a8af9645b74fac1b74adb680508ce3de367739f23eac4ffa220d53affa"
+      },
+      {
+        "version": "0.1.23",
+        "rc": 1,
+        "seconds": 15.19,
+        "stdout_tail": "BUG: HTTP 413 request-too-large is not retried and reaches the caller; server_hits=9 gaps_s=[0.3, 0.6, 0.3, 0.3, 0.6, 0.7, 0.3, 0.6] took=7.1s 413_seen=True raised ProviderError code=PROVIDER_ERROR status_code=413 msg=PROVIDER_ERROR: The configured model provider failed before it could return a decision (openai request failed with HTTP 413: Request too large for mod\n",
+        "stderr_tail": "",
+        "output_sha256": "a4e0ffb2cc4b04e2",
+        "installed_sha256": "04e5e0a8af9645b74fac1b74adb680508ce3de367739f23eac4ffa220d53affa"
+      }
+    ],
+    "0.1.24": [
+      {
+        "version": "0.1.24",
+        "rc": 1,
+        "seconds": 16.95,
+        "stdout_tail": "BUG: HTTP 413 request-too-large is not retried and reaches the caller; server_hits=9 gaps_s=[0.3, 0.6, 0.3, 0.3, 0.6, 0.6, 0.3, 0.6] took=7.3s 413_seen=True raised ProviderError code=PROVIDER_ERROR status_code=413 msg=PROVIDER_ERROR: The configured model provider failed before it could return a decision (openai request failed with HTTP 413: Request too large for mod\n",
+        "stderr_tail": "",
+        "output_sha256": "cae8c1938aaea686",
+        "installed_sha256": "d93caac70fa0daed97bc32362dd9769ef607a5c75ab34e9c240dc59ce016c2ff"
+      },
+      {
+        "version": "0.1.24",
+        "rc": 1,
+        "seconds": 15.05,
+        "stdout_tail": "BUG: HTTP 413 request-too-large is not retried and reaches the caller; server_hits=9 gaps_s=[0.3, 0.6, 0.3, 0.3, 0.6, 0.5, 0.3, 0.6] took=6.8s 413_seen=True raised ProviderError code=PROVIDER_ERROR status_code=413 msg=PROVIDER_ERROR: The configured model provider failed before it could return a decision (openai request failed with HTTP 413: Request too large for mod\n",
+        "stderr_tail": "",
+        "output_sha256": "3d87b97e4ee04828",
+        "installed_sha256": "d93caac70fa0daed97bc32362dd9769ef607a5c75ab34e9c240dc59ce016c2ff"
+      }
+    ],
+    "0.1.25": [
+      {
+        "version": "0.1.25",
+        "rc": 1,
+        "seconds": 17.34,
+        "stdout_tail": "BUG: HTTP 413 request-too-large is not retried and reaches the caller; server_hits=9 gaps_s=[0.3, 0.6, 0.4, 0.3, 0.6, 0.6, 0.3, 0.6] took=7.2s 413_seen=True raised ProviderError code=PROVIDER_ERROR status_code=413 msg=PROVIDER_ERROR: The configured model provider failed before it could return a decision (openai request failed with HTTP 413: Request too large for mod\n",
+        "stderr_tail": "",
+        "output_sha256": "6fb8b7a527975d95",
+        "installed_sha256": "f3afb96cb733505a3a85a8ca1c4bdecf283fd9b33d91e6c21a02fed1ddea21ce"
+      },
+      {
+        "version": "0.1.25",
+        "rc": 1,
+        "seconds": 14.72,
+        "stdout_tail": "BUG: HTTP 413 request-too-large is not retried and reaches the caller; server_hits=9 gaps_s=[0.3, 0.6, 0.3, 0.3, 0.6, 0.5, 0.3, 0.6] took=6.6s 413_seen=True raised ProviderError code=PROVIDER_ERROR status_code=413 msg=PROVIDER_ERROR: The configured model provider failed before it could return a decision (openai request failed with HTTP 413: Request too large for mod\n",
+        "stderr_tail": "",
+        "output_sha256": "f87612ab67f10d16",
+        "installed_sha256": "f3afb96cb733505a3a85a8ca1c4bdecf283fd9b33d91e6c21a02fed1ddea21ce"
+      }
+    ],
+    "0.1.26": [
+      {
+        "version": "0.1.26",
+        "rc": 1,
+        "seconds": 16.92,
+        "stdout_tail": "BUG: HTTP 413 request-too-large is not retried and reaches the caller; server_hits=9 gaps_s=[0.3, 0.6, 0.3, 0.3, 0.6, 0.5, 0.3, 0.6] took=7.1s 413_seen=True raised ProviderError code=PROVIDER_ERROR status_code=413 msg=PROVIDER_ERROR: The configured model provider failed before it could return a decision (openai request failed with HTTP 413: Request too large for mod\n",
+        "stderr_tail": "",
+        "output_sha256": "5160a2c72febbfb9",
+        "installed_sha256": "5979610bb7039f402bfa4342901661c106db22bb54736da506723ff53e168d5d"
+      },
+      {
+        "version": "0.1.26",
+        "rc": 1,
+        "seconds": 15.11,
+        "stdout_tail": "BUG: HTTP 413 request-too-large is not retried and reaches the caller; server_hits=9 gaps_s=[0.3, 0.6, 0.3, 0.3, 0.6, 0.5, 0.3, 0.6] took=6.9s 413_seen=True raised ProviderError code=PROVIDER_ERROR status_code=413 msg=PROVIDER_ERROR: The configured model provider failed before it could return a decision (openai request failed with HTTP 413: Request too large for mod\n",
+        "stderr_tail": "",
+        "output_sha256": "281bc7153fe40f62",
+        "installed_sha256": "5979610bb7039f402bfa4342901661c106db22bb54736da506723ff53e168d5d"
+      }
+    ],
+    "0.1.27": [
+      {
+        "version": "0.1.27",
+        "rc": 1,
+        "seconds": 16.89,
+        "stdout_tail": "BUG: HTTP 413 request-too-large is not retried and reaches the caller; server_hits=9 gaps_s=[0.3, 0.6, 0.3, 0.3, 0.6, 0.6, 0.3, 0.6] took=7.1s 413_seen=True raised ProviderError code=PROVIDER_ERROR status_code=413 msg=PROVIDER_ERROR: The configured model provider failed before it could return a decision (openai request failed with HTTP 413: Request too large for mod\n",
+        "stderr_tail": "",
+        "output_sha256": "75e3b7bae1b28075",
+        "installed_sha256": "801da1b7e78a13567b96212af613e6bae7441a049cee6b501a29601c1dffc1d2"
+      },
+      {
+        "version": "0.1.27",
+        "rc": 1,
+        "seconds": 15.09,
+        "stdout_tail": "BUG: HTTP 413 request-too-large is not retried and reaches the caller; server_hits=9 gaps_s=[0.3, 0.6, 0.3, 0.3, 0.6, 0.6, 0.3, 0.6] took=6.9s 413_seen=True raised ProviderError code=PROVIDER_ERROR status_code=413 msg=PROVIDER_ERROR: The configured model provider failed before it could return a decision (openai request failed with HTTP 413: Request too large for mod\n",
+        "stderr_tail": "",
+        "output_sha256": "856f26c26cf758d2",
+        "installed_sha256": "801da1b7e78a13567b96212af613e6bae7441a049cee6b501a29601c1dffc1d2"
+      }
+    ],
+    "dev": [
+      {
+        "version": "dev",
+        "rc": 1,
+        "seconds": 17.39,
+        "stdout_tail": "BUG: HTTP 413 request-too-large is not retried and reaches the caller; server_hits=9 gaps_s=[0.3, 0.6, 0.3, 0.3, 0.6, 0.6, 0.3, 0.6] took=7.4s 413_seen=True raised ProviderError code=PROVIDER_ERROR status_code=413 msg=PROVIDER_ERROR: The configured model provider failed before it could return a decision (openai request failed with HTTP 413: Request too large for mod\n",
+        "stderr_tail": "",
+        "output_sha256": "82615355db01d44b",
+        "installed_sha256": null
+      },
+      {
+        "version": "dev",
+        "rc": 1,
+        "seconds": 15.44,
+        "stdout_tail": "BUG: HTTP 413 request-too-large is not retried and reaches the caller; server_hits=9 gaps_s=[0.3, 0.6, 0.3, 0.3, 0.6, 0.5, 0.3, 0.6] took=7.0s 413_seen=True raised ProviderError code=PROVIDER_ERROR status_code=413 msg=PROVIDER_ERROR: The configured model provider failed before it could return a decision (openai request failed with HTTP 413: Request too large for mod\n",
+        "stderr_tail": "",
+        "output_sha256": "51f3d13d158a5b60",
+        "installed_sha256": null
+      }
+    ]
+  },
+  "outcome": {
+    "0.1.10": "ERROR",
+    "0.1.11": "ERROR",
+    "0.1.12": "ERROR",
+    "0.1.13": "ERROR",
+    "0.1.14": "ERROR",
+    "0.1.15": "ERROR",
+    "0.1.16": "ERROR",
+    "0.1.17": "ERROR",
+    "0.1.18": "BUG",
+    "0.1.19": "BUG",
+    "0.1.20": "BUG",
+    "0.1.21": "BUG",
+    "0.1.22": "BUG",
+    "0.1.23": "BUG",
+    "0.1.24": "BUG",
+    "0.1.25": "BUG",
+    "0.1.26": "BUG",
+    "0.1.27": "BUG",
+    "dev": "BUG"
+  },
+  "check_sha": "40880ab13709ba02",
+  "check": "probes/models__oversized_request_not_retried.py",
+  "host": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.12 (uv)",
+    "runner_python": "3.12.15"
+  },
+  "verdict": {
+    "verdict": "STILL_REPRODUCES",
+    "latest": "0.1.27",
+    "regressed": null
+  },
+  "updated": "2026-12-17T17:55:33+00:00",
+  "dev_version": "0.1.27",
+  "dev_commit": "9240d6d7673e79846eb6714c0e7451fc4306984f"
+}
