@@ -61,11 +61,14 @@ def wheel_hashes(r: dict, version: str, wheels: dict) -> str:
     pypi = (wheels.get(version) or {}).get("sha256")
     got = {x.get("installed_sha256") for x in r["runs"].get(version) or []}
     out = [f"PyPI `{pypi[:12]}`"] if pypi else []
-    if got == {pypi} and pypi:
-        out.append("installed: match")
-    elif not got or got == {None}:
+    seen = got - {None}
+    if not seen:
         out.append("installed: not recorded")
-    else:  # a mismatch, or runs that disagree: show every hash seen
+    elif seen == {pypi}:
+        out.append("installed: match" if None not in got else "installed: match (some runs not recorded)")
+    elif not pypi:
+        out.append("installed " + ", ".join(f"`{h[:12]}`" for h in sorted(seen)) + " (no PyPI hash to compare)")
+    else:  # a recorded hash that differs from PyPI
         out.append("installed: **MISMATCH** " + ", ".join(f"`{h[:12]}`" if h else "not recorded" for h in sorted(got, key=str)))
     return ", ".join(out) if pypi or got - {None} else ""
 

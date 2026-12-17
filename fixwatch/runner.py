@@ -8,6 +8,7 @@ Check contract (every script in checks/ follows it):
 from __future__ import annotations
 
 import hashlib
+import http.client
 import json
 import os
 import platform
@@ -125,8 +126,15 @@ def fetch_wheel(version: str, dest: Path) -> tuple[Path, str]:
         raise HashMismatch(f"no PyPI sha256 for openminion {version} in data/wheels.json: run `fixwatch wheels`")
     # PyPI's documented short URL for a file: /packages/<python tag>/<first letter>/<project>/<filename>
     url = f"https://files.pythonhosted.org/packages/py3/o/openminion/{w['filename']}"
-    with urllib.request.urlopen(url, timeout=120) as r:
-        data = r.read()
+    for attempt in range(3):  # urlopen does not retry the way uv did
+        try:
+            with urllib.request.urlopen(url, timeout=120) as r:
+                data = r.read()
+            break
+        except (OSError, http.client.HTTPException) as e:  # IncompleteRead is not an OSError
+            if attempt == 2:
+                raise OSError(f"download failed for {w['filename']}: {e!r}") from e
+            time.sleep(5)
     sha = hashlib.sha256(data).hexdigest()
     if sha != w["sha256"]:
         raise HashMismatch(f"sha256 mismatch for {w['filename']}: downloaded {sha}, PyPI metadata {w['sha256']}")

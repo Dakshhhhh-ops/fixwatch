@@ -117,3 +117,29 @@ def test_acceptance_cell_shows_pypi_and_installed_hash():
     assert report.wheel_hashes(rec(None), "0.1.25", wheels) == f"PyPI `{GOOD[:12]}`, installed: not recorded"
     assert "**MISMATCH** `" + "ab" * 6 in report.wheel_hashes(rec("ab" * 32), "0.1.25", wheels)
     assert report.wheel_hashes(rec(), "0.1.9", {}) == ""
+
+
+def test_dropped_download_is_retried_then_an_oserror(tmp_path, monkeypatch):
+    import http.client
+    from fixwatch import runner
+    w = tmp_path / "wheels.json"
+    w.write_text('{"0.1.0": {"filename": "openminion-0.1.0-py3-none-any.whl", "sha256": "x"}}')
+    monkeypatch.setattr(runner, "WHEELS", w)
+    monkeypatch.setattr(runner.time, "sleep", lambda s: None)
+    calls = []
+    def boom(*a, **k):
+        calls.append(1)
+        raise http.client.IncompleteRead(b"")
+    monkeypatch.setattr(runner.urllib.request, "urlopen", boom)
+    import pytest
+    with pytest.raises(OSError):
+        runner.fetch_wheel("0.1.0", tmp_path)
+    assert len(calls) == 3
+
+
+def test_mixed_recorded_runs_are_not_a_mismatch():
+    from fixwatch.report import wheel_hashes
+    r = {"runs": {"0.1.0": [{"installed_sha256": "a" * 64}, {}]}}
+    assert "MISMATCH" not in wheel_hashes(r, "0.1.0", {"0.1.0": {"sha256": "a" * 64}})
+    assert "MISMATCH" not in wheel_hashes(r, "0.1.0", {})
+    assert "MISMATCH" in wheel_hashes({"runs": {"0.1.0": [{"installed_sha256": "b" * 64}]}}, "0.1.0", {"0.1.0": {"sha256": "a" * 64}})
