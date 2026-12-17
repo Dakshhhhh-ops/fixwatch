@@ -5,7 +5,7 @@
       {
         "version": "0.1.10",
         "rc": 0,
-        "seconds": 10.39,
+        "seconds": 9.49,
         "stdout_tail": "FIXED: provider failure raised ProviderError code=PROVIDER_ERROR\n",
         "stderr_tail": "",
         "output_sha256": "5968b87edfe3c7fb",
@@ -14,7 +14,7 @@
       {
         "version": "0.1.10",
         "rc": 0,
-        "seconds": 7.04,
+        "seconds": 6.29,
         "stdout_tail": "FIXED: provider failure raised ProviderError code=PROVIDER_ERROR\n",
         "stderr_tail": "",
         "output_sha256": "5968b87edfe3c7fb",
@@ -25,7 +25,7 @@
       {
         "version": "0.1.11",
         "rc": 0,
-        "seconds": 11.55,
+        "seconds": 9.69,
         "stdout_tail": "FIXED: provider failure raised ProviderError code=PROVIDER_ERROR\n",
         "stderr_tail": "",
         "output_sha256": "5968b87edfe3c7fb",
@@ -34,7 +34,7 @@
       {
         "version": "0.1.11",
         "rc": 0,
-        "seconds": 7.04,
+        "seconds": 6.29,
         "stdout_tail": "FIXED: provider failure raised ProviderError code=PROVIDER_ERROR\n",
         "stderr_tail": "",
         "output_sha256": "5968b87edfe3c7fb",
@@ -45,7 +45,7 @@
       {
         "version": "0.1.12",
         "rc": 0,
-        "seconds": 9.89,
+        "seconds": 8.99,
         "stdout_tail": "FIXED: provider failure raised ProviderError code=PROVIDER_ERROR\n",
         "stderr_tail": "",
         "output_sha256": "5968b87edfe3c7fb",
@@ -54,7 +54,7 @@
       {
         "version": "0.1.12",
         "rc": 0,
-        "seconds": 7.04,
+        "seconds": 6.29,
         "stdout_tail": "FIXED: provider failure raised ProviderError code=PROVIDER_ERROR\n",
         "stderr_tail": "",
         "output_sha256": "5968b87edfe3c7fb",
@@ -65,7 +65,7 @@
       {
         "version": "0.1.13",
         "rc": 0,
-        "seconds": 9.69,
+        "seconds": 8.64,
         "stdout_tail": "FIXED: provider failure raised ProviderError code=PROVIDER_ERROR\n",
         "stderr_tail": "",
         "output_sha256": "5968b87edfe3c7fb",
@@ -74,7 +74,7 @@
       {
         "version": "0.1.13",
         "rc": 0,
-        "seconds": 7.04,
+        "seconds": 6.39,
         "stdout_tail": "FIXED: provider failure raised ProviderError code=PROVIDER_ERROR\n",
         "stderr_tail": "",
         "output_sha256": "5968b87edfe3c7fb",
@@ -85,7 +85,7 @@
       {
         "version": "0.1.14",
         "rc": 0,
-        "seconds": 9.94,
+        "seconds": 8.54,
         "stdout_tail": "FIXED: provider failure raised ProviderError code=PROVIDER_ERROR\n",
         "stderr_tail": "",
         "output_sha256": "5968b87edfe3c7fb",
@@ -94,7 +94,7 @@
       {
         "version": "0.1.14",
         "rc": 0,
-        "seconds": 7.19,
+        "seconds": 6.24,
         "stdout_tail": "FIXED: provider failure raised ProviderError code=PROVIDER_ERROR\n",
         "stderr_tail": "",
         "output_sha256": "5968b87edfe3c7fb",
@@ -105,7 +105,7 @@
       {
         "version": "0.1.15",
         "rc": 0,
-        "seconds": 9.65,
+        "seconds": 8.74,
         "stdout_tail": "FIXED: provider failure raised ProviderError code=PROVIDER_ERROR\n",
         "stderr_tail": "",
         "output_sha256": "5968b87edfe3c7fb",
@@ -114,7 +114,7 @@
       {
         "version": "0.1.15",
         "rc": 0,
-        "seconds": 7.04,
+        "seconds": 6.09,
         "stdout_tail": "FIXED: provider failure raised ProviderError code=PROVIDER_ERROR\n",
         "stderr_tail": "",
         "output_sha256": "5968b87edfe3c7fb",
@@ -125,7 +125,7 @@
       {
         "version": "0.1.16",
         "rc": 0,
-        "seconds": 9.34,
+        "seconds": 8.84,
         "stdout_tail": "FIXED: provider failure raised ProviderError code=PROVIDER_ERROR\n",
         "stderr_tail": "",
         "output_sha256": "5968b87edfe3c7fb",
@@ -134,7 +134,7 @@
       {
         "version": "0.1.16",
         "rc": 0,
-        "seconds": 6.79,
+        "seconds": 6.14,
         "stdout_tail": "FIXED: provider failure raised ProviderError code=PROVIDER_ERROR\n",
         "stderr_tail": "",
         "output_sha256": "5968b87edfe3c7fb",
@@ -145,7 +145,7 @@
       {
         "version": "0.1.17",
         "rc": 0,
-        "seconds": 9.69,
+        "seconds": 8.64,
         "stdout_tail": "FIXED: provider failure raised ProviderError code=PROVIDER_ERROR\n",
         "stderr_tail": "",
         "output_sha256": "5968b87edfe3c7fb",
@@ -154,7 +154,7 @@
       {
         "version": "0.1.17",
         "rc": 0,
-        "seconds": 7.04,
+        "seconds": 6.14,
         "stdout_tail": "FIXED: provider failure raised ProviderError code=PROVIDER_ERROR\n",
         "stderr_tail": "",
         "output_sha256": "5968b87edfe3c7fb",
@@ -165,7 +165,7 @@
       {
         "version": "0.1.18",
         "rc": 0,
-        "seconds": 9.64,
+        "seconds": 9.09,
         "stdout_tail": "FIXED: provider failure raised ProviderError code=PROVIDER_ERROR\n",
         "stderr_tail": "",
         "output_sha256": "5968b87edfe3c7fb",
@@ -174,7 +174,7 @@
       {
         "version": "0.1.18",
         "rc": 0,
-        "seconds": 7.39,
+        "seconds": 6.29,
         "stdout_tail": "FIXED: provider failure raised ProviderError code=PROVIDER_ERROR\n",
         "stderr_tail": "",
         "output_sha256": "5968b87edfe3c7fb",
@@ -185,7 +185,7 @@
       {
         "version": "0.1.19",
         "rc": 0,
-        "seconds": 9.94,
+        "seconds": 8.69,
         "stdout_tail": "FIXED: provider failure raised ProviderError code=PROVIDER_ERROR\n",
         "stderr_tail": "",
         "output_sha256": "5968b87edfe3c7fb",
@@ -194,7 +194,7 @@
       {
         "version": "0.1.19",
         "rc": 0,
-        "seconds": 7.59,
+        "seconds": 6.24,
         "stdout_tail": "FIXED: provider failure raised ProviderError code=PROVIDER_ERROR\n",
         "stderr_tail": "",
         "output_sha256": "5968b87edfe3c7fb",
@@ -205,7 +205,7 @@
       {
         "version": "0.1.20",
         "rc": 0,
-        "seconds": 9.84,
+        "seconds": 8.59,
         "stdout_tail": "FIXED: provider failure raised ProviderError code=PROVIDER_ERROR\n",
         "stderr_tail": "",
         "output_sha256": "5968b87edfe3c7fb",
@@ -214,7 +214,7 @@
       {
         "version": "0.1.20",
         "rc": 0,
-        "seconds": 7.24,
+        "seconds": 6.34,
         "stdout_tail": "FIXED: provider failure raised ProviderError code=PROVIDER_ERROR\n",
         "stderr_tail": "",
         "output_sha256": "5968b87edfe3c7fb",
@@ -225,7 +225,7 @@
       {
         "version": "0.1.21",
         "rc": 0,
-        "seconds": 9.89,
+        "seconds": 8.69,
         "stdout_tail": "FIXED: provider failure raised ProviderError code=PROVIDER_ERROR\n",
         "stderr_tail": "",
         "output_sha256": "5968b87edfe3c7fb",
@@ -234,7 +234,7 @@
       {
         "version": "0.1.21",
         "rc": 0,
-        "seconds": 8.04,
+        "seconds": 6.34,
         "stdout_tail": "FIXED: provider failure raised ProviderError code=PROVIDER_ERROR\n",
         "stderr_tail": "",
         "output_sha256": "5968b87edfe3c7fb",
@@ -245,7 +245,7 @@
       {
         "version": "0.1.22",
         "rc": 0,
-        "seconds": 10.95,
+        "seconds": 8.99,
         "stdout_tail": "FIXED: provider failure raised ProviderError code=PROVIDER_ERROR\n",
         "stderr_tail": "",
         "output_sha256": "5968b87edfe3c7fb",
@@ -254,7 +254,7 @@
       {
         "version": "0.1.22",
         "rc": 0,
-        "seconds": 7.19,
+        "seconds": 6.24,
         "stdout_tail": "FIXED: provider failure raised ProviderError code=PROVIDER_ERROR\n",
         "stderr_tail": "",
         "output_sha256": "5968b87edfe3c7fb",
@@ -265,7 +265,7 @@
       {
         "version": "0.1.23",
         "rc": 0,
-        "seconds": 9.94,
+        "seconds": 8.69,
         "stdout_tail": "FIXED: provider failure raised ProviderError code=PROVIDER_ERROR\n",
         "stderr_tail": "",
         "output_sha256": "5968b87edfe3c7fb",
@@ -274,7 +274,7 @@
       {
         "version": "0.1.23",
         "rc": 0,
-        "seconds": 7.19,
+        "seconds": 6.19,
         "stdout_tail": "FIXED: provider failure raised ProviderError code=PROVIDER_ERROR\n",
         "stderr_tail": "",
         "output_sha256": "5968b87edfe3c7fb",
@@ -285,7 +285,7 @@
       {
         "version": "0.1.24",
         "rc": 0,
-        "seconds": 10.4,
+        "seconds": 9.44,
         "stdout_tail": "FIXED: provider failure raised ProviderError code=PROVIDER_ERROR\n",
         "stderr_tail": "",
         "output_sha256": "5968b87edfe3c7fb",
@@ -294,7 +294,7 @@
       {
         "version": "0.1.24",
         "rc": 0,
-        "seconds": 7.19,
+        "seconds": 6.44,
         "stdout_tail": "FIXED: provider failure raised ProviderError code=PROVIDER_ERROR\n",
         "stderr_tail": "",
         "output_sha256": "5968b87edfe3c7fb",
@@ -305,7 +305,7 @@
       {
         "version": "0.1.25",
         "rc": 0,
-        "seconds": 10.44,
+        "seconds": 9.09,
         "stdout_tail": "FIXED: provider failure raised ProviderError code=PROVIDER_ERROR\n",
         "stderr_tail": "",
         "output_sha256": "5968b87edfe3c7fb",
@@ -314,7 +314,7 @@
       {
         "version": "0.1.25",
         "rc": 0,
-        "seconds": 7.29,
+        "seconds": 6.34,
         "stdout_tail": "FIXED: provider failure raised ProviderError code=PROVIDER_ERROR\n",
         "stderr_tail": "",
         "output_sha256": "5968b87edfe3c7fb",
@@ -325,7 +325,7 @@
       {
         "version": "0.1.26",
         "rc": 0,
-        "seconds": 10.5,
+        "seconds": 8.84,
         "stdout_tail": "FIXED: provider failure raised ProviderError code=PROVIDER_ERROR\n",
         "stderr_tail": "",
         "output_sha256": "5968b87edfe3c7fb",
@@ -334,7 +334,7 @@
       {
         "version": "0.1.26",
         "rc": 0,
-        "seconds": 7.49,
+        "seconds": 6.24,
         "stdout_tail": "FIXED: provider failure raised ProviderError code=PROVIDER_ERROR\n",
         "stderr_tail": "",
         "output_sha256": "5968b87edfe3c7fb",
@@ -345,7 +345,7 @@
       {
         "version": "0.1.27",
         "rc": 0,
-        "seconds": 10.19,
+        "seconds": 9.04,
         "stdout_tail": "FIXED: provider failure raised ProviderError code=PROVIDER_ERROR\n",
         "stderr_tail": "",
         "output_sha256": "5968b87edfe3c7fb",
@@ -354,7 +354,7 @@
       {
         "version": "0.1.27",
         "rc": 0,
-        "seconds": 7.29,
+        "seconds": 6.49,
         "stdout_tail": "FIXED: provider failure raised ProviderError code=PROVIDER_ERROR\n",
         "stderr_tail": "",
         "output_sha256": "5968b87edfe3c7fb",
@@ -365,7 +365,7 @@
       {
         "version": "dev",
         "rc": 0,
-        "seconds": 10.3,
+        "seconds": 8.84,
         "stdout_tail": "FIXED: provider failure raised ProviderError code=PROVIDER_ERROR\n",
         "stderr_tail": "",
         "output_sha256": "5968b87edfe3c7fb",
@@ -374,7 +374,7 @@
       {
         "version": "dev",
         "rc": 0,
-        "seconds": 7.14,
+        "seconds": 6.44,
         "stdout_tail": "FIXED: provider failure raised ProviderError code=PROVIDER_ERROR\n",
         "stderr_tail": "",
         "output_sha256": "5968b87edfe3c7fb",
@@ -416,7 +416,7 @@
     "regressed": null,
     "note": "bug not reproduced on any tested release"
   },
-  "updated": "2026-12-17T12:40:44+00:00",
+  "updated": "2026-12-17T17:10:04+00:00",
   "dev_version": "0.1.27",
   "dev_commit": "fb0095b2c3c16c1129d11cbdfccad038e8a4d35d"
 }

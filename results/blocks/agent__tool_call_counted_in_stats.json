@@ -5,7 +5,7 @@
       {
         "version": "0.1.10",
         "rc": 0,
-        "seconds": 4.03,
+        "seconds": 2.88,
         "stdout_tail": "FIXED: tool call counted in result.stats; handler_runs=1 stats.tool_calls=1 run_state=completed\n",
         "stderr_tail": "",
         "output_sha256": "1e98781a616ede81",
@@ -14,7 +14,7 @@
       {
         "version": "0.1.10",
         "rc": 0,
-        "seconds": 5.54,
+        "seconds": 2.88,
         "stdout_tail": "FIXED: tool call counted in result.stats; handler_runs=1 stats.tool_calls=1 run_state=completed\n",
         "stderr_tail": "",
         "output_sha256": "1e98781a616ede81",
@@ -25,7 +25,7 @@
       {
         "version": "0.1.11",
         "rc": 0,
-        "seconds": 4.23,
+        "seconds": 2.88,
         "stdout_tail": "FIXED: tool call counted in result.stats; handler_runs=1 stats.tool_calls=1 run_state=completed\n",
         "stderr_tail": "",
         "output_sha256": "1e98781a616ede81",
@@ -34,7 +34,7 @@
       {
         "version": "0.1.11",
         "rc": 0,
-        "seconds": 4.13,
+        "seconds": 2.88,
         "stdout_tail": "FIXED: tool call counted in result.stats; handler_runs=1 stats.tool_calls=1 run_state=completed\n",
         "stderr_tail": "",
         "output_sha256": "1e98781a616ede81",
@@ -45,7 +45,7 @@
       {
         "version": "0.1.12",
         "rc": 0,
-        "seconds": 3.93,
+        "seconds": 2.83,
         "stdout_tail": "FIXED: tool call counted in result.stats; handler_runs=1 stats.tool_calls=1 run_state=completed\n",
         "stderr_tail": "",
         "output_sha256": "1e98781a616ede81",
@@ -54,7 +54,7 @@
       {
         "version": "0.1.12",
         "rc": 0,
-        "seconds": 4.43,
+        "seconds": 2.88,
         "stdout_tail": "FIXED: tool call counted in result.stats; handler_runs=1 stats.tool_calls=1 run_state=completed\n",
         "stderr_tail": "",
         "output_sha256": "1e98781a616ede81",
@@ -65,7 +65,7 @@
       {
         "version": "0.1.13",
         "rc": 0,
-        "seconds": 5.33,
+        "seconds": 2.83,
         "stdout_tail": "FIXED: tool call counted in result.stats; handler_runs=1 stats.tool_calls=1 run_state=completed\n",
         "stderr_tail": "",
         "output_sha256": "1e98781a616ede81",
@@ -74,7 +74,7 @@
       {
         "version": "0.1.13",
         "rc": 0,
-        "seconds": 4.88,
+        "seconds": 2.83,
         "stdout_tail": "FIXED: tool call counted in result.stats; handler_runs=1 stats.tool_calls=1 run_state=completed\n",
         "stderr_tail": "",
         "output_sha256": "1e98781a616ede81",
@@ -85,7 +85,7 @@
       {
         "version": "0.1.14",
         "rc": 0,
-        "seconds": 4.93,
+        "seconds": 2.84,
         "stdout_tail": "FIXED: tool call counted in result.stats; handler_runs=1 stats.tool_calls=1 run_state=completed\n",
         "stderr_tail": "",
         "output_sha256": "1e98781a616ede81",
@@ -94,7 +94,7 @@
       {
         "version": "0.1.14",
         "rc": 0,
-        "seconds": 3.93,
+        "seconds": 2.93,
         "stdout_tail": "FIXED: tool call counted in result.stats; handler_runs=1 stats.tool_calls=1 run_state=completed\n",
         "stderr_tail": "",
         "output_sha256": "1e98781a616ede81",
@@ -105,7 +105,7 @@
       {
         "version": "0.1.15",
         "rc": 0,
-        "seconds": 4.08,
+        "seconds": 3.24,
         "stdout_tail": "FIXED: tool call counted in result.stats; handler_runs=1 stats.tool_calls=1 run_state=completed\n",
         "stderr_tail": "",
         "output_sha256": "1e98781a616ede81",
@@ -114,7 +114,7 @@
       {
         "version": "0.1.15",
         "rc": 0,
-        "seconds": 5.18,
+        "seconds": 2.83,
         "stdout_tail": "FIXED: tool call counted in result.stats; handler_runs=1 stats.tool_calls=1 run_state=completed\n",
         "stderr_tail": "",
         "output_sha256": "1e98781a616ede81",
@@ -125,7 +125,7 @@
       {
         "version": "0.1.16",
         "rc": 0,
-        "seconds": 4.88,
+        "seconds": 2.93,
         "stdout_tail": "FIXED: tool call counted in result.stats; handler_runs=1 stats.tool_calls=1 run_state=completed\n",
         "stderr_tail": "",
         "output_sha256": "1e98781a616ede81",
@@ -134,7 +134,7 @@
       {
         "version": "0.1.16",
         "rc": 0,
-        "seconds": 4.13,
+        "seconds": 3.03,
         "stdout_tail": "FIXED: tool call counted in result.stats; handler_runs=1 stats.tool_calls=1 run_state=completed\n",
         "stderr_tail": "",
         "output_sha256": "1e98781a616ede81",
@@ -145,7 +145,7 @@
       {
         "version": "0.1.17",
         "rc": 0,
-        "seconds": 4.87,
+        "seconds": 2.98,
         "stdout_tail": "FIXED: tool call counted in result.stats; handler_runs=1 stats.tool_calls=1 run_state=completed\n",
         "stderr_tail": "",
         "output_sha256": "1e98781a616ede81",
@@ -154,7 +154,7 @@
       {
         "version": "0.1.17",
         "rc": 0,
-        "seconds": 5.03,
+        "seconds": 2.99,
         "stdout_tail": "FIXED: tool call counted in result.stats; handler_runs=1 stats.tool_calls=1 run_state=completed\n",
         "stderr_tail": "",
         "output_sha256": "1e98781a616ede81",
@@ -165,7 +165,7 @@
       {
         "version": "0.1.18",
         "rc": 0,
-        "seconds": 4.13,
+        "seconds": 2.99,
         "stdout_tail": "FIXED: tool call counted in result.stats; handler_runs=1 stats.tool_calls=1 run_state=completed\n",
         "stderr_tail": "",
         "output_sha256": "1e98781a616ede81",
@@ -174,7 +174,7 @@
       {
         "version": "0.1.18",
         "rc": 0,
-        "seconds": 3.83,
+        "seconds": 3.03,
         "stdout_tail": "FIXED: tool call counted in result.stats; handler_runs=1 stats.tool_calls=1 run_state=completed\n",
         "stderr_tail": "",
         "output_sha256": "1e98781a616ede81",
@@ -185,7 +185,7 @@
       {
         "version": "0.1.19",
         "rc": 0,
-        "seconds": 4.08,
+        "seconds": 2.93,
         "stdout_tail": "FIXED: tool call counted in result.stats; handler_runs=1 stats.tool_calls=1 run_state=completed\n",
         "stderr_tail": "",
         "output_sha256": "1e98781a616ede81",
@@ -194,7 +194,7 @@
       {
         "version": "0.1.19",
         "rc": 0,
-        "seconds": 4.58,
+        "seconds": 2.98,
         "stdout_tail": "FIXED: tool call counted in result.stats; handler_runs=1 stats.tool_calls=1 run_state=completed\n",
         "stderr_tail": "",
         "output_sha256": "1e98781a616ede81",
@@ -205,7 +205,7 @@
       {
         "version": "0.1.20",
         "rc": 0,
-        "seconds": 4.38,
+        "seconds": 2.98,
         "stdout_tail": "FIXED: tool call counted in result.stats; handler_runs=1 stats.tool_calls=1 run_state=completed\n",
         "stderr_tail": "",
         "output_sha256": "1e98781a616ede81",
@@ -214,7 +214,7 @@
       {
         "version": "0.1.20",
         "rc": 0,
-        "seconds": 4.28,
+        "seconds": 2.94,
         "stdout_tail": "FIXED: tool call counted in result.stats; handler_runs=1 stats.tool_calls=1 run_state=completed\n",
         "stderr_tail": "",
         "output_sha256": "1e98781a616ede81",
@@ -225,7 +225,7 @@
       {
         "version": "0.1.21",
         "rc": 0,
-        "seconds": 4.38,
+        "seconds": 2.93,
         "stdout_tail": "FIXED: tool call counted in result.stats; handler_runs=1 stats.tool_calls=1 run_state=completed\n",
         "stderr_tail": "",
         "output_sha256": "1e98781a616ede81",
@@ -234,7 +234,7 @@
       {
         "version": "0.1.21",
         "rc": 0,
-        "seconds": 4.08,
+        "seconds": 2.98,
         "stdout_tail": "FIXED: tool call counted in result.stats; handler_runs=1 stats.tool_calls=1 run_state=completed\n",
         "stderr_tail": "",
         "output_sha256": "1e98781a616ede81",
@@ -245,7 +245,7 @@
       {
         "version": "0.1.22",
         "rc": 0,
-        "seconds": 3.88,
+        "seconds": 3.13,
         "stdout_tail": "FIXED: tool call counted in result.stats; handler_runs=1 stats.tool_calls=1 run_state=completed\n",
         "stderr_tail": "",
         "output_sha256": "1e98781a616ede81",
@@ -254,7 +254,7 @@
       {
         "version": "0.1.22",
         "rc": 0,
-        "seconds": 4.08,
+        "seconds": 2.88,
         "stdout_tail": "FIXED: tool call counted in result.stats; handler_runs=1 stats.tool_calls=1 run_state=completed\n",
         "stderr_tail": "",
         "output_sha256": "1e98781a616ede81",
@@ -265,7 +265,7 @@
       {
         "version": "0.1.23",
         "rc": 0,
-        "seconds": 3.99,
+        "seconds": 3.03,
         "stdout_tail": "FIXED: tool call counted in result.stats; handler_runs=1 stats.tool_calls=1 run_state=completed\n",
         "stderr_tail": "",
         "output_sha256": "1e98781a616ede81",
@@ -274,7 +274,7 @@
       {
         "version": "0.1.23",
         "rc": 0,
-        "seconds": 4.18,
+        "seconds": 2.93,
         "stdout_tail": "FIXED: tool call counted in result.stats; handler_runs=1 stats.tool_calls=1 run_state=completed\n",
         "stderr_tail": "",
         "output_sha256": "1e98781a616ede81",
@@ -285,7 +285,7 @@
       {
         "version": "0.1.24",
         "rc": 0,
-        "seconds": 4.48,
+        "seconds": 3.03,
         "stdout_tail": "FIXED: tool call counted in result.stats; handler_runs=1 stats.tool_calls=1 run_state=completed\n",
         "stderr_tail": "",
         "output_sha256": "1e98781a616ede81",
@@ -294,7 +294,7 @@
       {
         "version": "0.1.24",
         "rc": 0,
-        "seconds": 4.38,
+        "seconds": 3.14,
         "stdout_tail": "FIXED: tool call counted in result.stats; handler_runs=1 stats.tool_calls=1 run_state=completed\n",
         "stderr_tail": "",
         "output_sha256": "1e98781a616ede81",
@@ -305,7 +305,7 @@
       {
         "version": "0.1.25",
         "rc": 0,
-        "seconds": 4.73,
+        "seconds": 2.99,
         "stdout_tail": "FIXED: tool call counted in result.stats; handler_runs=1 stats.tool_calls=1 run_state=completed\n",
         "stderr_tail": "",
         "output_sha256": "1e98781a616ede81",
@@ -314,7 +314,7 @@
       {
         "version": "0.1.25",
         "rc": 0,
-        "seconds": 5.08,
+        "seconds": 3.03,
         "stdout_tail": "FIXED: tool call counted in result.stats; handler_runs=1 stats.tool_calls=1 run_state=completed\n",
         "stderr_tail": "",
         "output_sha256": "1e98781a616ede81",
@@ -325,7 +325,7 @@
       {
         "version": "0.1.26",
         "rc": 0,
-        "seconds": 4.86,
+        "seconds": 2.98,
         "stdout_tail": "FIXED: tool call counted in result.stats; handler_runs=1 stats.tool_calls=1 run_state=completed\n",
         "stderr_tail": "",
         "output_sha256": "1e98781a616ede81",
@@ -334,7 +334,7 @@
       {
         "version": "0.1.26",
         "rc": 0,
-        "seconds": 4.18,
+        "seconds": 3.03,
         "stdout_tail": "FIXED: tool call counted in result.stats; handler_runs=1 stats.tool_calls=1 run_state=completed\n",
         "stderr_tail": "",
         "output_sha256": "1e98781a616ede81",
@@ -345,7 +345,7 @@
       {
         "version": "0.1.27",
         "rc": 0,
-        "seconds": 4.13,
+        "seconds": 3.03,
         "stdout_tail": "FIXED: tool call counted in result.stats; handler_runs=1 stats.tool_calls=1 run_state=completed\n",
         "stderr_tail": "",
         "output_sha256": "1e98781a616ede81",
@@ -354,7 +354,7 @@
       {
         "version": "0.1.27",
         "rc": 0,
-        "seconds": 4.33,
+        "seconds": 2.93,
         "stdout_tail": "FIXED: tool call counted in result.stats; handler_runs=1 stats.tool_calls=1 run_state=completed\n",
         "stderr_tail": "",
         "output_sha256": "1e98781a616ede81",
@@ -365,7 +365,7 @@
       {
         "version": "dev",
         "rc": 0,
-        "seconds": 3.98,
+        "seconds": 2.98,
         "stdout_tail": "FIXED: tool call counted in result.stats; handler_runs=1 stats.tool_calls=1 run_state=completed\n",
         "stderr_tail": "",
         "output_sha256": "1e98781a616ede81",
@@ -374,7 +374,7 @@
       {
         "version": "dev",
         "rc": 0,
-        "seconds": 3.88,
+        "seconds": 2.98,
         "stdout_tail": "FIXED: tool call counted in result.stats; handler_runs=1 stats.tool_calls=1 run_state=completed\n",
         "stderr_tail": "",
         "output_sha256": "1e98781a616ede81",
@@ -416,7 +416,7 @@
     "regressed": null,
     "note": "bug not reproduced on any tested release"
   },
-  "updated": "2026-12-17T12:46:04+00:00",
+  "updated": "2026-12-17T17:13:51+00:00",
   "dev_version": "0.1.27",
   "dev_commit": "fb0095b2c3c16c1129d11cbdfccad038e8a4d35d"
 }

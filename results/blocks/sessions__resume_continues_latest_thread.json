@@ -5,7 +5,7 @@
       {
         "version": "0.1.10",
         "rc": 3,
-        "seconds": 1.97,
+        "seconds": 2.12,
         "stdout_tail": "Agent.run(resume=...) not in this version\n",
         "stderr_tail": "",
         "output_sha256": "2f597fe89180a367",
@@ -14,7 +14,7 @@
       {
         "version": "0.1.10",
         "rc": 3,
-        "seconds": 2.17,
+        "seconds": 2.07,
         "stdout_tail": "Agent.run(resume=...) not in this version\n",
         "stderr_tail": "",
         "output_sha256": "2f597fe89180a367",
@@ -25,7 +25,7 @@
       {
         "version": "0.1.11",
         "rc": 3,
-        "seconds": 2.02,
+        "seconds": 2.07,
         "stdout_tail": "Agent.run(resume=...) not in this version\n",
         "stderr_tail": "",
         "output_sha256": "2f597fe89180a367",
@@ -34,7 +34,7 @@
       {
         "version": "0.1.11",
         "rc": 3,
-        "seconds": 2.07,
+        "seconds": 2.12,
         "stdout_tail": "Agent.run(resume=...) not in this version\n",
         "stderr_tail": "",
         "output_sha256": "2f597fe89180a367",
@@ -45,7 +45,7 @@
       {
         "version": "0.1.12",
         "rc": 3,
-        "seconds": 1.97,
+        "seconds": 2.12,
         "stdout_tail": "Agent.run(resume=...) not in this version\n",
         "stderr_tail": "",
         "output_sha256": "2f597fe89180a367",
@@ -54,7 +54,7 @@
       {
         "version": "0.1.12",
         "rc": 3,
-        "seconds": 2.37,
+        "seconds": 2.27,
         "stdout_tail": "Agent.run(resume=...) not in this version\n",
         "stderr_tail": "",
         "output_sha256": "2f597fe89180a367",
@@ -65,7 +65,7 @@
       {
         "version": "0.1.13",
         "rc": 3,
-        "seconds": 2.47,
+        "seconds": 2.27,
         "stdout_tail": "Agent.run(resume=...) not in this version\n",
         "stderr_tail": "",
         "output_sha256": "2f597fe89180a367",
@@ -74,7 +74,7 @@
       {
         "version": "0.1.13",
         "rc": 3,
-        "seconds": 2.02,
+        "seconds": 2.07,
         "stdout_tail": "Agent.run(resume=...) not in this version\n",
         "stderr_tail": "",
         "output_sha256": "2f597fe89180a367",
@@ -85,7 +85,7 @@
       {
         "version": "0.1.14",
         "rc": 3,
-        "seconds": 2.02,
+        "seconds": 2.12,
         "stdout_tail": "Agent.run(resume=...) not in this version\n",
         "stderr_tail": "",
         "output_sha256": "2f597fe89180a367",
@@ -94,7 +94,7 @@
       {
         "version": "0.1.14",
         "rc": 3,
-        "seconds": 2.02,
+        "seconds": 2.07,
         "stdout_tail": "Agent.run(resume=...) not in this version\n",
         "stderr_tail": "",
         "output_sha256": "2f597fe89180a367",
@@ -105,7 +105,7 @@
       {
         "version": "0.1.15",
         "rc": 3,
-        "seconds": 2.12,
+        "seconds": 2.07,
         "stdout_tail": "Agent.run(resume=...) not in this version\n",
         "stderr_tail": "",
         "output_sha256": "2f597fe89180a367",
@@ -114,7 +114,7 @@
       {
         "version": "0.1.15",
         "rc": 3,
-        "seconds": 2.27,
+        "seconds": 2.12,
         "stdout_tail": "Agent.run(resume=...) not in this version\n",
         "stderr_tail": "",
         "output_sha256": "2f597fe89180a367",
@@ -125,7 +125,7 @@
       {
         "version": "0.1.16",
         "rc": 3,
-        "seconds": 2.22,
+        "seconds": 2.07,
         "stdout_tail": "Agent.run(resume=...) not in this version\n",
         "stderr_tail": "",
         "output_sha256": "2f597fe89180a367",
@@ -134,7 +134,7 @@
       {
         "version": "0.1.16",
         "rc": 3,
-        "seconds": 1.97,
+        "seconds": 2.07,
         "stdout_tail": "Agent.run(resume=...) not in this version\n",
         "stderr_tail": "",
         "output_sha256": "2f597fe89180a367",
@@ -145,7 +145,7 @@
       {
         "version": "0.1.17",
         "rc": 3,
-        "seconds": 2.32,
+        "seconds": 2.07,
         "stdout_tail": "Agent.run(resume=...) not in this version\n",
         "stderr_tail": "",
         "output_sha256": "2f597fe89180a367",
@@ -154,7 +154,7 @@
       {
         "version": "0.1.17",
         "rc": 3,
-        "seconds": 2.17,
+        "seconds": 2.07,
         "stdout_tail": "Agent.run(resume=...) not in this version\n",
         "stderr_tail": "",
         "output_sha256": "2f597fe89180a367",
@@ -165,7 +165,7 @@
       {
         "version": "0.1.18",
         "rc": 3,
-        "seconds": 2.17,
+        "seconds": 2.07,
         "stdout_tail": "Agent.run(resume=...) not in this version\n",
         "stderr_tail": "",
         "output_sha256": "2f597fe89180a367",
@@ -174,7 +174,7 @@
       {
         "version": "0.1.18",
         "rc": 3,
-        "seconds": 2.32,
+        "seconds": 2.07,
         "stdout_tail": "Agent.run(resume=...) not in this version\n",
         "stderr_tail": "",
         "output_sha256": "2f597fe89180a367",
@@ -185,7 +185,7 @@
       {
         "version": "0.1.19",
         "rc": 3,
-        "seconds": 2.17,
+        "seconds": 2.12,
         "stdout_tail": "Agent.run(resume=...) not in this version\n",
         "stderr_tail": "",
         "output_sha256": "2f597fe89180a367",
@@ -194,7 +194,7 @@
       {
         "version": "0.1.19",
         "rc": 3,
-        "seconds": 2.17,
+        "seconds": 2.22,
         "stdout_tail": "Agent.run(resume=...) not in this version\n",
         "stderr_tail": "",
         "output_sha256": "2f597fe89180a367",
@@ -214,7 +214,7 @@
       {
         "version": "0.1.20",
         "rc": 3,
-        "seconds": 2.22,
+        "seconds": 2.07,
         "stdout_tail": "Agent.run(resume=...) not in this version\n",
         "stderr_tail": "",
         "output_sha256": "2f597fe89180a367",
@@ -225,7 +225,7 @@
       {
         "version": "0.1.21",
         "rc": 3,
-        "seconds": 2.22,
+        "seconds": 2.12,
         "stdout_tail": "Agent.run(resume=...) not in this version\n",
         "stderr_tail": "",
         "output_sha256": "2f597fe89180a367",
@@ -234,7 +234,7 @@
       {
         "version": "0.1.21",
         "rc": 3,
-        "seconds": 2.17,
+        "seconds": 2.12,
         "stdout_tail": "Agent.run(resume=...) not in this version\n",
         "stderr_tail": "",
         "output_sha256": "2f597fe89180a367",
@@ -245,7 +245,7 @@
       {
         "version": "0.1.22",
         "rc": 3,
-        "seconds": 2.17,
+        "seconds": 2.12,
         "stdout_tail": "Agent.run(resume=...) not in this version\n",
         "stderr_tail": "",
         "output_sha256": "2f597fe89180a367",
@@ -254,7 +254,7 @@
       {
         "version": "0.1.22",
         "rc": 3,
-        "seconds": 2.22,
+        "seconds": 2.12,
         "stdout_tail": "Agent.run(resume=...) not in this version\n",
         "stderr_tail": "",
         "output_sha256": "2f597fe89180a367",
@@ -265,7 +265,7 @@
       {
         "version": "0.1.23",
         "rc": 3,
-        "seconds": 1.87,
+        "seconds": 2.12,
         "stdout_tail": "Agent.run(resume=...) not in this version\n",
         "stderr_tail": "",
         "output_sha256": "2f597fe89180a367",
@@ -285,7 +285,7 @@
       {
         "version": "0.1.24",
         "rc": 3,
-        "seconds": 2.17,
+        "seconds": 2.32,
         "stdout_tail": "Agent.run(resume=...) not in this version\n",
         "stderr_tail": "",
         "output_sha256": "2f597fe89180a367",
@@ -294,7 +294,7 @@
       {
         "version": "0.1.24",
         "rc": 3,
-        "seconds": 1.97,
+        "seconds": 2.17,
         "stdout_tail": "Agent.run(resume=...) not in this version\n",
         "stderr_tail": "",
         "output_sha256": "2f597fe89180a367",
@@ -305,7 +305,7 @@
       {
         "version": "0.1.25",
         "rc": 3,
-        "seconds": 2.02,
+        "seconds": 2.22,
         "stdout_tail": "Agent.run(resume=...) not in this version\n",
         "stderr_tail": "",
         "output_sha256": "2f597fe89180a367",
@@ -314,7 +314,7 @@
       {
         "version": "0.1.25",
         "rc": 3,
-        "seconds": 2.02,
+        "seconds": 2.17,
         "stdout_tail": "Agent.run(resume=...) not in this version\n",
         "stderr_tail": "",
         "output_sha256": "2f597fe89180a367",
@@ -325,19 +325,19 @@
       {
         "version": "0.1.26",
         "rc": 0,
-        "seconds": 3.03,
-        "stdout_tail": "FIXED: resume=True continues the latest thread; thread1=fwprobe:beff654e5a5748d8a0716ccea1454a37 thread2=fwprobe:beff654e5a5748d8a0716ccea1454a37 history_seen=True\n",
+        "seconds": 3.34,
+        "stdout_tail": "FIXED: resume=True continues the latest thread; thread1=fwprobe:7a57a79d46474806bba748d69e822581 thread2=fwprobe:7a57a79d46474806bba748d69e822581 history_seen=True\n",
         "stderr_tail": "",
-        "output_sha256": "efbc8fcb71708c79",
+        "output_sha256": "86f01d231fc37b7e",
         "installed_sha256": "5979610bb7039f402bfa4342901661c106db22bb54736da506723ff53e168d5d"
       },
       {
         "version": "0.1.26",
         "rc": 0,
-        "seconds": 3.13,
-        "stdout_tail": "FIXED: resume=True continues the latest thread; thread1=fwprobe:04e09dddfad746a3a3eef1435278a63e thread2=fwprobe:04e09dddfad746a3a3eef1435278a63e history_seen=True\n",
+        "seconds": 3.33,
+        "stdout_tail": "FIXED: resume=True continues the latest thread; thread1=fwprobe:59c124139a354f4f8e1825869c9de5ea thread2=fwprobe:59c124139a354f4f8e1825869c9de5ea history_seen=True\n",
         "stderr_tail": "",
-        "output_sha256": "051a5c07df81b58c",
+        "output_sha256": "3b019e2bf4d77366",
         "installed_sha256": "5979610bb7039f402bfa4342901661c106db22bb54736da506723ff53e168d5d"
       }
     ],
@@ -345,19 +345,19 @@
       {
         "version": "0.1.27",
         "rc": 0,
-        "seconds": 3.08,
-        "stdout_tail": "FIXED: resume=True continues the latest thread; thread1=fwprobe:2d87170966244931b12017068a7590de thread2=fwprobe:2d87170966244931b12017068a7590de history_seen=True\n",
+        "seconds": 3.48,
+        "stdout_tail": "FIXED: resume=True continues the latest thread; thread1=fwprobe:a4aa08fd006b44f6a6c2a80e17013975 thread2=fwprobe:a4aa08fd006b44f6a6c2a80e17013975 history_seen=True\n",
         "stderr_tail": "",
-        "output_sha256": "2777f686661e71cb",
+        "output_sha256": "6273e79e811d066c",
         "installed_sha256": "801da1b7e78a13567b96212af613e6bae7441a049cee6b501a29601c1dffc1d2"
       },
       {
         "version": "0.1.27",
         "rc": 0,
-        "seconds": 3.23,
-        "stdout_tail": "FIXED: resume=True continues the latest thread; thread1=fwprobe:ace88c4db96a43a991bbbd78145416b6 thread2=fwprobe:ace88c4db96a43a991bbbd78145416b6 history_seen=True\n",
+        "seconds": 3.38,
+        "stdout_tail": "FIXED: resume=True continues the latest thread; thread1=fwprobe:e96de3420c904f3f98c894ec037efdbe thread2=fwprobe:e96de3420c904f3f98c894ec037efdbe history_seen=True\n",
         "stderr_tail": "",
-        "output_sha256": "789ecd6e986c9d5f",
+        "output_sha256": "9b0836b6b4e4a52b",
         "installed_sha256": "801da1b7e78a13567b96212af613e6bae7441a049cee6b501a29601c1dffc1d2"
       }
     ],
@@ -365,19 +365,19 @@
       {
         "version": "dev",
         "rc": 0,
-        "seconds": 3.33,
-        "stdout_tail": "FIXED: resume=True continues the latest thread; thread1=fwprobe:c78c50ea423e48fb8db684ddbb351e57 thread2=fwprobe:c78c50ea423e48fb8db684ddbb351e57 history_seen=True\n",
+        "seconds": 3.39,
+        "stdout_tail": "FIXED: resume=True continues the latest thread; thread1=fwprobe:da0676ba20504e0595b3fb9f9989d892 thread2=fwprobe:da0676ba20504e0595b3fb9f9989d892 history_seen=True\n",
         "stderr_tail": "",
-        "output_sha256": "2ac97aee8b2d3d6f",
+        "output_sha256": "55eb66d3c6c17c5a",
         "installed_sha256": null
       },
       {
         "version": "dev",
         "rc": 0,
-        "seconds": 3.33,
-        "stdout_tail": "FIXED: resume=True continues the latest thread; thread1=fwprobe:c21f855ee9694fa5867f7f86809fb778 thread2=fwprobe:c21f855ee9694fa5867f7f86809fb778 history_seen=True\n",
+        "seconds": 3.43,
+        "stdout_tail": "FIXED: resume=True continues the latest thread; thread1=fwprobe:c1c6b2b061ca4f03817958ecc2ba745f thread2=fwprobe:c1c6b2b061ca4f03817958ecc2ba745f history_seen=True\n",
         "stderr_tail": "",
-        "output_sha256": "0e96960b297818a0",
+        "output_sha256": "97145e9d6c79a8b5",
         "installed_sha256": null
       }
     ]
@@ -406,7 +406,7 @@
   "check_sha": "67fc7931651c9737",
   "check": "probes/sessions__resume_continues_latest_thread.py",
   "host": {
-    "os": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+    "os": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
     "python": "3.12 (uv)",
     "runner_python": "3.12.16"
   },
@@ -434,7 +434,7 @@
       "0.1.25": "ERROR"
     }
   },
-  "updated": "2026-12-17T12:41:08+00:00",
+  "updated": "2026-12-17T17:11:43+00:00",
   "dev_version": "0.1.27",
   "dev_commit": "fb0095b2c3c16c1129d11cbdfccad038e8a4d35d"
 }

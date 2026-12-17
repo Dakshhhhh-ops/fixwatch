@@ -5,7 +5,7 @@
       {
         "version": "0.1.10",
         "rc": 0,
-        "seconds": 7.13,
+        "seconds": 6.58,
         "stdout_tail": "FIXED: provider error code and details reach the caller; code=RATE_LIMITED details={'request_id': 'req-9', 'reason_code': 'provider_rate_limited'}\n",
         "stderr_tail": "",
         "output_sha256": "be674e06d4c2ce57",
@@ -14,7 +14,7 @@
       {
         "version": "0.1.10",
         "rc": 0,
-        "seconds": 7.03,
+        "seconds": 6.44,
         "stdout_tail": "FIXED: provider error code and details reach the caller; code=RATE_LIMITED details={'request_id': 'req-9', 'reason_code': 'provider_rate_limited'}\n",
         "stderr_tail": "",
         "output_sha256": "be674e06d4c2ce57",
@@ -25,7 +25,7 @@
       {
         "version": "0.1.11",
         "rc": 0,
-        "seconds": 7.08,
+        "seconds": 6.59,
         "stdout_tail": "FIXED: provider error code and details reach the caller; code=RATE_LIMITED details={'request_id': 'req-9', 'reason_code': 'provider_rate_limited'}\n",
         "stderr_tail": "",
         "output_sha256": "be674e06d4c2ce57",
@@ -34,7 +34,7 @@
       {
         "version": "0.1.11",
         "rc": 0,
-        "seconds": 7.13,
+        "seconds": 6.43,
         "stdout_tail": "FIXED: provider error code and details reach the caller; code=RATE_LIMITED details={'request_id': 'req-9', 'reason_code': 'provider_rate_limited'}\n",
         "stderr_tail": "",
         "output_sha256": "be674e06d4c2ce57",
@@ -45,7 +45,7 @@
       {
         "version": "0.1.12",
         "rc": 0,
-        "seconds": 7.13,
+        "seconds": 6.39,
         "stdout_tail": "FIXED: provider error code and details reach the caller; code=RATE_LIMITED details={'request_id': 'req-9', 'reason_code': 'provider_rate_limited'}\n",
         "stderr_tail": "",
         "output_sha256": "be674e06d4c2ce57",
@@ -54,7 +54,7 @@
       {
         "version": "0.1.12",
         "rc": 0,
-        "seconds": 6.98,
+        "seconds": 6.23,
         "stdout_tail": "FIXED: provider error code and details reach the caller; code=RATE_LIMITED details={'request_id': 'req-9', 'reason_code': 'provider_rate_limited'}\n",
         "stderr_tail": "",
         "output_sha256": "be674e06d4c2ce57",
@@ -65,7 +65,7 @@
       {
         "version": "0.1.13",
         "rc": 0,
-        "seconds": 6.98,
+        "seconds": 6.18,
         "stdout_tail": "FIXED: provider error code and details reach the caller; code=RATE_LIMITED details={'request_id': 'req-9', 'reason_code': 'provider_rate_limited'}\n",
         "stderr_tail": "",
         "output_sha256": "be674e06d4c2ce57",
@@ -74,7 +74,7 @@
       {
         "version": "0.1.13",
         "rc": 0,
-        "seconds": 7.03,
+        "seconds": 6.44,
         "stdout_tail": "FIXED: provider error code and details reach the caller; code=RATE_LIMITED details={'request_id': 'req-9', 'reason_code': 'provider_rate_limited'}\n",
         "stderr_tail": "",
         "output_sha256": "be674e06d4c2ce57",
@@ -85,7 +85,7 @@
       {
         "version": "0.1.14",
         "rc": 0,
-        "seconds": 7.08,
+        "seconds": 6.28,
         "stdout_tail": "FIXED: provider error code and details reach the caller; code=RATE_LIMITED details={'request_id': 'req-9', 'reason_code': 'provider_rate_limited'}\n",
         "stderr_tail": "",
         "output_sha256": "be674e06d4c2ce57",
@@ -94,7 +94,7 @@
       {
         "version": "0.1.14",
         "rc": 0,
-        "seconds": 7.08,
+        "seconds": 6.43,
         "stdout_tail": "FIXED: provider error code and details reach the caller; code=RATE_LIMITED details={'request_id': 'req-9', 'reason_code': 'provider_rate_limited'}\n",
         "stderr_tail": "",
         "output_sha256": "be674e06d4c2ce57",
@@ -105,7 +105,7 @@
       {
         "version": "0.1.15",
         "rc": 0,
-        "seconds": 7.03,
+        "seconds": 6.34,
         "stdout_tail": "FIXED: provider error code and details reach the caller; code=RATE_LIMITED details={'request_id': 'req-9', 'reason_code': 'provider_rate_limited'}\n",
         "stderr_tail": "",
         "output_sha256": "be674e06d4c2ce57",
@@ -114,7 +114,7 @@
       {
         "version": "0.1.15",
         "rc": 0,
-        "seconds": 7.03,
+        "seconds": 6.34,
         "stdout_tail": "FIXED: provider error code and details reach the caller; code=RATE_LIMITED details={'request_id': 'req-9', 'reason_code': 'provider_rate_limited'}\n",
         "stderr_tail": "",
         "output_sha256": "be674e06d4c2ce57",
@@ -125,7 +125,7 @@
       {
         "version": "0.1.16",
         "rc": 0,
-        "seconds": 7.03,
+        "seconds": 6.48,
         "stdout_tail": "FIXED: provider error code and details reach the caller; code=RATE_LIMITED details={'request_id': 'req-9', 'reason_code': 'provider_rate_limited'}\n",
         "stderr_tail": "",
         "output_sha256": "be674e06d4c2ce57",
@@ -134,7 +134,7 @@
       {
         "version": "0.1.16",
         "rc": 0,
-        "seconds": 7.18,
+        "seconds": 6.4,
         "stdout_tail": "FIXED: provider error code and details reach the caller; code=RATE_LIMITED details={'request_id': 'req-9', 'reason_code': 'provider_rate_limited'}\n",
         "stderr_tail": "",
         "output_sha256": "be674e06d4c2ce57",
@@ -145,7 +145,7 @@
       {
         "version": "0.1.17",
         "rc": 0,
-        "seconds": 7.13,
+        "seconds": 6.49,
         "stdout_tail": "FIXED: provider error code and details reach the caller; code=RATE_LIMITED details={'request_id': 'req-9', 'reason_code': 'provider_rate_limited'}\n",
         "stderr_tail": "",
         "output_sha256": "be674e06d4c2ce57",
@@ -154,7 +154,7 @@
       {
         "version": "0.1.17",
         "rc": 0,
-        "seconds": 7.18,
+        "seconds": 6.33,
         "stdout_tail": "FIXED: provider error code and details reach the caller; code=RATE_LIMITED details={'request_id': 'req-9', 'reason_code': 'provider_rate_limited'}\n",
         "stderr_tail": "",
         "output_sha256": "be674e06d4c2ce57",
@@ -165,7 +165,7 @@
       {
         "version": "0.1.18",
         "rc": 0,
-        "seconds": 7.23,
+        "seconds": 6.49,
         "stdout_tail": "FIXED: provider error code and details reach the caller; code=RATE_LIMITED details={'request_id': 'req-9', 'reason_code': 'provider_rate_limited'}\n",
         "stderr_tail": "",
         "output_sha256": "be674e06d4c2ce57",
@@ -174,7 +174,7 @@
       {
         "version": "0.1.18",
         "rc": 0,
-        "seconds": 7.19,
+        "seconds": 6.64,
         "stdout_tail": "FIXED: provider error code and details reach the caller; code=RATE_LIMITED details={'request_id': 'req-9', 'reason_code': 'provider_rate_limited'}\n",
         "stderr_tail": "",
         "output_sha256": "be674e06d4c2ce57",
@@ -185,7 +185,7 @@
       {
         "version": "0.1.19",
         "rc": 0,
-        "seconds": 7.03,
+        "seconds": 6.69,
         "stdout_tail": "FIXED: provider error code and details reach the caller; code=RATE_LIMITED details={'request_id': 'req-9', 'reason_code': 'provider_rate_limited'}\n",
         "stderr_tail": "",
         "output_sha256": "be674e06d4c2ce57",
@@ -194,7 +194,7 @@
       {
         "version": "0.1.19",
         "rc": 0,
-        "seconds": 7.13,
+        "seconds": 6.74,
         "stdout_tail": "FIXED: provider error code and details reach the caller; code=RATE_LIMITED details={'request_id': 'req-9', 'reason_code': 'provider_rate_limited'}\n",
         "stderr_tail": "",
         "output_sha256": "be674e06d4c2ce57",
@@ -205,7 +205,7 @@
       {
         "version": "0.1.20",
         "rc": 0,
-        "seconds": 6.98,
+        "seconds": 6.69,
         "stdout_tail": "FIXED: provider error code and details reach the caller; code=RATE_LIMITED details={'request_id': 'req-9', 'reason_code': 'provider_rate_limited'}\n",
         "stderr_tail": "",
         "output_sha256": "be674e06d4c2ce57",
@@ -214,7 +214,7 @@
       {
         "version": "0.1.20",
         "rc": 0,
-        "seconds": 7.03,
+        "seconds": 6.58,
         "stdout_tail": "FIXED: provider error code and details reach the caller; code=RATE_LIMITED details={'request_id': 'req-9', 'reason_code': 'provider_rate_limited'}\n",
         "stderr_tail": "",
         "output_sha256": "be674e06d4c2ce57",
@@ -225,7 +225,7 @@
       {
         "version": "0.1.21",
         "rc": 0,
-        "seconds": 7.23,
+        "seconds": 6.59,
         "stdout_tail": "FIXED: provider error code and details reach the caller; code=RATE_LIMITED details={'request_id': 'req-9', 'reason_code': 'provider_rate_limited'}\n",
         "stderr_tail": "",
         "output_sha256": "be674e06d4c2ce57",
@@ -234,7 +234,7 @@
       {
         "version": "0.1.21",
         "rc": 0,
-        "seconds": 7.08,
+        "seconds": 6.84,
         "stdout_tail": "FIXED: provider error code and details reach the caller; code=RATE_LIMITED details={'request_id': 'req-9', 'reason_code': 'provider_rate_limited'}\n",
         "stderr_tail": "",
         "output_sha256": "be674e06d4c2ce57",
@@ -245,7 +245,7 @@
       {
         "version": "0.1.22",
         "rc": 0,
-        "seconds": 7.33,
+        "seconds": 6.49,
         "stdout_tail": "FIXED: provider error code and details reach the caller; code=RATE_LIMITED details={'request_id': 'req-9', 'reason_code': 'provider_rate_limited'}\n",
         "stderr_tail": "",
         "output_sha256": "be674e06d4c2ce57",
@@ -254,7 +254,7 @@
       {
         "version": "0.1.22",
         "rc": 0,
-        "seconds": 7.18,
+        "seconds": 6.64,
         "stdout_tail": "FIXED: provider error code and details reach the caller; code=RATE_LIMITED details={'request_id': 'req-9', 'reason_code': 'provider_rate_limited'}\n",
         "stderr_tail": "",
         "output_sha256": "be674e06d4c2ce57",
@@ -265,7 +265,7 @@
       {
         "version": "0.1.23",
         "rc": 0,
-        "seconds": 6.98,
+        "seconds": 6.44,
         "stdout_tail": "FIXED: provider error code and details reach the caller; code=RATE_LIMITED details={'request_id': 'req-9', 'reason_code': 'provider_rate_limited'}\n",
         "stderr_tail": "",
         "output_sha256": "be674e06d4c2ce57",
@@ -274,7 +274,7 @@
       {
         "version": "0.1.23",
         "rc": 0,
-        "seconds": 7.23,
+        "seconds": 6.79,
         "stdout_tail": "FIXED: provider error code and details reach the caller; code=RATE_LIMITED details={'request_id': 'req-9', 'reason_code': 'provider_rate_limited'}\n",
         "stderr_tail": "",
         "output_sha256": "be674e06d4c2ce57",
@@ -285,7 +285,7 @@
       {
         "version": "0.1.24",
         "rc": 0,
-        "seconds": 7.34,
+        "seconds": 6.84,
         "stdout_tail": "FIXED: provider error code and details reach the caller; code=RATE_LIMITED details={'request_id': 'req-9', 'reason_code': 'provider_rate_limited'}\n",
         "stderr_tail": "",
         "output_sha256": "be674e06d4c2ce57",
@@ -294,7 +294,7 @@
       {
         "version": "0.1.24",
         "rc": 0,
-        "seconds": 7.43,
+        "seconds": 6.69,
         "stdout_tail": "FIXED: provider error code and details reach the caller; code=RATE_LIMITED details={'request_id': 'req-9', 'reason_code': 'provider_rate_limited'}\n",
         "stderr_tail": "",
         "output_sha256": "be674e06d4c2ce57",
@@ -305,7 +305,7 @@
       {
         "version": "0.1.25",
         "rc": 0,
-        "seconds": 7.23,
+        "seconds": 6.84,
         "stdout_tail": "FIXED: provider error code and details reach the caller; code=RATE_LIMITED details={'request_id': 'req-9', 'reason_code': 'provider_rate_limited'}\n",
         "stderr_tail": "",
         "output_sha256": "be674e06d4c2ce57",
@@ -314,7 +314,7 @@
       {
         "version": "0.1.25",
         "rc": 0,
-        "seconds": 7.28,
+        "seconds": 6.74,
         "stdout_tail": "FIXED: provider error code and details reach the caller; code=RATE_LIMITED details={'request_id': 'req-9', 'reason_code': 'provider_rate_limited'}\n",
         "stderr_tail": "",
         "output_sha256": "be674e06d4c2ce57",
@@ -325,7 +325,7 @@
       {
         "version": "0.1.26",
         "rc": 0,
-        "seconds": 7.43,
+        "seconds": 6.99,
         "stdout_tail": "FIXED: provider error code and details reach the caller; code=RATE_LIMITED details={'request_id': 'req-9', 'reason_code': 'provider_rate_limited'}\n",
         "stderr_tail": "",
         "output_sha256": "be674e06d4c2ce57",
@@ -334,7 +334,7 @@
       {
         "version": "0.1.26",
         "rc": 0,
-        "seconds": 7.28,
+        "seconds": 6.79,
         "stdout_tail": "FIXED: provider error code and details reach the caller; code=RATE_LIMITED details={'request_id': 'req-9', 'reason_code': 'provider_rate_limited'}\n",
         "stderr_tail": "",
         "output_sha256": "be674e06d4c2ce57",
@@ -345,7 +345,7 @@
       {
         "version": "0.1.27",
         "rc": 0,
-        "seconds": 7.38,
+        "seconds": 6.75,
         "stdout_tail": "FIXED: provider error code and details reach the caller; code=RATE_LIMITED details={'request_id': 'req-9', 'reason_code': 'provider_rate_limited'}\n",
         "stderr_tail": "",
         "output_sha256": "be674e06d4c2ce57",
@@ -354,7 +354,7 @@
       {
         "version": "0.1.27",
         "rc": 0,
-        "seconds": 7.38,
+        "seconds": 6.79,
         "stdout_tail": "FIXED: provider error code and details reach the caller; code=RATE_LIMITED details={'request_id': 'req-9', 'reason_code': 'provider_rate_limited'}\n",
         "stderr_tail": "",
         "output_sha256": "be674e06d4c2ce57",
@@ -365,7 +365,7 @@
       {
         "version": "dev",
         "rc": 0,
-        "seconds": 7.23,
+        "seconds": 6.69,
         "stdout_tail": "FIXED: provider error code and details reach the caller; code=RATE_LIMITED details={'request_id': 'req-9', 'reason_code': 'provider_rate_limited'}\n",
         "stderr_tail": "",
         "output_sha256": "be674e06d4c2ce57",
@@ -374,7 +374,7 @@
       {
         "version": "dev",
         "rc": 0,
-        "seconds": 7.28,
+        "seconds": 6.74,
         "stdout_tail": "FIXED: provider error code and details reach the caller; code=RATE_LIMITED details={'request_id': 'req-9', 'reason_code': 'provider_rate_limited'}\n",
         "stderr_tail": "",
         "output_sha256": "be674e06d4c2ce57",
@@ -416,7 +416,7 @@
     "regressed": null,
     "note": "bug not reproduced on any tested release"
   },
-  "updated": "2026-12-17T12:47:29+00:00",
+  "updated": "2026-12-17T17:15:41+00:00",
   "dev_version": "0.1.27",
   "dev_commit": "fb0095b2c3c16c1129d11cbdfccad038e8a4d35d"
 }

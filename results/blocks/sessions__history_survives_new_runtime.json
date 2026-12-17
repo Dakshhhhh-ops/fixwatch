@@ -5,7 +5,7 @@
       {
         "version": "0.1.10",
         "rc": 3,
-        "seconds": 4.02,
+        "seconds": 4.32,
         "stdout_tail": "Agent.run(thread_id=...) not in this version\n",
         "stderr_tail": "",
         "output_sha256": "b70175ba280c4245",
@@ -25,7 +25,7 @@
       {
         "version": "0.1.11",
         "rc": 3,
-        "seconds": 4.12,
+        "seconds": 4.52,
         "stdout_tail": "Agent.run(thread_id=...) not in this version\n",
         "stderr_tail": "",
         "output_sha256": "b70175ba280c4245",
@@ -34,7 +34,7 @@
       {
         "version": "0.1.11",
         "rc": 3,
-        "seconds": 2.27,
+        "seconds": 2.32,
         "stdout_tail": "Agent.run(thread_id=...) not in this version\n",
         "stderr_tail": "",
         "output_sha256": "b70175ba280c4245",
@@ -45,7 +45,7 @@
       {
         "version": "0.1.12",
         "rc": 3,
-        "seconds": 4.12,
+        "seconds": 4.32,
         "stdout_tail": "Agent.run(thread_id=...) not in this version\n",
         "stderr_tail": "",
         "output_sha256": "b70175ba280c4245",
@@ -54,7 +54,7 @@
       {
         "version": "0.1.12",
         "rc": 3,
-        "seconds": 2.02,
+        "seconds": 2.27,
         "stdout_tail": "Agent.run(thread_id=...) not in this version\n",
         "stderr_tail": "",
         "output_sha256": "b70175ba280c4245",
@@ -65,7 +65,7 @@
       {
         "version": "0.1.13",
         "rc": 3,
-        "seconds": 3.89,
+        "seconds": 4.27,
         "stdout_tail": "Agent.run(thread_id=...) not in this version\n",
         "stderr_tail": "",
         "output_sha256": "b70175ba280c4245",
@@ -74,7 +74,7 @@
       {
         "version": "0.1.13",
         "rc": 3,
-        "seconds": 2.27,
+        "seconds": 2.22,
         "stdout_tail": "Agent.run(thread_id=...) not in this version\n",
         "stderr_tail": "",
         "output_sha256": "b70175ba280c4245",
@@ -85,7 +85,7 @@
       {
         "version": "0.1.14",
         "rc": 3,
-        "seconds": 3.92,
+        "seconds": 4.38,
         "stdout_tail": "Agent.run(thread_id=...) not in this version\n",
         "stderr_tail": "",
         "output_sha256": "b70175ba280c4245",
@@ -94,7 +94,7 @@
       {
         "version": "0.1.14",
         "rc": 3,
-        "seconds": 2.02,
+        "seconds": 2.17,
         "stdout_tail": "Agent.run(thread_id=...) not in this version\n",
         "stderr_tail": "",
         "output_sha256": "b70175ba280c4245",
@@ -105,7 +105,7 @@
       {
         "version": "0.1.15",
         "rc": 3,
-        "seconds": 3.67,
+        "seconds": 4.32,
         "stdout_tail": "Agent.run(thread_id=...) not in this version\n",
         "stderr_tail": "",
         "output_sha256": "b70175ba280c4245",
@@ -114,7 +114,7 @@
       {
         "version": "0.1.15",
         "rc": 3,
-        "seconds": 2.07,
+        "seconds": 2.32,
         "stdout_tail": "Agent.run(thread_id=...) not in this version\n",
         "stderr_tail": "",
         "output_sha256": "b70175ba280c4245",
@@ -125,7 +125,7 @@
       {
         "version": "0.1.16",
         "rc": 3,
-        "seconds": 4.07,
+        "seconds": 4.32,
         "stdout_tail": "Agent.run(thread_id=...) not in this version\n",
         "stderr_tail": "",
         "output_sha256": "b70175ba280c4245",
@@ -134,7 +134,7 @@
       {
         "version": "0.1.16",
         "rc": 3,
-        "seconds": 2.17,
+        "seconds": 2.32,
         "stdout_tail": "Agent.run(thread_id=...) not in this version\n",
         "stderr_tail": "",
         "output_sha256": "b70175ba280c4245",
@@ -145,19 +145,19 @@
       {
         "version": "0.1.17",
         "rc": 0,
-        "seconds": 5.94,
-        "stdout_tail": "FIXED: thread history survives a new runtime; thread1=fwprobe:3c0e136542d94bbea197102ca8003dc2 thread2=fwprobe:3c0e136542d94bbea197102ca8003dc2 history_seen=True\n",
+        "seconds": 6.39,
+        "stdout_tail": "FIXED: thread history survives a new runtime; thread1=fwprobe:2599fedf9a114a208a357b2a6d503601 thread2=fwprobe:2599fedf9a114a208a357b2a6d503601 history_seen=True\n",
         "stderr_tail": "",
-        "output_sha256": "c88a2df76387ced6",
+        "output_sha256": "9f7f6e88cbadf094",
         "installed_sha256": "84e50edf39044917df8f15d9ffb432af97a95ba5c6a88d5af60004a87bc9df2c"
       },
       {
         "version": "0.1.17",
         "rc": 0,
-        "seconds": 3.98,
-        "stdout_tail": "FIXED: thread history survives a new runtime; thread1=fwprobe:3d5d34c3c5814b139d3e383bd1c06104 thread2=fwprobe:3d5d34c3c5814b139d3e383bd1c06104 history_seen=True\n",
+        "seconds": 3.54,
+        "stdout_tail": "FIXED: thread history survives a new runtime; thread1=fwprobe:015a01b41e7848b793c1b59dc7612d3c thread2=fwprobe:015a01b41e7848b793c1b59dc7612d3c history_seen=True\n",
         "stderr_tail": "",
-        "output_sha256": "58dc39ca80afc2d3",
+        "output_sha256": "b1569b48c8255373",
         "installed_sha256": "84e50edf39044917df8f15d9ffb432af97a95ba5c6a88d5af60004a87bc9df2c"
       }
     ],
@@ -165,19 +165,19 @@
       {
         "version": "0.1.18",
         "rc": 0,
-        "seconds": 5.88,
-        "stdout_tail": "FIXED: thread history survives a new runtime; thread1=fwprobe:a949570489de49568a3ad55911eb2700 thread2=fwprobe:a949570489de49568a3ad55911eb2700 history_seen=True\n",
+        "seconds": 6.49,
+        "stdout_tail": "FIXED: thread history survives a new runtime; thread1=fwprobe:f47be4641de74e8fb94c25a4c5f32c62 thread2=fwprobe:f47be4641de74e8fb94c25a4c5f32c62 history_seen=True\n",
         "stderr_tail": "",
-        "output_sha256": "7542401a2b7f4dbb",
+        "output_sha256": "71d94f1b84a7e013",
         "installed_sha256": "3b13cba5ef9dc196c5a83126cbeed58c900367f99234478c78ef6d3577814169"
       },
       {
         "version": "0.1.18",
         "rc": 0,
-        "seconds": 3.43,
-        "stdout_tail": "FIXED: thread history survives a new runtime; thread1=fwprobe:6869e3536f61411c8735ea5bc97badd2 thread2=fwprobe:6869e3536f61411c8735ea5bc97badd2 history_seen=True\n",
+        "seconds": 3.64,
+        "stdout_tail": "FIXED: thread history survives a new runtime; thread1=fwprobe:84a36d9f937549ebb30b3b9ebcfccebe thread2=fwprobe:84a36d9f937549ebb30b3b9ebcfccebe history_seen=True\n",
         "stderr_tail": "",
-        "output_sha256": "e7e8f09b0e0ef817",
+        "output_sha256": "797869c8ad0f5c15",
         "installed_sha256": "3b13cba5ef9dc196c5a83126cbeed58c900367f99234478c78ef6d3577814169"
       }
     ],
@@ -185,19 +185,19 @@
       {
         "version": "0.1.19",
         "rc": 0,
-        "seconds": 5.68,
-        "stdout_tail": "FIXED: thread history survives a new runtime; thread1=fwprobe:8aa214c3085f4dafa63616d3c889eda7 thread2=fwprobe:8aa214c3085f4dafa63616d3c889eda7 history_seen=True\n",
+        "seconds": 6.49,
+        "stdout_tail": "FIXED: thread history survives a new runtime; thread1=fwprobe:f121e1702e744ceca38c09a3c2b91f57 thread2=fwprobe:f121e1702e744ceca38c09a3c2b91f57 history_seen=True\n",
         "stderr_tail": "",
-        "output_sha256": "e92474744fc19002",
+        "output_sha256": "23e3cb6fae3798b0",
         "installed_sha256": "186d310f1ef753b058dd6e48dfc1282bcbea0e52ba7c78314f063fafc8b27436"
       },
       {
         "version": "0.1.19",
         "rc": 0,
-        "seconds": 3.48,
-        "stdout_tail": "FIXED: thread history survives a new runtime; thread1=fwprobe:67d0fca33d3c4353a1a5385a99d53a5f thread2=fwprobe:67d0fca33d3c4353a1a5385a99d53a5f history_seen=True\n",
+        "seconds": 3.79,
+        "stdout_tail": "FIXED: thread history survives a new runtime; thread1=fwprobe:5992d3c0c4b6476c8bccac6215a185a1 thread2=fwprobe:5992d3c0c4b6476c8bccac6215a185a1 history_seen=True\n",
         "stderr_tail": "",
-        "output_sha256": "2b7faf8f5acc8a19",
+        "output_sha256": "6360c0ba86672b51",
         "installed_sha256": "186d310f1ef753b058dd6e48dfc1282bcbea0e52ba7c78314f063fafc8b27436"
       }
     ],
@@ -205,19 +205,19 @@
       {
         "version": "0.1.20",
         "rc": 0,
-        "seconds": 5.88,
-        "stdout_tail": "FIXED: thread history survives a new runtime; thread1=fwprobe:0a26d7c6526941e6bf8a17c6ade3c3a9 thread2=fwprobe:0a26d7c6526941e6bf8a17c6ade3c3a9 history_seen=True\n",
+        "seconds": 6.29,
+        "stdout_tail": "FIXED: thread history survives a new runtime; thread1=fwprobe:d67fccf72cb3418b8bbd542fc09bf34b thread2=fwprobe:d67fccf72cb3418b8bbd542fc09bf34b history_seen=True\n",
         "stderr_tail": "",
-        "output_sha256": "0564900bb591eed0",
+        "output_sha256": "6e152ede332d1dad",
         "installed_sha256": "afde81e7b3ed086b897b6a5a2850c9d274213f8444cf0a5edeb0f261cfa21e19"
       },
       {
         "version": "0.1.20",
         "rc": 0,
-        "seconds": 3.78,
-        "stdout_tail": "FIXED: thread history survives a new runtime; thread1=fwprobe:1c5f851f04174d7b8fcbe89bbf88ef1d thread2=fwprobe:1c5f851f04174d7b8fcbe89bbf88ef1d history_seen=True\n",
+        "seconds": 3.44,
+        "stdout_tail": "FIXED: thread history survives a new runtime; thread1=fwprobe:ee66738c0f284468996c9dd3cf369e07 thread2=fwprobe:ee66738c0f284468996c9dd3cf369e07 history_seen=True\n",
         "stderr_tail": "",
-        "output_sha256": "d3a91e7337f18298",
+        "output_sha256": "fc1287896236c902",
         "installed_sha256": "afde81e7b3ed086b897b6a5a2850c9d274213f8444cf0a5edeb0f261cfa21e19"
       }
     ],
@@ -225,19 +225,19 @@
       {
         "version": "0.1.21",
         "rc": 0,
-        "seconds": 5.94,
-        "stdout_tail": "FIXED: thread history survives a new runtime; thread1=fwprobe:f01d209c894e4c0d8709e0a2dfc9f674 thread2=fwprobe:f01d209c894e4c0d8709e0a2dfc9f674 history_seen=True\n",
+        "seconds": 6.34,
+        "stdout_tail": "FIXED: thread history survives a new runtime; thread1=fwprobe:b4f6072ae2a442cc878a56b879e8ae4b thread2=fwprobe:b4f6072ae2a442cc878a56b879e8ae4b history_seen=True\n",
         "stderr_tail": "",
-        "output_sha256": "5be623cadb73f5ab",
+        "output_sha256": "20d60c22a28989f5",
         "installed_sha256": "6e444c362dbf880e865f278b38370a915297c457cabc145ebdc233ab93aa4833"
       },
       {
         "version": "0.1.21",
         "rc": 0,
-        "seconds": 3.48,
-        "stdout_tail": "FIXED: thread history survives a new runtime; thread1=fwprobe:0f65253cf87f4e70b291ea95d2a8df46 thread2=fwprobe:0f65253cf87f4e70b291ea95d2a8df46 history_seen=True\n",
+        "seconds": 3.54,
+        "stdout_tail": "FIXED: thread history survives a new runtime; thread1=fwprobe:52ac4f1a462f498b9452199ec1c56e9a thread2=fwprobe:52ac4f1a462f498b9452199ec1c56e9a history_seen=True\n",
         "stderr_tail": "",
-        "output_sha256": "9aa7f8094a03f02b",
+        "output_sha256": "dd801aeb0c434844",
         "installed_sha256": "6e444c362dbf880e865f278b38370a915297c457cabc145ebdc233ab93aa4833"
       }
     ],
@@ -245,19 +245,19 @@
       {
         "version": "0.1.22",
         "rc": 0,
-        "seconds": 5.63,
-        "stdout_tail": "FIXED: thread history survives a new runtime; thread1=fwprobe:b42f55f853f24e029f7f68941bcdacbb thread2=fwprobe:b42f55f853f24e029f7f68941bcdacbb history_seen=True\n",
+        "seconds": 6.14,
+        "stdout_tail": "FIXED: thread history survives a new runtime; thread1=fwprobe:31178df4ebcc4f0190846831e4b06f09 thread2=fwprobe:31178df4ebcc4f0190846831e4b06f09 history_seen=True\n",
         "stderr_tail": "",
-        "output_sha256": "9075e9b9b5654d3e",
+        "output_sha256": "8761b4c1e2259db2",
         "installed_sha256": "5f3ec671b74febf07818350aadcd4bfbf4c54d0706fcbfba6572605781683f4b"
       },
       {
         "version": "0.1.22",
         "rc": 0,
-        "seconds": 3.38,
-        "stdout_tail": "FIXED: thread history survives a new runtime; thread1=fwprobe:f09f34fc23974419a9c8cd5d227790e3 thread2=fwprobe:f09f34fc23974419a9c8cd5d227790e3 history_seen=True\n",
+        "seconds": 3.49,
+        "stdout_tail": "FIXED: thread history survives a new runtime; thread1=fwprobe:f20934b476424536a599272091acb9c8 thread2=fwprobe:f20934b476424536a599272091acb9c8 history_seen=True\n",
         "stderr_tail": "",
-        "output_sha256": "4e592998127e90a2",
+        "output_sha256": "32093b8d032dd31b",
         "installed_sha256": "5f3ec671b74febf07818350aadcd4bfbf4c54d0706fcbfba6572605781683f4b"
       }
     ],
@@ -265,19 +265,19 @@
       {
         "version": "0.1.23",
         "rc": 0,
-        "seconds": 5.88,
-        "stdout_tail": "FIXED: thread history survives a new runtime; thread1=fwprobe:2ab22239c00744d3a2479d4828d34e79 thread2=fwprobe:2ab22239c00744d3a2479d4828d34e79 history_seen=True\n",
+        "seconds": 6.04,
+        "stdout_tail": "FIXED: thread history survives a new runtime; thread1=fwprobe:a7d3b40a330a46ee897943065f672d88 thread2=fwprobe:a7d3b40a330a46ee897943065f672d88 history_seen=True\n",
         "stderr_tail": "",
-        "output_sha256": "25385c2c4aa7440d",
+        "output_sha256": "397b902a2a5d155d",
         "installed_sha256": "04e5e0a8af9645b74fac1b74adb680508ce3de367739f23eac4ffa220d53affa"
       },
       {
         "version": "0.1.23",
         "rc": 0,
-        "seconds": 3.33,
-        "stdout_tail": "FIXED: thread history survives a new runtime; thread1=fwprobe:53e3370ce037408fa4bb1a912caeb9c0 thread2=fwprobe:53e3370ce037408fa4bb1a912caeb9c0 history_seen=True\n",
+        "seconds": 3.39,
+        "stdout_tail": "FIXED: thread history survives a new runtime; thread1=fwprobe:55faba8d1c0445c9a30de7611dac66dc thread2=fwprobe:55faba8d1c0445c9a30de7611dac66dc history_seen=True\n",
         "stderr_tail": "",
-        "output_sha256": "3e83a85752a66a10",
+        "output_sha256": "71c6e11f310b5c4b",
         "installed_sha256": "04e5e0a8af9645b74fac1b74adb680508ce3de367739f23eac4ffa220d53affa"
       }
     ],
@@ -285,19 +285,19 @@
       {
         "version": "0.1.24",
         "rc": 0,
-        "seconds": 5.68,
-        "stdout_tail": "FIXED: thread history survives a new runtime; thread1=fwprobe:fa7c263628ad4443811e5989ed1453b2 thread2=fwprobe:fa7c263628ad4443811e5989ed1453b2 history_seen=True\n",
+        "seconds": 6.39,
+        "stdout_tail": "FIXED: thread history survives a new runtime; thread1=fwprobe:e467276265394c7fa51fe612d4bcd202 thread2=fwprobe:e467276265394c7fa51fe612d4bcd202 history_seen=True\n",
         "stderr_tail": "",
-        "output_sha256": "3c10d4df1fa0eca3",
+        "output_sha256": "d33f2f658a58ec3c",
         "installed_sha256": "d93caac70fa0daed97bc32362dd9769ef607a5c75ab34e9c240dc59ce016c2ff"
       },
       {
         "version": "0.1.24",
         "rc": 0,
-        "seconds": 3.08,
-        "stdout_tail": "FIXED: thread history survives a new runtime; thread1=fwprobe:a2f7cf472a3747b98fe5dca61772d184 thread2=fwprobe:a2f7cf472a3747b98fe5dca61772d184 history_seen=True\n",
+        "seconds": 3.83,
+        "stdout_tail": "FIXED: thread history survives a new runtime; thread1=fwprobe:84587d6b642b4237bb79a4365366b483 thread2=fwprobe:84587d6b642b4237bb79a4365366b483 history_seen=True\n",
         "stderr_tail": "",
-        "output_sha256": "eea6995271c6cea6",
+        "output_sha256": "aae1c823b7971c12",
         "installed_sha256": "d93caac70fa0daed97bc32362dd9769ef607a5c75ab34e9c240dc59ce016c2ff"
       }
     ],
@@ -305,19 +305,19 @@
       {
         "version": "0.1.25",
         "rc": 0,
-        "seconds": 5.68,
-        "stdout_tail": "FIXED: thread history survives a new runtime; thread1=fwprobe:6492e5cea8ce4ddbadd9107b3c51975f thread2=fwprobe:6492e5cea8ce4ddbadd9107b3c51975f history_seen=True\n",
+        "seconds": 6.24,
+        "stdout_tail": "FIXED: thread history survives a new runtime; thread1=fwprobe:9af4341a0e2b447982bd3cc47526ccdb thread2=fwprobe:9af4341a0e2b447982bd3cc47526ccdb history_seen=True\n",
         "stderr_tail": "",
-        "output_sha256": "dd355764f667d80f",
+        "output_sha256": "a830122f647b2b19",
         "installed_sha256": "f3afb96cb733505a3a85a8ca1c4bdecf283fd9b33d91e6c21a02fed1ddea21ce"
       },
       {
         "version": "0.1.25",
         "rc": 0,
-        "seconds": 3.18,
-        "stdout_tail": "FIXED: thread history survives a new runtime; thread1=fwprobe:5b8648ef655a4225bc5d5c4c00f4aee2 thread2=fwprobe:5b8648ef655a4225bc5d5c4c00f4aee2 history_seen=True\n",
+        "seconds": 3.54,
+        "stdout_tail": "FIXED: thread history survives a new runtime; thread1=fwprobe:63ec019831674d7d9ecec7c59617452d thread2=fwprobe:63ec019831674d7d9ecec7c59617452d history_seen=True\n",
         "stderr_tail": "",
-        "output_sha256": "3df43e7e07ebd3e1",
+        "output_sha256": "3fbd6dab6ca65792",
         "installed_sha256": "f3afb96cb733505a3a85a8ca1c4bdecf283fd9b33d91e6c21a02fed1ddea21ce"
       }
     ],
@@ -325,19 +325,19 @@
       {
         "version": "0.1.26",
         "rc": 0,
-        "seconds": 5.66,
-        "stdout_tail": "FIXED: thread history survives a new runtime; thread1=fwprobe:e80b9b32ef4441c0b05e77c794afd711 thread2=fwprobe:e80b9b32ef4441c0b05e77c794afd711 history_seen=True\n",
+        "seconds": 6.29,
+        "stdout_tail": "FIXED: thread history survives a new runtime; thread1=fwprobe:9d65b8ce8e5f4b7187f8d10e4d67c4ba thread2=fwprobe:9d65b8ce8e5f4b7187f8d10e4d67c4ba history_seen=True\n",
         "stderr_tail": "",
-        "output_sha256": "6cdad88e01f64be8",
+        "output_sha256": "9d020c6085ce33f6",
         "installed_sha256": "5979610bb7039f402bfa4342901661c106db22bb54736da506723ff53e168d5d"
       },
       {
         "version": "0.1.26",
         "rc": 0,
-        "seconds": 3.08,
-        "stdout_tail": "FIXED: thread history survives a new runtime; thread1=fwprobe:1a7eb093f13a4506bbbb9f3da24357c7 thread2=fwprobe:1a7eb093f13a4506bbbb9f3da24357c7 history_seen=True\n",
+        "seconds": 3.64,
+        "stdout_tail": "FIXED: thread history survives a new runtime; thread1=fwprobe:ba43696195c24847b6f84b42841a86c3 thread2=fwprobe:ba43696195c24847b6f84b42841a86c3 history_seen=True\n",
         "stderr_tail": "",
-        "output_sha256": "c48d18d74a2adf42",
+        "output_sha256": "6a741c2d8c4cf223",
         "installed_sha256": "5979610bb7039f402bfa4342901661c106db22bb54736da506723ff53e168d5d"
       }
     ],
@@ -345,19 +345,19 @@
       {
         "version": "0.1.27",
         "rc": 0,
-        "seconds": 5.43,
-        "stdout_tail": "FIXED: thread history survives a new runtime; thread1=fwprobe:a1df83e5cf104c38bb019004cdb70b2c thread2=fwprobe:a1df83e5cf104c38bb019004cdb70b2c history_seen=True\n",
+        "seconds": 6.45,
+        "stdout_tail": "FIXED: thread history survives a new runtime; thread1=fwprobe:11bbbdb19ebe43f6af7e12fad382b699 thread2=fwprobe:11bbbdb19ebe43f6af7e12fad382b699 history_seen=True\n",
         "stderr_tail": "",
-        "output_sha256": "84e62a64d0f08d14",
+        "output_sha256": "c20adf8f54f3ad50",
         "installed_sha256": "801da1b7e78a13567b96212af613e6bae7441a049cee6b501a29601c1dffc1d2"
       },
       {
         "version": "0.1.27",
         "rc": 0,
-        "seconds": 3.48,
-        "stdout_tail": "FIXED: thread history survives a new runtime; thread1=fwprobe:f5cbc2126dba4707a9227bfc5f878442 thread2=fwprobe:f5cbc2126dba4707a9227bfc5f878442 history_seen=True\n",
+        "seconds": 3.64,
+        "stdout_tail": "FIXED: thread history survives a new runtime; thread1=fwprobe:aef8e40cfae1482d918c28f15ea490ac thread2=fwprobe:aef8e40cfae1482d918c28f15ea490ac history_seen=True\n",
         "stderr_tail": "",
-        "output_sha256": "03c1c87ae4572d5e",
+        "output_sha256": "8e0c58c03e6bd730",
         "installed_sha256": "801da1b7e78a13567b96212af613e6bae7441a049cee6b501a29601c1dffc1d2"
       }
     ],
@@ -365,19 +365,19 @@
       {
         "version": "dev",
         "rc": 0,
-        "seconds": 5.85,
-        "stdout_tail": "FIXED: thread history survives a new runtime; thread1=fwprobe:962ac403180041ea91363393ae0809cf thread2=fwprobe:962ac403180041ea91363393ae0809cf history_seen=True\n",
+        "seconds": 6.45,
+        "stdout_tail": "FIXED: thread history survives a new runtime; thread1=fwprobe:bd34819a4f5140b5a94bc70ac6ad63f1 thread2=fwprobe:bd34819a4f5140b5a94bc70ac6ad63f1 history_seen=True\n",
         "stderr_tail": "",
-        "output_sha256": "c2789cec8790a809",
+        "output_sha256": "4fb18d852172b5d9",
         "installed_sha256": null
       },
       {
         "version": "dev",
         "rc": 0,
-        "seconds": 3.38,
-        "stdout_tail": "FIXED: thread history survives a new runtime; thread1=fwprobe:929be875ac15420abb64356b1267b582 thread2=fwprobe:929be875ac15420abb64356b1267b582 history_seen=True\n",
+        "seconds": 3.64,
+        "stdout_tail": "FIXED: thread history survives a new runtime; thread1=fwprobe:5a59cd01e88e402b901a2c43a1953747 thread2=fwprobe:5a59cd01e88e402b901a2c43a1953747 history_seen=True\n",
         "stderr_tail": "",
-        "output_sha256": "d388a752fd72817a",
+        "output_sha256": "09dd28e5a7c22d6a",
         "installed_sha256": null
       }
     ]
@@ -406,7 +406,7 @@
   "check_sha": "498c44847e3d4cf3",
   "check": "probes/sessions__history_survives_new_runtime.py",
   "host": {
-    "os": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+    "os": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
     "python": "3.12 (uv)",
     "runner_python": "3.12.16"
   },
@@ -425,7 +425,7 @@
       "0.1.16": "ERROR"
     }
   },
-  "updated": "2026-12-17T12:37:44+00:00",
+  "updated": "2026-12-17T17:08:07+00:00",
   "dev_version": "0.1.27",
   "dev_commit": "fb0095b2c3c16c1129d11cbdfccad038e8a4d35d"
 }

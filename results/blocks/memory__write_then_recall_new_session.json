@@ -5,7 +5,7 @@
       {
         "version": "0.1.10",
         "rc": 0,
-        "seconds": 3.39,
+        "seconds": 3.83,
         "stdout_tail": "FIXED: memory.write -> memory.search + prompt injection in a new session; search_status=success search_hits=1 found=True injected_next_session=True\n",
         "stderr_tail": "",
         "output_sha256": "963ad7ef1e3f1563",
@@ -14,7 +14,7 @@
       {
         "version": "0.1.10",
         "rc": 0,
-        "seconds": 3.38,
+        "seconds": 3.83,
         "stdout_tail": "FIXED: memory.write -> memory.search + prompt injection in a new session; search_status=success search_hits=1 found=True injected_next_session=True\n",
         "stderr_tail": "",
         "output_sha256": "963ad7ef1e3f1563",
@@ -25,7 +25,7 @@
       {
         "version": "0.1.11",
         "rc": 0,
-        "seconds": 3.41,
+        "seconds": 3.83,
         "stdout_tail": "FIXED: memory.write -> memory.search + prompt injection in a new session; search_status=success search_hits=1 found=True injected_next_session=True\n",
         "stderr_tail": "",
         "output_sha256": "963ad7ef1e3f1563",
@@ -34,7 +34,7 @@
       {
         "version": "0.1.11",
         "rc": 0,
-        "seconds": 3.48,
+        "seconds": 3.98,
         "stdout_tail": "FIXED: memory.write -> memory.search + prompt injection in a new session; search_status=success search_hits=1 found=True injected_next_session=True\n",
         "stderr_tail": "",
         "output_sha256": "963ad7ef1e3f1563",
@@ -45,7 +45,7 @@
       {
         "version": "0.1.12",
         "rc": 0,
-        "seconds": 3.53,
+        "seconds": 3.88,
         "stdout_tail": "FIXED: memory.write -> memory.search + prompt injection in a new session; search_status=success search_hits=1 found=True injected_next_session=True\n",
         "stderr_tail": "",
         "output_sha256": "963ad7ef1e3f1563",
@@ -54,7 +54,7 @@
       {
         "version": "0.1.12",
         "rc": 0,
-        "seconds": 3.68,
+        "seconds": 3.93,
         "stdout_tail": "FIXED: memory.write -> memory.search + prompt injection in a new session; search_status=success search_hits=1 found=True injected_next_session=True\n",
         "stderr_tail": "",
         "output_sha256": "963ad7ef1e3f1563",
@@ -65,7 +65,7 @@
       {
         "version": "0.1.13",
         "rc": 0,
-        "seconds": 3.63,
+        "seconds": 4.48,
         "stdout_tail": "FIXED: memory.write -> memory.search + prompt injection in a new session; search_status=success search_hits=1 found=True injected_next_session=True\n",
         "stderr_tail": "",
         "output_sha256": "963ad7ef1e3f1563",
@@ -74,7 +74,7 @@
       {
         "version": "0.1.13",
         "rc": 0,
-        "seconds": 3.53,
+        "seconds": 4.18,
         "stdout_tail": "FIXED: memory.write -> memory.search + prompt injection in a new session; search_status=success search_hits=1 found=True injected_next_session=True\n",
         "stderr_tail": "",
         "output_sha256": "963ad7ef1e3f1563",
@@ -85,7 +85,7 @@
       {
         "version": "0.1.14",
         "rc": 0,
-        "seconds": 3.43,
+        "seconds": 3.93,
         "stdout_tail": "FIXED: memory.write -> memory.search + prompt injection in a new session; search_status=success search_hits=1 found=True injected_next_session=True\n",
         "stderr_tail": "",
         "output_sha256": "963ad7ef1e3f1563",
@@ -94,7 +94,7 @@
       {
         "version": "0.1.14",
         "rc": 0,
-        "seconds": 3.48,
+        "seconds": 3.98,
         "stdout_tail": "FIXED: memory.write -> memory.search + prompt injection in a new session; search_status=success search_hits=1 found=True injected_next_session=True\n",
         "stderr_tail": "",
         "output_sha256": "963ad7ef1e3f1563",
@@ -105,7 +105,7 @@
       {
         "version": "0.1.15",
         "rc": 0,
-        "seconds": 3.43,
+        "seconds": 3.88,
         "stdout_tail": "FIXED: memory.write -> memory.search + prompt injection in a new session; search_status=success search_hits=1 found=True injected_next_session=True\n",
         "stderr_tail": "",
         "output_sha256": "963ad7ef1e3f1563",
@@ -114,7 +114,7 @@
       {
         "version": "0.1.15",
         "rc": 0,
-        "seconds": 3.43,
+        "seconds": 3.98,
         "stdout_tail": "FIXED: memory.write -> memory.search + prompt injection in a new session; search_status=success search_hits=1 found=True injected_next_session=True\n",
         "stderr_tail": "",
         "output_sha256": "963ad7ef1e3f1563",
@@ -125,7 +125,7 @@
       {
         "version": "0.1.16",
         "rc": 0,
-        "seconds": 3.33,
+        "seconds": 4.18,
         "stdout_tail": "FIXED: memory.write -> memory.search + prompt injection in a new session; search_status=success search_hits=1 found=True injected_next_session=True\n",
         "stderr_tail": "",
         "output_sha256": "963ad7ef1e3f1563",
@@ -134,7 +134,7 @@
       {
         "version": "0.1.16",
         "rc": 0,
-        "seconds": 3.48,
+        "seconds": 3.93,
         "stdout_tail": "FIXED: memory.write -> memory.search + prompt injection in a new session; search_status=success search_hits=1 found=True injected_next_session=True\n",
         "stderr_tail": "",
         "output_sha256": "963ad7ef1e3f1563",
@@ -145,7 +145,7 @@
       {
         "version": "0.1.17",
         "rc": 0,
-        "seconds": 3.53,
+        "seconds": 3.93,
         "stdout_tail": "FIXED: memory.write -> memory.search + prompt injection in a new session; search_status=success search_hits=1 found=True injected_next_session=True\n",
         "stderr_tail": "",
         "output_sha256": "963ad7ef1e3f1563",
@@ -154,7 +154,7 @@
       {
         "version": "0.1.17",
         "rc": 0,
-        "seconds": 3.58,
+        "seconds": 3.88,
         "stdout_tail": "FIXED: memory.write -> memory.search + prompt injection in a new session; search_status=success search_hits=1 found=True injected_next_session=True\n",
         "stderr_tail": "",
         "output_sha256": "963ad7ef1e3f1563",
@@ -165,7 +165,7 @@
       {
         "version": "0.1.18",
         "rc": 0,
-        "seconds": 3.78,
+        "seconds": 4.13,
         "stdout_tail": "FIXED: memory.write -> memory.search + prompt injection in a new session; search_status=success search_hits=1 found=True injected_next_session=True\n",
         "stderr_tail": "",
         "output_sha256": "963ad7ef1e3f1563",
@@ -174,7 +174,7 @@
       {
         "version": "0.1.18",
         "rc": 0,
-        "seconds": 3.74,
+        "seconds": 4.08,
         "stdout_tail": "FIXED: memory.write -> memory.search + prompt injection in a new session; search_status=success search_hits=1 found=True injected_next_session=True\n",
         "stderr_tail": "",
         "output_sha256": "963ad7ef1e3f1563",
@@ -194,7 +194,7 @@
       {
         "version": "0.1.19",
         "rc": 0,
-        "seconds": 3.93,
+        "seconds": 4.23,
         "stdout_tail": "FIXED: memory.write -> memory.search + prompt injection in a new session; search_status=success search_hits=1 found=True injected_next_session=True\n",
         "stderr_tail": "",
         "output_sha256": "963ad7ef1e3f1563",
@@ -205,7 +205,7 @@
       {
         "version": "0.1.20",
         "rc": 0,
-        "seconds": 3.83,
+        "seconds": 4.23,
         "stdout_tail": "FIXED: memory.write -> memory.search + prompt injection in a new session; search_status=success search_hits=1 found=True injected_next_session=True\n",
         "stderr_tail": "",
         "output_sha256": "963ad7ef1e3f1563",
@@ -214,7 +214,7 @@
       {
         "version": "0.1.20",
         "rc": 0,
-        "seconds": 3.48,
+        "seconds": 3.98,
         "stdout_tail": "FIXED: memory.write -> memory.search + prompt injection in a new session; search_status=success search_hits=1 found=True injected_next_session=True\n",
         "stderr_tail": "",
         "output_sha256": "963ad7ef1e3f1563",
@@ -225,7 +225,7 @@
       {
         "version": "0.1.21",
         "rc": 0,
-        "seconds": 3.43,
+        "seconds": 3.98,
         "stdout_tail": "FIXED: memory.write -> memory.search + prompt injection in a new session; search_status=success search_hits=1 found=True injected_next_session=True\n",
         "stderr_tail": "",
         "output_sha256": "963ad7ef1e3f1563",
@@ -234,7 +234,7 @@
       {
         "version": "0.1.21",
         "rc": 0,
-        "seconds": 3.63,
+        "seconds": 4.08,
         "stdout_tail": "FIXED: memory.write -> memory.search + prompt injection in a new session; search_status=success search_hits=1 found=True injected_next_session=True\n",
         "stderr_tail": "",
         "output_sha256": "963ad7ef1e3f1563",
@@ -245,7 +245,7 @@
       {
         "version": "0.1.22",
         "rc": 0,
-        "seconds": 3.53,
+        "seconds": 5.33,
         "stdout_tail": "FIXED: memory.write -> memory.search + prompt injection in a new session; search_status=success search_hits=1 found=True injected_next_session=True\n",
         "stderr_tail": "",
         "output_sha256": "963ad7ef1e3f1563",
@@ -254,7 +254,7 @@
       {
         "version": "0.1.22",
         "rc": 0,
-        "seconds": 3.48,
+        "seconds": 4.18,
         "stdout_tail": "FIXED: memory.write -> memory.search + prompt injection in a new session; search_status=success search_hits=1 found=True injected_next_session=True\n",
         "stderr_tail": "",
         "output_sha256": "963ad7ef1e3f1563",
@@ -265,7 +265,7 @@
       {
         "version": "0.1.23",
         "rc": 0,
-        "seconds": 3.83,
+        "seconds": 4.53,
         "stdout_tail": "FIXED: memory.write -> memory.search + prompt injection in a new session; search_status=success search_hits=1 found=True injected_next_session=True\n",
         "stderr_tail": "",
         "output_sha256": "963ad7ef1e3f1563",
@@ -274,7 +274,7 @@
       {
         "version": "0.1.23",
         "rc": 0,
-        "seconds": 3.78,
+        "seconds": 4.23,
         "stdout_tail": "FIXED: memory.write -> memory.search + prompt injection in a new session; search_status=success search_hits=1 found=True injected_next_session=True\n",
         "stderr_tail": "",
         "output_sha256": "963ad7ef1e3f1563",
@@ -285,7 +285,7 @@
       {
         "version": "0.1.24",
         "rc": 0,
-        "seconds": 3.73,
+        "seconds": 4.43,
         "stdout_tail": "FIXED: memory.write -> memory.search + prompt injection in a new session; search_status=success search_hits=1 found=True injected_next_session=True\n",
         "stderr_tail": "",
         "output_sha256": "963ad7ef1e3f1563",
@@ -294,7 +294,7 @@
       {
         "version": "0.1.24",
         "rc": 0,
-        "seconds": 3.73,
+        "seconds": 4.33,
         "stdout_tail": "FIXED: memory.write -> memory.search + prompt injection in a new session; search_status=success search_hits=1 found=True injected_next_session=True\n",
         "stderr_tail": "",
         "output_sha256": "963ad7ef1e3f1563",
@@ -305,19 +305,19 @@
       {
         "version": "0.1.25",
         "rc": 0,
-        "seconds": 3.43,
+        "seconds": 4.23,
         "stdout_tail": "FIXED: memory.write -> memory.search + prompt injection in a new session; search_status=success search_hits=1 found=True injected_next_session=True\n",
-        "stderr_tail": "2026-12-17 12:46:27,522 WARNING openminion.modules.context.service: context selection credit failed id=130b7898c75847eea01f4383452054c7: record not found: 130b7898c75847eea01f4383452054c7\n2026-12-17 12:46:27,549 WARNING openminion.modules.context.service: context selection credit failed id=130b7898c75847eea01f4383452054c7: record not found: 130b7898c75847eea01f4383452054c7\n2026-12-17 12:46:27,598 WARNING openminion.modules.context.service: context selection credit failed id=130b7898c75847eea01f4383452054c7: record not found: 130b7898c75847eea01f4383452054c7\n2026-12-17 12:46:27,657 WARNING openminion.modules.context.service: context selection credit failed id=130b7898c75847eea01f4383452054c7: record not found: 130b7898c75847eea01f4383452054c7\n2026-12-17 12:46:27,858 WARNING openminion.modules.context.service: context selection credit failed id=130b7898c75847eea01f4383452054c7: record not found: 130b7898c75847eea01f4383452054c7\n2026-12-17 12:46:27,887 WARNING openminion.modules.context.service: context selection credit failed id=130b7898c75847eea01f4383452054c7: record not found: 130b7898c75847eea01f4383452054c7\n",
-        "output_sha256": "2db4331f06ca01e5",
+        "stderr_tail": "2026-12-17 17:17:53,317 WARNING openminion.modules.context.service: context selection credit failed id=9006d57263614fbe9025dd47fe795f00: record not found: 9006d57263614fbe9025dd47fe795f00\n2026-12-17 17:17:53,350 WARNING openminion.modules.context.service: context selection credit failed id=9006d57263614fbe9025dd47fe795f00: record not found: 9006d57263614fbe9025dd47fe795f00\n2026-12-17 17:17:53,409 WARNING openminion.modules.context.service: context selection credit failed id=9006d57263614fbe9025dd47fe795f00: record not found: 9006d57263614fbe9025dd47fe795f00\n2026-12-17 17:17:53,479 WARNING openminion.modules.context.service: context selection credit failed id=9006d57263614fbe9025dd47fe795f00: record not found: 9006d57263614fbe9025dd47fe795f00\n2026-12-17 17:17:53,862 WARNING openminion.modules.context.service: context selection credit failed id=9006d57263614fbe9025dd47fe795f00: record not found: 9006d57263614fbe9025dd47fe795f00\n2026-12-17 17:17:53,899 WARNING openminion.modules.context.service: context selection credit failed id=9006d57263614fbe9025dd47fe795f00: record not found: 9006d57263614fbe9025dd47fe795f00\n",
+        "output_sha256": "70e4af5c68f6d1af",
         "installed_sha256": "f3afb96cb733505a3a85a8ca1c4bdecf283fd9b33d91e6c21a02fed1ddea21ce"
       },
       {
         "version": "0.1.25",
         "rc": 0,
-        "seconds": 3.48,
+        "seconds": 4.43,
         "stdout_tail": "FIXED: memory.write -> memory.search + prompt injection in a new session; search_status=success search_hits=1 found=True injected_next_session=True\n",
-        "stderr_tail": "2026-12-17 12:46:31,011 WARNING openminion.modules.context.service: context selection credit failed id=9e40fd25651d4f13a8a994940968855d: record not found: 9e40fd25651d4f13a8a994940968855d\n2026-12-17 12:46:31,037 WARNING openminion.modules.context.service: context selection credit failed id=9e40fd25651d4f13a8a994940968855d: record not found: 9e40fd25651d4f13a8a994940968855d\n2026-12-17 12:46:31,080 WARNING openminion.modules.context.service: context selection credit failed id=9e40fd25651d4f13a8a994940968855d: record not found: 9e40fd25651d4f13a8a994940968855d\n2026-12-17 12:46:31,135 WARNING openminion.modules.context.service: context selection credit failed id=9e40fd25651d4f13a8a994940968855d: record not found: 9e40fd25651d4f13a8a994940968855d\n2026-12-17 12:46:31,339 WARNING openminion.modules.context.service: context selection credit failed id=9e40fd25651d4f13a8a994940968855d: record not found: 9e40fd25651d4f13a8a994940968855d\n2026-12-17 12:46:31,368 WARNING openminion.modules.context.service: context selection credit failed id=9e40fd25651d4f13a8a994940968855d: record not found: 9e40fd25651d4f13a8a994940968855d\n",
-        "output_sha256": "9c5aa3c38953bfa9",
+        "stderr_tail": "2026-12-17 17:17:57,804 WARNING openminion.modules.context.service: context selection credit failed id=14cb086bc95449039715da4cdccfcce2: record not found: 14cb086bc95449039715da4cdccfcce2\n2026-12-17 17:17:57,837 WARNING openminion.modules.context.service: context selection credit failed id=14cb086bc95449039715da4cdccfcce2: record not found: 14cb086bc95449039715da4cdccfcce2\n2026-12-17 17:17:57,888 WARNING openminion.modules.context.service: context selection credit failed id=14cb086bc95449039715da4cdccfcce2: record not found: 14cb086bc95449039715da4cdccfcce2\n2026-12-17 17:17:57,973 WARNING openminion.modules.context.service: context selection credit failed id=14cb086bc95449039715da4cdccfcce2: record not found: 14cb086bc95449039715da4cdccfcce2\n2026-12-17 17:17:58,294 WARNING openminion.modules.context.service: context selection credit failed id=14cb086bc95449039715da4cdccfcce2: record not found: 14cb086bc95449039715da4cdccfcce2\n2026-12-17 17:17:58,331 WARNING openminion.modules.context.service: context selection credit failed id=14cb086bc95449039715da4cdccfcce2: record not found: 14cb086bc95449039715da4cdccfcce2\n",
+        "output_sha256": "dceca81fb3a519d0",
         "installed_sha256": "f3afb96cb733505a3a85a8ca1c4bdecf283fd9b33d91e6c21a02fed1ddea21ce"
       }
     ],
@@ -325,19 +325,19 @@
       {
         "version": "0.1.26",
         "rc": 0,
-        "seconds": 3.38,
+        "seconds": 4.83,
         "stdout_tail": "FIXED: memory.write -> memory.search + prompt injection in a new session; search_status=success search_hits=1 found=True injected_next_session=True\n",
-        "stderr_tail": "2026-12-17 12:46:34,412 WARNING openminion.modules.context.service: context selection credit failed id=007e6c405b284394814145d8c959cdbc: record not found: 007e6c405b284394814145d8c959cdbc\n2026-12-17 12:46:34,438 WARNING openminion.modules.context.service: context selection credit failed id=007e6c405b284394814145d8c959cdbc: record not found: 007e6c405b284394814145d8c959cdbc\n2026-12-17 12:46:34,486 WARNING openminion.modules.context.service: context selection credit failed id=007e6c405b284394814145d8c959cdbc: record not found: 007e6c405b284394814145d8c959cdbc\n2026-12-17 12:46:34,542 WARNING openminion.modules.context.service: context selection credit failed id=007e6c405b284394814145d8c959cdbc: record not found: 007e6c405b284394814145d8c959cdbc\n2026-12-17 12:46:34,738 WARNING openminion.modules.context.service: context selection credit failed id=007e6c405b284394814145d8c959cdbc: record not found: 007e6c405b284394814145d8c959cdbc\n2026-12-17 12:46:34,768 WARNING openminion.modules.context.service: context selection credit failed id=007e6c405b284394814145d8c959cdbc: record not found: 007e6c405b284394814145d8c959cdbc\n",
-        "output_sha256": "77c2cc61233c7d69",
+        "stderr_tail": "2026-12-17 17:18:02,350 WARNING openminion.modules.context.service: context selection credit failed id=aeb5b3c41b5245cfacd3efd3d823b5a3: record not found: aeb5b3c41b5245cfacd3efd3d823b5a3\n2026-12-17 17:18:02,383 WARNING openminion.modules.context.service: context selection credit failed id=aeb5b3c41b5245cfacd3efd3d823b5a3: record not found: aeb5b3c41b5245cfacd3efd3d823b5a3\n2026-12-17 17:18:02,508 WARNING openminion.modules.context.service: context selection credit failed id=aeb5b3c41b5245cfacd3efd3d823b5a3: record not found: aeb5b3c41b5245cfacd3efd3d823b5a3\n2026-12-17 17:18:02,584 WARNING openminion.modules.context.service: context selection credit failed id=aeb5b3c41b5245cfacd3efd3d823b5a3: record not found: aeb5b3c41b5245cfacd3efd3d823b5a3\n2026-12-17 17:18:03,055 WARNING openminion.modules.context.service: context selection credit failed id=aeb5b3c41b5245cfacd3efd3d823b5a3: record not found: aeb5b3c41b5245cfacd3efd3d823b5a3\n2026-12-17 17:18:03,092 WARNING openminion.modules.context.service: context selection credit failed id=aeb5b3c41b5245cfacd3efd3d823b5a3: record not found: aeb5b3c41b5245cfacd3efd3d823b5a3\n",
+        "output_sha256": "7319ad5e4acc1e39",
         "installed_sha256": "5979610bb7039f402bfa4342901661c106db22bb54736da506723ff53e168d5d"
       },
       {
         "version": "0.1.26",
         "rc": 0,
-        "seconds": 3.38,
+        "seconds": 4.23,
         "stdout_tail": "FIXED: memory.write -> memory.search + prompt injection in a new session; search_status=success search_hits=1 found=True injected_next_session=True\n",
-        "stderr_tail": "2026-12-17 12:46:37,782 WARNING openminion.modules.context.service: context selection credit failed id=49764d135ac0450c8a6de4264705a507: record not found: 49764d135ac0450c8a6de4264705a507\n2026-12-17 12:46:37,809 WARNING openminion.modules.context.service: context selection credit failed id=49764d135ac0450c8a6de4264705a507: record not found: 49764d135ac0450c8a6de4264705a507\n2026-12-17 12:46:37,858 WARNING openminion.modules.context.service: context selection credit failed id=49764d135ac0450c8a6de4264705a507: record not found: 49764d135ac0450c8a6de4264705a507\n2026-12-17 12:46:37,914 WARNING openminion.modules.context.service: context selection credit failed id=49764d135ac0450c8a6de4264705a507: record not found: 49764d135ac0450c8a6de4264705a507\n2026-12-17 12:46:38,108 WARNING openminion.modules.context.service: context selection credit failed id=49764d135ac0450c8a6de4264705a507: record not found: 49764d135ac0450c8a6de4264705a507\n2026-12-17 12:46:38,137 WARNING openminion.modules.context.service: context selection credit failed id=49764d135ac0450c8a6de4264705a507: record not found: 49764d135ac0450c8a6de4264705a507\n",
-        "output_sha256": "4ba0eb54f132a619",
+        "stderr_tail": "2026-12-17 17:18:06,922 WARNING openminion.modules.context.service: context selection credit failed id=ff0043b353004ccaa88ffb8fab03d38c: record not found: ff0043b353004ccaa88ffb8fab03d38c\n2026-12-17 17:18:06,954 WARNING openminion.modules.context.service: context selection credit failed id=ff0043b353004ccaa88ffb8fab03d38c: record not found: ff0043b353004ccaa88ffb8fab03d38c\n2026-12-17 17:18:07,015 WARNING openminion.modules.context.service: context selection credit failed id=ff0043b353004ccaa88ffb8fab03d38c: record not found: ff0043b353004ccaa88ffb8fab03d38c\n2026-12-17 17:18:07,086 WARNING openminion.modules.context.service: context selection credit failed id=ff0043b353004ccaa88ffb8fab03d38c: record not found: ff0043b353004ccaa88ffb8fab03d38c\n2026-12-17 17:18:07,341 WARNING openminion.modules.context.service: context selection credit failed id=ff0043b353004ccaa88ffb8fab03d38c: record not found: ff0043b353004ccaa88ffb8fab03d38c\n2026-12-17 17:18:07,377 WARNING openminion.modules.context.service: context selection credit failed id=ff0043b353004ccaa88ffb8fab03d38c: record not found: ff0043b353004ccaa88ffb8fab03d38c\n",
+        "output_sha256": "ae48f1ca0032ba53",
         "installed_sha256": "5979610bb7039f402bfa4342901661c106db22bb54736da506723ff53e168d5d"
       }
     ],
@@ -345,19 +345,19 @@
       {
         "version": "0.1.27",
         "rc": 0,
-        "seconds": 3.43,
+        "seconds": 5.88,
         "stdout_tail": "FIXED: memory.write -> memory.search + prompt injection in a new session; search_status=success search_hits=1 found=True injected_next_session=True\n",
-        "stderr_tail": "2026-12-17 12:46:41,172 WARNING openminion.modules.context.service: context selection credit failed id=18aed5d150fa4d60be9048bb48b2d2df: record not found: 18aed5d150fa4d60be9048bb48b2d2df\n2026-12-17 12:46:41,198 WARNING openminion.modules.context.service: context selection credit failed id=18aed5d150fa4d60be9048bb48b2d2df: record not found: 18aed5d150fa4d60be9048bb48b2d2df\n2026-12-17 12:46:41,240 WARNING openminion.modules.context.service: context selection credit failed id=18aed5d150fa4d60be9048bb48b2d2df: record not found: 18aed5d150fa4d60be9048bb48b2d2df\n2026-12-17 12:46:41,296 WARNING openminion.modules.context.service: context selection credit failed id=18aed5d150fa4d60be9048bb48b2d2df: record not found: 18aed5d150fa4d60be9048bb48b2d2df\n2026-12-17 12:46:41,500 WARNING openminion.modules.context.service: context selection credit failed id=18aed5d150fa4d60be9048bb48b2d2df: record not found: 18aed5d150fa4d60be9048bb48b2d2df\n2026-12-17 12:46:41,529 WARNING openminion.modules.context.service: context selection credit failed id=18aed5d150fa4d60be9048bb48b2d2df: record not found: 18aed5d150fa4d60be9048bb48b2d2df\n",
-        "output_sha256": "7b6140eaa9cd51b1",
+        "stderr_tail": "2026-12-17 17:18:11,716 WARNING openminion.modules.context.service: context selection credit failed id=e308118ea1934231bb0a0dfd62c953ae: record not found: e308118ea1934231bb0a0dfd62c953ae\n2026-12-17 17:18:11,749 WARNING openminion.modules.context.service: context selection credit failed id=e308118ea1934231bb0a0dfd62c953ae: record not found: e308118ea1934231bb0a0dfd62c953ae\n2026-12-17 17:18:11,893 WARNING openminion.modules.context.service: context selection credit failed id=e308118ea1934231bb0a0dfd62c953ae: record not found: e308118ea1934231bb0a0dfd62c953ae\n2026-12-17 17:18:11,980 WARNING openminion.modules.context.service: context selection credit failed id=e308118ea1934231bb0a0dfd62c953ae: record not found: e308118ea1934231bb0a0dfd62c953ae\n2026-12-17 17:18:12,886 WARNING openminion.modules.context.service: context selection credit failed id=e308118ea1934231bb0a0dfd62c953ae: record not found: e308118ea1934231bb0a0dfd62c953ae\n2026-12-17 17:18:12,924 WARNING openminion.modules.context.service: context selection credit failed id=e308118ea1934231bb0a0dfd62c953ae: record not found: e308118ea1934231bb0a0dfd62c953ae\n",
+        "output_sha256": "7f82ff0d61dd93a7",
         "installed_sha256": "801da1b7e78a13567b96212af613e6bae7441a049cee6b501a29601c1dffc1d2"
       },
       {
         "version": "0.1.27",
         "rc": 0,
-        "seconds": 3.43,
+        "seconds": 4.18,
         "stdout_tail": "FIXED: memory.write -> memory.search + prompt injection in a new session; search_status=success search_hits=1 found=True injected_next_session=True\n",
-        "stderr_tail": "2026-12-17 12:46:44,602 WARNING openminion.modules.context.service: context selection credit failed id=a65de0c433c448d9a966d246fededd0f: record not found: a65de0c433c448d9a966d246fededd0f\n2026-12-17 12:46:44,629 WARNING openminion.modules.context.service: context selection credit failed id=a65de0c433c448d9a966d246fededd0f: record not found: a65de0c433c448d9a966d246fededd0f\n2026-12-17 12:46:44,671 WARNING openminion.modules.context.service: context selection credit failed id=a65de0c433c448d9a966d246fededd0f: record not found: a65de0c433c448d9a966d246fededd0f\n2026-12-17 12:46:44,728 WARNING openminion.modules.context.service: context selection credit failed id=a65de0c433c448d9a966d246fededd0f: record not found: a65de0c433c448d9a966d246fededd0f\n2026-12-17 12:46:44,929 WARNING openminion.modules.context.service: context selection credit failed id=a65de0c433c448d9a966d246fededd0f: record not found: a65de0c433c448d9a966d246fededd0f\n2026-12-17 12:46:44,959 WARNING openminion.modules.context.service: context selection credit failed id=a65de0c433c448d9a966d246fededd0f: record not found: a65de0c433c448d9a966d246fededd0f\n",
-        "output_sha256": "38bfe1bd85e4031a",
+        "stderr_tail": "2026-12-17 17:18:16,951 WARNING openminion.modules.context.service: context selection credit failed id=19f418739d6148b498197f92d54da7fe: record not found: 19f418739d6148b498197f92d54da7fe\n2026-12-17 17:18:16,983 WARNING openminion.modules.context.service: context selection credit failed id=19f418739d6148b498197f92d54da7fe: record not found: 19f418739d6148b498197f92d54da7fe\n2026-12-17 17:18:17,054 WARNING openminion.modules.context.service: context selection credit failed id=19f418739d6148b498197f92d54da7fe: record not found: 19f418739d6148b498197f92d54da7fe\n2026-12-17 17:18:17,124 WARNING openminion.modules.context.service: context selection credit failed id=19f418739d6148b498197f92d54da7fe: record not found: 19f418739d6148b498197f92d54da7fe\n2026-12-17 17:18:17,405 WARNING openminion.modules.context.service: context selection credit failed id=19f418739d6148b498197f92d54da7fe: record not found: 19f418739d6148b498197f92d54da7fe\n2026-12-17 17:18:17,442 WARNING openminion.modules.context.service: context selection credit failed id=19f418739d6148b498197f92d54da7fe: record not found: 19f418739d6148b498197f92d54da7fe\n",
+        "output_sha256": "0ea8c1bb91892ac5",
         "installed_sha256": "801da1b7e78a13567b96212af613e6bae7441a049cee6b501a29601c1dffc1d2"
       }
     ],
@@ -365,19 +365,19 @@
       {
         "version": "dev",
         "rc": 0,
-        "seconds": 3.43,
+        "seconds": 4.48,
         "stdout_tail": "FIXED: memory.write -> memory.search + prompt injection in a new session; search_status=success search_hits=1 found=True injected_next_session=True\n",
-        "stderr_tail": "2026-12-17 12:46:48,033 WARNING openminion.modules.context.service: context selection credit failed id=c4da08c5e0104241a2f78047d3060e4c: record not found: c4da08c5e0104241a2f78047d3060e4c\n2026-12-17 12:46:48,059 WARNING openminion.modules.context.service: context selection credit failed id=c4da08c5e0104241a2f78047d3060e4c: record not found: c4da08c5e0104241a2f78047d3060e4c\n2026-12-17 12:46:48,108 WARNING openminion.modules.context.service: context selection credit failed id=c4da08c5e0104241a2f78047d3060e4c: record not found: c4da08c5e0104241a2f78047d3060e4c\n2026-12-17 12:46:48,163 WARNING openminion.modules.context.service: context selection credit failed id=c4da08c5e0104241a2f78047d3060e4c: record not found: c4da08c5e0104241a2f78047d3060e4c\n2026-12-17 12:46:48,360 WARNING openminion.modules.context.service: context selection credit failed id=c4da08c5e0104241a2f78047d3060e4c: record not found: c4da08c5e0104241a2f78047d3060e4c\n2026-12-17 12:46:48,390 WARNING openminion.modules.context.service: context selection credit failed id=c4da08c5e0104241a2f78047d3060e4c: record not found: c4da08c5e0104241a2f78047d3060e4c\n",
-        "output_sha256": "8879829cf5796e02",
+        "stderr_tail": "2026-12-17 17:18:21,429 WARNING openminion.modules.context.service: context selection credit failed id=f43da47fb824493faf6c2a5d7fe007eb: record not found: f43da47fb824493faf6c2a5d7fe007eb\n2026-12-17 17:18:21,462 WARNING openminion.modules.context.service: context selection credit failed id=f43da47fb824493faf6c2a5d7fe007eb: record not found: f43da47fb824493faf6c2a5d7fe007eb\n2026-12-17 17:18:21,538 WARNING openminion.modules.context.service: context selection credit failed id=f43da47fb824493faf6c2a5d7fe007eb: record not found: f43da47fb824493faf6c2a5d7fe007eb\n2026-12-17 17:18:21,609 WARNING openminion.modules.context.service: context selection credit failed id=f43da47fb824493faf6c2a5d7fe007eb: record not found: f43da47fb824493faf6c2a5d7fe007eb\n2026-12-17 17:18:21,879 WARNING openminion.modules.context.service: context selection credit failed id=f43da47fb824493faf6c2a5d7fe007eb: record not found: f43da47fb824493faf6c2a5d7fe007eb\n2026-12-17 17:18:21,915 WARNING openminion.modules.context.service: context selection credit failed id=f43da47fb824493faf6c2a5d7fe007eb: record not found: f43da47fb824493faf6c2a5d7fe007eb\n",
+        "output_sha256": "bf19b4a93f12520b",
         "installed_sha256": null
       },
       {
         "version": "dev",
         "rc": 0,
-        "seconds": 3.53,
+        "seconds": 4.03,
         "stdout_tail": "FIXED: memory.write -> memory.search + prompt injection in a new session; search_status=success search_hits=1 found=True injected_next_session=True\n",
-        "stderr_tail": "2026-12-17 12:46:51,533 WARNING openminion.modules.context.service: context selection credit failed id=6d7fa033f264493abec7a8b7fbe040f4: record not found: 6d7fa033f264493abec7a8b7fbe040f4\n2026-12-17 12:46:51,560 WARNING openminion.modules.context.service: context selection credit failed id=6d7fa033f264493abec7a8b7fbe040f4: record not found: 6d7fa033f264493abec7a8b7fbe040f4\n2026-12-17 12:46:51,598 WARNING openminion.modules.context.service: context selection credit failed id=6d7fa033f264493abec7a8b7fbe040f4: record not found: 6d7fa033f264493abec7a8b7fbe040f4\n2026-12-17 12:46:51,664 WARNING openminion.modules.context.service: context selection credit failed id=6d7fa033f264493abec7a8b7fbe040f4: record not found: 6d7fa033f264493abec7a8b7fbe040f4\n2026-12-17 12:46:51,872 WARNING openminion.modules.context.service: context selection credit failed id=6d7fa033f264493abec7a8b7fbe040f4: record not found: 6d7fa033f264493abec7a8b7fbe040f4\n2026-12-17 12:46:51,902 WARNING openminion.modules.context.service: context selection credit failed id=6d7fa033f264493abec7a8b7fbe040f4: record not found: 6d7fa033f264493abec7a8b7fbe040f4\n",
-        "output_sha256": "4558a1731e4c620e",
+        "stderr_tail": "2026-12-17 17:18:25,520 WARNING openminion.modules.context.service: context selection credit failed id=ab29d2c5987c4979b81593433b84f164: record not found: ab29d2c5987c4979b81593433b84f164\n2026-12-17 17:18:25,552 WARNING openminion.modules.context.service: context selection credit failed id=ab29d2c5987c4979b81593433b84f164: record not found: ab29d2c5987c4979b81593433b84f164\n2026-12-17 17:18:25,612 WARNING openminion.modules.context.service: context selection credit failed id=ab29d2c5987c4979b81593433b84f164: record not found: ab29d2c5987c4979b81593433b84f164\n2026-12-17 17:18:25,683 WARNING openminion.modules.context.service: context selection credit failed id=ab29d2c5987c4979b81593433b84f164: record not found: ab29d2c5987c4979b81593433b84f164\n2026-12-17 17:18:25,935 WARNING openminion.modules.context.service: context selection credit failed id=ab29d2c5987c4979b81593433b84f164: record not found: ab29d2c5987c4979b81593433b84f164\n2026-12-17 17:18:25,972 WARNING openminion.modules.context.service: context selection credit failed id=ab29d2c5987c4979b81593433b84f164: record not found: ab29d2c5987c4979b81593433b84f164\n",
+        "output_sha256": "2810016015fff410",
         "installed_sha256": null
       }
     ]
@@ -416,7 +416,7 @@
     "regressed": null,
     "note": "bug not reproduced on any tested release"
   },
-  "updated": "2026-12-17T12:46:52+00:00",
+  "updated": "2026-12-17T17:18:26+00:00",
   "dev_version": "0.1.27",
   "dev_commit": "fb0095b2c3c16c1129d11cbdfccad038e8a4d35d"
 }

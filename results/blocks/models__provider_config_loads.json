@@ -5,7 +5,7 @@
       {
         "version": "0.1.10",
         "rc": 3,
-        "seconds": 2.72,
+        "seconds": 1.77,
         "stdout_tail": "",
         "stderr_tail": "  File \"~/.cache/fixwatch/venvs/0.1.10/lib/python3.12/site-packages/openminion/api/agent.py\", line 137, in _ensure_runtime\n    self._runtime = APIRuntime.from_config_path(\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"~/.cache/fixwatch/venvs/0.1.10/lib/python3.12/site-packages/openminion/api/core/bootstrap.py\", line 191, in from_config_path\n    return cls.from_manager(\n           ^^^^^^^^^^^^^^^^^\n  File \"~/.cache/fixwatch/venvs/0.1.10/lib/python3.12/site-packages/openminion/api/core/bootstrap.py\", line 222, in from_manager\n    infrastructure = build_runtime_infrastructure(\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"~/.cache/fixwatch/venvs/0.1.10/lib/python3.12/site-packages/openminion/api/core/infrastructure.py\", line 169, in build_runtime_infrastructure\n    llm_runtime = build_runtime_llm_handle(default_config, logger.getChild(\"provider\"))\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"~/.cache/fixwatch/venvs/0.1.10/lib/python3.12/site-packages/openminion/modules/llm/providers/factory.py\", line 128, in build_runtime_llm_handle\n    _provider_settings_for_llmctl_bridge(\n  File \"~/.cache/fixwatch/venvs/0.1.10/lib/python3.12/site-packages/openminion/modules/llm/providers/factory.py\", line 279, in _provider_settings_for_llmctl_bridge\n    raise ProviderError(\nopenminion.modules.llm.providers.contracts.ProviderError: OpenAI provider selected but API key is missing. Set providers.openai.api_key or export OPENAI_API_KEY.\n",
         "output_sha256": "ed5c257b89c71f67",
@@ -14,7 +14,7 @@
       {
         "version": "0.1.10",
         "rc": 3,
-        "seconds": 2.67,
+        "seconds": 1.77,
         "stdout_tail": "",
         "stderr_tail": "  File \"~/.cache/fixwatch/venvs/0.1.10/lib/python3.12/site-packages/openminion/api/agent.py\", line 137, in _ensure_runtime\n    self._runtime = APIRuntime.from_config_path(\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"~/.cache/fixwatch/venvs/0.1.10/lib/python3.12/site-packages/openminion/api/core/bootstrap.py\", line 191, in from_config_path\n    return cls.from_manager(\n           ^^^^^^^^^^^^^^^^^\n  File \"~/.cache/fixwatch/venvs/0.1.10/lib/python3.12/site-packages/openminion/api/core/bootstrap.py\", line 222, in from_manager\n    infrastructure = build_runtime_infrastructure(\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"~/.cache/fixwatch/venvs/0.1.10/lib/python3.12/site-packages/openminion/api/core/infrastructure.py\", line 169, in build_runtime_infrastructure\n    llm_runtime = build_runtime_llm_handle(default_config, logger.getChild(\"provider\"))\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"~/.cache/fixwatch/venvs/0.1.10/lib/python3.12/site-packages/openminion/modules/llm/providers/factory.py\", line 128, in build_runtime_llm_handle\n    _provider_settings_for_llmctl_bridge(\n  File \"~/.cache/fixwatch/venvs/0.1.10/lib/python3.12/site-packages/openminion/modules/llm/providers/factory.py\", line 279, in _provider_settings_for_llmctl_bridge\n    raise ProviderError(\nopenminion.modules.llm.providers.contracts.ProviderError: OpenAI provider selected but API key is missing. Set providers.openai.api_key or export OPENAI_API_KEY.\n",
         "output_sha256": "ed5c257b89c71f67",
@@ -25,7 +25,7 @@
       {
         "version": "0.1.11",
         "rc": 3,
-        "seconds": 2.67,
+        "seconds": 1.77,
         "stdout_tail": "",
         "stderr_tail": "  File \"~/.cache/fixwatch/venvs/0.1.11/lib/python3.12/site-packages/openminion/api/agent.py\", line 137, in _ensure_runtime\n    self._runtime = APIRuntime.from_config_path(\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"~/.cache/fixwatch/venvs/0.1.11/lib/python3.12/site-packages/openminion/api/core/bootstrap.py\", line 191, in from_config_path\n    return cls.from_manager(\n           ^^^^^^^^^^^^^^^^^\n  File \"~/.cache/fixwatch/venvs/0.1.11/lib/python3.12/site-packages/openminion/api/core/bootstrap.py\", line 222, in from_manager\n    infrastructure = build_runtime_infrastructure(\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"~/.cache/fixwatch/venvs/0.1.11/lib/python3.12/site-packages/openminion/api/core/infrastructure.py\", line 169, in build_runtime_infrastructure\n    llm_runtime = build_runtime_llm_handle(default_config, logger.getChild(\"provider\"))\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"~/.cache/fixwatch/venvs/0.1.11/lib/python3.12/site-packages/openminion/modules/llm/providers/factory.py\", line 128, in build_runtime_llm_handle\n    _provider_settings_for_llmctl_bridge(\n  File \"~/.cache/fixwatch/venvs/0.1.11/lib/python3.12/site-packages/openminion/modules/llm/providers/factory.py\", line 279, in _provider_settings_for_llmctl_bridge\n    raise ProviderError(\nopenminion.modules.llm.providers.contracts.ProviderError: OpenAI provider selected but API key is missing. Set providers.openai.api_key or export OPENAI_API_KEY.\n",
         "output_sha256": "116c975c71a1a8c1",
@@ -34,7 +34,7 @@
       {
         "version": "0.1.11",
         "rc": 3,
-        "seconds": 2.77,
+        "seconds": 1.77,
         "stdout_tail": "",
         "stderr_tail": "  File \"~/.cache/fixwatch/venvs/0.1.11/lib/python3.12/site-packages/openminion/api/agent.py\", line 137, in _ensure_runtime\n    self._runtime = APIRuntime.from_config_path(\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"~/.cache/fixwatch/venvs/0.1.11/lib/python3.12/site-packages/openminion/api/core/bootstrap.py\", line 191, in from_config_path\n    return cls.from_manager(\n           ^^^^^^^^^^^^^^^^^\n  File \"~/.cache/fixwatch/venvs/0.1.11/lib/python3.12/site-packages/openminion/api/core/bootstrap.py\", line 222, in from_manager\n    infrastructure = build_runtime_infrastructure(\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"~/.cache/fixwatch/venvs/0.1.11/lib/python3.12/site-packages/openminion/api/core/infrastructure.py\", line 169, in build_runtime_infrastructure\n    llm_runtime = build_runtime_llm_handle(default_config, logger.getChild(\"provider\"))\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"~/.cache/fixwatch/venvs/0.1.11/lib/python3.12/site-packages/openminion/modules/llm/providers/factory.py\", line 128, in build_runtime_llm_handle\n    _provider_settings_for_llmctl_bridge(\n  File \"~/.cache/fixwatch/venvs/0.1.11/lib/python3.12/site-packages/openminion/modules/llm/providers/factory.py\", line 279, in _provider_settings_for_llmctl_bridge\n    raise ProviderError(\nopenminion.modules.llm.providers.contracts.ProviderError: OpenAI provider selected but API key is missing. Set providers.openai.api_key or export OPENAI_API_KEY.\n",
         "output_sha256": "116c975c71a1a8c1",
@@ -45,7 +45,7 @@
       {
         "version": "0.1.12",
         "rc": 3,
-        "seconds": 2.72,
+        "seconds": 1.72,
         "stdout_tail": "",
         "stderr_tail": "  File \"~/.cache/fixwatch/venvs/0.1.12/lib/python3.12/site-packages/openminion/api/agent.py\", line 137, in _ensure_runtime\n    self._runtime = APIRuntime.from_config_path(\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"~/.cache/fixwatch/venvs/0.1.12/lib/python3.12/site-packages/openminion/api/core/bootstrap.py\", line 191, in from_config_path\n    return cls.from_manager(\n           ^^^^^^^^^^^^^^^^^\n  File \"~/.cache/fixwatch/venvs/0.1.12/lib/python3.12/site-packages/openminion/api/core/bootstrap.py\", line 222, in from_manager\n    infrastructure = build_runtime_infrastructure(\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"~/.cache/fixwatch/venvs/0.1.12/lib/python3.12/site-packages/openminion/api/core/infrastructure.py\", line 169, in build_runtime_infrastructure\n    llm_runtime = build_runtime_llm_handle(default_config, logger.getChild(\"provider\"))\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"~/.cache/fixwatch/venvs/0.1.12/lib/python3.12/site-packages/openminion/modules/llm/providers/factory.py\", line 128, in build_runtime_llm_handle\n    _provider_settings_for_llmctl_bridge(\n  File \"~/.cache/fixwatch/venvs/0.1.12/lib/python3.12/site-packages/openminion/modules/llm/providers/factory.py\", line 279, in _provider_settings_for_llmctl_bridge\n    raise ProviderError(\nopenminion.modules.llm.providers.contracts.ProviderError: OpenAI provider selected but API key is missing. Set providers.openai.api_key or export OPENAI_API_KEY.\n",
         "output_sha256": "538a42f56e57aef9",
@@ -54,7 +54,7 @@
       {
         "version": "0.1.12",
         "rc": 3,
-        "seconds": 2.72,
+        "seconds": 1.82,
         "stdout_tail": "",
         "stderr_tail": "  File \"~/.cache/fixwatch/venvs/0.1.12/lib/python3.12/site-packages/openminion/api/agent.py\", line 137, in _ensure_runtime\n    self._runtime = APIRuntime.from_config_path(\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"~/.cache/fixwatch/venvs/0.1.12/lib/python3.12/site-packages/openminion/api/core/bootstrap.py\", line 191, in from_config_path\n    return cls.from_manager(\n           ^^^^^^^^^^^^^^^^^\n  File \"~/.cache/fixwatch/venvs/0.1.12/lib/python3.12/site-packages/openminion/api/core/bootstrap.py\", line 222, in from_manager\n    infrastructure = build_runtime_infrastructure(\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"~/.cache/fixwatch/venvs/0.1.12/lib/python3.12/site-packages/openminion/api/core/infrastructure.py\", line 169, in build_runtime_infrastructure\n    llm_runtime = build_runtime_llm_handle(default_config, logger.getChild(\"provider\"))\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"~/.cache/fixwatch/venvs/0.1.12/lib/python3.12/site-packages/openminion/modules/llm/providers/factory.py\", line 128, in build_runtime_llm_handle\n    _provider_settings_for_llmctl_bridge(\n  File \"~/.cache/fixwatch/venvs/0.1.12/lib/python3.12/site-packages/openminion/modules/llm/providers/factory.py\", line 279, in _provider_settings_for_llmctl_bridge\n    raise ProviderError(\nopenminion.modules.llm.providers.contracts.ProviderError: OpenAI provider selected but API key is missing. Set providers.openai.api_key or export OPENAI_API_KEY.\n",
         "output_sha256": "538a42f56e57aef9",
@@ -65,7 +65,7 @@
       {
         "version": "0.1.13",
         "rc": 3,
-        "seconds": 2.67,
+        "seconds": 1.72,
         "stdout_tail": "",
         "stderr_tail": "  File \"~/.cache/fixwatch/venvs/0.1.13/lib/python3.12/site-packages/openminion/api/agent.py\", line 137, in _ensure_runtime\n    self._runtime = APIRuntime.from_config_path(\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"~/.cache/fixwatch/venvs/0.1.13/lib/python3.12/site-packages/openminion/api/core/bootstrap.py\", line 191, in from_config_path\n    return cls.from_manager(\n           ^^^^^^^^^^^^^^^^^\n  File \"~/.cache/fixwatch/venvs/0.1.13/lib/python3.12/site-packages/openminion/api/core/bootstrap.py\", line 222, in from_manager\n    infrastructure = build_runtime_infrastructure(\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"~/.cache/fixwatch/venvs/0.1.13/lib/python3.12/site-packages/openminion/api/core/infrastructure.py\", line 169, in build_runtime_infrastructure\n    llm_runtime = build_runtime_llm_handle(default_config, logger.getChild(\"provider\"))\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"~/.cache/fixwatch/venvs/0.1.13/lib/python3.12/site-packages/openminion/modules/llm/providers/factory.py\", line 128, in build_runtime_llm_handle\n    _provider_settings_for_llmctl_bridge(\n  File \"~/.cache/fixwatch/venvs/0.1.13/lib/python3.12/site-packages/openminion/modules/llm/providers/factory.py\", line 279, in _provider_settings_for_llmctl_bridge\n    raise ProviderError(\nopenminion.modules.llm.providers.contracts.ProviderError: OpenAI provider selected but API key is missing. Set providers.openai.api_key or export OPENAI_API_KEY.\n",
         "output_sha256": "f888f3c0a252401a",
@@ -74,7 +74,7 @@
       {
         "version": "0.1.13",
         "rc": 3,
-        "seconds": 2.77,
+        "seconds": 1.72,
         "stdout_tail": "",
         "stderr_tail": "  File \"~/.cache/fixwatch/venvs/0.1.13/lib/python3.12/site-packages/openminion/api/agent.py\", line 137, in _ensure_runtime\n    self._runtime = APIRuntime.from_config_path(\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"~/.cache/fixwatch/venvs/0.1.13/lib/python3.12/site-packages/openminion/api/core/bootstrap.py\", line 191, in from_config_path\n    return cls.from_manager(\n           ^^^^^^^^^^^^^^^^^\n  File \"~/.cache/fixwatch/venvs/0.1.13/lib/python3.12/site-packages/openminion/api/core/bootstrap.py\", line 222, in from_manager\n    infrastructure = build_runtime_infrastructure(\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"~/.cache/fixwatch/venvs/0.1.13/lib/python3.12/site-packages/openminion/api/core/infrastructure.py\", line 169, in build_runtime_infrastructure\n    llm_runtime = build_runtime_llm_handle(default_config, logger.getChild(\"provider\"))\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"~/.cache/fixwatch/venvs/0.1.13/lib/python3.12/site-packages/openminion/modules/llm/providers/factory.py\", line 128, in build_runtime_llm_handle\n    _provider_settings_for_llmctl_bridge(\n  File \"~/.cache/fixwatch/venvs/0.1.13/lib/python3.12/site-packages/openminion/modules/llm/providers/factory.py\", line 279, in _provider_settings_for_llmctl_bridge\n    raise ProviderError(\nopenminion.modules.llm.providers.contracts.ProviderError: OpenAI provider selected but API key is missing. Set providers.openai.api_key or export OPENAI_API_KEY.\n",
         "output_sha256": "f888f3c0a252401a",
@@ -85,7 +85,7 @@
       {
         "version": "0.1.14",
         "rc": 3,
-        "seconds": 2.72,
+        "seconds": 1.67,
         "stdout_tail": "",
         "stderr_tail": "  File \"~/.cache/fixwatch/venvs/0.1.14/lib/python3.12/site-packages/openminion/api/agent.py\", line 137, in _ensure_runtime\n    self._runtime = APIRuntime.from_config_path(\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"~/.cache/fixwatch/venvs/0.1.14/lib/python3.12/site-packages/openminion/api/core/bootstrap.py\", line 191, in from_config_path\n    return cls.from_manager(\n           ^^^^^^^^^^^^^^^^^\n  File \"~/.cache/fixwatch/venvs/0.1.14/lib/python3.12/site-packages/openminion/api/core/bootstrap.py\", line 222, in from_manager\n    infrastructure = build_runtime_infrastructure(\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"~/.cache/fixwatch/venvs/0.1.14/lib/python3.12/site-packages/openminion/api/core/infrastructure.py\", line 169, in build_runtime_infrastructure\n    llm_runtime = build_runtime_llm_handle(default_config, logger.getChild(\"provider\"))\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"~/.cache/fixwatch/venvs/0.1.14/lib/python3.12/site-packages/openminion/modules/llm/providers/factory.py\", line 128, in build_runtime_llm_handle\n    _provider_settings_for_llmctl_bridge(\n  File \"~/.cache/fixwatch/venvs/0.1.14/lib/python3.12/site-packages/openminion/modules/llm/providers/factory.py\", line 279, in _provider_settings_for_llmctl_bridge\n    raise ProviderError(\nopenminion.modules.llm.providers.contracts.ProviderError: OpenAI provider selected but API key is missing. Set providers.openai.api_key or export OPENAI_API_KEY.\n",
         "output_sha256": "340eb1f8c282b1b4",
@@ -94,7 +94,7 @@
       {
         "version": "0.1.14",
         "rc": 3,
-        "seconds": 2.67,
+        "seconds": 1.72,
         "stdout_tail": "",
         "stderr_tail": "  File \"~/.cache/fixwatch/venvs/0.1.14/lib/python3.12/site-packages/openminion/api/agent.py\", line 137, in _ensure_runtime\n    self._runtime = APIRuntime.from_config_path(\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"~/.cache/fixwatch/venvs/0.1.14/lib/python3.12/site-packages/openminion/api/core/bootstrap.py\", line 191, in from_config_path\n    return cls.from_manager(\n           ^^^^^^^^^^^^^^^^^\n  File \"~/.cache/fixwatch/venvs/0.1.14/lib/python3.12/site-packages/openminion/api/core/bootstrap.py\", line 222, in from_manager\n    infrastructure = build_runtime_infrastructure(\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"~/.cache/fixwatch/venvs/0.1.14/lib/python3.12/site-packages/openminion/api/core/infrastructure.py\", line 169, in build_runtime_infrastructure\n    llm_runtime = build_runtime_llm_handle(default_config, logger.getChild(\"provider\"))\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"~/.cache/fixwatch/venvs/0.1.14/lib/python3.12/site-packages/openminion/modules/llm/providers/factory.py\", line 128, in build_runtime_llm_handle\n    _provider_settings_for_llmctl_bridge(\n  File \"~/.cache/fixwatch/venvs/0.1.14/lib/python3.12/site-packages/openminion/modules/llm/providers/factory.py\", line 279, in _provider_settings_for_llmctl_bridge\n    raise ProviderError(\nopenminion.modules.llm.providers.contracts.ProviderError: OpenAI provider selected but API key is missing. Set providers.openai.api_key or export OPENAI_API_KEY.\n",
         "output_sha256": "340eb1f8c282b1b4",
@@ -105,7 +105,7 @@
       {
         "version": "0.1.15",
         "rc": 3,
-        "seconds": 2.72,
+        "seconds": 1.82,
         "stdout_tail": "",
         "stderr_tail": "  File \"~/.cache/fixwatch/venvs/0.1.15/lib/python3.12/site-packages/openminion/api/agent.py\", line 137, in _ensure_runtime\n    self._runtime = APIRuntime.from_config_path(\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"~/.cache/fixwatch/venvs/0.1.15/lib/python3.12/site-packages/openminion/api/core/bootstrap.py\", line 195, in from_config_path\n    return cls.from_manager(\n           ^^^^^^^^^^^^^^^^^\n  File \"~/.cache/fixwatch/venvs/0.1.15/lib/python3.12/site-packages/openminion/api/core/bootstrap.py\", line 226, in from_manager\n    infrastructure = build_runtime_infrastructure(\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"~/.cache/fixwatch/venvs/0.1.15/lib/python3.12/site-packages/openminion/api/core/infrastructure.py\", line 169, in build_runtime_infrastructure\n    llm_runtime = build_runtime_llm_handle(default_config, logger.getChild(\"provider\"))\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"~/.cache/fixwatch/venvs/0.1.15/lib/python3.12/site-packages/openminion/modules/llm/providers/factory.py\", line 128, in build_runtime_llm_handle\n    _provider_settings_for_llmctl_bridge(\n  File \"~/.cache/fixwatch/venvs/0.1.15/lib/python3.12/site-packages/openminion/modules/llm/providers/factory.py\", line 279, in _provider_settings_for_llmctl_bridge\n    raise ProviderError(\nopenminion.modules.llm.providers.contracts.ProviderError: OpenAI provider selected but API key is missing. Set providers.openai.api_key or export OPENAI_API_KEY.\n",
         "output_sha256": "da495285c7c3c3a8",
@@ -114,7 +114,7 @@
       {
         "version": "0.1.15",
         "rc": 3,
-        "seconds": 2.72,
+        "seconds": 1.97,
         "stdout_tail": "",
         "stderr_tail": "  File \"~/.cache/fixwatch/venvs/0.1.15/lib/python3.12/site-packages/openminion/api/agent.py\", line 137, in _ensure_runtime\n    self._runtime = APIRuntime.from_config_path(\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"~/.cache/fixwatch/venvs/0.1.15/lib/python3.12/site-packages/openminion/api/core/bootstrap.py\", line 195, in from_config_path\n    return cls.from_manager(\n           ^^^^^^^^^^^^^^^^^\n  File \"~/.cache/fixwatch/venvs/0.1.15/lib/python3.12/site-packages/openminion/api/core/bootstrap.py\", line 226, in from_manager\n    infrastructure = build_runtime_infrastructure(\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"~/.cache/fixwatch/venvs/0.1.15/lib/python3.12/site-packages/openminion/api/core/infrastructure.py\", line 169, in build_runtime_infrastructure\n    llm_runtime = build_runtime_llm_handle(default_config, logger.getChild(\"provider\"))\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"~/.cache/fixwatch/venvs/0.1.15/lib/python3.12/site-packages/openminion/modules/llm/providers/factory.py\", line 128, in build_runtime_llm_handle\n    _provider_settings_for_llmctl_bridge(\n  File \"~/.cache/fixwatch/venvs/0.1.15/lib/python3.12/site-packages/openminion/modules/llm/providers/factory.py\", line 279, in _provider_settings_for_llmctl_bridge\n    raise ProviderError(\nopenminion.modules.llm.providers.contracts.ProviderError: OpenAI provider selected but API key is missing. Set providers.openai.api_key or export OPENAI_API_KEY.\n",
         "output_sha256": "da495285c7c3c3a8",
@@ -125,7 +125,7 @@
       {
         "version": "0.1.16",
         "rc": 3,
-        "seconds": 2.67,
+        "seconds": 1.87,
         "stdout_tail": "",
         "stderr_tail": "  File \"~/.cache/fixwatch/venvs/0.1.16/lib/python3.12/site-packages/openminion/api/core/bootstrap.py\", line 213, in from_config_path\n    return cls.from_manager(\n           ^^^^^^^^^^^^^^^^^\n  File \"~/.cache/fixwatch/venvs/0.1.16/lib/python3.12/site-packages/openminion/api/core/bootstrap.py\", line 244, in from_manager\n    infrastructure = build_runtime_infrastructure(\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"~/.cache/fixwatch/venvs/0.1.16/lib/python3.12/site-packages/openminion/api/core/infrastructure.py\", line 181, in build_runtime_infrastructure\n    **_build_agent_infrastructure(\n      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"~/.cache/fixwatch/venvs/0.1.16/lib/python3.12/site-packages/openminion/api/core/infrastructure.py\", line 220, in _build_agent_infrastructure\n    llm_runtime = build_runtime_llm_handle(default_config, logger.getChild(\"provider\"))\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"~/.cache/fixwatch/venvs/0.1.16/lib/python3.12/site-packages/openminion/modules/llm/providers/factory.py\", line 128, in build_runtime_llm_handle\n    _provider_settings_for_llmctl_bridge(\n  File \"~/.cache/fixwatch/venvs/0.1.16/lib/python3.12/site-packages/openminion/modules/llm/providers/factory.py\", line 279, in _provider_settings_for_llmctl_bridge\n    raise ProviderError(\nopenminion.modules.llm.providers.contracts.ProviderError: OpenAI provider selected but API key is missing. Set providers.openai.api_key or export OPENAI_API_KEY.\n",
         "output_sha256": "b523e55da9898d1e",
@@ -134,7 +134,7 @@
       {
         "version": "0.1.16",
         "rc": 3,
-        "seconds": 2.67,
+        "seconds": 1.97,
         "stdout_tail": "",
         "stderr_tail": "  File \"~/.cache/fixwatch/venvs/0.1.16/lib/python3.12/site-packages/openminion/api/core/bootstrap.py\", line 213, in from_config_path\n    return cls.from_manager(\n           ^^^^^^^^^^^^^^^^^\n  File \"~/.cache/fixwatch/venvs/0.1.16/lib/python3.12/site-packages/openminion/api/core/bootstrap.py\", line 244, in from_manager\n    infrastructure = build_runtime_infrastructure(\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"~/.cache/fixwatch/venvs/0.1.16/lib/python3.12/site-packages/openminion/api/core/infrastructure.py\", line 181, in build_runtime_infrastructure\n    **_build_agent_infrastructure(\n      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"~/.cache/fixwatch/venvs/0.1.16/lib/python3.12/site-packages/openminion/api/core/infrastructure.py\", line 220, in _build_agent_infrastructure\n    llm_runtime = build_runtime_llm_handle(default_config, logger.getChild(\"provider\"))\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"~/.cache/fixwatch/venvs/0.1.16/lib/python3.12/site-packages/openminion/modules/llm/providers/factory.py\", line 128, in build_runtime_llm_handle\n    _provider_settings_for_llmctl_bridge(\n  File \"~/.cache/fixwatch/venvs/0.1.16/lib/python3.12/site-packages/openminion/modules/llm/providers/factory.py\", line 279, in _provider_settings_for_llmctl_bridge\n    raise ProviderError(\nopenminion.modules.llm.providers.contracts.ProviderError: OpenAI provider selected but API key is missing. Set providers.openai.api_key or export OPENAI_API_KEY.\n",
         "output_sha256": "b523e55da9898d1e",
@@ -145,7 +145,7 @@
       {
         "version": "0.1.17",
         "rc": 3,
-        "seconds": 2.72,
+        "seconds": 1.92,
         "stdout_tail": "",
         "stderr_tail": "  File \"~/.cache/fixwatch/venvs/0.1.17/lib/python3.12/site-packages/openminion/api/core/bootstrap.py\", line 213, in from_config_path\n    return cls.from_manager(\n           ^^^^^^^^^^^^^^^^^\n  File \"~/.cache/fixwatch/venvs/0.1.17/lib/python3.12/site-packages/openminion/api/core/bootstrap.py\", line 244, in from_manager\n    infrastructure = build_runtime_infrastructure(\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"~/.cache/fixwatch/venvs/0.1.17/lib/python3.12/site-packages/openminion/api/core/infrastructure.py\", line 181, in build_runtime_infrastructure\n    **_build_agent_infrastructure(\n      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"~/.cache/fixwatch/venvs/0.1.17/lib/python3.12/site-packages/openminion/api/core/infrastructure.py\", line 220, in _build_agent_infrastructure\n    llm_runtime = build_runtime_llm_handle(default_config, logger.getChild(\"provider\"))\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"~/.cache/fixwatch/venvs/0.1.17/lib/python3.12/site-packages/openminion/modules/llm/providers/factory.py\", line 128, in build_runtime_llm_handle\n    _provider_settings_for_llmctl_bridge(\n  File \"~/.cache/fixwatch/venvs/0.1.17/lib/python3.12/site-packages/openminion/modules/llm/providers/factory.py\", line 279, in _provider_settings_for_llmctl_bridge\n    raise ProviderError(\nopenminion.modules.llm.providers.contracts.ProviderError: OpenAI provider selected but API key is missing. Set providers.openai.api_key or export OPENAI_API_KEY.\n",
         "output_sha256": "885bba7c6e41adee",
@@ -154,7 +154,7 @@
       {
         "version": "0.1.17",
         "rc": 3,
-        "seconds": 2.72,
+        "seconds": 1.87,
         "stdout_tail": "",
         "stderr_tail": "  File \"~/.cache/fixwatch/venvs/0.1.17/lib/python3.12/site-packages/openminion/api/core/bootstrap.py\", line 213, in from_config_path\n    return cls.from_manager(\n           ^^^^^^^^^^^^^^^^^\n  File \"~/.cache/fixwatch/venvs/0.1.17/lib/python3.12/site-packages/openminion/api/core/bootstrap.py\", line 244, in from_manager\n    infrastructure = build_runtime_infrastructure(\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"~/.cache/fixwatch/venvs/0.1.17/lib/python3.12/site-packages/openminion/api/core/infrastructure.py\", line 181, in build_runtime_infrastructure\n    **_build_agent_infrastructure(\n      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"~/.cache/fixwatch/venvs/0.1.17/lib/python3.12/site-packages/openminion/api/core/infrastructure.py\", line 220, in _build_agent_infrastructure\n    llm_runtime = build_runtime_llm_handle(default_config, logger.getChild(\"provider\"))\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"~/.cache/fixwatch/venvs/0.1.17/lib/python3.12/site-packages/openminion/modules/llm/providers/factory.py\", line 128, in build_runtime_llm_handle\n    _provider_settings_for_llmctl_bridge(\n  File \"~/.cache/fixwatch/venvs/0.1.17/lib/python3.12/site-packages/openminion/modules/llm/providers/factory.py\", line 279, in _provider_settings_for_llmctl_bridge\n    raise ProviderError(\nopenminion.modules.llm.providers.contracts.ProviderError: OpenAI provider selected but API key is missing. Set providers.openai.api_key or export OPENAI_API_KEY.\n",
         "output_sha256": "885bba7c6e41adee",
@@ -165,7 +165,7 @@
       {
         "version": "0.1.18",
         "rc": 0,
-        "seconds": 3.68,
+        "seconds": 3.13,
         "stdout_tail": "FIXED: provider config from agents.json reaches the provider; model='fw-model-1' base_url='http://127.0.0.1:9/v1' api_key_set=True\n",
         "stderr_tail": "",
         "output_sha256": "0731b844f510e3f7",
@@ -174,7 +174,7 @@
       {
         "version": "0.1.18",
         "rc": 0,
-        "seconds": 3.68,
+        "seconds": 3.13,
         "stdout_tail": "FIXED: provider config from agents.json reaches the provider; model='fw-model-1' base_url='http://127.0.0.1:9/v1' api_key_set=True\n",
         "stderr_tail": "",
         "output_sha256": "0731b844f510e3f7",
@@ -185,7 +185,7 @@
       {
         "version": "0.1.19",
         "rc": 0,
-        "seconds": 3.68,
+        "seconds": 3.08,
         "stdout_tail": "FIXED: provider config from agents.json reaches the provider; model='fw-model-1' base_url='http://127.0.0.1:9/v1' api_key_set=True\n",
         "stderr_tail": "",
         "output_sha256": "0731b844f510e3f7",
@@ -194,7 +194,7 @@
       {
         "version": "0.1.19",
         "rc": 0,
-        "seconds": 3.73,
+        "seconds": 3.13,
         "stdout_tail": "FIXED: provider config from agents.json reaches the provider; model='fw-model-1' base_url='http://127.0.0.1:9/v1' api_key_set=True\n",
         "stderr_tail": "",
         "output_sha256": "0731b844f510e3f7",
@@ -205,7 +205,7 @@
       {
         "version": "0.1.20",
         "rc": 0,
-        "seconds": 3.73,
+        "seconds": 2.93,
         "stdout_tail": "FIXED: provider config from agents.json reaches the provider; model='fw-model-1' base_url='http://127.0.0.1:9/v1' api_key_set=True\n",
         "stderr_tail": "",
         "output_sha256": "0731b844f510e3f7",
@@ -214,7 +214,7 @@
       {
         "version": "0.1.20",
         "rc": 0,
-        "seconds": 3.68,
+        "seconds": 2.63,
         "stdout_tail": "FIXED: provider config from agents.json reaches the provider; model='fw-model-1' base_url='http://127.0.0.1:9/v1' api_key_set=True\n",
         "stderr_tail": "",
         "output_sha256": "0731b844f510e3f7",
@@ -225,7 +225,7 @@
       {
         "version": "0.1.21",
         "rc": 0,
-        "seconds": 3.73,
+        "seconds": 2.63,
         "stdout_tail": "FIXED: provider config from agents.json reaches the provider; model='fw-model-1' base_url='http://127.0.0.1:9/v1' api_key_set=True\n",
         "stderr_tail": "",
         "output_sha256": "0731b844f510e3f7",
@@ -234,7 +234,7 @@
       {
         "version": "0.1.21",
         "rc": 0,
-        "seconds": 3.73,
+        "seconds": 3.08,
         "stdout_tail": "FIXED: provider config from agents.json reaches the provider; model='fw-model-1' base_url='http://127.0.0.1:9/v1' api_key_set=True\n",
         "stderr_tail": "",
         "output_sha256": "0731b844f510e3f7",
@@ -245,7 +245,7 @@
       {
         "version": "0.1.22",
         "rc": 0,
-        "seconds": 3.68,
+        "seconds": 3.08,
         "stdout_tail": "FIXED: provider config from agents.json reaches the provider; model='fw-model-1' base_url='http://127.0.0.1:9/v1' api_key_set=True\n",
         "stderr_tail": "",
         "output_sha256": "0731b844f510e3f7",
@@ -254,7 +254,7 @@
       {
         "version": "0.1.22",
         "rc": 0,
-        "seconds": 3.73,
+        "seconds": 3.13,
         "stdout_tail": "FIXED: provider config from agents.json reaches the provider; model='fw-model-1' base_url='http://127.0.0.1:9/v1' api_key_set=True\n",
         "stderr_tail": "",
         "output_sha256": "0731b844f510e3f7",
@@ -265,7 +265,7 @@
       {
         "version": "0.1.23",
         "rc": 0,
-        "seconds": 3.73,
+        "seconds": 3.23,
         "stdout_tail": "FIXED: provider config from agents.json reaches the provider; model='fw-model-1' base_url='http://127.0.0.1:9/v1' api_key_set=True\n",
         "stderr_tail": "",
         "output_sha256": "0731b844f510e3f7",
@@ -274,7 +274,7 @@
       {
         "version": "0.1.23",
         "rc": 0,
-        "seconds": 3.68,
+        "seconds": 2.68,
         "stdout_tail": "FIXED: provider config from agents.json reaches the provider; model='fw-model-1' base_url='http://127.0.0.1:9/v1' api_key_set=True\n",
         "stderr_tail": "",
         "output_sha256": "0731b844f510e3f7",
@@ -285,7 +285,7 @@
       {
         "version": "0.1.24",
         "rc": 0,
-        "seconds": 3.83,
+        "seconds": 2.98,
         "stdout_tail": "FIXED: provider config from agents.json reaches the provider; model='fw-model-1' base_url='http://127.0.0.1:9/v1' api_key_set=True\n",
         "stderr_tail": "",
         "output_sha256": "0731b844f510e3f7",
@@ -294,7 +294,7 @@
       {
         "version": "0.1.24",
         "rc": 0,
-        "seconds": 3.83,
+        "seconds": 3.08,
         "stdout_tail": "FIXED: provider config from agents.json reaches the provider; model='fw-model-1' base_url='http://127.0.0.1:9/v1' api_key_set=True\n",
         "stderr_tail": "",
         "output_sha256": "0731b844f510e3f7",
@@ -305,7 +305,7 @@
       {
         "version": "0.1.25",
         "rc": 0,
-        "seconds": 3.83,
+        "seconds": 3.18,
         "stdout_tail": "FIXED: provider config from agents.json reaches the provider; model='fw-model-1' base_url='http://127.0.0.1:9/v1' api_key_set=True\n",
         "stderr_tail": "",
         "output_sha256": "0731b844f510e3f7",
@@ -314,7 +314,7 @@
       {
         "version": "0.1.25",
         "rc": 0,
-        "seconds": 3.83,
+        "seconds": 3.23,
         "stdout_tail": "FIXED: provider config from agents.json reaches the provider; model='fw-model-1' base_url='http://127.0.0.1:9/v1' api_key_set=True\n",
         "stderr_tail": "",
         "output_sha256": "0731b844f510e3f7",
@@ -325,7 +325,7 @@
       {
         "version": "0.1.26",
         "rc": 0,
-        "seconds": 3.78,
+        "seconds": 3.18,
         "stdout_tail": "FIXED: provider config from agents.json reaches the provider; model='fw-model-1' base_url='http://127.0.0.1:9/v1' api_key_set=True\n",
         "stderr_tail": "",
         "output_sha256": "0731b844f510e3f7",
@@ -334,7 +334,7 @@
       {
         "version": "0.1.26",
         "rc": 0,
-        "seconds": 3.83,
+        "seconds": 3.28,
         "stdout_tail": "FIXED: provider config from agents.json reaches the provider; model='fw-model-1' base_url='http://127.0.0.1:9/v1' api_key_set=True\n",
         "stderr_tail": "",
         "output_sha256": "0731b844f510e3f7",
@@ -345,7 +345,7 @@
       {
         "version": "0.1.27",
         "rc": 0,
-        "seconds": 3.83,
+        "seconds": 3.28,
         "stdout_tail": "FIXED: provider config from agents.json reaches the provider; model='fw-model-1' base_url='http://127.0.0.1:9/v1' api_key_set=True\n",
         "stderr_tail": "",
         "output_sha256": "0731b844f510e3f7",
@@ -354,7 +354,7 @@
       {
         "version": "0.1.27",
         "rc": 0,
-        "seconds": 3.78,
+        "seconds": 3.28,
         "stdout_tail": "FIXED: provider config from agents.json reaches the provider; model='fw-model-1' base_url='http://127.0.0.1:9/v1' api_key_set=True\n",
         "stderr_tail": "",
         "output_sha256": "0731b844f510e3f7",
@@ -365,7 +365,7 @@
       {
         "version": "dev",
         "rc": 0,
-        "seconds": 3.83,
+        "seconds": 3.23,
         "stdout_tail": "FIXED: provider config from agents.json reaches the provider; model='fw-model-1' base_url='http://127.0.0.1:9/v1' api_key_set=True\n",
         "stderr_tail": "",
         "output_sha256": "0731b844f510e3f7",
@@ -374,7 +374,7 @@
       {
         "version": "dev",
         "rc": 0,
-        "seconds": 3.78,
+        "seconds": 3.38,
         "stdout_tail": "FIXED: provider config from agents.json reaches the provider; model='fw-model-1' base_url='http://127.0.0.1:9/v1' api_key_set=True\n",
         "stderr_tail": "",
         "output_sha256": "0731b844f510e3f7",
@@ -426,7 +426,7 @@
       "0.1.17": "ERROR"
     }
   },
-  "updated": "2026-12-17T12:42:54+00:00",
+  "updated": "2026-12-17T17:11:29+00:00",
   "dev_version": "0.1.27",
   "dev_commit": "fb0095b2c3c16c1129d11cbdfccad038e8a4d35d"
 }

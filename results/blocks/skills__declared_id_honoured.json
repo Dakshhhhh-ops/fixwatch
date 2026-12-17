@@ -5,7 +5,7 @@
       {
         "version": "0.1.10",
         "rc": 0,
-        "seconds": 2.42,
+        "seconds": 4.03,
         "stdout_tail": "FIXED: declared front-matter id is the skill id; ingest_id='fw.zebra-id-7' show_rc=0 show_id='fw.zebra-id-7' show_name='zebra-notes'\n",
         "stderr_tail": "",
         "output_sha256": "11e1a1bad93d6318",
@@ -14,7 +14,7 @@
       {
         "version": "0.1.10",
         "rc": 0,
-        "seconds": 2.42,
+        "seconds": 3.98,
         "stdout_tail": "FIXED: declared front-matter id is the skill id; ingest_id='fw.zebra-id-7' show_rc=0 show_id='fw.zebra-id-7' show_name='zebra-notes'\n",
         "stderr_tail": "",
         "output_sha256": "11e1a1bad93d6318",
@@ -25,7 +25,7 @@
       {
         "version": "0.1.11",
         "rc": 0,
-        "seconds": 2.42,
+        "seconds": 3.98,
         "stdout_tail": "FIXED: declared front-matter id is the skill id; ingest_id='fw.zebra-id-7' show_rc=0 show_id='fw.zebra-id-7' show_name='zebra-notes'\n",
         "stderr_tail": "",
         "output_sha256": "11e1a1bad93d6318",
@@ -34,7 +34,7 @@
       {
         "version": "0.1.11",
         "rc": 0,
-        "seconds": 2.37,
+        "seconds": 4.03,
         "stdout_tail": "FIXED: declared front-matter id is the skill id; ingest_id='fw.zebra-id-7' show_rc=0 show_id='fw.zebra-id-7' show_name='zebra-notes'\n",
         "stderr_tail": "",
         "output_sha256": "11e1a1bad93d6318",
@@ -45,7 +45,7 @@
       {
         "version": "0.1.12",
         "rc": 0,
-        "seconds": 2.42,
+        "seconds": 4.03,
         "stdout_tail": "FIXED: declared front-matter id is the skill id; ingest_id='fw.zebra-id-7' show_rc=0 show_id='fw.zebra-id-7' show_name='zebra-notes'\n",
         "stderr_tail": "",
         "output_sha256": "11e1a1bad93d6318",
@@ -54,7 +54,7 @@
       {
         "version": "0.1.12",
         "rc": 0,
-        "seconds": 2.37,
+        "seconds": 4.18,
         "stdout_tail": "FIXED: declared front-matter id is the skill id; ingest_id='fw.zebra-id-7' show_rc=0 show_id='fw.zebra-id-7' show_name='zebra-notes'\n",
         "stderr_tail": "",
         "output_sha256": "11e1a1bad93d6318",
@@ -65,7 +65,7 @@
       {
         "version": "0.1.13",
         "rc": 0,
-        "seconds": 2.42,
+        "seconds": 4.08,
         "stdout_tail": "FIXED: declared front-matter id is the skill id; ingest_id='fw.zebra-id-7' show_rc=0 show_id='fw.zebra-id-7' show_name='zebra-notes'\n",
         "stderr_tail": "",
         "output_sha256": "11e1a1bad93d6318",
@@ -74,7 +74,7 @@
       {
         "version": "0.1.13",
         "rc": 0,
-        "seconds": 2.62,
+        "seconds": 4.08,
         "stdout_tail": "FIXED: declared front-matter id is the skill id; ingest_id='fw.zebra-id-7' show_rc=0 show_id='fw.zebra-id-7' show_name='zebra-notes'\n",
         "stderr_tail": "",
         "output_sha256": "11e1a1bad93d6318",
@@ -85,7 +85,7 @@
       {
         "version": "0.1.14",
         "rc": 0,
-        "seconds": 2.49,
+        "seconds": 4.08,
         "stdout_tail": "FIXED: declared front-matter id is the skill id; ingest_id='fw.zebra-id-7' show_rc=0 show_id='fw.zebra-id-7' show_name='zebra-notes'\n",
         "stderr_tail": "",
         "output_sha256": "11e1a1bad93d6318",
@@ -94,7 +94,7 @@
       {
         "version": "0.1.14",
         "rc": 0,
-        "seconds": 2.47,
+        "seconds": 4.13,
         "stdout_tail": "FIXED: declared front-matter id is the skill id; ingest_id='fw.zebra-id-7' show_rc=0 show_id='fw.zebra-id-7' show_name='zebra-notes'\n",
         "stderr_tail": "",
         "output_sha256": "11e1a1bad93d6318",
@@ -105,7 +105,7 @@
       {
         "version": "0.1.15",
         "rc": 0,
-        "seconds": 2.42,
+        "seconds": 4.13,
         "stdout_tail": "FIXED: declared front-matter id is the skill id; ingest_id='fw.zebra-id-7' show_rc=0 show_id='fw.zebra-id-7' show_name='zebra-notes'\n",
         "stderr_tail": "",
         "output_sha256": "11e1a1bad93d6318",
@@ -114,7 +114,7 @@
       {
         "version": "0.1.15",
         "rc": 0,
-        "seconds": 2.57,
+        "seconds": 4.03,
         "stdout_tail": "FIXED: declared front-matter id is the skill id; ingest_id='fw.zebra-id-7' show_rc=0 show_id='fw.zebra-id-7' show_name='zebra-notes'\n",
         "stderr_tail": "",
         "output_sha256": "11e1a1bad93d6318",
@@ -125,7 +125,7 @@
       {
         "version": "0.1.16",
         "rc": 0,
-        "seconds": 2.47,
+        "seconds": 4.13,
         "stdout_tail": "FIXED: declared front-matter id is the skill id; ingest_id='fw.zebra-id-7' show_rc=0 show_id='fw.zebra-id-7' show_name='zebra-notes'\n",
         "stderr_tail": "",
         "output_sha256": "11e1a1bad93d6318",
@@ -134,7 +134,7 @@
       {
         "version": "0.1.16",
         "rc": 0,
-        "seconds": 2.42,
+        "seconds": 4.13,
         "stdout_tail": "FIXED: declared front-matter id is the skill id; ingest_id='fw.zebra-id-7' show_rc=0 show_id='fw.zebra-id-7' show_name='zebra-notes'\n",
         "stderr_tail": "",
         "output_sha256": "11e1a1bad93d6318",
@@ -145,7 +145,7 @@
       {
         "version": "0.1.17",
         "rc": 0,
-        "seconds": 2.57,
+        "seconds": 4.18,
         "stdout_tail": "FIXED: declared front-matter id is the skill id; ingest_id='fw.zebra-id-7' show_rc=0 show_id='fw.zebra-id-7' show_name='zebra-notes'\n",
         "stderr_tail": "",
         "output_sha256": "11e1a1bad93d6318",
@@ -154,7 +154,7 @@
       {
         "version": "0.1.17",
         "rc": 0,
-        "seconds": 2.57,
+        "seconds": 4.18,
         "stdout_tail": "FIXED: declared front-matter id is the skill id; ingest_id='fw.zebra-id-7' show_rc=0 show_id='fw.zebra-id-7' show_name='zebra-notes'\n",
         "stderr_tail": "",
         "output_sha256": "11e1a1bad93d6318",
@@ -165,7 +165,7 @@
       {
         "version": "0.1.18",
         "rc": 0,
-        "seconds": 2.52,
+        "seconds": 4.13,
         "stdout_tail": "FIXED: declared front-matter id is the skill id; ingest_id='fw.zebra-id-7' show_rc=0 show_id='fw.zebra-id-7' show_name='zebra-notes'\n",
         "stderr_tail": "",
         "output_sha256": "11e1a1bad93d6318",
@@ -174,7 +174,7 @@
       {
         "version": "0.1.18",
         "rc": 0,
-        "seconds": 2.42,
+        "seconds": 4.03,
         "stdout_tail": "FIXED: declared front-matter id is the skill id; ingest_id='fw.zebra-id-7' show_rc=0 show_id='fw.zebra-id-7' show_name='zebra-notes'\n",
         "stderr_tail": "",
         "output_sha256": "11e1a1bad93d6318",
@@ -185,7 +185,7 @@
       {
         "version": "0.1.19",
         "rc": 0,
-        "seconds": 2.42,
+        "seconds": 4.08,
         "stdout_tail": "FIXED: declared front-matter id is the skill id; ingest_id='fw.zebra-id-7' show_rc=0 show_id='fw.zebra-id-7' show_name='zebra-notes'\n",
         "stderr_tail": "",
         "output_sha256": "11e1a1bad93d6318",
@@ -194,7 +194,7 @@
       {
         "version": "0.1.19",
         "rc": 0,
-        "seconds": 2.42,
+        "seconds": 3.98,
         "stdout_tail": "FIXED: declared front-matter id is the skill id; ingest_id='fw.zebra-id-7' show_rc=0 show_id='fw.zebra-id-7' show_name='zebra-notes'\n",
         "stderr_tail": "",
         "output_sha256": "11e1a1bad93d6318",
@@ -205,7 +205,7 @@
       {
         "version": "0.1.20",
         "rc": 0,
-        "seconds": 2.47,
+        "seconds": 3.97,
         "stdout_tail": "FIXED: declared front-matter id is the skill id; ingest_id='fw.zebra-id-7' show_rc=0 show_id='fw.zebra-id-7' show_name='zebra-notes'\n",
         "stderr_tail": "",
         "output_sha256": "11e1a1bad93d6318",
@@ -214,7 +214,7 @@
       {
         "version": "0.1.20",
         "rc": 0,
-        "seconds": 2.47,
+        "seconds": 3.97,
         "stdout_tail": "FIXED: declared front-matter id is the skill id; ingest_id='fw.zebra-id-7' show_rc=0 show_id='fw.zebra-id-7' show_name='zebra-notes'\n",
         "stderr_tail": "",
         "output_sha256": "11e1a1bad93d6318",
@@ -225,7 +225,7 @@
       {
         "version": "0.1.21",
         "rc": 0,
-        "seconds": 2.47,
+        "seconds": 4.02,
         "stdout_tail": "FIXED: declared front-matter id is the skill id; ingest_id='fw.zebra-id-7' show_rc=0 show_id='fw.zebra-id-7' show_name='zebra-notes'\n",
         "stderr_tail": "",
         "output_sha256": "11e1a1bad93d6318",
@@ -234,7 +234,7 @@
       {
         "version": "0.1.21",
         "rc": 0,
-        "seconds": 2.57,
+        "seconds": 4.08,
         "stdout_tail": "FIXED: declared front-matter id is the skill id; ingest_id='fw.zebra-id-7' show_rc=0 show_id='fw.zebra-id-7' show_name='zebra-notes'\n",
         "stderr_tail": "",
         "output_sha256": "11e1a1bad93d6318",
@@ -245,7 +245,7 @@
       {
         "version": "0.1.22",
         "rc": 0,
-        "seconds": 2.57,
+        "seconds": 4.17,
         "stdout_tail": "FIXED: declared front-matter id is the skill id; ingest_id='fw.zebra-id-7' show_rc=0 show_id='fw.zebra-id-7' show_name='zebra-notes'\n",
         "stderr_tail": "",
         "output_sha256": "11e1a1bad93d6318",
@@ -254,7 +254,7 @@
       {
         "version": "0.1.22",
         "rc": 0,
-        "seconds": 2.62,
+        "seconds": 4.18,
         "stdout_tail": "FIXED: declared front-matter id is the skill id; ingest_id='fw.zebra-id-7' show_rc=0 show_id='fw.zebra-id-7' show_name='zebra-notes'\n",
         "stderr_tail": "",
         "output_sha256": "11e1a1bad93d6318",
@@ -265,7 +265,7 @@
       {
         "version": "0.1.23",
         "rc": 0,
-        "seconds": 2.42,
+        "seconds": 4.13,
         "stdout_tail": "FIXED: declared front-matter id is the skill id; ingest_id='fw.zebra-id-7' show_rc=0 show_id='fw.zebra-id-7' show_name='zebra-notes'\n",
         "stderr_tail": "",
         "output_sha256": "11e1a1bad93d6318",
@@ -274,7 +274,7 @@
       {
         "version": "0.1.23",
         "rc": 0,
-        "seconds": 2.42,
+        "seconds": 4.13,
         "stdout_tail": "FIXED: declared front-matter id is the skill id; ingest_id='fw.zebra-id-7' show_rc=0 show_id='fw.zebra-id-7' show_name='zebra-notes'\n",
         "stderr_tail": "",
         "output_sha256": "11e1a1bad93d6318",
@@ -285,7 +285,7 @@
       {
         "version": "0.1.24",
         "rc": 0,
-        "seconds": 2.57,
+        "seconds": 4.38,
         "stdout_tail": "FIXED: declared front-matter id is the skill id; ingest_id='fw.zebra-id-7' show_rc=0 show_id='fw.zebra-id-7' show_name='zebra-notes'\n",
         "stderr_tail": "",
         "output_sha256": "11e1a1bad93d6318",
@@ -294,7 +294,7 @@
       {
         "version": "0.1.24",
         "rc": 0,
-        "seconds": 2.57,
+        "seconds": 4.43,
         "stdout_tail": "FIXED: declared front-matter id is the skill id; ingest_id='fw.zebra-id-7' show_rc=0 show_id='fw.zebra-id-7' show_name='zebra-notes'\n",
         "stderr_tail": "",
         "output_sha256": "11e1a1bad93d6318",
@@ -305,7 +305,7 @@
       {
         "version": "0.1.25",
         "rc": 0,
-        "seconds": 3.12,
+        "seconds": 5.38,
         "stdout_tail": "FIXED: declared front-matter id is the skill id; ingest_id='fw.zebra-id-7' show_rc=0 show_id='fw.zebra-id-7' show_name='zebra-notes'\n",
         "stderr_tail": "",
         "output_sha256": "11e1a1bad93d6318",
@@ -314,7 +314,7 @@
       {
         "version": "0.1.25",
         "rc": 0,
-        "seconds": 3.12,
+        "seconds": 5.33,
         "stdout_tail": "FIXED: declared front-matter id is the skill id; ingest_id='fw.zebra-id-7' show_rc=0 show_id='fw.zebra-id-7' show_name='zebra-notes'\n",
         "stderr_tail": "",
         "output_sha256": "11e1a1bad93d6318",
@@ -325,7 +325,7 @@
       {
         "version": "0.1.26",
         "rc": 0,
-        "seconds": 3.12,
+        "seconds": 5.33,
         "stdout_tail": "FIXED: declared front-matter id is the skill id; ingest_id='fw.zebra-id-7' show_rc=0 show_id='fw.zebra-id-7' show_name='zebra-notes'\n",
         "stderr_tail": "",
         "output_sha256": "11e1a1bad93d6318",
@@ -334,7 +334,7 @@
       {
         "version": "0.1.26",
         "rc": 0,
-        "seconds": 3.22,
+        "seconds": 5.28,
         "stdout_tail": "FIXED: declared front-matter id is the skill id; ingest_id='fw.zebra-id-7' show_rc=0 show_id='fw.zebra-id-7' show_name='zebra-notes'\n",
         "stderr_tail": "",
         "output_sha256": "11e1a1bad93d6318",
@@ -345,7 +345,7 @@
       {
         "version": "0.1.27",
         "rc": 0,
-        "seconds": 3.12,
+        "seconds": 5.28,
         "stdout_tail": "FIXED: declared front-matter id is the skill id; ingest_id='fw.zebra-id-7' show_rc=0 show_id='fw.zebra-id-7' show_name='zebra-notes'\n",
         "stderr_tail": "",
         "output_sha256": "11e1a1bad93d6318",
@@ -354,7 +354,7 @@
       {
         "version": "0.1.27",
         "rc": 0,
-        "seconds": 3.12,
+        "seconds": 5.33,
         "stdout_tail": "FIXED: declared front-matter id is the skill id; ingest_id='fw.zebra-id-7' show_rc=0 show_id='fw.zebra-id-7' show_name='zebra-notes'\n",
         "stderr_tail": "",
         "output_sha256": "11e1a1bad93d6318",
@@ -365,7 +365,7 @@
       {
         "version": "dev",
         "rc": 0,
-        "seconds": 2.87,
+        "seconds": 4.93,
         "stdout_tail": "FIXED: declared front-matter id is the skill id; ingest_id='fw.zebra-id-7' show_rc=0 show_id='fw.zebra-id-7' show_name='zebra-notes'\n",
         "stderr_tail": "",
         "output_sha256": "11e1a1bad93d6318",
@@ -374,7 +374,7 @@
       {
         "version": "dev",
         "rc": 0,
-        "seconds": 2.92,
+        "seconds": 5.08,
         "stdout_tail": "FIXED: declared front-matter id is the skill id; ingest_id='fw.zebra-id-7' show_rc=0 show_id='fw.zebra-id-7' show_name='zebra-notes'\n",
         "stderr_tail": "",
         "output_sha256": "11e1a1bad93d6318",
@@ -416,7 +416,7 @@
     "regressed": null,
     "note": "bug not reproduced on any tested release"
   },
-  "updated": "2026-12-17T12:39:42+00:00",
+  "updated": "2026-12-17T17:12:59+00:00",
   "dev_version": "0.1.27",
   "dev_commit": "fb0095b2c3c16c1129d11cbdfccad038e8a4d35d"
 }

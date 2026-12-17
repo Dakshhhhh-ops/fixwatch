@@ -5,7 +5,7 @@
       {
         "version": "0.1.20",
         "rc": 1,
-        "seconds": 38.83,
+        "seconds": 4.78,
         "stdout_tail": "BUG: gap after 429 = 0.31s (Retry-After 2s), requests=4, turn ok: 'openminion: ok'\n",
         "stderr_tail": "",
         "output_sha256": "2f316eeb8ce0f899",
@@ -14,19 +14,19 @@
       {
         "version": "0.1.20",
         "rc": 1,
-        "seconds": 22.56,
-        "stdout_tail": "BUG: gap after 429 = 0.31s (Retry-After 2s), requests=4, turn ok: 'openminion: ok'\n",
+        "seconds": 4.68,
+        "stdout_tail": "BUG: gap after 429 = 0.30s (Retry-After 2s), requests=4, turn ok: 'openminion: ok'\n",
         "stderr_tail": "",
-        "output_sha256": "2f316eeb8ce0f899",
+        "output_sha256": "54a8de206c0ce1d5",
         "installed_sha256": "afde81e7b3ed086b897b6a5a2850c9d274213f8444cf0a5edeb0f261cfa21e19"
       },
       {
         "version": "0.1.20",
         "rc": 1,
-        "seconds": 20.56,
-        "stdout_tail": "BUG: gap after 429 = 0.31s (Retry-After 2s), requests=4, turn ok: 'openminion: ok'\n",
+        "seconds": 4.63,
+        "stdout_tail": "BUG: gap after 429 = 0.30s (Retry-After 2s), requests=4, turn ok: 'openminion: ok'\n",
         "stderr_tail": "",
-        "output_sha256": "2f316eeb8ce0f899",
+        "output_sha256": "54a8de206c0ce1d5",
         "installed_sha256": "afde81e7b3ed086b897b6a5a2850c9d274213f8444cf0a5edeb0f261cfa21e19"
       }
     ],
@@ -34,28 +34,28 @@
       {
         "version": "0.1.21",
         "rc": 1,
-        "seconds": 33.77,
-        "stdout_tail": "BUG: gap after 429 = 0.31s (Retry-After 2s), requests=4, turn ok: 'openminion: ok'\n",
+        "seconds": 4.73,
+        "stdout_tail": "BUG: gap after 429 = 0.30s (Retry-After 2s), requests=4, turn ok: 'openminion: ok'\n",
         "stderr_tail": "",
-        "output_sha256": "2f316eeb8ce0f899",
+        "output_sha256": "54a8de206c0ce1d5",
         "installed_sha256": "6e444c362dbf880e865f278b38370a915297c457cabc145ebdc233ab93aa4833"
       },
       {
         "version": "0.1.21",
         "rc": 1,
-        "seconds": 29.19,
-        "stdout_tail": "BUG: gap after 429 = 0.33s (Retry-After 2s), requests=4, turn ok: 'openminion: ok'\n",
+        "seconds": 4.63,
+        "stdout_tail": "BUG: gap after 429 = 0.30s (Retry-After 2s), requests=4, turn ok: 'openminion: ok'\n",
         "stderr_tail": "",
-        "output_sha256": "cc3051c69b7be811",
+        "output_sha256": "54a8de206c0ce1d5",
         "installed_sha256": "6e444c362dbf880e865f278b38370a915297c457cabc145ebdc233ab93aa4833"
       },
       {
         "version": "0.1.21",
         "rc": 1,
-        "seconds": 31.83,
-        "stdout_tail": "BUG: gap after 429 = 0.31s (Retry-After 2s), requests=4, turn ok: 'openminion: ok'\n",
+        "seconds": 4.53,
+        "stdout_tail": "BUG: gap after 429 = 0.30s (Retry-After 2s), requests=4, turn ok: 'openminion: ok'\n",
         "stderr_tail": "",
-        "output_sha256": "2f316eeb8ce0f899",
+        "output_sha256": "54a8de206c0ce1d5",
         "installed_sha256": "6e444c362dbf880e865f278b38370a915297c457cabc145ebdc233ab93aa4833"
       }
     ],
@@ -63,25 +63,25 @@
       {
         "version": "0.1.22",
         "rc": 1,
-        "seconds": 27.45,
-        "stdout_tail": "BUG: gap after 429 = 0.31s (Retry-After 2s), requests=4, turn ok: 'openminion: ok'\n",
+        "seconds": 4.63,
+        "stdout_tail": "BUG: gap after 429 = 0.30s (Retry-After 2s), requests=4, turn ok: 'openminion: ok'\n",
         "stderr_tail": "",
-        "output_sha256": "2f316eeb8ce0f899",
+        "output_sha256": "54a8de206c0ce1d5",
         "installed_sha256": "5f3ec671b74febf07818350aadcd4bfbf4c54d0706fcbfba6572605781683f4b"
       },
       {
         "version": "0.1.22",
         "rc": 1,
-        "seconds": 19.64,
-        "stdout_tail": "BUG: gap after 429 = 0.33s (Retry-After 2s), requests=4, turn ok: 'openminion: ok'\n",
+        "seconds": 4.53,
+        "stdout_tail": "BUG: gap after 429 = 0.30s (Retry-After 2s), requests=4, turn ok: 'openminion: ok'\n",
         "stderr_tail": "",
-        "output_sha256": "cc3051c69b7be811",
+        "output_sha256": "54a8de206c0ce1d5",
         "installed_sha256": "5f3ec671b74febf07818350aadcd4bfbf4c54d0706fcbfba6572605781683f4b"
       },
       {
         "version": "0.1.22",
         "rc": 1,
-        "seconds": 17.78,
+        "seconds": 4.53,
         "stdout_tail": "BUG: gap after 429 = 0.30s (Retry-After 2s), requests=4, turn ok: 'openminion: ok'\n",
         "stderr_tail": "",
         "output_sha256": "54a8de206c0ce1d5",
@@ -92,28 +92,28 @@
       {
         "version": "0.1.23",
         "rc": 1,
-        "seconds": 65.17,
-        "stdout_tail": "BUG: gap after 429 = 0.31s (Retry-After 2s), requests=4, turn ok: 'openminion: ok'\n",
+        "seconds": 4.58,
+        "stdout_tail": "BUG: gap after 429 = 0.30s (Retry-After 2s), requests=4, turn ok: 'openminion: ok'\n",
         "stderr_tail": "",
-        "output_sha256": "2f316eeb8ce0f899",
+        "output_sha256": "54a8de206c0ce1d5",
         "installed_sha256": "04e5e0a8af9645b74fac1b74adb680508ce3de367739f23eac4ffa220d53affa"
       },
       {
         "version": "0.1.23",
         "rc": 1,
-        "seconds": 16.11,
-        "stdout_tail": "BUG: gap after 429 = 0.31s (Retry-After 2s), requests=4, turn ok: 'openminion: ok'\n",
+        "seconds": 4.48,
+        "stdout_tail": "BUG: gap after 429 = 0.30s (Retry-After 2s), requests=4, turn ok: 'openminion: ok'\n",
         "stderr_tail": "",
-        "output_sha256": "2f316eeb8ce0f899",
+        "output_sha256": "54a8de206c0ce1d5",
         "installed_sha256": "04e5e0a8af9645b74fac1b74adb680508ce3de367739f23eac4ffa220d53affa"
       },
       {
         "version": "0.1.23",
         "rc": 1,
-        "seconds": 15.55,
-        "stdout_tail": "BUG: gap after 429 = 0.31s (Retry-After 2s), requests=4, turn ok: 'openminion: ok'\n",
+        "seconds": 4.48,
+        "stdout_tail": "BUG: gap after 429 = 0.30s (Retry-After 2s), requests=4, turn ok: 'openminion: ok'\n",
         "stderr_tail": "",
-        "output_sha256": "2f316eeb8ce0f899",
+        "output_sha256": "54a8de206c0ce1d5",
         "installed_sha256": "04e5e0a8af9645b74fac1b74adb680508ce3de367739f23eac4ffa220d53affa"
       }
     ],
@@ -121,16 +121,7 @@
       {
         "version": "0.1.24",
         "rc": 0,
-        "seconds": 21.33,
-        "stdout_tail": "FIXED: gap after 429 = 2.02s (Retry-After 2s), requests=4, turn ok: 'openminion: ok'\n",
-        "stderr_tail": "",
-        "output_sha256": "b7f000a4a8ef501d",
-        "installed_sha256": "d93caac70fa0daed97bc32362dd9769ef607a5c75ab34e9c240dc59ce016c2ff"
-      },
-      {
-        "version": "0.1.24",
-        "rc": 0,
-        "seconds": 18.72,
+        "seconds": 6.38,
         "stdout_tail": "FIXED: gap after 429 = 2.00s (Retry-After 2s), requests=4, turn ok: 'openminion: ok'\n",
         "stderr_tail": "",
         "output_sha256": "30424b7678474ec4",
@@ -139,7 +130,16 @@
       {
         "version": "0.1.24",
         "rc": 0,
-        "seconds": 18.89,
+        "seconds": 6.33,
+        "stdout_tail": "FIXED: gap after 429 = 2.00s (Retry-After 2s), requests=4, turn ok: 'openminion: ok'\n",
+        "stderr_tail": "",
+        "output_sha256": "30424b7678474ec4",
+        "installed_sha256": "d93caac70fa0daed97bc32362dd9769ef607a5c75ab34e9c240dc59ce016c2ff"
+      },
+      {
+        "version": "0.1.24",
+        "rc": 0,
+        "seconds": 6.43,
         "stdout_tail": "FIXED: gap after 429 = 2.00s (Retry-After 2s), requests=4, turn ok: 'openminion: ok'\n",
         "stderr_tail": "",
         "output_sha256": "30424b7678474ec4",
@@ -150,28 +150,28 @@
       {
         "version": "0.1.25",
         "rc": 0,
-        "seconds": 17.16,
-        "stdout_tail": "FIXED: gap after 429 = 2.01s (Retry-After 2s), requests=4, turn ok: 'openminion: ok'\n",
+        "seconds": 6.43,
+        "stdout_tail": "FIXED: gap after 429 = 2.00s (Retry-After 2s), requests=4, turn ok: 'openminion: ok'\n",
         "stderr_tail": "",
-        "output_sha256": "f37a06eedcf1b404",
+        "output_sha256": "30424b7678474ec4",
         "installed_sha256": "f3afb96cb733505a3a85a8ca1c4bdecf283fd9b33d91e6c21a02fed1ddea21ce"
       },
       {
         "version": "0.1.25",
         "rc": 0,
-        "seconds": 16.83,
-        "stdout_tail": "FIXED: gap after 429 = 2.02s (Retry-After 2s), requests=4, turn ok: 'openminion: ok'\n",
+        "seconds": 6.48,
+        "stdout_tail": "FIXED: gap after 429 = 2.00s (Retry-After 2s), requests=4, turn ok: 'openminion: ok'\n",
         "stderr_tail": "",
-        "output_sha256": "b7f000a4a8ef501d",
+        "output_sha256": "30424b7678474ec4",
         "installed_sha256": "f3afb96cb733505a3a85a8ca1c4bdecf283fd9b33d91e6c21a02fed1ddea21ce"
       },
       {
         "version": "0.1.25",
         "rc": 0,
-        "seconds": 19.58,
-        "stdout_tail": "FIXED: gap after 429 = 2.02s (Retry-After 2s), requests=4, turn ok: 'openminion: ok'\n",
+        "seconds": 6.43,
+        "stdout_tail": "FIXED: gap after 429 = 2.00s (Retry-After 2s), requests=4, turn ok: 'openminion: ok'\n",
         "stderr_tail": "",
-        "output_sha256": "b7f000a4a8ef501d",
+        "output_sha256": "30424b7678474ec4",
         "installed_sha256": "f3afb96cb733505a3a85a8ca1c4bdecf283fd9b33d91e6c21a02fed1ddea21ce"
       }
     ],
@@ -179,7 +179,7 @@
       {
         "version": "0.1.26",
         "rc": 0,
-        "seconds": 28.03,
+        "seconds": 6.53,
         "stdout_tail": "FIXED: gap after 429 = 2.00s (Retry-After 2s), requests=4, turn ok: 'openminion: ok'\n",
         "stderr_tail": "",
         "output_sha256": "30424b7678474ec4",
@@ -188,16 +188,16 @@
       {
         "version": "0.1.26",
         "rc": 0,
-        "seconds": 23.52,
-        "stdout_tail": "FIXED: gap after 429 = 2.02s (Retry-After 2s), requests=4, turn ok: 'openminion: ok'\n",
+        "seconds": 6.53,
+        "stdout_tail": "FIXED: gap after 429 = 2.00s (Retry-After 2s), requests=4, turn ok: 'openminion: ok'\n",
         "stderr_tail": "",
-        "output_sha256": "b7f000a4a8ef501d",
+        "output_sha256": "30424b7678474ec4",
         "installed_sha256": "5979610bb7039f402bfa4342901661c106db22bb54736da506723ff53e168d5d"
       },
       {
         "version": "0.1.26",
         "rc": 0,
-        "seconds": 17.42,
+        "seconds": 6.58,
         "stdout_tail": "FIXED: gap after 429 = 2.00s (Retry-After 2s), requests=4, turn ok: 'openminion: ok'\n",
         "stderr_tail": "",
         "output_sha256": "30424b7678474ec4",
@@ -208,25 +208,25 @@
       {
         "version": "0.1.27",
         "rc": 0,
-        "seconds": 29.81,
-        "stdout_tail": "FIXED: gap after 429 = 2.03s (Retry-After 2s), requests=4, turn ok: 'openminion: ok'\n",
+        "seconds": 6.69,
+        "stdout_tail": "FIXED: gap after 429 = 2.00s (Retry-After 2s), requests=4, turn ok: 'openminion: ok'\n",
         "stderr_tail": "",
-        "output_sha256": "7c5892b3064989cf",
+        "output_sha256": "30424b7678474ec4",
         "installed_sha256": "801da1b7e78a13567b96212af613e6bae7441a049cee6b501a29601c1dffc1d2"
       },
       {
         "version": "0.1.27",
         "rc": 0,
-        "seconds": 16.94,
-        "stdout_tail": "FIXED: gap after 429 = 2.01s (Retry-After 2s), requests=4, turn ok: 'openminion: ok'\n",
+        "seconds": 6.63,
+        "stdout_tail": "FIXED: gap after 429 = 2.00s (Retry-After 2s), requests=4, turn ok: 'openminion: ok'\n",
         "stderr_tail": "",
-        "output_sha256": "f37a06eedcf1b404",
+        "output_sha256": "30424b7678474ec4",
         "installed_sha256": "801da1b7e78a13567b96212af613e6bae7441a049cee6b501a29601c1dffc1d2"
       },
       {
         "version": "0.1.27",
         "rc": 0,
-        "seconds": 16.97,
+        "seconds": 6.53,
         "stdout_tail": "FIXED: gap after 429 = 2.00s (Retry-After 2s), requests=4, turn ok: 'openminion: ok'\n",
         "stderr_tail": "",
         "output_sha256": "30424b7678474ec4",
@@ -237,16 +237,7 @@
       {
         "version": "dev",
         "rc": 0,
-        "seconds": 21.67,
-        "stdout_tail": "FIXED: gap after 429 = 2.01s (Retry-After 2s), requests=4, turn ok: 'openminion: ok'\n",
-        "stderr_tail": "",
-        "output_sha256": "f37a06eedcf1b404",
-        "installed_sha256": null
-      },
-      {
-        "version": "dev",
-        "rc": 0,
-        "seconds": 22.47,
+        "seconds": 6.53,
         "stdout_tail": "FIXED: gap after 429 = 2.00s (Retry-After 2s), requests=4, turn ok: 'openminion: ok'\n",
         "stderr_tail": "",
         "output_sha256": "30424b7678474ec4",
@@ -255,10 +246,19 @@
       {
         "version": "dev",
         "rc": 0,
-        "seconds": 17.7,
-        "stdout_tail": "FIXED: gap after 429 = 2.02s (Retry-After 2s), requests=4, turn ok: 'openminion: ok'\n",
+        "seconds": 6.58,
+        "stdout_tail": "FIXED: gap after 429 = 2.00s (Retry-After 2s), requests=4, turn ok: 'openminion: ok'\n",
         "stderr_tail": "",
-        "output_sha256": "b7f000a4a8ef501d",
+        "output_sha256": "30424b7678474ec4",
+        "installed_sha256": null
+      },
+      {
+        "version": "dev",
+        "rc": 0,
+        "seconds": 6.53,
+        "stdout_tail": "FIXED: gap after 429 = 2.00s (Retry-After 2s), requests=4, turn ok: 'openminion: ok'\n",
+        "stderr_tail": "",
+        "output_sha256": "30424b7678474ec4",
         "installed_sha256": null
       }
     ]
@@ -277,16 +277,16 @@
   "check_sha": "aa27e520d0446360",
   "check": "checks/717.py",
   "host": {
-    "os": "Windows-11-10.0.26300-SP0",
+    "os": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
     "python": "3.12 (uv)",
-    "runner_python": "3.12.15"
+    "runner_python": "3.12.16"
   },
   "verdict": {
     "verdict": "FIXED",
     "first_fixed_in": "0.1.24",
     "regressed": null
   },
-  "updated": "2026-12-17T16:34:32+00:00",
+  "updated": "2026-12-17T17:36:38+00:00",
   "dev_version": "0.1.27",
-  "dev_commit": "9240d6d7673e79846eb6714c0e7451fc4306984f"
+  "dev_commit": "fb0095b2c3c16c1129d11cbdfccad038e8a4d35d"
 }

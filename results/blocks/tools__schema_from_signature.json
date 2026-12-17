@@ -5,7 +5,7 @@
       {
         "version": "0.1.10",
         "rc": 0,
-        "seconds": 0.36,
+        "seconds": 0.52,
         "stdout_tail": "FIXED: @tool schema matches the signature; name=forecast desc='Weather forecast for a city.' required=['city'] types=['string', 'integer'] days_default=3 extra_rejected=True\n",
         "stderr_tail": "",
         "output_sha256": "09106dcdf6cb46dd",
@@ -14,7 +14,7 @@
       {
         "version": "0.1.10",
         "rc": 0,
-        "seconds": 0.31,
+        "seconds": 0.52,
         "stdout_tail": "FIXED: @tool schema matches the signature; name=forecast desc='Weather forecast for a city.' required=['city'] types=['string', 'integer'] days_default=3 extra_rejected=True\n",
         "stderr_tail": "",
         "output_sha256": "09106dcdf6cb46dd",
@@ -25,7 +25,7 @@
       {
         "version": "0.1.11",
         "rc": 0,
-        "seconds": 0.36,
+        "seconds": 0.52,
         "stdout_tail": "FIXED: @tool schema matches the signature; name=forecast desc='Weather forecast for a city.' required=['city'] types=['string', 'integer'] days_default=3 extra_rejected=True\n",
         "stderr_tail": "",
         "output_sha256": "09106dcdf6cb46dd",
@@ -34,7 +34,7 @@
       {
         "version": "0.1.11",
         "rc": 0,
-        "seconds": 0.36,
+        "seconds": 0.52,
         "stdout_tail": "FIXED: @tool schema matches the signature; name=forecast desc='Weather forecast for a city.' required=['city'] types=['string', 'integer'] days_default=3 extra_rejected=True\n",
         "stderr_tail": "",
         "output_sha256": "09106dcdf6cb46dd",
@@ -45,7 +45,7 @@
       {
         "version": "0.1.12",
         "rc": 0,
-        "seconds": 0.36,
+        "seconds": 0.52,
         "stdout_tail": "FIXED: @tool schema matches the signature; name=forecast desc='Weather forecast for a city.' required=['city'] types=['string', 'integer'] days_default=3 extra_rejected=True\n",
         "stderr_tail": "",
         "output_sha256": "09106dcdf6cb46dd",
@@ -54,7 +54,7 @@
       {
         "version": "0.1.12",
         "rc": 0,
-        "seconds": 0.31,
+        "seconds": 0.52,
         "stdout_tail": "FIXED: @tool schema matches the signature; name=forecast desc='Weather forecast for a city.' required=['city'] types=['string', 'integer'] days_default=3 extra_rejected=True\n",
         "stderr_tail": "",
         "output_sha256": "09106dcdf6cb46dd",
@@ -65,7 +65,7 @@
       {
         "version": "0.1.13",
         "rc": 0,
-        "seconds": 0.36,
+        "seconds": 0.52,
         "stdout_tail": "FIXED: @tool schema matches the signature; name=forecast desc='Weather forecast for a city.' required=['city'] types=['string', 'integer'] days_default=3 extra_rejected=True\n",
         "stderr_tail": "",
         "output_sha256": "09106dcdf6cb46dd",
@@ -74,7 +74,7 @@
       {
         "version": "0.1.13",
         "rc": 0,
-        "seconds": 0.36,
+        "seconds": 0.52,
         "stdout_tail": "FIXED: @tool schema matches the signature; name=forecast desc='Weather forecast for a city.' required=['city'] types=['string', 'integer'] days_default=3 extra_rejected=True\n",
         "stderr_tail": "",
         "output_sha256": "09106dcdf6cb46dd",
@@ -85,7 +85,7 @@
       {
         "version": "0.1.14",
         "rc": 0,
-        "seconds": 0.36,
+        "seconds": 0.52,
         "stdout_tail": "FIXED: @tool schema matches the signature; name=forecast desc='Weather forecast for a city.' required=['city'] types=['string', 'integer'] days_default=3 extra_rejected=True\n",
         "stderr_tail": "",
         "output_sha256": "09106dcdf6cb46dd",
@@ -94,7 +94,7 @@
       {
         "version": "0.1.14",
         "rc": 0,
-        "seconds": 0.31,
+        "seconds": 0.52,
         "stdout_tail": "FIXED: @tool schema matches the signature; name=forecast desc='Weather forecast for a city.' required=['city'] types=['string', 'integer'] days_default=3 extra_rejected=True\n",
         "stderr_tail": "",
         "output_sha256": "09106dcdf6cb46dd",
@@ -105,7 +105,7 @@
       {
         "version": "0.1.15",
         "rc": 0,
-        "seconds": 0.31,
+        "seconds": 0.52,
         "stdout_tail": "FIXED: @tool schema matches the signature; name=forecast desc='Weather forecast for a city.' required=['city'] types=['string', 'integer'] days_default=3 extra_rejected=True\n",
         "stderr_tail": "",
         "output_sha256": "09106dcdf6cb46dd",
@@ -114,7 +114,7 @@
       {
         "version": "0.1.15",
         "rc": 0,
-        "seconds": 0.36,
+        "seconds": 0.52,
         "stdout_tail": "FIXED: @tool schema matches the signature; name=forecast desc='Weather forecast for a city.' required=['city'] types=['string', 'integer'] days_default=3 extra_rejected=True\n",
         "stderr_tail": "",
         "output_sha256": "09106dcdf6cb46dd",
@@ -125,7 +125,7 @@
       {
         "version": "0.1.16",
         "rc": 0,
-        "seconds": 0.31,
+        "seconds": 0.52,
         "stdout_tail": "FIXED: @tool schema matches the signature; name=forecast desc='Weather forecast for a city.' required=['city'] types=['string', 'integer'] days_default=3 extra_rejected=True\n",
         "stderr_tail": "",
         "output_sha256": "09106dcdf6cb46dd",
@@ -134,7 +134,7 @@
       {
         "version": "0.1.16",
         "rc": 0,
-        "seconds": 0.31,
+        "seconds": 0.52,
         "stdout_tail": "FIXED: @tool schema matches the signature; name=forecast desc='Weather forecast for a city.' required=['city'] types=['string', 'integer'] days_default=3 extra_rejected=True\n",
         "stderr_tail": "",
         "output_sha256": "09106dcdf6cb46dd",
@@ -145,7 +145,7 @@
       {
         "version": "0.1.17",
         "rc": 0,
-        "seconds": 0.31,
+        "seconds": 0.52,
         "stdout_tail": "FIXED: @tool schema matches the signature; name=forecast desc='Weather forecast for a city.' required=['city'] types=['string', 'integer'] days_default=3 extra_rejected=True\n",
         "stderr_tail": "",
         "output_sha256": "09106dcdf6cb46dd",
@@ -154,7 +154,7 @@
       {
         "version": "0.1.17",
         "rc": 0,
-        "seconds": 0.31,
+        "seconds": 0.52,
         "stdout_tail": "FIXED: @tool schema matches the signature; name=forecast desc='Weather forecast for a city.' required=['city'] types=['string', 'integer'] days_default=3 extra_rejected=True\n",
         "stderr_tail": "",
         "output_sha256": "09106dcdf6cb46dd",
@@ -165,7 +165,7 @@
       {
         "version": "0.1.18",
         "rc": 0,
-        "seconds": 0.31,
+        "seconds": 0.52,
         "stdout_tail": "FIXED: @tool schema matches the signature; name=forecast desc='Weather forecast for a city.' required=['city'] types=['string', 'integer'] days_default=3 extra_rejected=True\n",
         "stderr_tail": "",
         "output_sha256": "09106dcdf6cb46dd",
@@ -174,7 +174,7 @@
       {
         "version": "0.1.18",
         "rc": 0,
-        "seconds": 0.36,
+        "seconds": 0.52,
         "stdout_tail": "FIXED: @tool schema matches the signature; name=forecast desc='Weather forecast for a city.' required=['city'] types=['string', 'integer'] days_default=3 extra_rejected=True\n",
         "stderr_tail": "",
         "output_sha256": "09106dcdf6cb46dd",
@@ -185,7 +185,7 @@
       {
         "version": "0.1.19",
         "rc": 0,
-        "seconds": 0.41,
+        "seconds": 0.67,
         "stdout_tail": "FIXED: @tool schema matches the signature; name=forecast desc='Weather forecast for a city.' required=['city'] types=['string', 'integer'] days_default=3 extra_rejected=True\n",
         "stderr_tail": "",
         "output_sha256": "09106dcdf6cb46dd",
@@ -194,7 +194,7 @@
       {
         "version": "0.1.19",
         "rc": 0,
-        "seconds": 0.42,
+        "seconds": 0.67,
         "stdout_tail": "FIXED: @tool schema matches the signature; name=forecast desc='Weather forecast for a city.' required=['city'] types=['string', 'integer'] days_default=3 extra_rejected=True\n",
         "stderr_tail": "",
         "output_sha256": "09106dcdf6cb46dd",
@@ -205,7 +205,7 @@
       {
         "version": "0.1.20",
         "rc": 0,
-        "seconds": 0.41,
+        "seconds": 0.67,
         "stdout_tail": "FIXED: @tool schema matches the signature; name=forecast desc='Weather forecast for a city.' required=['city'] types=['string', 'integer'] days_default=3 extra_rejected=True\n",
         "stderr_tail": "",
         "output_sha256": "09106dcdf6cb46dd",
@@ -214,7 +214,7 @@
       {
         "version": "0.1.20",
         "rc": 0,
-        "seconds": 0.41,
+        "seconds": 0.67,
         "stdout_tail": "FIXED: @tool schema matches the signature; name=forecast desc='Weather forecast for a city.' required=['city'] types=['string', 'integer'] days_default=3 extra_rejected=True\n",
         "stderr_tail": "",
         "output_sha256": "09106dcdf6cb46dd",
@@ -225,7 +225,7 @@
       {
         "version": "0.1.21",
         "rc": 0,
-        "seconds": 0.41,
+        "seconds": 0.67,
         "stdout_tail": "FIXED: @tool schema matches the signature; name=forecast desc='Weather forecast for a city.' required=['city'] types=['string', 'integer'] days_default=3 extra_rejected=True\n",
         "stderr_tail": "",
         "output_sha256": "09106dcdf6cb46dd",
@@ -234,7 +234,7 @@
       {
         "version": "0.1.21",
         "rc": 0,
-        "seconds": 0.41,
+        "seconds": 0.67,
         "stdout_tail": "FIXED: @tool schema matches the signature; name=forecast desc='Weather forecast for a city.' required=['city'] types=['string', 'integer'] days_default=3 extra_rejected=True\n",
         "stderr_tail": "",
         "output_sha256": "09106dcdf6cb46dd",
@@ -245,7 +245,7 @@
       {
         "version": "0.1.22",
         "rc": 0,
-        "seconds": 0.41,
+        "seconds": 0.67,
         "stdout_tail": "FIXED: @tool schema matches the signature; name=forecast desc='Weather forecast for a city.' required=['city'] types=['string', 'integer'] days_default=3 extra_rejected=True\n",
         "stderr_tail": "",
         "output_sha256": "09106dcdf6cb46dd",
@@ -254,7 +254,7 @@
       {
         "version": "0.1.22",
         "rc": 0,
-        "seconds": 0.57,
+        "seconds": 0.67,
         "stdout_tail": "FIXED: @tool schema matches the signature; name=forecast desc='Weather forecast for a city.' required=['city'] types=['string', 'integer'] days_default=3 extra_rejected=True\n",
         "stderr_tail": "",
         "output_sha256": "09106dcdf6cb46dd",
@@ -265,7 +265,7 @@
       {
         "version": "0.1.23",
         "rc": 0,
-        "seconds": 0.41,
+        "seconds": 0.67,
         "stdout_tail": "FIXED: @tool schema matches the signature; name=forecast desc='Weather forecast for a city.' required=['city'] types=['string', 'integer'] days_default=3 extra_rejected=True\n",
         "stderr_tail": "",
         "output_sha256": "09106dcdf6cb46dd",
@@ -274,7 +274,7 @@
       {
         "version": "0.1.23",
         "rc": 0,
-        "seconds": 0.41,
+        "seconds": 0.67,
         "stdout_tail": "FIXED: @tool schema matches the signature; name=forecast desc='Weather forecast for a city.' required=['city'] types=['string', 'integer'] days_default=3 extra_rejected=True\n",
         "stderr_tail": "",
         "output_sha256": "09106dcdf6cb46dd",
@@ -285,7 +285,7 @@
       {
         "version": "0.1.24",
         "rc": 0,
-        "seconds": 0.46,
+        "seconds": 0.77,
         "stdout_tail": "FIXED: @tool schema matches the signature; name=forecast desc='Weather forecast for a city.' required=['city'] types=['string', 'integer'] days_default=3 extra_rejected=True\n",
         "stderr_tail": "",
         "output_sha256": "09106dcdf6cb46dd",
@@ -294,7 +294,7 @@
       {
         "version": "0.1.24",
         "rc": 0,
-        "seconds": 0.46,
+        "seconds": 0.77,
         "stdout_tail": "FIXED: @tool schema matches the signature; name=forecast desc='Weather forecast for a city.' required=['city'] types=['string', 'integer'] days_default=3 extra_rejected=True\n",
         "stderr_tail": "",
         "output_sha256": "09106dcdf6cb46dd",
@@ -305,7 +305,7 @@
       {
         "version": "0.1.25",
         "rc": 0,
-        "seconds": 0.46,
+        "seconds": 0.82,
         "stdout_tail": "FIXED: @tool schema matches the signature; name=forecast desc='Weather forecast for a city.' required=['city'] types=['string', 'integer'] days_default=3 extra_rejected=True\n",
         "stderr_tail": "",
         "output_sha256": "09106dcdf6cb46dd",
@@ -314,7 +314,7 @@
       {
         "version": "0.1.25",
         "rc": 0,
-        "seconds": 0.46,
+        "seconds": 0.77,
         "stdout_tail": "FIXED: @tool schema matches the signature; name=forecast desc='Weather forecast for a city.' required=['city'] types=['string', 'integer'] days_default=3 extra_rejected=True\n",
         "stderr_tail": "",
         "output_sha256": "09106dcdf6cb46dd",
@@ -325,7 +325,7 @@
       {
         "version": "0.1.26",
         "rc": 0,
-        "seconds": 0.52,
+        "seconds": 0.82,
         "stdout_tail": "FIXED: @tool schema matches the signature; name=forecast desc='Weather forecast for a city.' required=['city'] types=['string', 'integer'] days_default=3 extra_rejected=True\n",
         "stderr_tail": "",
         "output_sha256": "09106dcdf6cb46dd",
@@ -334,7 +334,7 @@
       {
         "version": "0.1.26",
         "rc": 0,
-        "seconds": 0.52,
+        "seconds": 0.77,
         "stdout_tail": "FIXED: @tool schema matches the signature; name=forecast desc='Weather forecast for a city.' required=['city'] types=['string', 'integer'] days_default=3 extra_rejected=True\n",
         "stderr_tail": "",
         "output_sha256": "09106dcdf6cb46dd",
@@ -345,7 +345,7 @@
       {
         "version": "0.1.27",
         "rc": 0,
-        "seconds": 0.46,
+        "seconds": 0.77,
         "stdout_tail": "FIXED: @tool schema matches the signature; name=forecast desc='Weather forecast for a city.' required=['city'] types=['string', 'integer'] days_default=3 extra_rejected=True\n",
         "stderr_tail": "",
         "output_sha256": "09106dcdf6cb46dd",
@@ -354,7 +354,7 @@
       {
         "version": "0.1.27",
         "rc": 0,
-        "seconds": 0.52,
+        "seconds": 0.77,
         "stdout_tail": "FIXED: @tool schema matches the signature; name=forecast desc='Weather forecast for a city.' required=['city'] types=['string', 'integer'] days_default=3 extra_rejected=True\n",
         "stderr_tail": "",
         "output_sha256": "09106dcdf6cb46dd",
@@ -365,7 +365,7 @@
       {
         "version": "dev",
         "rc": 0,
-        "seconds": 0.52,
+        "seconds": 0.77,
         "stdout_tail": "FIXED: @tool schema matches the signature; name=forecast desc='Weather forecast for a city.' required=['city'] types=['string', 'integer'] days_default=3 extra_rejected=True\n",
         "stderr_tail": "",
         "output_sha256": "09106dcdf6cb46dd",
@@ -374,7 +374,7 @@
       {
         "version": "dev",
         "rc": 0,
-        "seconds": 0.52,
+        "seconds": 0.77,
         "stdout_tail": "FIXED: @tool schema matches the signature; name=forecast desc='Weather forecast for a city.' required=['city'] types=['string', 'integer'] days_default=3 extra_rejected=True\n",
         "stderr_tail": "",
         "output_sha256": "09106dcdf6cb46dd",
@@ -416,7 +416,7 @@
     "regressed": null,
     "note": "bug not reproduced on any tested release"
   },
-  "updated": "2026-12-17T12:41:23+00:00",
+  "updated": "2026-12-17T17:14:45+00:00",
   "dev_version": "0.1.27",
   "dev_commit": "fb0095b2c3c16c1129d11cbdfccad038e8a4d35d"
 }

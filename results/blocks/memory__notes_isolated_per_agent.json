@@ -5,7 +5,7 @@
       {
         "version": "0.1.10",
         "rc": 0,
-        "seconds": 4.89,
+        "seconds": 4.93,
         "stdout_tail": "FIXED: memory notes stay inside their agent/session scope; beta_prompt_has_fact=False beta_default_search_leak=False beta_foreign_scope=error/POLICY_DENIED other_session_scope=error/POLICY_DENIED\n",
         "stderr_tail": "",
         "output_sha256": "a46a543a0f419e5b",
@@ -14,7 +14,7 @@
       {
         "version": "0.1.10",
         "rc": 0,
-        "seconds": 4.99,
+        "seconds": 5.19,
         "stdout_tail": "FIXED: memory notes stay inside their agent/session scope; beta_prompt_has_fact=False beta_default_search_leak=False beta_foreign_scope=error/POLICY_DENIED other_session_scope=error/POLICY_DENIED\n",
         "stderr_tail": "",
         "output_sha256": "a46a543a0f419e5b",
@@ -25,7 +25,7 @@
       {
         "version": "0.1.11",
         "rc": 0,
-        "seconds": 4.93,
+        "seconds": 6.34,
         "stdout_tail": "FIXED: memory notes stay inside their agent/session scope; beta_prompt_has_fact=False beta_default_search_leak=False beta_foreign_scope=error/POLICY_DENIED other_session_scope=error/POLICY_DENIED\n",
         "stderr_tail": "",
         "output_sha256": "a46a543a0f419e5b",
@@ -34,7 +34,7 @@
       {
         "version": "0.1.11",
         "rc": 0,
-        "seconds": 5.08,
+        "seconds": 5.34,
         "stdout_tail": "FIXED: memory notes stay inside their agent/session scope; beta_prompt_has_fact=False beta_default_search_leak=False beta_foreign_scope=error/POLICY_DENIED other_session_scope=error/POLICY_DENIED\n",
         "stderr_tail": "",
         "output_sha256": "a46a543a0f419e5b",
@@ -45,7 +45,7 @@
       {
         "version": "0.1.12",
         "rc": 0,
-        "seconds": 5.14,
+        "seconds": 7.54,
         "stdout_tail": "FIXED: memory notes stay inside their agent/session scope; beta_prompt_has_fact=False beta_default_search_leak=False beta_foreign_scope=error/POLICY_DENIED other_session_scope=error/POLICY_DENIED\n",
         "stderr_tail": "",
         "output_sha256": "a46a543a0f419e5b",
@@ -54,7 +54,7 @@
       {
         "version": "0.1.12",
         "rc": 0,
-        "seconds": 5.19,
+        "seconds": 5.59,
         "stdout_tail": "FIXED: memory notes stay inside their agent/session scope; beta_prompt_has_fact=False beta_default_search_leak=False beta_foreign_scope=error/POLICY_DENIED other_session_scope=error/POLICY_DENIED\n",
         "stderr_tail": "",
         "output_sha256": "a46a543a0f419e5b",
@@ -65,7 +65,7 @@
       {
         "version": "0.1.13",
         "rc": 0,
-        "seconds": 5.49,
+        "seconds": 6.39,
         "stdout_tail": "FIXED: memory notes stay inside their agent/session scope; beta_prompt_has_fact=False beta_default_search_leak=False beta_foreign_scope=error/POLICY_DENIED other_session_scope=error/POLICY_DENIED\n",
         "stderr_tail": "",
         "output_sha256": "a46a543a0f419e5b",
@@ -74,7 +74,7 @@
       {
         "version": "0.1.13",
         "rc": 0,
-        "seconds": 5.24,
+        "seconds": 5.23,
         "stdout_tail": "FIXED: memory notes stay inside their agent/session scope; beta_prompt_has_fact=False beta_default_search_leak=False beta_foreign_scope=error/POLICY_DENIED other_session_scope=error/POLICY_DENIED\n",
         "stderr_tail": "",
         "output_sha256": "a46a543a0f419e5b",
@@ -85,7 +85,7 @@
       {
         "version": "0.1.14",
         "rc": 0,
-        "seconds": 4.99,
+        "seconds": 7.44,
         "stdout_tail": "FIXED: memory notes stay inside their agent/session scope; beta_prompt_has_fact=False beta_default_search_leak=False beta_foreign_scope=error/POLICY_DENIED other_session_scope=error/POLICY_DENIED\n",
         "stderr_tail": "",
         "output_sha256": "a46a543a0f419e5b",
@@ -94,7 +94,7 @@
       {
         "version": "0.1.14",
         "rc": 0,
-        "seconds": 5.03,
+        "seconds": 5.19,
         "stdout_tail": "FIXED: memory notes stay inside their agent/session scope; beta_prompt_has_fact=False beta_default_search_leak=False beta_foreign_scope=error/POLICY_DENIED other_session_scope=error/POLICY_DENIED\n",
         "stderr_tail": "",
         "output_sha256": "a46a543a0f419e5b",
@@ -105,7 +105,7 @@
       {
         "version": "0.1.15",
         "rc": 0,
-        "seconds": 5.09,
+        "seconds": 5.03,
         "stdout_tail": "FIXED: memory notes stay inside their agent/session scope; beta_prompt_has_fact=False beta_default_search_leak=False beta_foreign_scope=error/POLICY_DENIED other_session_scope=error/POLICY_DENIED\n",
         "stderr_tail": "",
         "output_sha256": "a46a543a0f419e5b",
@@ -114,7 +114,7 @@
       {
         "version": "0.1.15",
         "rc": 0,
-        "seconds": 5.03,
+        "seconds": 5.59,
         "stdout_tail": "FIXED: memory notes stay inside their agent/session scope; beta_prompt_has_fact=False beta_default_search_leak=False beta_foreign_scope=error/POLICY_DENIED other_session_scope=error/POLICY_DENIED\n",
         "stderr_tail": "",
         "output_sha256": "a46a543a0f419e5b",
@@ -125,7 +125,7 @@
       {
         "version": "0.1.16",
         "rc": 0,
-        "seconds": 4.89,
+        "seconds": 5.24,
         "stdout_tail": "FIXED: memory notes stay inside their agent/session scope; beta_prompt_has_fact=False beta_default_search_leak=False beta_foreign_scope=error/POLICY_DENIED other_session_scope=error/POLICY_DENIED\n",
         "stderr_tail": "",
         "output_sha256": "a46a543a0f419e5b",
@@ -134,7 +134,7 @@
       {
         "version": "0.1.16",
         "rc": 0,
-        "seconds": 4.84,
+        "seconds": 5.29,
         "stdout_tail": "FIXED: memory notes stay inside their agent/session scope; beta_prompt_has_fact=False beta_default_search_leak=False beta_foreign_scope=error/POLICY_DENIED other_session_scope=error/POLICY_DENIED\n",
         "stderr_tail": "",
         "output_sha256": "a46a543a0f419e5b",
@@ -145,7 +145,7 @@
       {
         "version": "0.1.17",
         "rc": 0,
-        "seconds": 4.88,
+        "seconds": 5.29,
         "stdout_tail": "FIXED: memory notes stay inside their agent/session scope; beta_prompt_has_fact=False beta_default_search_leak=False beta_foreign_scope=error/POLICY_DENIED other_session_scope=error/POLICY_DENIED\n",
         "stderr_tail": "",
         "output_sha256": "a46a543a0f419e5b",
@@ -154,7 +154,7 @@
       {
         "version": "0.1.17",
         "rc": 0,
-        "seconds": 4.88,
+        "seconds": 5.99,
         "stdout_tail": "FIXED: memory notes stay inside their agent/session scope; beta_prompt_has_fact=False beta_default_search_leak=False beta_foreign_scope=error/POLICY_DENIED other_session_scope=error/POLICY_DENIED\n",
         "stderr_tail": "",
         "output_sha256": "a46a543a0f419e5b",
@@ -165,7 +165,7 @@
       {
         "version": "0.1.18",
         "rc": 0,
-        "seconds": 5.16,
+        "seconds": 5.54,
         "stdout_tail": "FIXED: memory notes stay inside their agent/session scope; beta_prompt_has_fact=False beta_default_search_leak=False beta_foreign_scope=error/POLICY_DENIED other_session_scope=error/POLICY_DENIED\n",
         "stderr_tail": "",
         "output_sha256": "a46a543a0f419e5b",
@@ -174,7 +174,7 @@
       {
         "version": "0.1.18",
         "rc": 0,
-        "seconds": 4.78,
+        "seconds": 5.74,
         "stdout_tail": "FIXED: memory notes stay inside their agent/session scope; beta_prompt_has_fact=False beta_default_search_leak=False beta_foreign_scope=error/POLICY_DENIED other_session_scope=error/POLICY_DENIED\n",
         "stderr_tail": "",
         "output_sha256": "a46a543a0f419e5b",
@@ -185,7 +185,7 @@
       {
         "version": "0.1.19",
         "rc": 0,
-        "seconds": 5.14,
+        "seconds": 5.44,
         "stdout_tail": "FIXED: memory notes stay inside their agent/session scope; beta_prompt_has_fact=False beta_default_search_leak=False beta_foreign_scope=error/POLICY_DENIED other_session_scope=error/POLICY_DENIED\n",
         "stderr_tail": "",
         "output_sha256": "a46a543a0f419e5b",
@@ -194,7 +194,7 @@
       {
         "version": "0.1.19",
         "rc": 0,
-        "seconds": 5.08,
+        "seconds": 5.81,
         "stdout_tail": "FIXED: memory notes stay inside their agent/session scope; beta_prompt_has_fact=False beta_default_search_leak=False beta_foreign_scope=error/POLICY_DENIED other_session_scope=error/POLICY_DENIED\n",
         "stderr_tail": "",
         "output_sha256": "a46a543a0f419e5b",
@@ -205,7 +205,7 @@
       {
         "version": "0.1.20",
         "rc": 0,
-        "seconds": 4.96,
+        "seconds": 5.29,
         "stdout_tail": "FIXED: memory notes stay inside their agent/session scope; beta_prompt_has_fact=False beta_default_search_leak=False beta_foreign_scope=error/POLICY_DENIED other_session_scope=error/POLICY_DENIED\n",
         "stderr_tail": "",
         "output_sha256": "a46a543a0f419e5b",
@@ -214,7 +214,7 @@
       {
         "version": "0.1.20",
         "rc": 0,
-        "seconds": 5.14,
+        "seconds": 5.39,
         "stdout_tail": "FIXED: memory notes stay inside their agent/session scope; beta_prompt_has_fact=False beta_default_search_leak=False beta_foreign_scope=error/POLICY_DENIED other_session_scope=error/POLICY_DENIED\n",
         "stderr_tail": "",
         "output_sha256": "a46a543a0f419e5b",
@@ -225,7 +225,7 @@
       {
         "version": "0.1.21",
         "rc": 0,
-        "seconds": 5.14,
+        "seconds": 5.39,
         "stdout_tail": "FIXED: memory notes stay inside their agent/session scope; beta_prompt_has_fact=False beta_default_search_leak=False beta_foreign_scope=error/POLICY_DENIED other_session_scope=error/POLICY_DENIED\n",
         "stderr_tail": "",
         "output_sha256": "a46a543a0f419e5b",
@@ -234,7 +234,7 @@
       {
         "version": "0.1.21",
         "rc": 0,
-        "seconds": 4.93,
+        "seconds": 5.34,
         "stdout_tail": "FIXED: memory notes stay inside their agent/session scope; beta_prompt_has_fact=False beta_default_search_leak=False beta_foreign_scope=error/POLICY_DENIED other_session_scope=error/POLICY_DENIED\n",
         "stderr_tail": "",
         "output_sha256": "a46a543a0f419e5b",
@@ -245,7 +245,7 @@
       {
         "version": "0.1.22",
         "rc": 0,
-        "seconds": 4.78,
+        "seconds": 5.39,
         "stdout_tail": "FIXED: memory notes stay inside their agent/session scope; beta_prompt_has_fact=False beta_default_search_leak=False beta_foreign_scope=error/POLICY_DENIED other_session_scope=error/POLICY_DENIED\n",
         "stderr_tail": "",
         "output_sha256": "a46a543a0f419e5b",
@@ -254,7 +254,7 @@
       {
         "version": "0.1.22",
         "rc": 0,
-        "seconds": 4.78,
+        "seconds": 5.19,
         "stdout_tail": "FIXED: memory notes stay inside their agent/session scope; beta_prompt_has_fact=False beta_default_search_leak=False beta_foreign_scope=error/POLICY_DENIED other_session_scope=error/POLICY_DENIED\n",
         "stderr_tail": "",
         "output_sha256": "a46a543a0f419e5b",
@@ -265,7 +265,7 @@
       {
         "version": "0.1.23",
         "rc": 0,
-        "seconds": 4.84,
+        "seconds": 6.59,
         "stdout_tail": "FIXED: memory notes stay inside their agent/session scope; beta_prompt_has_fact=False beta_default_search_leak=False beta_foreign_scope=error/POLICY_DENIED other_session_scope=error/POLICY_DENIED\n",
         "stderr_tail": "",
         "output_sha256": "a46a543a0f419e5b",
@@ -274,7 +274,7 @@
       {
         "version": "0.1.23",
         "rc": 0,
-        "seconds": 4.79,
+        "seconds": 5.03,
         "stdout_tail": "FIXED: memory notes stay inside their agent/session scope; beta_prompt_has_fact=False beta_default_search_leak=False beta_foreign_scope=error/POLICY_DENIED other_session_scope=error/POLICY_DENIED\n",
         "stderr_tail": "",
         "output_sha256": "a46a543a0f419e5b",
@@ -285,7 +285,7 @@
       {
         "version": "0.1.24",
         "rc": 0,
-        "seconds": 5.2,
+        "seconds": 5.64,
         "stdout_tail": "FIXED: memory notes stay inside their agent/session scope; beta_prompt_has_fact=False beta_default_search_leak=False beta_foreign_scope=error/POLICY_DENIED other_session_scope=error/POLICY_DENIED\n",
         "stderr_tail": "",
         "output_sha256": "a46a543a0f419e5b",
@@ -294,7 +294,7 @@
       {
         "version": "0.1.24",
         "rc": 0,
-        "seconds": 5.19,
+        "seconds": 6.29,
         "stdout_tail": "FIXED: memory notes stay inside their agent/session scope; beta_prompt_has_fact=False beta_default_search_leak=False beta_foreign_scope=error/POLICY_DENIED other_session_scope=error/POLICY_DENIED\n",
         "stderr_tail": "",
         "output_sha256": "a46a543a0f419e5b",
@@ -305,19 +305,19 @@
       {
         "version": "0.1.25",
         "rc": 0,
-        "seconds": 4.54,
+        "seconds": 5.34,
         "stdout_tail": "FIXED: memory notes stay inside their agent/session scope; beta_prompt_has_fact=False beta_default_search_leak=False beta_foreign_scope=error/POLICY_DENIED other_session_scope=error/POLICY_DENIED\n",
-        "stderr_tail": "2026-12-17 12:44:02,990 WARNING openminion.modules.context.service: context selection credit failed id=c88dcfbec3fe4f2bb6660cbf8db5a6c3: record not found: c88dcfbec3fe4f2bb6660cbf8db5a6c3\n2026-12-17 12:44:03,019 WARNING openminion.modules.context.service: context selection credit failed id=c88dcfbec3fe4f2bb6660cbf8db5a6c3: record not found: c88dcfbec3fe4f2bb6660cbf8db5a6c3\n2026-12-17 12:44:04,079 WARNING openminion.modules.context.service: context selection credit failed id=c88dcfbec3fe4f2bb6660cbf8db5a6c3: record not found: c88dcfbec3fe4f2bb6660cbf8db5a6c3\n2026-12-17 12:44:04,118 WARNING openminion.modules.context.service: context selection credit failed id=c88dcfbec3fe4f2bb6660cbf8db5a6c3: record not found: c88dcfbec3fe4f2bb6660cbf8db5a6c3\n",
-        "output_sha256": "23794c0e6a67d8e9",
+        "stderr_tail": "2026-12-17 17:15:03,268 WARNING openminion.modules.context.service: context selection credit failed id=07beccaa817243cd8704e8e4b2c3ffe6: record not found: 07beccaa817243cd8704e8e4b2c3ffe6\n2026-12-17 17:15:03,304 WARNING openminion.modules.context.service: context selection credit failed id=07beccaa817243cd8704e8e4b2c3ffe6: record not found: 07beccaa817243cd8704e8e4b2c3ffe6\n2026-12-17 17:15:04,681 WARNING openminion.modules.context.service: context selection credit failed id=07beccaa817243cd8704e8e4b2c3ffe6: record not found: 07beccaa817243cd8704e8e4b2c3ffe6\n2026-12-17 17:15:04,728 WARNING openminion.modules.context.service: context selection credit failed id=07beccaa817243cd8704e8e4b2c3ffe6: record not found: 07beccaa817243cd8704e8e4b2c3ffe6\n",
+        "output_sha256": "3ed90767dcfae447",
         "installed_sha256": "f3afb96cb733505a3a85a8ca1c4bdecf283fd9b33d91e6c21a02fed1ddea21ce"
       },
       {
         "version": "0.1.25",
         "rc": 0,
-        "seconds": 4.43,
+        "seconds": 5.13,
         "stdout_tail": "FIXED: memory notes stay inside their agent/session scope; beta_prompt_has_fact=False beta_default_search_leak=False beta_foreign_scope=error/POLICY_DENIED other_session_scope=error/POLICY_DENIED\n",
-        "stderr_tail": "2026-12-17 12:44:07,439 WARNING openminion.modules.context.service: context selection credit failed id=f3d9a50d32aa4a5bba7e7850dfafacd7: record not found: f3d9a50d32aa4a5bba7e7850dfafacd7\n2026-12-17 12:44:07,469 WARNING openminion.modules.context.service: context selection credit failed id=f3d9a50d32aa4a5bba7e7850dfafacd7: record not found: f3d9a50d32aa4a5bba7e7850dfafacd7\n2026-12-17 12:44:08,537 WARNING openminion.modules.context.service: context selection credit failed id=f3d9a50d32aa4a5bba7e7850dfafacd7: record not found: f3d9a50d32aa4a5bba7e7850dfafacd7\n2026-12-17 12:44:08,576 WARNING openminion.modules.context.service: context selection credit failed id=f3d9a50d32aa4a5bba7e7850dfafacd7: record not found: f3d9a50d32aa4a5bba7e7850dfafacd7\n",
-        "output_sha256": "198c5ad1e2153fd2",
+        "stderr_tail": "2026-12-17 17:15:08,387 WARNING openminion.modules.context.service: context selection credit failed id=ddcd52dad8f04403b721f16c2e250746: record not found: ddcd52dad8f04403b721f16c2e250746\n2026-12-17 17:15:08,423 WARNING openminion.modules.context.service: context selection credit failed id=ddcd52dad8f04403b721f16c2e250746: record not found: ddcd52dad8f04403b721f16c2e250746\n2026-12-17 17:15:09,819 WARNING openminion.modules.context.service: context selection credit failed id=ddcd52dad8f04403b721f16c2e250746: record not found: ddcd52dad8f04403b721f16c2e250746\n2026-12-17 17:15:09,881 WARNING openminion.modules.context.service: context selection credit failed id=ddcd52dad8f04403b721f16c2e250746: record not found: ddcd52dad8f04403b721f16c2e250746\n",
+        "output_sha256": "5695785a30fc040e",
         "installed_sha256": "f3afb96cb733505a3a85a8ca1c4bdecf283fd9b33d91e6c21a02fed1ddea21ce"
       }
     ],
@@ -325,19 +325,19 @@
       {
         "version": "0.1.26",
         "rc": 0,
-        "seconds": 4.33,
+        "seconds": 5.44,
         "stdout_tail": "FIXED: memory notes stay inside their agent/session scope; beta_prompt_has_fact=False beta_default_search_leak=False beta_foreign_scope=error/POLICY_DENIED other_session_scope=error/POLICY_DENIED\n",
-        "stderr_tail": "2026-12-17 12:44:11,765 WARNING openminion.modules.context.service: context selection credit failed id=0ddf83af2cbd4523a526f992a57c33b1: record not found: 0ddf83af2cbd4523a526f992a57c33b1\n2026-12-17 12:44:11,794 WARNING openminion.modules.context.service: context selection credit failed id=0ddf83af2cbd4523a526f992a57c33b1: record not found: 0ddf83af2cbd4523a526f992a57c33b1\n2026-12-17 12:44:12,884 WARNING openminion.modules.context.service: context selection credit failed id=0ddf83af2cbd4523a526f992a57c33b1: record not found: 0ddf83af2cbd4523a526f992a57c33b1\n2026-12-17 12:44:12,928 WARNING openminion.modules.context.service: context selection credit failed id=0ddf83af2cbd4523a526f992a57c33b1: record not found: 0ddf83af2cbd4523a526f992a57c33b1\n",
-        "output_sha256": "b9330e5143e23aa1",
+        "stderr_tail": "2026-12-17 17:15:13,678 WARNING openminion.modules.context.service: context selection credit failed id=305b42b969604257b6ffcad17d497852: record not found: 305b42b969604257b6ffcad17d497852\n2026-12-17 17:15:13,714 WARNING openminion.modules.context.service: context selection credit failed id=305b42b969604257b6ffcad17d497852: record not found: 305b42b969604257b6ffcad17d497852\n2026-12-17 17:15:15,256 WARNING openminion.modules.context.service: context selection credit failed id=305b42b969604257b6ffcad17d497852: record not found: 305b42b969604257b6ffcad17d497852\n2026-12-17 17:15:15,316 WARNING openminion.modules.context.service: context selection credit failed id=305b42b969604257b6ffcad17d497852: record not found: 305b42b969604257b6ffcad17d497852\n",
+        "output_sha256": "91c26558b90c5039",
         "installed_sha256": "5979610bb7039f402bfa4342901661c106db22bb54736da506723ff53e168d5d"
       },
       {
         "version": "0.1.26",
         "rc": 0,
-        "seconds": 4.23,
+        "seconds": 5.54,
         "stdout_tail": "FIXED: memory notes stay inside their agent/session scope; beta_prompt_has_fact=False beta_default_search_leak=False beta_foreign_scope=error/POLICY_DENIED other_session_scope=error/POLICY_DENIED\n",
-        "stderr_tail": "2026-12-17 12:44:15,993 WARNING openminion.modules.context.service: context selection credit failed id=d1e7a015f139460bbdf555b1c69112f3: record not found: d1e7a015f139460bbdf555b1c69112f3\n2026-12-17 12:44:16,021 WARNING openminion.modules.context.service: context selection credit failed id=d1e7a015f139460bbdf555b1c69112f3: record not found: d1e7a015f139460bbdf555b1c69112f3\n2026-12-17 12:44:17,103 WARNING openminion.modules.context.service: context selection credit failed id=d1e7a015f139460bbdf555b1c69112f3: record not found: d1e7a015f139460bbdf555b1c69112f3\n2026-12-17 12:44:17,141 WARNING openminion.modules.context.service: context selection credit failed id=d1e7a015f139460bbdf555b1c69112f3: record not found: d1e7a015f139460bbdf555b1c69112f3\n",
-        "output_sha256": "99da8f1c23360b4b",
+        "stderr_tail": "2026-12-17 17:15:19,300 WARNING openminion.modules.context.service: context selection credit failed id=4f0f447e2dab484c8ce6aad5aa8e06cf: record not found: 4f0f447e2dab484c8ce6aad5aa8e06cf\n2026-12-17 17:15:19,336 WARNING openminion.modules.context.service: context selection credit failed id=4f0f447e2dab484c8ce6aad5aa8e06cf: record not found: 4f0f447e2dab484c8ce6aad5aa8e06cf\n2026-12-17 17:15:20,743 WARNING openminion.modules.context.service: context selection credit failed id=4f0f447e2dab484c8ce6aad5aa8e06cf: record not found: 4f0f447e2dab484c8ce6aad5aa8e06cf\n2026-12-17 17:15:20,789 WARNING openminion.modules.context.service: context selection credit failed id=4f0f447e2dab484c8ce6aad5aa8e06cf: record not found: 4f0f447e2dab484c8ce6aad5aa8e06cf\n",
+        "output_sha256": "3802b47ebb45ddc4",
         "installed_sha256": "5979610bb7039f402bfa4342901661c106db22bb54736da506723ff53e168d5d"
       }
     ],
@@ -345,19 +345,19 @@
       {
         "version": "0.1.27",
         "rc": 0,
-        "seconds": 4.43,
+        "seconds": 5.99,
         "stdout_tail": "FIXED: memory notes stay inside their agent/session scope; beta_prompt_has_fact=False beta_default_search_leak=False beta_foreign_scope=error/POLICY_DENIED other_session_scope=error/POLICY_DENIED\n",
-        "stderr_tail": "2026-12-17 12:44:20,330 WARNING openminion.modules.context.service: context selection credit failed id=b82b756c1ad3406cbe34ec7047849b29: record not found: b82b756c1ad3406cbe34ec7047849b29\n2026-12-17 12:44:20,360 WARNING openminion.modules.context.service: context selection credit failed id=b82b756c1ad3406cbe34ec7047849b29: record not found: b82b756c1ad3406cbe34ec7047849b29\n2026-12-17 12:44:21,433 WARNING openminion.modules.context.service: context selection credit failed id=b82b756c1ad3406cbe34ec7047849b29: record not found: b82b756c1ad3406cbe34ec7047849b29\n2026-12-17 12:44:21,472 WARNING openminion.modules.context.service: context selection credit failed id=b82b756c1ad3406cbe34ec7047849b29: record not found: b82b756c1ad3406cbe34ec7047849b29\n",
-        "output_sha256": "5caddb8661677118",
+        "stderr_tail": "2026-12-17 17:15:24,490 WARNING openminion.modules.context.service: context selection credit failed id=1b9209a9b6f44a24b0ef17846ce0ce00: record not found: 1b9209a9b6f44a24b0ef17846ce0ce00\n2026-12-17 17:15:24,526 WARNING openminion.modules.context.service: context selection credit failed id=1b9209a9b6f44a24b0ef17846ce0ce00: record not found: 1b9209a9b6f44a24b0ef17846ce0ce00\n2026-12-17 17:15:26,323 WARNING openminion.modules.context.service: context selection credit failed id=1b9209a9b6f44a24b0ef17846ce0ce00: record not found: 1b9209a9b6f44a24b0ef17846ce0ce00\n2026-12-17 17:15:26,501 WARNING openminion.modules.context.service: context selection credit failed id=1b9209a9b6f44a24b0ef17846ce0ce00: record not found: 1b9209a9b6f44a24b0ef17846ce0ce00\n",
+        "output_sha256": "2ecfce8b4a880dfe",
         "installed_sha256": "801da1b7e78a13567b96212af613e6bae7441a049cee6b501a29601c1dffc1d2"
       },
       {
         "version": "0.1.27",
         "rc": 0,
-        "seconds": 4.38,
+        "seconds": 6.09,
         "stdout_tail": "FIXED: memory notes stay inside their agent/session scope; beta_prompt_has_fact=False beta_default_search_leak=False beta_foreign_scope=error/POLICY_DENIED other_session_scope=error/POLICY_DENIED\n",
-        "stderr_tail": "2026-12-17 12:44:24,739 WARNING openminion.modules.context.service: context selection credit failed id=bdfa0be017804f489a26007411441060: record not found: bdfa0be017804f489a26007411441060\n2026-12-17 12:44:24,768 WARNING openminion.modules.context.service: context selection credit failed id=bdfa0be017804f489a26007411441060: record not found: bdfa0be017804f489a26007411441060\n2026-12-17 12:44:25,828 WARNING openminion.modules.context.service: context selection credit failed id=bdfa0be017804f489a26007411441060: record not found: bdfa0be017804f489a26007411441060\n2026-12-17 12:44:25,868 WARNING openminion.modules.context.service: context selection credit failed id=bdfa0be017804f489a26007411441060: record not found: bdfa0be017804f489a26007411441060\n",
-        "output_sha256": "be4d68d2b8e4ee3a",
+        "stderr_tail": "2026-12-17 17:15:30,565 WARNING openminion.modules.context.service: context selection credit failed id=c210fa0084c247fcb6028e29a7e9ca23: record not found: c210fa0084c247fcb6028e29a7e9ca23\n2026-12-17 17:15:30,601 WARNING openminion.modules.context.service: context selection credit failed id=c210fa0084c247fcb6028e29a7e9ca23: record not found: c210fa0084c247fcb6028e29a7e9ca23\n2026-12-17 17:15:32,837 WARNING openminion.modules.context.service: context selection credit failed id=c210fa0084c247fcb6028e29a7e9ca23: record not found: c210fa0084c247fcb6028e29a7e9ca23\n2026-12-17 17:15:32,883 WARNING openminion.modules.context.service: context selection credit failed id=c210fa0084c247fcb6028e29a7e9ca23: record not found: c210fa0084c247fcb6028e29a7e9ca23\n",
+        "output_sha256": "d2d2194063640d1f",
         "installed_sha256": "801da1b7e78a13567b96212af613e6bae7441a049cee6b501a29601c1dffc1d2"
       }
     ],
@@ -365,19 +365,19 @@
       {
         "version": "dev",
         "rc": 0,
-        "seconds": 4.63,
+        "seconds": 5.74,
         "stdout_tail": "FIXED: memory notes stay inside their agent/session scope; beta_prompt_has_fact=False beta_default_search_leak=False beta_foreign_scope=error/POLICY_DENIED other_session_scope=error/POLICY_DENIED\n",
-        "stderr_tail": "2026-12-17 12:44:29,394 WARNING openminion.modules.context.service: context selection credit failed id=12f93fc6ca35489297e21ec1a61caf55: record not found: 12f93fc6ca35489297e21ec1a61caf55\n2026-12-17 12:44:29,425 WARNING openminion.modules.context.service: context selection credit failed id=12f93fc6ca35489297e21ec1a61caf55: record not found: 12f93fc6ca35489297e21ec1a61caf55\n2026-12-17 12:44:30,525 WARNING openminion.modules.context.service: context selection credit failed id=12f93fc6ca35489297e21ec1a61caf55: record not found: 12f93fc6ca35489297e21ec1a61caf55\n2026-12-17 12:44:30,564 WARNING openminion.modules.context.service: context selection credit failed id=12f93fc6ca35489297e21ec1a61caf55: record not found: 12f93fc6ca35489297e21ec1a61caf55\n",
-        "output_sha256": "e634c5ecf5c98509",
+        "stderr_tail": "2026-12-17 17:15:36,702 WARNING openminion.modules.context.service: context selection credit failed id=ab60a9f475e946b9ad617879387718e9: record not found: ab60a9f475e946b9ad617879387718e9\n2026-12-17 17:15:36,737 WARNING openminion.modules.context.service: context selection credit failed id=ab60a9f475e946b9ad617879387718e9: record not found: ab60a9f475e946b9ad617879387718e9\n2026-12-17 17:15:38,512 WARNING openminion.modules.context.service: context selection credit failed id=ab60a9f475e946b9ad617879387718e9: record not found: ab60a9f475e946b9ad617879387718e9\n2026-12-17 17:15:38,582 WARNING openminion.modules.context.service: context selection credit failed id=ab60a9f475e946b9ad617879387718e9: record not found: ab60a9f475e946b9ad617879387718e9\n",
+        "output_sha256": "67a1369495c35970",
         "installed_sha256": null
       },
       {
         "version": "dev",
         "rc": 0,
-        "seconds": 4.33,
+        "seconds": 5.38,
         "stdout_tail": "FIXED: memory notes stay inside their agent/session scope; beta_prompt_has_fact=False beta_default_search_leak=False beta_foreign_scope=error/POLICY_DENIED other_session_scope=error/POLICY_DENIED\n",
-        "stderr_tail": "2026-12-17 12:44:33,795 WARNING openminion.modules.context.service: context selection credit failed id=58e4df8cbe5a40228f280209b3e77429: record not found: 58e4df8cbe5a40228f280209b3e77429\n2026-12-17 12:44:33,825 WARNING openminion.modules.context.service: context selection credit failed id=58e4df8cbe5a40228f280209b3e77429: record not found: 58e4df8cbe5a40228f280209b3e77429\n2026-12-17 12:44:34,894 WARNING openminion.modules.context.service: context selection credit failed id=58e4df8cbe5a40228f280209b3e77429: record not found: 58e4df8cbe5a40228f280209b3e77429\n2026-12-17 12:44:34,933 WARNING openminion.modules.context.service: context selection credit failed id=58e4df8cbe5a40228f280209b3e77429: record not found: 58e4df8cbe5a40228f280209b3e77429\n",
-        "output_sha256": "1e3bac529746e898",
+        "stderr_tail": "2026-12-17 17:15:42,380 WARNING openminion.modules.context.service: context selection credit failed id=4818a91cc2574c86baad370ee39c93ca: record not found: 4818a91cc2574c86baad370ee39c93ca\n2026-12-17 17:15:42,416 WARNING openminion.modules.context.service: context selection credit failed id=4818a91cc2574c86baad370ee39c93ca: record not found: 4818a91cc2574c86baad370ee39c93ca\n2026-12-17 17:15:44,030 WARNING openminion.modules.context.service: context selection credit failed id=4818a91cc2574c86baad370ee39c93ca: record not found: 4818a91cc2574c86baad370ee39c93ca\n2026-12-17 17:15:44,077 WARNING openminion.modules.context.service: context selection credit failed id=4818a91cc2574c86baad370ee39c93ca: record not found: 4818a91cc2574c86baad370ee39c93ca\n",
+        "output_sha256": "edd4ab1bbde5064c",
         "installed_sha256": null
       }
     ]
@@ -416,7 +416,7 @@
     "regressed": null,
     "note": "bug not reproduced on any tested release"
   },
-  "updated": "2026-12-17T12:44:35+00:00",
+  "updated": "2026-12-17T17:15:44+00:00",
   "dev_version": "0.1.27",
   "dev_commit": "fb0095b2c3c16c1129d11cbdfccad038e8a4d35d"
 }

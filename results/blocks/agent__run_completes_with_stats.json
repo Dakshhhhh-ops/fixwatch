@@ -5,19 +5,19 @@
       {
         "version": "0.1.10",
         "rc": 0,
-        "seconds": 3.63,
-        "stdout_tail": "FIXED: Agent.run completes with run facts and stats; run_state=completed run_id=True session_id=fwprobe stats={'input_tokens': 0, 'output_tokens': 0, 'cache_read_tokens': 0, 'llm_calls': 1, 'tool_calls': 0, 'tool_errors': 0, 'duration_ms': 144}\n",
+        "seconds": 2.78,
+        "stdout_tail": "FIXED: Agent.run completes with run facts and stats; run_state=completed run_id=True session_id=fwprobe stats={'input_tokens': 0, 'output_tokens': 0, 'cache_read_tokens': 0, 'llm_calls': 1, 'tool_calls': 0, 'tool_errors': 0, 'duration_ms': 125}\n",
         "stderr_tail": "",
-        "output_sha256": "7a0f8dd1dda848ef",
+        "output_sha256": "a19859463ae8865a",
         "installed_sha256": "c8f093890f1715d20af5a674d6c5d925438492cca40f87a98a26e5140a154a09"
       },
       {
         "version": "0.1.10",
         "rc": 0,
-        "seconds": 3.48,
-        "stdout_tail": "FIXED: Agent.run completes with run facts and stats; run_state=completed run_id=True session_id=fwprobe stats={'input_tokens': 0, 'output_tokens': 0, 'cache_read_tokens': 0, 'llm_calls': 1, 'tool_calls': 0, 'tool_errors': 0, 'duration_ms': 125}\n",
+        "seconds": 2.93,
+        "stdout_tail": "FIXED: Agent.run completes with run facts and stats; run_state=completed run_id=True session_id=fwprobe stats={'input_tokens': 0, 'output_tokens': 0, 'cache_read_tokens': 0, 'llm_calls': 1, 'tool_calls': 0, 'tool_errors': 0, 'duration_ms': 107}\n",
         "stderr_tail": "",
-        "output_sha256": "a19859463ae8865a",
+        "output_sha256": "d70a0af19aba669c",
         "installed_sha256": "c8f093890f1715d20af5a674d6c5d925438492cca40f87a98a26e5140a154a09"
       }
     ],
@@ -25,19 +25,19 @@
       {
         "version": "0.1.11",
         "rc": 0,
-        "seconds": 3.58,
-        "stdout_tail": "FIXED: Agent.run completes with run facts and stats; run_state=completed run_id=True session_id=fwprobe stats={'input_tokens': 0, 'output_tokens': 0, 'cache_read_tokens': 0, 'llm_calls': 1, 'tool_calls': 0, 'tool_errors': 0, 'duration_ms': 122}\n",
+        "seconds": 2.83,
+        "stdout_tail": "FIXED: Agent.run completes with run facts and stats; run_state=completed run_id=True session_id=fwprobe stats={'input_tokens': 0, 'output_tokens': 0, 'cache_read_tokens': 0, 'llm_calls': 1, 'tool_calls': 0, 'tool_errors': 0, 'duration_ms': 104}\n",
         "stderr_tail": "",
-        "output_sha256": "7930f20a816c7c8c",
+        "output_sha256": "3d8bc6eb37c7267d",
         "installed_sha256": "90bbe2bc1fe0f57bc74dbe478c96411006ccc2429295e12fe0b05fd79db6e29b"
       },
       {
         "version": "0.1.11",
         "rc": 0,
-        "seconds": 3.68,
-        "stdout_tail": "FIXED: Agent.run completes with run facts and stats; run_state=completed run_id=True session_id=fwprobe stats={'input_tokens': 0, 'output_tokens': 0, 'cache_read_tokens': 0, 'llm_calls': 1, 'tool_calls': 0, 'tool_errors': 0, 'duration_ms': 203}\n",
+        "seconds": 2.78,
+        "stdout_tail": "FIXED: Agent.run completes with run facts and stats; run_state=completed run_id=True session_id=fwprobe stats={'input_tokens': 0, 'output_tokens': 0, 'cache_read_tokens': 0, 'llm_calls': 1, 'tool_calls': 0, 'tool_errors': 0, 'duration_ms': 103}\n",
         "stderr_tail": "",
-        "output_sha256": "7667296d2d80e6b1",
+        "output_sha256": "7f0d910802a02a8c",
         "installed_sha256": "90bbe2bc1fe0f57bc74dbe478c96411006ccc2429295e12fe0b05fd79db6e29b"
       }
     ],
@@ -45,19 +45,19 @@
       {
         "version": "0.1.12",
         "rc": 0,
-        "seconds": 3.78,
-        "stdout_tail": "FIXED: Agent.run completes with run facts and stats; run_state=completed run_id=True session_id=fwprobe stats={'input_tokens': 0, 'output_tokens': 0, 'cache_read_tokens': 0, 'llm_calls': 1, 'tool_calls': 0, 'tool_errors': 0, 'duration_ms': 121}\n",
+        "seconds": 2.74,
+        "stdout_tail": "FIXED: Agent.run completes with run facts and stats; run_state=completed run_id=True session_id=fwprobe stats={'input_tokens': 0, 'output_tokens': 0, 'cache_read_tokens': 0, 'llm_calls': 1, 'tool_calls': 0, 'tool_errors': 0, 'duration_ms': 103}\n",
         "stderr_tail": "",
-        "output_sha256": "9d74d61d59d32d68",
+        "output_sha256": "7f0d910802a02a8c",
         "installed_sha256": "0d9c241e8575a42d54169d50a3db112c23f9980737a593d914ce30090ca74812"
       },
       {
         "version": "0.1.12",
         "rc": 0,
-        "seconds": 3.43,
-        "stdout_tail": "FIXED: Agent.run completes with run facts and stats; run_state=completed run_id=True session_id=fwprobe stats={'input_tokens': 0, 'output_tokens': 0, 'cache_read_tokens': 0, 'llm_calls': 1, 'tool_calls': 0, 'tool_errors': 0, 'duration_ms': 108}\n",
+        "seconds": 2.78,
+        "stdout_tail": "FIXED: Agent.run completes with run facts and stats; run_state=completed run_id=True session_id=fwprobe stats={'input_tokens': 0, 'output_tokens': 0, 'cache_read_tokens': 0, 'llm_calls': 1, 'tool_calls': 0, 'tool_errors': 0, 'duration_ms': 117}\n",
         "stderr_tail": "",
-        "output_sha256": "aab131dd7c2bd835",
+        "output_sha256": "83bdb4a112f0ef45",
         "installed_sha256": "0d9c241e8575a42d54169d50a3db112c23f9980737a593d914ce30090ca74812"
       }
     ],
@@ -65,19 +65,19 @@
       {
         "version": "0.1.13",
         "rc": 0,
-        "seconds": 3.49,
-        "stdout_tail": "FIXED: Agent.run completes with run facts and stats; run_state=completed run_id=True session_id=fwprobe stats={'input_tokens': 0, 'output_tokens': 0, 'cache_read_tokens': 0, 'llm_calls': 1, 'tool_calls': 0, 'tool_errors': 0, 'duration_ms': 104}\n",
+        "seconds": 2.93,
+        "stdout_tail": "FIXED: Agent.run completes with run facts and stats; run_state=completed run_id=True session_id=fwprobe stats={'input_tokens': 0, 'output_tokens': 0, 'cache_read_tokens': 0, 'llm_calls': 1, 'tool_calls': 0, 'tool_errors': 0, 'duration_ms': 118}\n",
         "stderr_tail": "",
-        "output_sha256": "3d8bc6eb37c7267d",
+        "output_sha256": "f39f3312dcd1a1ed",
         "installed_sha256": "266033a0a438b2fccc64b5ffec7a7929789108a4962347d6d57dfeb1cfd55897"
       },
       {
         "version": "0.1.13",
         "rc": 0,
-        "seconds": 4.38,
-        "stdout_tail": "FIXED: Agent.run completes with run facts and stats; run_state=completed run_id=True session_id=fwprobe stats={'input_tokens': 0, 'output_tokens': 0, 'cache_read_tokens': 0, 'llm_calls': 1, 'tool_calls': 0, 'tool_errors': 0, 'duration_ms': 448}\n",
+        "seconds": 2.98,
+        "stdout_tail": "FIXED: Agent.run completes with run facts and stats; run_state=completed run_id=True session_id=fwprobe stats={'input_tokens': 0, 'output_tokens': 0, 'cache_read_tokens': 0, 'llm_calls': 1, 'tool_calls': 0, 'tool_errors': 0, 'duration_ms': 104}\n",
         "stderr_tail": "",
-        "output_sha256": "34dd8f126a581cd7",
+        "output_sha256": "3d8bc6eb37c7267d",
         "installed_sha256": "266033a0a438b2fccc64b5ffec7a7929789108a4962347d6d57dfeb1cfd55897"
       }
     ],
@@ -85,19 +85,19 @@
       {
         "version": "0.1.14",
         "rc": 0,
-        "seconds": 3.53,
-        "stdout_tail": "FIXED: Agent.run completes with run facts and stats; run_state=completed run_id=True session_id=fwprobe stats={'input_tokens': 0, 'output_tokens': 0, 'cache_read_tokens': 0, 'llm_calls': 1, 'tool_calls': 0, 'tool_errors': 0, 'duration_ms': 108}\n",
+        "seconds": 2.98,
+        "stdout_tail": "FIXED: Agent.run completes with run facts and stats; run_state=completed run_id=True session_id=fwprobe stats={'input_tokens': 0, 'output_tokens': 0, 'cache_read_tokens': 0, 'llm_calls': 1, 'tool_calls': 0, 'tool_errors': 0, 'duration_ms': 103}\n",
         "stderr_tail": "",
-        "output_sha256": "aab131dd7c2bd835",
+        "output_sha256": "7f0d910802a02a8c",
         "installed_sha256": "efd06138b2f10da019954539f5e33749aea4cd81727436d659efe0821345f3c4"
       },
       {
         "version": "0.1.14",
         "rc": 0,
-        "seconds": 4.18,
-        "stdout_tail": "FIXED: Agent.run completes with run facts and stats; run_state=completed run_id=True session_id=fwprobe stats={'input_tokens': 0, 'output_tokens': 0, 'cache_read_tokens': 0, 'llm_calls': 1, 'tool_calls': 0, 'tool_errors': 0, 'duration_ms': 479}\n",
+        "seconds": 2.88,
+        "stdout_tail": "FIXED: Agent.run completes with run facts and stats; run_state=completed run_id=True session_id=fwprobe stats={'input_tokens': 0, 'output_tokens': 0, 'cache_read_tokens': 0, 'llm_calls': 1, 'tool_calls': 0, 'tool_errors': 0, 'duration_ms': 115}\n",
         "stderr_tail": "",
-        "output_sha256": "6df00c9fe486869e",
+        "output_sha256": "7adaa1cba6a0b3f4",
         "installed_sha256": "efd06138b2f10da019954539f5e33749aea4cd81727436d659efe0821345f3c4"
       }
     ],
@@ -105,19 +105,19 @@
       {
         "version": "0.1.15",
         "rc": 0,
-        "seconds": 4.18,
-        "stdout_tail": "FIXED: Agent.run completes with run facts and stats; run_state=completed run_id=True session_id=fwprobe stats={'input_tokens': 0, 'output_tokens': 0, 'cache_read_tokens': 0, 'llm_calls': 1, 'tool_calls': 0, 'tool_errors': 0, 'duration_ms': 472}\n",
+        "seconds": 2.88,
+        "stdout_tail": "FIXED: Agent.run completes with run facts and stats; run_state=completed run_id=True session_id=fwprobe stats={'input_tokens': 0, 'output_tokens': 0, 'cache_read_tokens': 0, 'llm_calls': 1, 'tool_calls': 0, 'tool_errors': 0, 'duration_ms': 106}\n",
         "stderr_tail": "",
-        "output_sha256": "972972fe5c8ba602",
+        "output_sha256": "0550df93f80c0cd2",
         "installed_sha256": "133e403668f24219b66ea1789902229d225e3570fae4c5ede3644746b1594e47"
       },
       {
         "version": "0.1.15",
         "rc": 0,
-        "seconds": 3.86,
-        "stdout_tail": "FIXED: Agent.run completes with run facts and stats; run_state=completed run_id=True session_id=fwprobe stats={'input_tokens': 0, 'output_tokens': 0, 'cache_read_tokens': 0, 'llm_calls': 1, 'tool_calls': 0, 'tool_errors': 0, 'duration_ms': 106}\n",
+        "seconds": 2.88,
+        "stdout_tail": "FIXED: Agent.run completes with run facts and stats; run_state=completed run_id=True session_id=fwprobe stats={'input_tokens': 0, 'output_tokens': 0, 'cache_read_tokens': 0, 'llm_calls': 1, 'tool_calls': 0, 'tool_errors': 0, 'duration_ms': 110}\n",
         "stderr_tail": "",
-        "output_sha256": "0550df93f80c0cd2",
+        "output_sha256": "49c8b0a4e895ec09",
         "installed_sha256": "133e403668f24219b66ea1789902229d225e3570fae4c5ede3644746b1594e47"
       }
     ],
@@ -125,19 +125,19 @@
       {
         "version": "0.1.16",
         "rc": 0,
-        "seconds": 4.33,
-        "stdout_tail": "FIXED: Agent.run completes with run facts and stats; run_state=completed run_id=True session_id=fwprobe stats={'input_tokens': 0, 'output_tokens': 0, 'cache_read_tokens': 0, 'llm_calls': 1, 'tool_calls': 0, 'tool_errors': 0, 'duration_ms': 338}\n",
+        "seconds": 2.88,
+        "stdout_tail": "FIXED: Agent.run completes with run facts and stats; run_state=completed run_id=True session_id=fwprobe stats={'input_tokens': 0, 'output_tokens': 0, 'cache_read_tokens': 0, 'llm_calls': 1, 'tool_calls': 0, 'tool_errors': 0, 'duration_ms': 108}\n",
         "stderr_tail": "",
-        "output_sha256": "bbbc33f873781daf",
+        "output_sha256": "aab131dd7c2bd835",
         "installed_sha256": "d320ede956aa85f13949d157494ad822ca4ac5f0744f763099d589e9f1b8e2ca"
       },
       {
         "version": "0.1.16",
         "rc": 0,
-        "seconds": 3.58,
-        "stdout_tail": "FIXED: Agent.run completes with run facts and stats; run_state=completed run_id=True session_id=fwprobe stats={'input_tokens': 0, 'output_tokens': 0, 'cache_read_tokens': 0, 'llm_calls': 1, 'tool_calls': 0, 'tool_errors': 0, 'duration_ms': 176}\n",
+        "seconds": 2.93,
+        "stdout_tail": "FIXED: Agent.run completes with run facts and stats; run_state=completed run_id=True session_id=fwprobe stats={'input_tokens': 0, 'output_tokens': 0, 'cache_read_tokens': 0, 'llm_calls': 1, 'tool_calls': 0, 'tool_errors': 0, 'duration_ms': 110}\n",
         "stderr_tail": "",
-        "output_sha256": "e37c040e8e02f132",
+        "output_sha256": "49c8b0a4e895ec09",
         "installed_sha256": "d320ede956aa85f13949d157494ad822ca4ac5f0744f763099d589e9f1b8e2ca"
       }
     ],
@@ -145,19 +145,19 @@
       {
         "version": "0.1.17",
         "rc": 0,
-        "seconds": 3.68,
-        "stdout_tail": "FIXED: Agent.run completes with run facts and stats; run_state=completed run_id=True session_id=fwprobe stats={'input_tokens': 0, 'output_tokens': 0, 'cache_read_tokens': 0, 'llm_calls': 1, 'tool_calls': 0, 'tool_errors': 0, 'duration_ms': 121}\n",
+        "seconds": 2.93,
+        "stdout_tail": "FIXED: Agent.run completes with run facts and stats; run_state=completed run_id=True session_id=fwprobe stats={'input_tokens': 0, 'output_tokens': 0, 'cache_read_tokens': 0, 'llm_calls': 1, 'tool_calls': 0, 'tool_errors': 0, 'duration_ms': 117}\n",
         "stderr_tail": "",
-        "output_sha256": "9d74d61d59d32d68",
+        "output_sha256": "83bdb4a112f0ef45",
         "installed_sha256": "84e50edf39044917df8f15d9ffb432af97a95ba5c6a88d5af60004a87bc9df2c"
       },
       {
         "version": "0.1.17",
         "rc": 0,
-        "seconds": 3.63,
-        "stdout_tail": "FIXED: Agent.run completes with run facts and stats; run_state=completed run_id=True session_id=fwprobe stats={'input_tokens': 0, 'output_tokens': 0, 'cache_read_tokens': 0, 'llm_calls': 1, 'tool_calls': 0, 'tool_errors': 0, 'duration_ms': 110}\n",
+        "seconds": 2.87,
+        "stdout_tail": "FIXED: Agent.run completes with run facts and stats; run_state=completed run_id=True session_id=fwprobe stats={'input_tokens': 0, 'output_tokens': 0, 'cache_read_tokens': 0, 'llm_calls': 1, 'tool_calls': 0, 'tool_errors': 0, 'duration_ms': 107}\n",
         "stderr_tail": "",
-        "output_sha256": "49c8b0a4e895ec09",
+        "output_sha256": "d70a0af19aba669c",
         "installed_sha256": "84e50edf39044917df8f15d9ffb432af97a95ba5c6a88d5af60004a87bc9df2c"
       }
     ],
@@ -165,19 +165,19 @@
       {
         "version": "0.1.18",
         "rc": 0,
-        "seconds": 3.33,
-        "stdout_tail": "FIXED: Agent.run completes with run facts and stats; run_state=completed run_id=True session_id=fwprobe stats={'input_tokens': 0, 'output_tokens': 0, 'cache_read_tokens': 0, 'llm_calls': 4, 'tool_calls': 0, 'tool_errors': 0, 'duration_ms': 105}\n",
+        "seconds": 2.83,
+        "stdout_tail": "FIXED: Agent.run completes with run facts and stats; run_state=completed run_id=True session_id=fwprobe stats={'input_tokens': 0, 'output_tokens': 0, 'cache_read_tokens': 0, 'llm_calls': 4, 'tool_calls': 0, 'tool_errors': 0, 'duration_ms': 109}\n",
         "stderr_tail": "",
-        "output_sha256": "cf3d9381c3adb8b8",
+        "output_sha256": "97a7c9606737fed2",
         "installed_sha256": "3b13cba5ef9dc196c5a83126cbeed58c900367f99234478c78ef6d3577814169"
       },
       {
         "version": "0.1.18",
         "rc": 0,
-        "seconds": 3.63,
-        "stdout_tail": "FIXED: Agent.run completes with run facts and stats; run_state=completed run_id=True session_id=fwprobe stats={'input_tokens': 0, 'output_tokens': 0, 'cache_read_tokens': 0, 'llm_calls': 4, 'tool_calls': 0, 'tool_errors': 0, 'duration_ms': 117}\n",
+        "seconds": 2.78,
+        "stdout_tail": "FIXED: Agent.run completes with run facts and stats; run_state=completed run_id=True session_id=fwprobe stats={'input_tokens': 0, 'output_tokens': 0, 'cache_read_tokens': 0, 'llm_calls': 4, 'tool_calls': 0, 'tool_errors': 0, 'duration_ms': 106}\n",
         "stderr_tail": "",
-        "output_sha256": "bb401cb43cd7acc3",
+        "output_sha256": "13795b4093d60af7",
         "installed_sha256": "3b13cba5ef9dc196c5a83126cbeed58c900367f99234478c78ef6d3577814169"
       }
     ],
@@ -185,19 +185,19 @@
       {
         "version": "0.1.19",
         "rc": 0,
-        "seconds": 4.08,
-        "stdout_tail": "FIXED: Agent.run completes with run facts and stats; run_state=completed run_id=True session_id=fwprobe stats={'input_tokens': 0, 'output_tokens': 0, 'cache_read_tokens': 0, 'llm_calls': 4, 'tool_calls': 0, 'tool_errors': 0, 'duration_ms': 234}\n",
+        "seconds": 2.78,
+        "stdout_tail": "FIXED: Agent.run completes with run facts and stats; run_state=completed run_id=True session_id=fwprobe stats={'input_tokens': 0, 'output_tokens': 0, 'cache_read_tokens': 0, 'llm_calls': 4, 'tool_calls': 0, 'tool_errors': 0, 'duration_ms': 116}\n",
         "stderr_tail": "",
-        "output_sha256": "ec5510a29836c182",
+        "output_sha256": "29e1187e3d93d261",
         "installed_sha256": "186d310f1ef753b058dd6e48dfc1282bcbea0e52ba7c78314f063fafc8b27436"
       },
       {
         "version": "0.1.19",
         "rc": 0,
-        "seconds": 3.78,
-        "stdout_tail": "FIXED: Agent.run completes with run facts and stats; run_state=completed run_id=True session_id=fwprobe stats={'input_tokens': 0, 'output_tokens': 0, 'cache_read_tokens': 0, 'llm_calls': 4, 'tool_calls': 0, 'tool_errors': 0, 'duration_ms': 120}\n",
+        "seconds": 2.78,
+        "stdout_tail": "FIXED: Agent.run completes with run facts and stats; run_state=completed run_id=True session_id=fwprobe stats={'input_tokens': 0, 'output_tokens': 0, 'cache_read_tokens': 0, 'llm_calls': 4, 'tool_calls': 0, 'tool_errors': 0, 'duration_ms': 121}\n",
         "stderr_tail": "",
-        "output_sha256": "eddeb5645998a9de",
+        "output_sha256": "64d7b0fcdce0609f",
         "installed_sha256": "186d310f1ef753b058dd6e48dfc1282bcbea0e52ba7c78314f063fafc8b27436"
       }
     ],
@@ -205,19 +205,19 @@
       {
         "version": "0.1.20",
         "rc": 0,
-        "seconds": 3.73,
-        "stdout_tail": "FIXED: Agent.run completes with run facts and stats; run_state=completed run_id=True session_id=fwprobe stats={'input_tokens': 0, 'output_tokens': 0, 'cache_read_tokens': 0, 'llm_calls': 4, 'tool_calls': 0, 'tool_errors': 0, 'duration_ms': 128}\n",
+        "seconds": 3.08,
+        "stdout_tail": "FIXED: Agent.run completes with run facts and stats; run_state=completed run_id=True session_id=fwprobe stats={'input_tokens': 0, 'output_tokens': 0, 'cache_read_tokens': 0, 'llm_calls': 4, 'tool_calls': 0, 'tool_errors': 0, 'duration_ms': 125}\n",
         "stderr_tail": "",
-        "output_sha256": "01c83186a231ad28",
+        "output_sha256": "6ff1f5a5d84277fa",
         "installed_sha256": "afde81e7b3ed086b897b6a5a2850c9d274213f8444cf0a5edeb0f261cfa21e19"
       },
       {
         "version": "0.1.20",
         "rc": 0,
-        "seconds": 3.74,
-        "stdout_tail": "FIXED: Agent.run completes with run facts and stats; run_state=completed run_id=True session_id=fwprobe stats={'input_tokens': 0, 'output_tokens': 0, 'cache_read_tokens': 0, 'llm_calls': 4, 'tool_calls': 0, 'tool_errors': 0, 'duration_ms': 149}\n",
+        "seconds": 2.78,
+        "stdout_tail": "FIXED: Agent.run completes with run facts and stats; run_state=completed run_id=True session_id=fwprobe stats={'input_tokens': 0, 'output_tokens': 0, 'cache_read_tokens': 0, 'llm_calls': 4, 'tool_calls': 0, 'tool_errors': 0, 'duration_ms': 112}\n",
         "stderr_tail": "",
-        "output_sha256": "5bd5f92468c3b63a",
+        "output_sha256": "92efdd8db3f5ab97",
         "installed_sha256": "afde81e7b3ed086b897b6a5a2850c9d274213f8444cf0a5edeb0f261cfa21e19"
       }
     ],
@@ -225,19 +225,19 @@
       {
         "version": "0.1.21",
         "rc": 0,
-        "seconds": 3.73,
-        "stdout_tail": "FIXED: Agent.run completes with run facts and stats; run_state=completed run_id=True session_id=fwprobe stats={'input_tokens': 0, 'output_tokens': 0, 'cache_read_tokens': 0, 'llm_calls': 4, 'tool_calls': 0, 'tool_errors': 0, 'duration_ms': 121}\n",
+        "seconds": 2.78,
+        "stdout_tail": "FIXED: Agent.run completes with run facts and stats; run_state=completed run_id=True session_id=fwprobe stats={'input_tokens': 0, 'output_tokens': 0, 'cache_read_tokens': 0, 'llm_calls': 4, 'tool_calls': 0, 'tool_errors': 0, 'duration_ms': 113}\n",
         "stderr_tail": "",
-        "output_sha256": "64d7b0fcdce0609f",
+        "output_sha256": "75a6324533f9a016",
         "installed_sha256": "6e444c362dbf880e865f278b38370a915297c457cabc145ebdc233ab93aa4833"
       },
       {
         "version": "0.1.21",
         "rc": 0,
-        "seconds": 4.33,
-        "stdout_tail": "FIXED: Agent.run completes with run facts and stats; run_state=completed run_id=True session_id=fwprobe stats={'input_tokens': 0, 'output_tokens': 0, 'cache_read_tokens': 0, 'llm_calls': 4, 'tool_calls': 0, 'tool_errors': 0, 'duration_ms': 164}\n",
+        "seconds": 3.03,
+        "stdout_tail": "FIXED: Agent.run completes with run facts and stats; run_state=completed run_id=True session_id=fwprobe stats={'input_tokens': 0, 'output_tokens': 0, 'cache_read_tokens': 0, 'llm_calls': 4, 'tool_calls': 0, 'tool_errors': 0, 'duration_ms': 124}\n",
         "stderr_tail": "",
-        "output_sha256": "94388ec7cb244dc2",
+        "output_sha256": "7e3131029eba502a",
         "installed_sha256": "6e444c362dbf880e865f278b38370a915297c457cabc145ebdc233ab93aa4833"
       }
     ],
@@ -245,19 +245,19 @@
       {
         "version": "0.1.22",
         "rc": 0,
-        "seconds": 3.98,
-        "stdout_tail": "FIXED: Agent.run completes with run facts and stats; run_state=completed run_id=True session_id=fwprobe stats={'input_tokens': 0, 'output_tokens': 0, 'cache_read_tokens': 0, 'llm_calls': 4, 'tool_calls': 0, 'tool_errors': 0, 'duration_ms': 208}\n",
+        "seconds": 3.03,
+        "stdout_tail": "FIXED: Agent.run completes with run facts and stats; run_state=completed run_id=True session_id=fwprobe stats={'input_tokens': 0, 'output_tokens': 0, 'cache_read_tokens': 0, 'llm_calls': 4, 'tool_calls': 0, 'tool_errors': 0, 'duration_ms': 124}\n",
         "stderr_tail": "",
-        "output_sha256": "1d2f095e8d4fe103",
+        "output_sha256": "7e3131029eba502a",
         "installed_sha256": "5f3ec671b74febf07818350aadcd4bfbf4c54d0706fcbfba6572605781683f4b"
       },
       {
         "version": "0.1.22",
         "rc": 0,
-        "seconds": 4.03,
-        "stdout_tail": "FIXED: Agent.run completes with run facts and stats; run_state=completed run_id=True session_id=fwprobe stats={'input_tokens': 0, 'output_tokens': 0, 'cache_read_tokens': 0, 'llm_calls': 4, 'tool_calls': 0, 'tool_errors': 0, 'duration_ms': 190}\n",
+        "seconds": 2.83,
+        "stdout_tail": "FIXED: Agent.run completes with run facts and stats; run_state=completed run_id=True session_id=fwprobe stats={'input_tokens': 0, 'output_tokens': 0, 'cache_read_tokens': 0, 'llm_calls': 4, 'tool_calls': 0, 'tool_errors': 0, 'duration_ms': 113}\n",
         "stderr_tail": "",
-        "output_sha256": "7436501e8a0ce339",
+        "output_sha256": "75a6324533f9a016",
         "installed_sha256": "5f3ec671b74febf07818350aadcd4bfbf4c54d0706fcbfba6572605781683f4b"
       }
     ],
@@ -265,19 +265,19 @@
       {
         "version": "0.1.23",
         "rc": 0,
-        "seconds": 3.53,
-        "stdout_tail": "FIXED: Agent.run completes with run facts and stats; run_state=completed run_id=True session_id=fwprobe stats={'input_tokens': 0, 'output_tokens': 0, 'cache_read_tokens': 0, 'llm_calls': 4, 'tool_calls': 0, 'tool_errors': 0, 'duration_ms': 118}\n",
+        "seconds": 2.83,
+        "stdout_tail": "FIXED: Agent.run completes with run facts and stats; run_state=completed run_id=True session_id=fwprobe stats={'input_tokens': 0, 'output_tokens': 0, 'cache_read_tokens': 0, 'llm_calls': 4, 'tool_calls': 0, 'tool_errors': 0, 'duration_ms': 111}\n",
         "stderr_tail": "",
-        "output_sha256": "9f9c025da0ff808d",
+        "output_sha256": "fdd30f05e05cbf5c",
         "installed_sha256": "04e5e0a8af9645b74fac1b74adb680508ce3de367739f23eac4ffa220d53affa"
       },
       {
         "version": "0.1.23",
         "rc": 0,
-        "seconds": 3.48,
-        "stdout_tail": "FIXED: Agent.run completes with run facts and stats; run_state=completed run_id=True session_id=fwprobe stats={'input_tokens': 0, 'output_tokens': 0, 'cache_read_tokens': 0, 'llm_calls': 4, 'tool_calls': 0, 'tool_errors': 0, 'duration_ms': 116}\n",
+        "seconds": 2.78,
+        "stdout_tail": "FIXED: Agent.run completes with run facts and stats; run_state=completed run_id=True session_id=fwprobe stats={'input_tokens': 0, 'output_tokens': 0, 'cache_read_tokens': 0, 'llm_calls': 4, 'tool_calls': 0, 'tool_errors': 0, 'duration_ms': 112}\n",
         "stderr_tail": "",
-        "output_sha256": "29e1187e3d93d261",
+        "output_sha256": "92efdd8db3f5ab97",
         "installed_sha256": "04e5e0a8af9645b74fac1b74adb680508ce3de367739f23eac4ffa220d53affa"
       }
     ],
@@ -285,19 +285,19 @@
       {
         "version": "0.1.24",
         "rc": 0,
-        "seconds": 4.28,
-        "stdout_tail": "FIXED: Agent.run completes with run facts and stats; run_state=completed run_id=True session_id=fwprobe stats={'input_tokens': 0, 'output_tokens': 0, 'cache_read_tokens': 0, 'llm_calls': 4, 'tool_calls': 0, 'tool_errors': 0, 'duration_ms': 207}\n",
+        "seconds": 2.89,
+        "stdout_tail": "FIXED: Agent.run completes with run facts and stats; run_state=completed run_id=True session_id=fwprobe stats={'input_tokens': 0, 'output_tokens': 0, 'cache_read_tokens': 0, 'llm_calls': 4, 'tool_calls': 0, 'tool_errors': 0, 'duration_ms': 114}\n",
         "stderr_tail": "",
-        "output_sha256": "09e634a09f3cea96",
+        "output_sha256": "4abdce7d135f4db1",
         "installed_sha256": "d93caac70fa0daed97bc32362dd9769ef607a5c75ab34e9c240dc59ce016c2ff"
       },
       {
         "version": "0.1.24",
         "rc": 0,
-        "seconds": 3.83,
-        "stdout_tail": "FIXED: Agent.run completes with run facts and stats; run_state=completed run_id=True session_id=fwprobe stats={'input_tokens': 0, 'output_tokens': 0, 'cache_read_tokens': 0, 'llm_calls': 4, 'tool_calls': 0, 'tool_errors': 0, 'duration_ms': 128}\n",
+        "seconds": 2.88,
+        "stdout_tail": "FIXED: Agent.run completes with run facts and stats; run_state=completed run_id=True session_id=fwprobe stats={'input_tokens': 0, 'output_tokens': 0, 'cache_read_tokens': 0, 'llm_calls': 4, 'tool_calls': 0, 'tool_errors': 0, 'duration_ms': 116}\n",
         "stderr_tail": "",
-        "output_sha256": "01c83186a231ad28",
+        "output_sha256": "29e1187e3d93d261",
         "installed_sha256": "d93caac70fa0daed97bc32362dd9769ef607a5c75ab34e9c240dc59ce016c2ff"
       }
     ],
@@ -305,19 +305,19 @@
       {
         "version": "0.1.25",
         "rc": 0,
-        "seconds": 4.13,
-        "stdout_tail": "FIXED: Agent.run completes with run facts and stats; run_state=completed run_id=True session_id=fwprobe stats={'input_tokens': 0, 'output_tokens': 0, 'cache_read_tokens': 0, 'llm_calls': 4, 'tool_calls': 0, 'tool_errors': 0, 'duration_ms': 144}\n",
+        "seconds": 3.13,
+        "stdout_tail": "FIXED: Agent.run completes with run facts and stats; run_state=completed run_id=True session_id=fwprobe stats={'input_tokens': 0, 'output_tokens': 0, 'cache_read_tokens': 0, 'llm_calls': 4, 'tool_calls': 0, 'tool_errors': 0, 'duration_ms': 124}\n",
         "stderr_tail": "",
-        "output_sha256": "37c4e04f988342f2",
+        "output_sha256": "7e3131029eba502a",
         "installed_sha256": "f3afb96cb733505a3a85a8ca1c4bdecf283fd9b33d91e6c21a02fed1ddea21ce"
       },
       {
         "version": "0.1.25",
         "rc": 0,
-        "seconds": 3.73,
-        "stdout_tail": "FIXED: Agent.run completes with run facts and stats; run_state=completed run_id=True session_id=fwprobe stats={'input_tokens': 0, 'output_tokens': 0, 'cache_read_tokens': 0, 'llm_calls': 4, 'tool_calls': 0, 'tool_errors': 0, 'duration_ms': 125}\n",
+        "seconds": 3.03,
+        "stdout_tail": "FIXED: Agent.run completes with run facts and stats; run_state=completed run_id=True session_id=fwprobe stats={'input_tokens': 0, 'output_tokens': 0, 'cache_read_tokens': 0, 'llm_calls': 4, 'tool_calls': 0, 'tool_errors': 0, 'duration_ms': 124}\n",
         "stderr_tail": "",
-        "output_sha256": "6ff1f5a5d84277fa",
+        "output_sha256": "7e3131029eba502a",
         "installed_sha256": "f3afb96cb733505a3a85a8ca1c4bdecf283fd9b33d91e6c21a02fed1ddea21ce"
       }
     ],
@@ -325,19 +325,19 @@
       {
         "version": "0.1.26",
         "rc": 0,
-        "seconds": 4.33,
-        "stdout_tail": "FIXED: Agent.run completes with run facts and stats; run_state=completed run_id=True session_id=fwprobe stats={'input_tokens': 0, 'output_tokens': 0, 'cache_read_tokens': 0, 'llm_calls': 4, 'tool_calls': 0, 'tool_errors': 0, 'duration_ms': 279}\n",
+        "seconds": 2.93,
+        "stdout_tail": "FIXED: Agent.run completes with run facts and stats; run_state=completed run_id=True session_id=fwprobe stats={'input_tokens': 0, 'output_tokens': 0, 'cache_read_tokens': 0, 'llm_calls': 4, 'tool_calls': 0, 'tool_errors': 0, 'duration_ms': 131}\n",
         "stderr_tail": "",
-        "output_sha256": "3bd5d837ecf0f3d2",
+        "output_sha256": "614139863f7d0a37",
         "installed_sha256": "5979610bb7039f402bfa4342901661c106db22bb54736da506723ff53e168d5d"
       },
       {
         "version": "0.1.26",
         "rc": 0,
-        "seconds": 4.38,
-        "stdout_tail": "FIXED: Agent.run completes with run facts and stats; run_state=completed run_id=True session_id=fwprobe stats={'input_tokens': 0, 'output_tokens': 0, 'cache_read_tokens': 0, 'llm_calls': 4, 'tool_calls': 0, 'tool_errors': 0, 'duration_ms': 385}\n",
+        "seconds": 3.08,
+        "stdout_tail": "FIXED: Agent.run completes with run facts and stats; run_state=completed run_id=True session_id=fwprobe stats={'input_tokens': 0, 'output_tokens': 0, 'cache_read_tokens': 0, 'llm_calls': 4, 'tool_calls': 0, 'tool_errors': 0, 'duration_ms': 113}\n",
         "stderr_tail": "",
-        "output_sha256": "1f7757843430e5a3",
+        "output_sha256": "75a6324533f9a016",
         "installed_sha256": "5979610bb7039f402bfa4342901661c106db22bb54736da506723ff53e168d5d"
       }
     ],
@@ -345,19 +345,19 @@
       {
         "version": "0.1.27",
         "rc": 0,
-        "seconds": 4.08,
-        "stdout_tail": "FIXED: Agent.run completes with run facts and stats; run_state=completed run_id=True session_id=fwprobe stats={'input_tokens': 0, 'output_tokens': 0, 'cache_read_tokens': 0, 'llm_calls': 4, 'tool_calls': 0, 'tool_errors': 0, 'duration_ms': 139}\n",
+        "seconds": 2.98,
+        "stdout_tail": "FIXED: Agent.run completes with run facts and stats; run_state=completed run_id=True session_id=fwprobe stats={'input_tokens': 0, 'output_tokens': 0, 'cache_read_tokens': 0, 'llm_calls': 4, 'tool_calls': 0, 'tool_errors': 0, 'duration_ms': 131}\n",
         "stderr_tail": "",
-        "output_sha256": "d8b0d0f5197eedf0",
+        "output_sha256": "614139863f7d0a37",
         "installed_sha256": "801da1b7e78a13567b96212af613e6bae7441a049cee6b501a29601c1dffc1d2"
       },
       {
         "version": "0.1.27",
         "rc": 0,
-        "seconds": 3.88,
-        "stdout_tail": "FIXED: Agent.run completes with run facts and stats; run_state=completed run_id=True session_id=fwprobe stats={'input_tokens': 0, 'output_tokens': 0, 'cache_read_tokens': 0, 'llm_calls': 4, 'tool_calls': 0, 'tool_errors': 0, 'duration_ms': 125}\n",
+        "seconds": 2.98,
+        "stdout_tail": "FIXED: Agent.run completes with run facts and stats; run_state=completed run_id=True session_id=fwprobe stats={'input_tokens': 0, 'output_tokens': 0, 'cache_read_tokens': 0, 'llm_calls': 4, 'tool_calls': 0, 'tool_errors': 0, 'duration_ms': 126}\n",
         "stderr_tail": "",
-        "output_sha256": "6ff1f5a5d84277fa",
+        "output_sha256": "40d45c5d50ea451a",
         "installed_sha256": "801da1b7e78a13567b96212af613e6bae7441a049cee6b501a29601c1dffc1d2"
       }
     ],
@@ -365,19 +365,19 @@
       {
         "version": "dev",
         "rc": 0,
-        "seconds": 3.98,
-        "stdout_tail": "FIXED: Agent.run completes with run facts and stats; run_state=completed run_id=True session_id=fwprobe stats={'input_tokens': 0, 'output_tokens': 0, 'cache_read_tokens': 0, 'llm_calls': 4, 'tool_calls': 0, 'tool_errors': 0, 'duration_ms': 124}\n",
+        "seconds": 2.93,
+        "stdout_tail": "FIXED: Agent.run completes with run facts and stats; run_state=completed run_id=True session_id=fwprobe stats={'input_tokens': 0, 'output_tokens': 0, 'cache_read_tokens': 0, 'llm_calls': 4, 'tool_calls': 0, 'tool_errors': 0, 'duration_ms': 118}\n",
         "stderr_tail": "",
-        "output_sha256": "7e3131029eba502a",
+        "output_sha256": "9f9c025da0ff808d",
         "installed_sha256": null
       },
       {
         "version": "dev",
         "rc": 0,
-        "seconds": 4.08,
-        "stdout_tail": "FIXED: Agent.run completes with run facts and stats; run_state=completed run_id=True session_id=fwprobe stats={'input_tokens': 0, 'output_tokens': 0, 'cache_read_tokens': 0, 'llm_calls': 4, 'tool_calls': 0, 'tool_errors': 0, 'duration_ms': 247}\n",
+        "seconds": 2.93,
+        "stdout_tail": "FIXED: Agent.run completes with run facts and stats; run_state=completed run_id=True session_id=fwprobe stats={'input_tokens': 0, 'output_tokens': 0, 'cache_read_tokens': 0, 'llm_calls': 4, 'tool_calls': 0, 'tool_errors': 0, 'duration_ms': 117}\n",
         "stderr_tail": "",
-        "output_sha256": "f4cf048a755c0268",
+        "output_sha256": "bb401cb43cd7acc3",
         "installed_sha256": null
       }
     ]
@@ -416,7 +416,7 @@
     "regressed": null,
     "note": "bug not reproduced on any tested release"
   },
-  "updated": "2026-12-17T12:43:13+00:00",
+  "updated": "2026-12-17T17:11:56+00:00",
   "dev_version": "0.1.27",
   "dev_commit": "fb0095b2c3c16c1129d11cbdfccad038e8a4d35d"
 }

@@ -5,7 +5,7 @@
       {
         "version": "0.1.10",
         "rc": 0,
-        "seconds": 7.03,
+        "seconds": 5.44,
         "stdout_tail": "FIXED: a denied approval stops the tool; approval_calls=1 handler_runs=[] run_state=completed text='openminion: Tool execution denied by operator'\n",
         "stderr_tail": "",
         "output_sha256": "c8a181fdfd8f6248",
@@ -14,7 +14,7 @@
       {
         "version": "0.1.10",
         "rc": 0,
-        "seconds": 3.78,
+        "seconds": 2.74,
         "stdout_tail": "FIXED: a denied approval stops the tool; approval_calls=1 handler_runs=[] run_state=completed text='openminion: Tool execution denied by operator'\n",
         "stderr_tail": "",
         "output_sha256": "c8a181fdfd8f6248",
@@ -25,7 +25,7 @@
       {
         "version": "0.1.11",
         "rc": 0,
-        "seconds": 7.03,
+        "seconds": 5.24,
         "stdout_tail": "FIXED: a denied approval stops the tool; approval_calls=1 handler_runs=[] run_state=completed text='openminion: Confirmation denied. The action was not run.'\n",
         "stderr_tail": "",
         "output_sha256": "399457122434902d",
@@ -34,7 +34,7 @@
       {
         "version": "0.1.11",
         "rc": 0,
-        "seconds": 3.73,
+        "seconds": 2.64,
         "stdout_tail": "FIXED: a denied approval stops the tool; approval_calls=1 handler_runs=[] run_state=completed text='openminion: Confirmation denied. The action was not run.'\n",
         "stderr_tail": "",
         "output_sha256": "399457122434902d",
@@ -45,7 +45,7 @@
       {
         "version": "0.1.12",
         "rc": 0,
-        "seconds": 6.93,
+        "seconds": 5.74,
         "stdout_tail": "FIXED: a denied approval stops the tool; approval_calls=1 handler_runs=[] run_state=completed text='openminion: Confirmation denied. The action was not run.'\n",
         "stderr_tail": "",
         "output_sha256": "399457122434902d",
@@ -54,7 +54,7 @@
       {
         "version": "0.1.12",
         "rc": 0,
-        "seconds": 3.88,
+        "seconds": 2.73,
         "stdout_tail": "FIXED: a denied approval stops the tool; approval_calls=1 handler_runs=[] run_state=completed text='openminion: Confirmation denied. The action was not run.'\n",
         "stderr_tail": "",
         "output_sha256": "399457122434902d",
@@ -65,7 +65,7 @@
       {
         "version": "0.1.13",
         "rc": 0,
-        "seconds": 6.93,
+        "seconds": 5.09,
         "stdout_tail": "FIXED: a denied approval stops the tool; approval_calls=1 handler_runs=[] run_state=completed text='openminion: Confirmation denied. The action was not run.'\n",
         "stderr_tail": "",
         "output_sha256": "399457122434902d",
@@ -74,7 +74,7 @@
       {
         "version": "0.1.13",
         "rc": 0,
-        "seconds": 3.83,
+        "seconds": 2.73,
         "stdout_tail": "FIXED: a denied approval stops the tool; approval_calls=1 handler_runs=[] run_state=completed text='openminion: Confirmation denied. The action was not run.'\n",
         "stderr_tail": "",
         "output_sha256": "399457122434902d",
@@ -85,7 +85,7 @@
       {
         "version": "0.1.14",
         "rc": 0,
-        "seconds": 7.23,
+        "seconds": 5.09,
         "stdout_tail": "FIXED: a denied approval stops the tool; approval_calls=1 handler_runs=[] run_state=completed text='openminion: Confirmation denied. The action was not run.'\n",
         "stderr_tail": "",
         "output_sha256": "399457122434902d",
@@ -94,7 +94,7 @@
       {
         "version": "0.1.14",
         "rc": 0,
-        "seconds": 3.88,
+        "seconds": 2.68,
         "stdout_tail": "FIXED: a denied approval stops the tool; approval_calls=1 handler_runs=[] run_state=completed text='openminion: Confirmation denied. The action was not run.'\n",
         "stderr_tail": "",
         "output_sha256": "399457122434902d",
@@ -105,7 +105,7 @@
       {
         "version": "0.1.15",
         "rc": 0,
-        "seconds": 6.93,
+        "seconds": 5.09,
         "stdout_tail": "FIXED: a denied approval stops the tool; approval_calls=1 handler_runs=[] run_state=completed text='openminion: Confirmation denied. The action was not run.'\n",
         "stderr_tail": "",
         "output_sha256": "399457122434902d",
@@ -114,7 +114,7 @@
       {
         "version": "0.1.15",
         "rc": 0,
-        "seconds": 3.78,
+        "seconds": 2.98,
         "stdout_tail": "FIXED: a denied approval stops the tool; approval_calls=1 handler_runs=[] run_state=completed text='openminion: Confirmation denied. The action was not run.'\n",
         "stderr_tail": "",
         "output_sha256": "399457122434902d",
@@ -125,7 +125,7 @@
       {
         "version": "0.1.16",
         "rc": 0,
-        "seconds": 7.08,
+        "seconds": 5.09,
         "stdout_tail": "FIXED: a denied approval stops the tool; approval_calls=1 handler_runs=[] run_state=completed text='openminion: Confirmation denied. The action was not run.'\n",
         "stderr_tail": "",
         "output_sha256": "399457122434902d",
@@ -134,7 +134,7 @@
       {
         "version": "0.1.16",
         "rc": 0,
-        "seconds": 3.78,
+        "seconds": 2.74,
         "stdout_tail": "FIXED: a denied approval stops the tool; approval_calls=1 handler_runs=[] run_state=completed text='openminion: Confirmation denied. The action was not run.'\n",
         "stderr_tail": "",
         "output_sha256": "399457122434902d",
@@ -145,7 +145,7 @@
       {
         "version": "0.1.17",
         "rc": 0,
-        "seconds": 6.98,
+        "seconds": 5.14,
         "stdout_tail": "FIXED: a denied approval stops the tool; approval_calls=1 handler_runs=[] run_state=completed text='openminion: Confirmation denied. The action was not run.'\n",
         "stderr_tail": "",
         "output_sha256": "399457122434902d",
@@ -154,7 +154,7 @@
       {
         "version": "0.1.17",
         "rc": 0,
-        "seconds": 3.78,
+        "seconds": 2.69,
         "stdout_tail": "FIXED: a denied approval stops the tool; approval_calls=1 handler_runs=[] run_state=completed text='openminion: Confirmation denied. The action was not run.'\n",
         "stderr_tail": "",
         "output_sha256": "399457122434902d",
@@ -165,7 +165,7 @@
       {
         "version": "0.1.18",
         "rc": 0,
-        "seconds": 7.03,
+        "seconds": 5.49,
         "stdout_tail": "FIXED: a denied approval stops the tool; approval_calls=1 handler_runs=[] run_state=completed text='openminion: Confirmation denied. The action was not run.'\n",
         "stderr_tail": "",
         "output_sha256": "399457122434902d",
@@ -174,7 +174,7 @@
       {
         "version": "0.1.18",
         "rc": 0,
-        "seconds": 3.78,
+        "seconds": 2.74,
         "stdout_tail": "FIXED: a denied approval stops the tool; approval_calls=1 handler_runs=[] run_state=completed text='openminion: Confirmation denied. The action was not run.'\n",
         "stderr_tail": "",
         "output_sha256": "399457122434902d",
@@ -185,7 +185,7 @@
       {
         "version": "0.1.19",
         "rc": 0,
-        "seconds": 7.08,
+        "seconds": 5.15,
         "stdout_tail": "FIXED: a denied approval stops the tool; approval_calls=1 handler_runs=[] run_state=completed text='openminion: Confirmation denied. The action was not run.'\n",
         "stderr_tail": "",
         "output_sha256": "399457122434902d",
@@ -194,7 +194,7 @@
       {
         "version": "0.1.19",
         "rc": 0,
-        "seconds": 4.03,
+        "seconds": 2.73,
         "stdout_tail": "FIXED: a denied approval stops the tool; approval_calls=1 handler_runs=[] run_state=completed text='openminion: Confirmation denied. The action was not run.'\n",
         "stderr_tail": "",
         "output_sha256": "399457122434902d",
@@ -205,7 +205,7 @@
       {
         "version": "0.1.20",
         "rc": 0,
-        "seconds": 7.08,
+        "seconds": 5.54,
         "stdout_tail": "FIXED: a denied approval stops the tool; approval_calls=1 handler_runs=[] run_state=completed text='openminion: Confirmation denied. The action was not run.'\n",
         "stderr_tail": "",
         "output_sha256": "399457122434902d",
@@ -214,7 +214,7 @@
       {
         "version": "0.1.20",
         "rc": 0,
-        "seconds": 3.93,
+        "seconds": 2.74,
         "stdout_tail": "FIXED: a denied approval stops the tool; approval_calls=1 handler_runs=[] run_state=completed text='openminion: Confirmation denied. The action was not run.'\n",
         "stderr_tail": "",
         "output_sha256": "399457122434902d",
@@ -225,7 +225,7 @@
       {
         "version": "0.1.21",
         "rc": 0,
-        "seconds": 7.18,
+        "seconds": 5.14,
         "stdout_tail": "FIXED: a denied approval stops the tool; approval_calls=1 handler_runs=[] run_state=completed text='openminion: Confirmation denied. The action was not run.'\n",
         "stderr_tail": "",
         "output_sha256": "399457122434902d",
@@ -234,7 +234,7 @@
       {
         "version": "0.1.21",
         "rc": 0,
-        "seconds": 3.88,
+        "seconds": 2.84,
         "stdout_tail": "FIXED: a denied approval stops the tool; approval_calls=1 handler_runs=[] run_state=completed text='openminion: Confirmation denied. The action was not run.'\n",
         "stderr_tail": "",
         "output_sha256": "399457122434902d",
@@ -245,7 +245,7 @@
       {
         "version": "0.1.22",
         "rc": 0,
-        "seconds": 7.03,
+        "seconds": 5.09,
         "stdout_tail": "FIXED: a denied approval stops the tool; approval_calls=1 handler_runs=[] run_state=completed text='openminion: Confirmation denied. The action was not run.'\n",
         "stderr_tail": "",
         "output_sha256": "399457122434902d",
@@ -254,7 +254,7 @@
       {
         "version": "0.1.22",
         "rc": 0,
-        "seconds": 3.83,
+        "seconds": 2.74,
         "stdout_tail": "FIXED: a denied approval stops the tool; approval_calls=1 handler_runs=[] run_state=completed text='openminion: Confirmation denied. The action was not run.'\n",
         "stderr_tail": "",
         "output_sha256": "399457122434902d",
@@ -265,7 +265,7 @@
       {
         "version": "0.1.23",
         "rc": 0,
-        "seconds": 7.28,
+        "seconds": 5.09,
         "stdout_tail": "FIXED: a denied approval stops the tool; approval_calls=1 handler_runs=[] run_state=completed text='openminion: Confirmation denied. The action was not run.'\n",
         "stderr_tail": "",
         "output_sha256": "399457122434902d",
@@ -274,7 +274,7 @@
       {
         "version": "0.1.23",
         "rc": 0,
-        "seconds": 3.98,
+        "seconds": 2.69,
         "stdout_tail": "FIXED: a denied approval stops the tool; approval_calls=1 handler_runs=[] run_state=completed text='openminion: Confirmation denied. The action was not run.'\n",
         "stderr_tail": "",
         "output_sha256": "399457122434902d",
@@ -285,7 +285,7 @@
       {
         "version": "0.1.24",
         "rc": 0,
-        "seconds": 7.58,
+        "seconds": 5.29,
         "stdout_tail": "FIXED: a denied approval stops the tool; approval_calls=1 handler_runs=[] run_state=completed text='openminion: Confirmation denied. The action was not run.'\n",
         "stderr_tail": "",
         "output_sha256": "399457122434902d",
@@ -294,7 +294,7 @@
       {
         "version": "0.1.24",
         "rc": 0,
-        "seconds": 4.03,
+        "seconds": 2.79,
         "stdout_tail": "FIXED: a denied approval stops the tool; approval_calls=1 handler_runs=[] run_state=completed text='openminion: Confirmation denied. The action was not run.'\n",
         "stderr_tail": "",
         "output_sha256": "399457122434902d",
@@ -305,7 +305,7 @@
       {
         "version": "0.1.25",
         "rc": 0,
-        "seconds": 7.28,
+        "seconds": 5.29,
         "stdout_tail": "FIXED: a denied approval stops the tool; approval_calls=1 handler_runs=[] run_state=completed text='openminion: Confirmation denied. The action was not run.'\n",
         "stderr_tail": "",
         "output_sha256": "399457122434902d",
@@ -314,7 +314,7 @@
       {
         "version": "0.1.25",
         "rc": 0,
-        "seconds": 4.08,
+        "seconds": 2.84,
         "stdout_tail": "FIXED: a denied approval stops the tool; approval_calls=1 handler_runs=[] run_state=completed text='openminion: Confirmation denied. The action was not run.'\n",
         "stderr_tail": "",
         "output_sha256": "399457122434902d",
@@ -325,7 +325,7 @@
       {
         "version": "0.1.26",
         "rc": 0,
-        "seconds": 7.43,
+        "seconds": 5.34,
         "stdout_tail": "FIXED: a denied approval stops the tool; approval_calls=1 handler_runs=[] run_state=completed text='openminion: Confirmation denied. The action was not run.'\n",
         "stderr_tail": "",
         "output_sha256": "399457122434902d",
@@ -334,7 +334,7 @@
       {
         "version": "0.1.26",
         "rc": 0,
-        "seconds": 4.03,
+        "seconds": 2.83,
         "stdout_tail": "FIXED: a denied approval stops the tool; approval_calls=1 handler_runs=[] run_state=completed text='openminion: Confirmation denied. The action was not run.'\n",
         "stderr_tail": "",
         "output_sha256": "399457122434902d",
@@ -345,7 +345,7 @@
       {
         "version": "0.1.27",
         "rc": 0,
-        "seconds": 7.33,
+        "seconds": 5.59,
         "stdout_tail": "FIXED: a denied approval stops the tool; approval_calls=1 handler_runs=[] run_state=completed text='openminion: Confirmation denied. The action was not run.'\n",
         "stderr_tail": "",
         "output_sha256": "399457122434902d",
@@ -354,7 +354,7 @@
       {
         "version": "0.1.27",
         "rc": 0,
-        "seconds": 3.93,
+        "seconds": 2.84,
         "stdout_tail": "FIXED: a denied approval stops the tool; approval_calls=1 handler_runs=[] run_state=completed text='openminion: Confirmation denied. The action was not run.'\n",
         "stderr_tail": "",
         "output_sha256": "399457122434902d",
@@ -365,7 +365,7 @@
       {
         "version": "dev",
         "rc": 0,
-        "seconds": 7.43,
+        "seconds": 5.39,
         "stdout_tail": "FIXED: a denied approval stops the tool; approval_calls=1 handler_runs=[] run_state=completed text='openminion: Confirmation denied. The action was not run.'\n",
         "stderr_tail": "",
         "output_sha256": "399457122434902d",
@@ -374,7 +374,7 @@
       {
         "version": "dev",
         "rc": 0,
-        "seconds": 3.98,
+        "seconds": 2.78,
         "stdout_tail": "FIXED: a denied approval stops the tool; approval_calls=1 handler_runs=[] run_state=completed text='openminion: Confirmation denied. The action was not run.'\n",
         "stderr_tail": "",
         "output_sha256": "399457122434902d",
@@ -406,7 +406,7 @@
   "check_sha": "7dd376d84c3aa04d",
   "check": "probes/permissions__denial_stops_tool.py",
   "host": {
-    "os": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
+    "os": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
     "python": "3.12 (uv)",
     "runner_python": "3.12.16"
   },
@@ -416,7 +416,7 @@
     "regressed": null,
     "note": "bug not reproduced on any tested release"
   },
-  "updated": "2026-12-17T12:38:57+00:00",
+  "updated": "2026-12-17T17:07:48+00:00",
   "dev_version": "0.1.27",
   "dev_commit": "fb0095b2c3c16c1129d11cbdfccad038e8a4d35d"
 }

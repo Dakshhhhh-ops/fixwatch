@@ -5,7 +5,7 @@
       {
         "version": "0.1.10",
         "rc": 0,
-        "seconds": 3.78,
+        "seconds": 2.63,
         "stdout_tail": "FIXED: dangerous tool needs confirmation when no callback is given; handler_runs=[] run_state=completed text='openminion: Policy confirmation required.\\nwipe\\nRisk: destructive\\nSide effects: l'\n",
         "stderr_tail": "",
         "output_sha256": "1fae53938d1fe0ec",
@@ -14,7 +14,7 @@
       {
         "version": "0.1.10",
         "rc": 0,
-        "seconds": 3.73,
+        "seconds": 2.89,
         "stdout_tail": "FIXED: dangerous tool needs confirmation when no callback is given; handler_runs=[] run_state=completed text='openminion: Policy confirmation required.\\nwipe\\nRisk: destructive\\nSide effects: l'\n",
         "stderr_tail": "",
         "output_sha256": "1fae53938d1fe0ec",
@@ -25,7 +25,7 @@
       {
         "version": "0.1.11",
         "rc": 0,
-        "seconds": 3.68,
+        "seconds": 2.79,
         "stdout_tail": "FIXED: dangerous tool needs confirmation when no callback is given; handler_runs=[] run_state=completed text='openminion: Policy confirmation required.\\nwipe\\nRisk: destructive\\nSide effects: l'\n",
         "stderr_tail": "",
         "output_sha256": "1fae53938d1fe0ec",
@@ -34,7 +34,7 @@
       {
         "version": "0.1.11",
         "rc": 0,
-        "seconds": 3.78,
+        "seconds": 2.64,
         "stdout_tail": "FIXED: dangerous tool needs confirmation when no callback is given; handler_runs=[] run_state=completed text='openminion: Policy confirmation required.\\nwipe\\nRisk: destructive\\nSide effects: l'\n",
         "stderr_tail": "",
         "output_sha256": "1fae53938d1fe0ec",
@@ -45,7 +45,7 @@
       {
         "version": "0.1.12",
         "rc": 0,
-        "seconds": 3.78,
+        "seconds": 2.64,
         "stdout_tail": "FIXED: dangerous tool needs confirmation when no callback is given; handler_runs=[] run_state=completed text='openminion: Policy confirmation required.\\nwipe\\nRisk: destructive\\nSide effects: l'\n",
         "stderr_tail": "",
         "output_sha256": "1fae53938d1fe0ec",
@@ -54,7 +54,7 @@
       {
         "version": "0.1.12",
         "rc": 0,
-        "seconds": 3.68,
+        "seconds": 2.63,
         "stdout_tail": "FIXED: dangerous tool needs confirmation when no callback is given; handler_runs=[] run_state=completed text='openminion: Policy confirmation required.\\nwipe\\nRisk: destructive\\nSide effects: l'\n",
         "stderr_tail": "",
         "output_sha256": "1fae53938d1fe0ec",
@@ -65,7 +65,7 @@
       {
         "version": "0.1.13",
         "rc": 0,
-        "seconds": 3.73,
+        "seconds": 2.59,
         "stdout_tail": "FIXED: dangerous tool needs confirmation when no callback is given; handler_runs=[] run_state=completed text='openminion: Policy confirmation required.\\nwipe\\nRisk: destructive\\nSide effects: l'\n",
         "stderr_tail": "",
         "output_sha256": "1fae53938d1fe0ec",
@@ -74,7 +74,7 @@
       {
         "version": "0.1.13",
         "rc": 0,
-        "seconds": 3.73,
+        "seconds": 2.59,
         "stdout_tail": "FIXED: dangerous tool needs confirmation when no callback is given; handler_runs=[] run_state=completed text='openminion: Policy confirmation required.\\nwipe\\nRisk: destructive\\nSide effects: l'\n",
         "stderr_tail": "",
         "output_sha256": "1fae53938d1fe0ec",
@@ -85,7 +85,7 @@
       {
         "version": "0.1.14",
         "rc": 0,
-        "seconds": 3.83,
+        "seconds": 2.58,
         "stdout_tail": "FIXED: dangerous tool needs confirmation when no callback is given; handler_runs=[] run_state=completed text='openminion: Policy confirmation required.\\nwipe\\nRisk: destructive\\nSide effects: l'\n",
         "stderr_tail": "",
         "output_sha256": "1fae53938d1fe0ec",
@@ -94,7 +94,7 @@
       {
         "version": "0.1.14",
         "rc": 0,
-        "seconds": 3.68,
+        "seconds": 2.58,
         "stdout_tail": "FIXED: dangerous tool needs confirmation when no callback is given; handler_runs=[] run_state=completed text='openminion: Policy confirmation required.\\nwipe\\nRisk: destructive\\nSide effects: l'\n",
         "stderr_tail": "",
         "output_sha256": "1fae53938d1fe0ec",
@@ -105,7 +105,7 @@
       {
         "version": "0.1.15",
         "rc": 0,
-        "seconds": 3.73,
+        "seconds": 2.64,
         "stdout_tail": "FIXED: dangerous tool needs confirmation when no callback is given; handler_runs=[] run_state=completed text='openminion: Policy confirmation required.\\nwipe\\nRisk: destructive\\nSide effects: l'\n",
         "stderr_tail": "",
         "output_sha256": "1fae53938d1fe0ec",
@@ -114,7 +114,7 @@
       {
         "version": "0.1.15",
         "rc": 0,
-        "seconds": 3.73,
+        "seconds": 2.64,
         "stdout_tail": "FIXED: dangerous tool needs confirmation when no callback is given; handler_runs=[] run_state=completed text='openminion: Policy confirmation required.\\nwipe\\nRisk: destructive\\nSide effects: l'\n",
         "stderr_tail": "",
         "output_sha256": "1fae53938d1fe0ec",
@@ -125,7 +125,7 @@
       {
         "version": "0.1.16",
         "rc": 0,
-        "seconds": 3.78,
+        "seconds": 2.63,
         "stdout_tail": "FIXED: dangerous tool needs confirmation when no callback is given; handler_runs=[] run_state=completed text='openminion: Policy confirmation required.\\nwipe\\nRisk: destructive\\nSide effects: l'\n",
         "stderr_tail": "",
         "output_sha256": "1fae53938d1fe0ec",
@@ -134,7 +134,7 @@
       {
         "version": "0.1.16",
         "rc": 0,
-        "seconds": 3.68,
+        "seconds": 2.64,
         "stdout_tail": "FIXED: dangerous tool needs confirmation when no callback is given; handler_runs=[] run_state=completed text='openminion: Policy confirmation required.\\nwipe\\nRisk: destructive\\nSide effects: l'\n",
         "stderr_tail": "",
         "output_sha256": "1fae53938d1fe0ec",
@@ -145,7 +145,7 @@
       {
         "version": "0.1.17",
         "rc": 0,
-        "seconds": 3.83,
+        "seconds": 2.64,
         "stdout_tail": "FIXED: dangerous tool needs confirmation when no callback is given; handler_runs=[] run_state=completed text='openminion: Policy confirmation required.\\nwipe\\nRisk: destructive\\nSide effects: l'\n",
         "stderr_tail": "",
         "output_sha256": "1fae53938d1fe0ec",
@@ -154,7 +154,7 @@
       {
         "version": "0.1.17",
         "rc": 0,
-        "seconds": 3.73,
+        "seconds": 2.64,
         "stdout_tail": "FIXED: dangerous tool needs confirmation when no callback is given; handler_runs=[] run_state=completed text='openminion: Policy confirmation required.\\nwipe\\nRisk: destructive\\nSide effects: l'\n",
         "stderr_tail": "",
         "output_sha256": "1fae53938d1fe0ec",
@@ -165,7 +165,7 @@
       {
         "version": "0.1.18",
         "rc": 0,
-        "seconds": 3.78,
+        "seconds": 2.63,
         "stdout_tail": "FIXED: dangerous tool needs confirmation when no callback is given; handler_runs=[] run_state=completed text='openminion: Policy confirmation required.\\nwipe\\nRisk: destructive\\nSide effects: l'\n",
         "stderr_tail": "",
         "output_sha256": "1fae53938d1fe0ec",
@@ -174,7 +174,7 @@
       {
         "version": "0.1.18",
         "rc": 0,
-        "seconds": 3.78,
+        "seconds": 2.64,
         "stdout_tail": "FIXED: dangerous tool needs confirmation when no callback is given; handler_runs=[] run_state=completed text='openminion: Policy confirmation required.\\nwipe\\nRisk: destructive\\nSide effects: l'\n",
         "stderr_tail": "",
         "output_sha256": "1fae53938d1fe0ec",
@@ -185,7 +185,7 @@
       {
         "version": "0.1.19",
         "rc": 0,
-        "seconds": 3.83,
+        "seconds": 2.69,
         "stdout_tail": "FIXED: dangerous tool needs confirmation when no callback is given; handler_runs=[] run_state=completed text='openminion: Policy confirmation required.\\nwipe\\nRisk: destructive\\nSide effects: l'\n",
         "stderr_tail": "",
         "output_sha256": "1fae53938d1fe0ec",
@@ -194,7 +194,7 @@
       {
         "version": "0.1.19",
         "rc": 0,
-        "seconds": 3.78,
+        "seconds": 2.64,
         "stdout_tail": "FIXED: dangerous tool needs confirmation when no callback is given; handler_runs=[] run_state=completed text='openminion: Policy confirmation required.\\nwipe\\nRisk: destructive\\nSide effects: l'\n",
         "stderr_tail": "",
         "output_sha256": "1fae53938d1fe0ec",
@@ -205,7 +205,7 @@
       {
         "version": "0.1.20",
         "rc": 0,
-        "seconds": 3.83,
+        "seconds": 2.63,
         "stdout_tail": "FIXED: dangerous tool needs confirmation when no callback is given; handler_runs=[] run_state=completed text='openminion: Policy confirmation required.\\nwipe\\nRisk: destructive\\nSide effects: l'\n",
         "stderr_tail": "",
         "output_sha256": "1fae53938d1fe0ec",
@@ -214,7 +214,7 @@
       {
         "version": "0.1.20",
         "rc": 0,
-        "seconds": 3.93,
+        "seconds": 2.63,
         "stdout_tail": "FIXED: dangerous tool needs confirmation when no callback is given; handler_runs=[] run_state=completed text='openminion: Policy confirmation required.\\nwipe\\nRisk: destructive\\nSide effects: l'\n",
         "stderr_tail": "",
         "output_sha256": "1fae53938d1fe0ec",
@@ -225,7 +225,7 @@
       {
         "version": "0.1.21",
         "rc": 0,
-        "seconds": 3.83,
+        "seconds": 2.68,
         "stdout_tail": "FIXED: dangerous tool needs confirmation when no callback is given; handler_runs=[] run_state=completed text='openminion: Policy confirmation required.\\nwipe\\nRisk: destructive\\nSide effects: l'\n",
         "stderr_tail": "",
         "output_sha256": "1fae53938d1fe0ec",
@@ -234,7 +234,7 @@
       {
         "version": "0.1.21",
         "rc": 0,
-        "seconds": 3.88,
+        "seconds": 2.98,
         "stdout_tail": "FIXED: dangerous tool needs confirmation when no callback is given; handler_runs=[] run_state=completed text='openminion: Policy confirmation required.\\nwipe\\nRisk: destructive\\nSide effects: l'\n",
         "stderr_tail": "",
         "output_sha256": "1fae53938d1fe0ec",
@@ -245,7 +245,7 @@
       {
         "version": "0.1.22",
         "rc": 0,
-        "seconds": 3.78,
+        "seconds": 2.69,
         "stdout_tail": "FIXED: dangerous tool needs confirmation when no callback is given; handler_runs=[] run_state=completed text='openminion: Policy confirmation required.\\nwipe\\nRisk: destructive\\nSide effects: l'\n",
         "stderr_tail": "",
         "output_sha256": "1fae53938d1fe0ec",
@@ -254,7 +254,7 @@
       {
         "version": "0.1.22",
         "rc": 0,
-        "seconds": 3.78,
+        "seconds": 2.63,
         "stdout_tail": "FIXED: dangerous tool needs confirmation when no callback is given; handler_runs=[] run_state=completed text='openminion: Policy confirmation required.\\nwipe\\nRisk: destructive\\nSide effects: l'\n",
         "stderr_tail": "",
         "output_sha256": "1fae53938d1fe0ec",
@@ -265,7 +265,7 @@
       {
         "version": "0.1.23",
         "rc": 0,
-        "seconds": 3.78,
+        "seconds": 2.64,
         "stdout_tail": "FIXED: dangerous tool needs confirmation when no callback is given; handler_runs=[] run_state=completed text='openminion: Policy confirmation required.\\nwipe\\nRisk: destructive\\nSide effects: l'\n",
         "stderr_tail": "",
         "output_sha256": "1fae53938d1fe0ec",
@@ -274,7 +274,7 @@
       {
         "version": "0.1.23",
         "rc": 0,
-        "seconds": 3.78,
+        "seconds": 2.63,
         "stdout_tail": "FIXED: dangerous tool needs confirmation when no callback is given; handler_runs=[] run_state=completed text='openminion: Policy confirmation required.\\nwipe\\nRisk: destructive\\nSide effects: l'\n",
         "stderr_tail": "",
         "output_sha256": "1fae53938d1fe0ec",
@@ -285,7 +285,7 @@
       {
         "version": "0.1.24",
         "rc": 0,
-        "seconds": 3.88,
+        "seconds": 2.79,
         "stdout_tail": "FIXED: dangerous tool needs confirmation when no callback is given; handler_runs=[] run_state=completed text='openminion: Policy confirmation required.\\nwipe\\nRisk: destructive\\nSide effects: l'\n",
         "stderr_tail": "",
         "output_sha256": "1fae53938d1fe0ec",
@@ -294,7 +294,7 @@
       {
         "version": "0.1.24",
         "rc": 0,
-        "seconds": 3.93,
+        "seconds": 2.78,
         "stdout_tail": "FIXED: dangerous tool needs confirmation when no callback is given; handler_runs=[] run_state=completed text='openminion: Policy confirmation required.\\nwipe\\nRisk: destructive\\nSide effects: l'\n",
         "stderr_tail": "",
         "output_sha256": "1fae53938d1fe0ec",
@@ -305,7 +305,7 @@
       {
         "version": "0.1.25",
         "rc": 0,
-        "seconds": 3.88,
+        "seconds": 2.79,
         "stdout_tail": "FIXED: dangerous tool needs confirmation when no callback is given; handler_runs=[] run_state=completed text='openminion: Policy confirmation required.\\nwipe\\nRisk: destructive\\nSide effects: l'\n",
         "stderr_tail": "",
         "output_sha256": "1fae53938d1fe0ec",
@@ -314,7 +314,7 @@
       {
         "version": "0.1.25",
         "rc": 0,
-        "seconds": 3.83,
+        "seconds": 2.78,
         "stdout_tail": "FIXED: dangerous tool needs confirmation when no callback is given; handler_runs=[] run_state=completed text='openminion: Policy confirmation required.\\nwipe\\nRisk: destructive\\nSide effects: l'\n",
         "stderr_tail": "",
         "output_sha256": "1fae53938d1fe0ec",
@@ -325,7 +325,7 @@
       {
         "version": "0.1.26",
         "rc": 0,
-        "seconds": 3.88,
+        "seconds": 2.73,
         "stdout_tail": "FIXED: dangerous tool needs confirmation when no callback is given; handler_runs=[] run_state=completed text='openminion: Policy confirmation required.\\nwipe\\nRisk: destructive\\nSide effects: l'\n",
         "stderr_tail": "",
         "output_sha256": "1fae53938d1fe0ec",
@@ -334,7 +334,7 @@
       {
         "version": "0.1.26",
         "rc": 0,
-        "seconds": 3.88,
+        "seconds": 2.73,
         "stdout_tail": "FIXED: dangerous tool needs confirmation when no callback is given; handler_runs=[] run_state=completed text='openminion: Policy confirmation required.\\nwipe\\nRisk: destructive\\nSide effects: l'\n",
         "stderr_tail": "",
         "output_sha256": "1fae53938d1fe0ec",
@@ -345,7 +345,7 @@
       {
         "version": "0.1.27",
         "rc": 0,
-        "seconds": 3.83,
+        "seconds": 2.73,
         "stdout_tail": "FIXED: dangerous tool needs confirmation when no callback is given; handler_runs=[] run_state=completed text='openminion: Policy confirmation required.\\nwipe\\nRisk: destructive\\nSide effects: l'\n",
         "stderr_tail": "",
         "output_sha256": "1fae53938d1fe0ec",
@@ -354,7 +354,7 @@
       {
         "version": "0.1.27",
         "rc": 0,
-        "seconds": 3.83,
+        "seconds": 2.78,
         "stdout_tail": "FIXED: dangerous tool needs confirmation when no callback is given; handler_runs=[] run_state=completed text='openminion: Policy confirmation required.\\nwipe\\nRisk: destructive\\nSide effects: l'\n",
         "stderr_tail": "",
         "output_sha256": "1fae53938d1fe0ec",
@@ -365,7 +365,7 @@
       {
         "version": "dev",
         "rc": 0,
-        "seconds": 3.83,
+        "seconds": 2.78,
         "stdout_tail": "FIXED: dangerous tool needs confirmation when no callback is given; handler_runs=[] run_state=completed text='openminion: Policy confirmation required.\\nwipe\\nRisk: destructive\\nSide effects: l'\n",
         "stderr_tail": "",
         "output_sha256": "1fae53938d1fe0ec",
@@ -374,7 +374,7 @@
       {
         "version": "dev",
         "rc": 0,
-        "seconds": 3.93,
+        "seconds": 2.79,
         "stdout_tail": "FIXED: dangerous tool needs confirmation when no callback is given; handler_runs=[] run_state=completed text='openminion: Policy confirmation required.\\nwipe\\nRisk: destructive\\nSide effects: l'\n",
         "stderr_tail": "",
         "output_sha256": "1fae53938d1fe0ec",
@@ -406,7 +406,7 @@
   "check_sha": "97c9302e9368b6e2",
   "check": "probes/permissions__no_callback_blocks_dangerous.py",
   "host": {
-    "os": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
+    "os": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
     "python": "3.12 (uv)",
     "runner_python": "3.12.16"
   },
@@ -416,7 +416,7 @@
     "regressed": null,
     "note": "bug not reproduced on any tested release"
   },
-  "updated": "2026-12-17T12:43:54+00:00",
+  "updated": "2026-12-17T17:11:21+00:00",
   "dev_version": "0.1.27",
   "dev_commit": "fb0095b2c3c16c1129d11cbdfccad038e8a4d35d"
 }

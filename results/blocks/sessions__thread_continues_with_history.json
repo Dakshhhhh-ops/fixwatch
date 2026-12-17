@@ -5,7 +5,7 @@
       {
         "version": "0.1.10",
         "rc": 3,
-        "seconds": 1.92,
+        "seconds": 2.27,
         "stdout_tail": "Agent.run(thread_id=...) not in this version\n",
         "stderr_tail": "",
         "output_sha256": "b70175ba280c4245",
@@ -14,7 +14,7 @@
       {
         "version": "0.1.10",
         "rc": 3,
-        "seconds": 2.02,
+        "seconds": 2.22,
         "stdout_tail": "Agent.run(thread_id=...) not in this version\n",
         "stderr_tail": "",
         "output_sha256": "b70175ba280c4245",
@@ -25,7 +25,7 @@
       {
         "version": "0.1.11",
         "rc": 3,
-        "seconds": 1.82,
+        "seconds": 2.22,
         "stdout_tail": "Agent.run(thread_id=...) not in this version\n",
         "stderr_tail": "",
         "output_sha256": "b70175ba280c4245",
@@ -34,7 +34,7 @@
       {
         "version": "0.1.11",
         "rc": 3,
-        "seconds": 1.77,
+        "seconds": 2.17,
         "stdout_tail": "Agent.run(thread_id=...) not in this version\n",
         "stderr_tail": "",
         "output_sha256": "b70175ba280c4245",
@@ -45,7 +45,7 @@
       {
         "version": "0.1.12",
         "rc": 3,
-        "seconds": 1.77,
+        "seconds": 2.22,
         "stdout_tail": "Agent.run(thread_id=...) not in this version\n",
         "stderr_tail": "",
         "output_sha256": "b70175ba280c4245",
@@ -54,7 +54,7 @@
       {
         "version": "0.1.12",
         "rc": 3,
-        "seconds": 1.77,
+        "seconds": 2.22,
         "stdout_tail": "Agent.run(thread_id=...) not in this version\n",
         "stderr_tail": "",
         "output_sha256": "b70175ba280c4245",
@@ -65,7 +65,7 @@
       {
         "version": "0.1.13",
         "rc": 3,
-        "seconds": 1.87,
+        "seconds": 2.27,
         "stdout_tail": "Agent.run(thread_id=...) not in this version\n",
         "stderr_tail": "",
         "output_sha256": "b70175ba280c4245",
@@ -74,7 +74,7 @@
       {
         "version": "0.1.13",
         "rc": 3,
-        "seconds": 1.87,
+        "seconds": 2.22,
         "stdout_tail": "Agent.run(thread_id=...) not in this version\n",
         "stderr_tail": "",
         "output_sha256": "b70175ba280c4245",
@@ -85,7 +85,7 @@
       {
         "version": "0.1.14",
         "rc": 3,
-        "seconds": 1.82,
+        "seconds": 2.17,
         "stdout_tail": "Agent.run(thread_id=...) not in this version\n",
         "stderr_tail": "",
         "output_sha256": "b70175ba280c4245",
@@ -94,7 +94,7 @@
       {
         "version": "0.1.14",
         "rc": 3,
-        "seconds": 1.82,
+        "seconds": 2.22,
         "stdout_tail": "Agent.run(thread_id=...) not in this version\n",
         "stderr_tail": "",
         "output_sha256": "b70175ba280c4245",
@@ -105,7 +105,7 @@
       {
         "version": "0.1.15",
         "rc": 3,
-        "seconds": 1.87,
+        "seconds": 2.22,
         "stdout_tail": "Agent.run(thread_id=...) not in this version\n",
         "stderr_tail": "",
         "output_sha256": "b70175ba280c4245",
@@ -114,7 +114,7 @@
       {
         "version": "0.1.15",
         "rc": 3,
-        "seconds": 1.92,
+        "seconds": 2.27,
         "stdout_tail": "Agent.run(thread_id=...) not in this version\n",
         "stderr_tail": "",
         "output_sha256": "b70175ba280c4245",
@@ -125,7 +125,7 @@
       {
         "version": "0.1.16",
         "rc": 3,
-        "seconds": 1.92,
+        "seconds": 2.22,
         "stdout_tail": "Agent.run(thread_id=...) not in this version\n",
         "stderr_tail": "",
         "output_sha256": "b70175ba280c4245",
@@ -134,7 +134,7 @@
       {
         "version": "0.1.16",
         "rc": 3,
-        "seconds": 2.07,
+        "seconds": 2.27,
         "stdout_tail": "Agent.run(thread_id=...) not in this version\n",
         "stderr_tail": "",
         "output_sha256": "b70175ba280c4245",
@@ -145,19 +145,19 @@
       {
         "version": "0.1.17",
         "rc": 0,
-        "seconds": 3.19,
-        "stdout_tail": "FIXED: same thread_id continues with history; thread1=fwprobe:39fd839bb1c74dc9ae2a759eb126f8c9 thread2=fwprobe:39fd839bb1c74dc9ae2a759eb126f8c9 history_seen=True\n",
+        "seconds": 3.29,
+        "stdout_tail": "FIXED: same thread_id continues with history; thread1=fwprobe:83fda60f816a449399e52585b8e560ea thread2=fwprobe:83fda60f816a449399e52585b8e560ea history_seen=True\n",
         "stderr_tail": "",
-        "output_sha256": "26a3acf0758cb2ec",
+        "output_sha256": "082aebb1d831ca40",
         "installed_sha256": "84e50edf39044917df8f15d9ffb432af97a95ba5c6a88d5af60004a87bc9df2c"
       },
       {
         "version": "0.1.17",
         "rc": 0,
-        "seconds": 3.18,
-        "stdout_tail": "FIXED: same thread_id continues with history; thread1=fwprobe:d833bf80ce1747caa8f91af67a17bc56 thread2=fwprobe:d833bf80ce1747caa8f91af67a17bc56 history_seen=True\n",
+        "seconds": 3.33,
+        "stdout_tail": "FIXED: same thread_id continues with history; thread1=fwprobe:e11122a1554f4dafa6fe20b4079bfe0c thread2=fwprobe:e11122a1554f4dafa6fe20b4079bfe0c history_seen=True\n",
         "stderr_tail": "",
-        "output_sha256": "6efd932cccf496e5",
+        "output_sha256": "3b01ad7a8ebf2d38",
         "installed_sha256": "84e50edf39044917df8f15d9ffb432af97a95ba5c6a88d5af60004a87bc9df2c"
       }
     ],
@@ -165,19 +165,19 @@
       {
         "version": "0.1.18",
         "rc": 0,
-        "seconds": 2.93,
-        "stdout_tail": "FIXED: same thread_id continues with history; thread1=fwprobe:20d25cda511343d9868547f832d52b3f thread2=fwprobe:20d25cda511343d9868547f832d52b3f history_seen=True\n",
+        "seconds": 3.39,
+        "stdout_tail": "FIXED: same thread_id continues with history; thread1=fwprobe:828cf13341dd4cd0939598d1ffe5373b thread2=fwprobe:828cf13341dd4cd0939598d1ffe5373b history_seen=True\n",
         "stderr_tail": "",
-        "output_sha256": "68d04b9f4a0ca9e3",
+        "output_sha256": "5d85b37b813357af",
         "installed_sha256": "3b13cba5ef9dc196c5a83126cbeed58c900367f99234478c78ef6d3577814169"
       },
       {
         "version": "0.1.18",
         "rc": 0,
-        "seconds": 2.88,
-        "stdout_tail": "FIXED: same thread_id continues with history; thread1=fwprobe:6f252573f790485e98523b433dab53a5 thread2=fwprobe:6f252573f790485e98523b433dab53a5 history_seen=True\n",
+        "seconds": 3.29,
+        "stdout_tail": "FIXED: same thread_id continues with history; thread1=fwprobe:b4a30527947b4418b461d5d133456936 thread2=fwprobe:b4a30527947b4418b461d5d133456936 history_seen=True\n",
         "stderr_tail": "",
-        "output_sha256": "8e7167a8aca459fd",
+        "output_sha256": "ebc366c82773e650",
         "installed_sha256": "3b13cba5ef9dc196c5a83126cbeed58c900367f99234478c78ef6d3577814169"
       }
     ],
@@ -185,19 +185,19 @@
       {
         "version": "0.1.19",
         "rc": 0,
-        "seconds": 2.83,
-        "stdout_tail": "FIXED: same thread_id continues with history; thread1=fwprobe:499a08e302ce4c59889e83815e042698 thread2=fwprobe:499a08e302ce4c59889e83815e042698 history_seen=True\n",
+        "seconds": 3.29,
+        "stdout_tail": "FIXED: same thread_id continues with history; thread1=fwprobe:3d3819a131a343159eebf59f5a7d5376 thread2=fwprobe:3d3819a131a343159eebf59f5a7d5376 history_seen=True\n",
         "stderr_tail": "",
-        "output_sha256": "78e73df5fdad8085",
+        "output_sha256": "6a61db7e1d62bdd1",
         "installed_sha256": "186d310f1ef753b058dd6e48dfc1282bcbea0e52ba7c78314f063fafc8b27436"
       },
       {
         "version": "0.1.19",
         "rc": 0,
-        "seconds": 3.21,
-        "stdout_tail": "FIXED: same thread_id continues with history; thread1=fwprobe:7806e560330643649fe92fd7c515645b thread2=fwprobe:7806e560330643649fe92fd7c515645b history_seen=True\n",
+        "seconds": 3.29,
+        "stdout_tail": "FIXED: same thread_id continues with history; thread1=fwprobe:304c816b63e344e1a7c6bb691d837787 thread2=fwprobe:304c816b63e344e1a7c6bb691d837787 history_seen=True\n",
         "stderr_tail": "",
-        "output_sha256": "a478b0971def507d",
+        "output_sha256": "04c7f947bf5d901c",
         "installed_sha256": "186d310f1ef753b058dd6e48dfc1282bcbea0e52ba7c78314f063fafc8b27436"
       }
     ],
@@ -205,19 +205,19 @@
       {
         "version": "0.1.20",
         "rc": 0,
-        "seconds": 2.88,
-        "stdout_tail": "FIXED: same thread_id continues with history; thread1=fwprobe:be337a6a9e684e86bc907d8848217513 thread2=fwprobe:be337a6a9e684e86bc907d8848217513 history_seen=True\n",
+        "seconds": 3.34,
+        "stdout_tail": "FIXED: same thread_id continues with history; thread1=fwprobe:e31091f385714e7487d58f8280605d21 thread2=fwprobe:e31091f385714e7487d58f8280605d21 history_seen=True\n",
         "stderr_tail": "",
-        "output_sha256": "8f13bf3d38e5be36",
+        "output_sha256": "c59ea0bc4a486e08",
         "installed_sha256": "afde81e7b3ed086b897b6a5a2850c9d274213f8444cf0a5edeb0f261cfa21e19"
       },
       {
         "version": "0.1.20",
         "rc": 0,
-        "seconds": 2.83,
-        "stdout_tail": "FIXED: same thread_id continues with history; thread1=fwprobe:edec9e4560d54aefa62a3bb8b6426d52 thread2=fwprobe:edec9e4560d54aefa62a3bb8b6426d52 history_seen=True\n",
+        "seconds": 3.33,
+        "stdout_tail": "FIXED: same thread_id continues with history; thread1=fwprobe:b8e4dea61386457db1036287a802f753 thread2=fwprobe:b8e4dea61386457db1036287a802f753 history_seen=True\n",
         "stderr_tail": "",
-        "output_sha256": "5287a98d907f4782",
+        "output_sha256": "2e435ece196464ba",
         "installed_sha256": "afde81e7b3ed086b897b6a5a2850c9d274213f8444cf0a5edeb0f261cfa21e19"
       }
     ],
@@ -225,19 +225,19 @@
       {
         "version": "0.1.21",
         "rc": 0,
-        "seconds": 2.78,
-        "stdout_tail": "FIXED: same thread_id continues with history; thread1=fwprobe:33454f70d8df4e8bbe857ac3c097e650 thread2=fwprobe:33454f70d8df4e8bbe857ac3c097e650 history_seen=True\n",
+        "seconds": 3.39,
+        "stdout_tail": "FIXED: same thread_id continues with history; thread1=fwprobe:adb45a31791246589768dd8559557aac thread2=fwprobe:adb45a31791246589768dd8559557aac history_seen=True\n",
         "stderr_tail": "",
-        "output_sha256": "dfcfbce3a3ee2e95",
+        "output_sha256": "6c144ca4c1061036",
         "installed_sha256": "6e444c362dbf880e865f278b38370a915297c457cabc145ebdc233ab93aa4833"
       },
       {
         "version": "0.1.21",
         "rc": 0,
-        "seconds": 2.93,
-        "stdout_tail": "FIXED: same thread_id continues with history; thread1=fwprobe:22f5f5028bce4416a9acbf6e1a7b5e28 thread2=fwprobe:22f5f5028bce4416a9acbf6e1a7b5e28 history_seen=True\n",
+        "seconds": 3.44,
+        "stdout_tail": "FIXED: same thread_id continues with history; thread1=fwprobe:04a9bedde7c0430dbcc6a352f226aa6b thread2=fwprobe:04a9bedde7c0430dbcc6a352f226aa6b history_seen=True\n",
         "stderr_tail": "",
-        "output_sha256": "3b866ef776c7ae79",
+        "output_sha256": "5f1cbbc4719b16fc",
         "installed_sha256": "6e444c362dbf880e865f278b38370a915297c457cabc145ebdc233ab93aa4833"
       }
     ],
@@ -245,19 +245,19 @@
       {
         "version": "0.1.22",
         "rc": 0,
-        "seconds": 3.03,
-        "stdout_tail": "FIXED: same thread_id continues with history; thread1=fwprobe:531dad14f88b4893a3196a0ce656e82a thread2=fwprobe:531dad14f88b4893a3196a0ce656e82a history_seen=True\n",
+        "seconds": 3.39,
+        "stdout_tail": "FIXED: same thread_id continues with history; thread1=fwprobe:7adb4f7797144c6d91b4ae41504f1380 thread2=fwprobe:7adb4f7797144c6d91b4ae41504f1380 history_seen=True\n",
         "stderr_tail": "",
-        "output_sha256": "df35a6428dadb72a",
+        "output_sha256": "e70d15e4b22b5733",
         "installed_sha256": "5f3ec671b74febf07818350aadcd4bfbf4c54d0706fcbfba6572605781683f4b"
       },
       {
         "version": "0.1.22",
         "rc": 0,
-        "seconds": 3.13,
-        "stdout_tail": "FIXED: same thread_id continues with history; thread1=fwprobe:eb860f26c09a442790a8cd703e0d63a3 thread2=fwprobe:eb860f26c09a442790a8cd703e0d63a3 history_seen=True\n",
+        "seconds": 3.43,
+        "stdout_tail": "FIXED: same thread_id continues with history; thread1=fwprobe:0a1e294114ef4e80898079ab13c846e5 thread2=fwprobe:0a1e294114ef4e80898079ab13c846e5 history_seen=True\n",
         "stderr_tail": "",
-        "output_sha256": "1d79a35520481e42",
+        "output_sha256": "597a8e953db784c0",
         "installed_sha256": "5f3ec671b74febf07818350aadcd4bfbf4c54d0706fcbfba6572605781683f4b"
       }
     ],
@@ -265,19 +265,19 @@
       {
         "version": "0.1.23",
         "rc": 0,
-        "seconds": 2.93,
-        "stdout_tail": "FIXED: same thread_id continues with history; thread1=fwprobe:a4c7a5edca9e4af79f9e099ad2a88daf thread2=fwprobe:a4c7a5edca9e4af79f9e099ad2a88daf history_seen=True\n",
+        "seconds": 3.39,
+        "stdout_tail": "FIXED: same thread_id continues with history; thread1=fwprobe:d8363ffe10f14d84a3a59f55b1096033 thread2=fwprobe:d8363ffe10f14d84a3a59f55b1096033 history_seen=True\n",
         "stderr_tail": "",
-        "output_sha256": "22f81e895a0f7709",
+        "output_sha256": "7d0140f9b3ee503a",
         "installed_sha256": "04e5e0a8af9645b74fac1b74adb680508ce3de367739f23eac4ffa220d53affa"
       },
       {
         "version": "0.1.23",
         "rc": 0,
-        "seconds": 2.78,
-        "stdout_tail": "FIXED: same thread_id continues with history; thread1=fwprobe:069dfd28e12346c082411daf2701514e thread2=fwprobe:069dfd28e12346c082411daf2701514e history_seen=True\n",
+        "seconds": 3.38,
+        "stdout_tail": "FIXED: same thread_id continues with history; thread1=fwprobe:af9c39f1e5bf44d9add4b5ee9766caa9 thread2=fwprobe:af9c39f1e5bf44d9add4b5ee9766caa9 history_seen=True\n",
         "stderr_tail": "",
-        "output_sha256": "dd3e9559a2f7ec06",
+        "output_sha256": "d71de4f61eb0d7d7",
         "installed_sha256": "04e5e0a8af9645b74fac1b74adb680508ce3de367739f23eac4ffa220d53affa"
       }
     ],
@@ -285,19 +285,19 @@
       {
         "version": "0.1.24",
         "rc": 0,
-        "seconds": 3.08,
-        "stdout_tail": "FIXED: same thread_id continues with history; thread1=fwprobe:1c126f3ca16a411a8e85aba21ee48f94 thread2=fwprobe:1c126f3ca16a411a8e85aba21ee48f94 history_seen=True\n",
+        "seconds": 3.54,
+        "stdout_tail": "FIXED: same thread_id continues with history; thread1=fwprobe:d5bb06b696504492bf18d95616aba5eb thread2=fwprobe:d5bb06b696504492bf18d95616aba5eb history_seen=True\n",
         "stderr_tail": "",
-        "output_sha256": "9d40d15eff30a1bb",
+        "output_sha256": "a1fd328c3dcb6803",
         "installed_sha256": "d93caac70fa0daed97bc32362dd9769ef607a5c75ab34e9c240dc59ce016c2ff"
       },
       {
         "version": "0.1.24",
         "rc": 0,
-        "seconds": 3.15,
-        "stdout_tail": "FIXED: same thread_id continues with history; thread1=fwprobe:741ab3b2e4cf49d9ae92407b8f1537a4 thread2=fwprobe:741ab3b2e4cf49d9ae92407b8f1537a4 history_seen=True\n",
+        "seconds": 3.49,
+        "stdout_tail": "FIXED: same thread_id continues with history; thread1=fwprobe:91430369cf0e408eb21dba4ba7c8b2f9 thread2=fwprobe:91430369cf0e408eb21dba4ba7c8b2f9 history_seen=True\n",
         "stderr_tail": "",
-        "output_sha256": "e3645ed8561f42a3",
+        "output_sha256": "ef649df3d540f513",
         "installed_sha256": "d93caac70fa0daed97bc32362dd9769ef607a5c75ab34e9c240dc59ce016c2ff"
       }
     ],
@@ -305,19 +305,19 @@
       {
         "version": "0.1.25",
         "rc": 0,
-        "seconds": 3.13,
-        "stdout_tail": "FIXED: same thread_id continues with history; thread1=fwprobe:7bd1366cbc014b69982f521e6c2d49a8 thread2=fwprobe:7bd1366cbc014b69982f521e6c2d49a8 history_seen=True\n",
+        "seconds": 3.49,
+        "stdout_tail": "FIXED: same thread_id continues with history; thread1=fwprobe:7b706131a70b4340aab57db56b5d6f64 thread2=fwprobe:7b706131a70b4340aab57db56b5d6f64 history_seen=True\n",
         "stderr_tail": "",
-        "output_sha256": "aedc6391960027ab",
+        "output_sha256": "d65181877e1623ec",
         "installed_sha256": "f3afb96cb733505a3a85a8ca1c4bdecf283fd9b33d91e6c21a02fed1ddea21ce"
       },
       {
         "version": "0.1.25",
         "rc": 0,
-        "seconds": 3.23,
-        "stdout_tail": "FIXED: same thread_id continues with history; thread1=fwprobe:3261961a81e94933a2de8d5b5a9ad0e6 thread2=fwprobe:3261961a81e94933a2de8d5b5a9ad0e6 history_seen=True\n",
+        "seconds": 3.49,
+        "stdout_tail": "FIXED: same thread_id continues with history; thread1=fwprobe:8e8c1de5a1b841748ea1efaf21d04dca thread2=fwprobe:8e8c1de5a1b841748ea1efaf21d04dca history_seen=True\n",
         "stderr_tail": "",
-        "output_sha256": "ca5d6e82c7a456c9",
+        "output_sha256": "b18cd7a6c26baf55",
         "installed_sha256": "f3afb96cb733505a3a85a8ca1c4bdecf283fd9b33d91e6c21a02fed1ddea21ce"
       }
     ],
@@ -325,19 +325,19 @@
       {
         "version": "0.1.26",
         "rc": 0,
-        "seconds": 3.23,
-        "stdout_tail": "FIXED: same thread_id continues with history; thread1=fwprobe:56b4ad23a844415ca2edf5305559e841 thread2=fwprobe:56b4ad23a844415ca2edf5305559e841 history_seen=True\n",
+        "seconds": 3.49,
+        "stdout_tail": "FIXED: same thread_id continues with history; thread1=fwprobe:e5cbe4c0f0794eb2b8635bb89d8b0708 thread2=fwprobe:e5cbe4c0f0794eb2b8635bb89d8b0708 history_seen=True\n",
         "stderr_tail": "",
-        "output_sha256": "6acc8bed8bf129e9",
+        "output_sha256": "a42a630be319b9fe",
         "installed_sha256": "5979610bb7039f402bfa4342901661c106db22bb54736da506723ff53e168d5d"
       },
       {
         "version": "0.1.26",
         "rc": 0,
-        "seconds": 3.08,
-        "stdout_tail": "FIXED: same thread_id continues with history; thread1=fwprobe:1018d334de734cf2a80e19cadd1f74b9 thread2=fwprobe:1018d334de734cf2a80e19cadd1f74b9 history_seen=True\n",
+        "seconds": 3.54,
+        "stdout_tail": "FIXED: same thread_id continues with history; thread1=fwprobe:40503cc6da0745debeda4fe0afe1d286 thread2=fwprobe:40503cc6da0745debeda4fe0afe1d286 history_seen=True\n",
         "stderr_tail": "",
-        "output_sha256": "6e99d9d41df997ab",
+        "output_sha256": "6cfcfecda01d969e",
         "installed_sha256": "5979610bb7039f402bfa4342901661c106db22bb54736da506723ff53e168d5d"
       }
     ],
@@ -345,19 +345,19 @@
       {
         "version": "0.1.27",
         "rc": 0,
-        "seconds": 3.23,
-        "stdout_tail": "FIXED: same thread_id continues with history; thread1=fwprobe:763348a1934f45439f805a229a668f44 thread2=fwprobe:763348a1934f45439f805a229a668f44 history_seen=True\n",
+        "seconds": 3.58,
+        "stdout_tail": "FIXED: same thread_id continues with history; thread1=fwprobe:741f71b895824ff2ac487ed70ebdd212 thread2=fwprobe:741f71b895824ff2ac487ed70ebdd212 history_seen=True\n",
         "stderr_tail": "",
-        "output_sha256": "7bea92b506bb9fdd",
+        "output_sha256": "8a91e54d08922856",
         "installed_sha256": "801da1b7e78a13567b96212af613e6bae7441a049cee6b501a29601c1dffc1d2"
       },
       {
         "version": "0.1.27",
         "rc": 0,
-        "seconds": 4.03,
-        "stdout_tail": "FIXED: same thread_id continues with history; thread1=fwprobe:1bb133fcaeb140da84111e65f46516f1 thread2=fwprobe:1bb133fcaeb140da84111e65f46516f1 history_seen=True\n",
+        "seconds": 3.44,
+        "stdout_tail": "FIXED: same thread_id continues with history; thread1=fwprobe:10626650136e46eab940f0411241c426 thread2=fwprobe:10626650136e46eab940f0411241c426 history_seen=True\n",
         "stderr_tail": "",
-        "output_sha256": "f9287fee02ed6f57",
+        "output_sha256": "6039c31819c85791",
         "installed_sha256": "801da1b7e78a13567b96212af613e6bae7441a049cee6b501a29601c1dffc1d2"
       }
     ],
@@ -365,19 +365,19 @@
       {
         "version": "dev",
         "rc": 0,
-        "seconds": 3.08,
-        "stdout_tail": "FIXED: same thread_id continues with history; thread1=fwprobe:7b034cf1d0014bb2ad1306ab43eb77d1 thread2=fwprobe:7b034cf1d0014bb2ad1306ab43eb77d1 history_seen=True\n",
+        "seconds": 3.43,
+        "stdout_tail": "FIXED: same thread_id continues with history; thread1=fwprobe:c2d1e5895a8f40fab688e3d9dd07ca14 thread2=fwprobe:c2d1e5895a8f40fab688e3d9dd07ca14 history_seen=True\n",
         "stderr_tail": "",
-        "output_sha256": "9b6a51cc0766a5de",
+        "output_sha256": "cb901bac544d7a9e",
         "installed_sha256": null
       },
       {
         "version": "dev",
         "rc": 0,
-        "seconds": 3.38,
-        "stdout_tail": "FIXED: same thread_id continues with history; thread1=fwprobe:fd6956a1e7f649b1a1297c68bf105dff thread2=fwprobe:fd6956a1e7f649b1a1297c68bf105dff history_seen=True\n",
+        "seconds": 3.43,
+        "stdout_tail": "FIXED: same thread_id continues with history; thread1=fwprobe:ae076517f8594e428e3e7bd510f26fb7 thread2=fwprobe:ae076517f8594e428e3e7bd510f26fb7 history_seen=True\n",
         "stderr_tail": "",
-        "output_sha256": "ba49b28b7dfa5215",
+        "output_sha256": "1e056813f9899058",
         "installed_sha256": null
       }
     ]
@@ -406,7 +406,7 @@
   "check_sha": "6c22b8910a088b79",
   "check": "probes/sessions__thread_continues_with_history.py",
   "host": {
-    "os": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+    "os": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
     "python": "3.12 (uv)",
     "runner_python": "3.12.16"
   },
@@ -425,7 +425,7 @@
       "0.1.16": "ERROR"
     }
   },
-  "updated": "2026-12-17T12:42:50+00:00",
+  "updated": "2026-12-17T17:13:38+00:00",
   "dev_version": "0.1.27",
   "dev_commit": "fb0095b2c3c16c1129d11cbdfccad038e8a4d35d"
 }

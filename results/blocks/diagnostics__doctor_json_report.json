@@ -5,7 +5,7 @@
       {
         "version": "0.1.10",
         "rc": 0,
-        "seconds": 3.83,
+        "seconds": 2.67,
         "stdout_tail": "FIXED: doctor --json returns a consistent structured report; rc=0 status='ok' provider='echo' checks=25 counts={'ok': 22, 'warn': 3} tally={'ok': 22, 'warn': 3} fields_complete=True\n",
         "stderr_tail": "",
         "output_sha256": "25a4fc9639ff6951",
@@ -14,7 +14,7 @@
       {
         "version": "0.1.10",
         "rc": 0,
-        "seconds": 3.83,
+        "seconds": 2.72,
         "stdout_tail": "FIXED: doctor --json returns a consistent structured report; rc=0 status='ok' provider='echo' checks=25 counts={'ok': 22, 'warn': 3} tally={'ok': 22, 'warn': 3} fields_complete=True\n",
         "stderr_tail": "",
         "output_sha256": "25a4fc9639ff6951",
@@ -25,7 +25,7 @@
       {
         "version": "0.1.11",
         "rc": 0,
-        "seconds": 3.83,
+        "seconds": 2.72,
         "stdout_tail": "FIXED: doctor --json returns a consistent structured report; rc=0 status='ok' provider='echo' checks=25 counts={'ok': 22, 'warn': 3} tally={'ok': 22, 'warn': 3} fields_complete=True\n",
         "stderr_tail": "",
         "output_sha256": "25a4fc9639ff6951",
@@ -34,7 +34,7 @@
       {
         "version": "0.1.11",
         "rc": 0,
-        "seconds": 3.78,
+        "seconds": 2.72,
         "stdout_tail": "FIXED: doctor --json returns a consistent structured report; rc=0 status='ok' provider='echo' checks=25 counts={'ok': 22, 'warn': 3} tally={'ok': 22, 'warn': 3} fields_complete=True\n",
         "stderr_tail": "",
         "output_sha256": "25a4fc9639ff6951",
@@ -45,7 +45,7 @@
       {
         "version": "0.1.12",
         "rc": 0,
-        "seconds": 3.83,
+        "seconds": 2.72,
         "stdout_tail": "FIXED: doctor --json returns a consistent structured report; rc=0 status='ok' provider='echo' checks=25 counts={'ok': 22, 'warn': 3} tally={'ok': 22, 'warn': 3} fields_complete=True\n",
         "stderr_tail": "",
         "output_sha256": "25a4fc9639ff6951",
@@ -54,7 +54,7 @@
       {
         "version": "0.1.12",
         "rc": 0,
-        "seconds": 3.88,
+        "seconds": 2.72,
         "stdout_tail": "FIXED: doctor --json returns a consistent structured report; rc=0 status='ok' provider='echo' checks=25 counts={'ok': 22, 'warn': 3} tally={'ok': 22, 'warn': 3} fields_complete=True\n",
         "stderr_tail": "",
         "output_sha256": "25a4fc9639ff6951",
@@ -65,7 +65,7 @@
       {
         "version": "0.1.13",
         "rc": 0,
-        "seconds": 3.83,
+        "seconds": 2.72,
         "stdout_tail": "FIXED: doctor --json returns a consistent structured report; rc=0 status='ok' provider='echo' checks=25 counts={'ok': 22, 'warn': 3} tally={'ok': 22, 'warn': 3} fields_complete=True\n",
         "stderr_tail": "",
         "output_sha256": "25a4fc9639ff6951",
@@ -74,7 +74,7 @@
       {
         "version": "0.1.13",
         "rc": 0,
-        "seconds": 3.78,
+        "seconds": 2.77,
         "stdout_tail": "FIXED: doctor --json returns a consistent structured report; rc=0 status='ok' provider='echo' checks=25 counts={'ok': 22, 'warn': 3} tally={'ok': 22, 'warn': 3} fields_complete=True\n",
         "stderr_tail": "",
         "output_sha256": "25a4fc9639ff6951",
@@ -85,7 +85,7 @@
       {
         "version": "0.1.14",
         "rc": 0,
-        "seconds": 3.88,
+        "seconds": 2.72,
         "stdout_tail": "FIXED: doctor --json returns a consistent structured report; rc=0 status='ok' provider='echo' checks=25 counts={'ok': 22, 'warn': 3} tally={'ok': 22, 'warn': 3} fields_complete=True\n",
         "stderr_tail": "",
         "output_sha256": "25a4fc9639ff6951",
@@ -94,7 +94,7 @@
       {
         "version": "0.1.14",
         "rc": 0,
-        "seconds": 3.83,
+        "seconds": 2.77,
         "stdout_tail": "FIXED: doctor --json returns a consistent structured report; rc=0 status='ok' provider='echo' checks=25 counts={'ok': 22, 'warn': 3} tally={'ok': 22, 'warn': 3} fields_complete=True\n",
         "stderr_tail": "",
         "output_sha256": "25a4fc9639ff6951",
@@ -105,7 +105,7 @@
       {
         "version": "0.1.15",
         "rc": 0,
-        "seconds": 3.88,
+        "seconds": 2.77,
         "stdout_tail": "FIXED: doctor --json returns a consistent structured report; rc=0 status='ok' provider='echo' checks=25 counts={'ok': 22, 'warn': 3} tally={'ok': 22, 'warn': 3} fields_complete=True\n",
         "stderr_tail": "",
         "output_sha256": "25a4fc9639ff6951",
@@ -114,7 +114,7 @@
       {
         "version": "0.1.15",
         "rc": 0,
-        "seconds": 3.78,
+        "seconds": 2.77,
         "stdout_tail": "FIXED: doctor --json returns a consistent structured report; rc=0 status='ok' provider='echo' checks=25 counts={'ok': 22, 'warn': 3} tally={'ok': 22, 'warn': 3} fields_complete=True\n",
         "stderr_tail": "",
         "output_sha256": "25a4fc9639ff6951",
@@ -125,7 +125,7 @@
       {
         "version": "0.1.16",
         "rc": 0,
-        "seconds": 3.88,
+        "seconds": 2.77,
         "stdout_tail": "FIXED: doctor --json returns a consistent structured report; rc=0 status='ok' provider='echo' checks=25 counts={'ok': 22, 'warn': 3} tally={'ok': 22, 'warn': 3} fields_complete=True\n",
         "stderr_tail": "",
         "output_sha256": "25a4fc9639ff6951",
@@ -134,7 +134,7 @@
       {
         "version": "0.1.16",
         "rc": 0,
-        "seconds": 3.99,
+        "seconds": 2.67,
         "stdout_tail": "FIXED: doctor --json returns a consistent structured report; rc=0 status='ok' provider='echo' checks=25 counts={'ok': 22, 'warn': 3} tally={'ok': 22, 'warn': 3} fields_complete=True\n",
         "stderr_tail": "",
         "output_sha256": "25a4fc9639ff6951",
@@ -145,7 +145,7 @@
       {
         "version": "0.1.17",
         "rc": 0,
-        "seconds": 3.89,
+        "seconds": 2.72,
         "stdout_tail": "FIXED: doctor --json returns a consistent structured report; rc=0 status='ok' provider='echo' checks=25 counts={'ok': 22, 'warn': 3} tally={'ok': 22, 'warn': 3} fields_complete=True\n",
         "stderr_tail": "",
         "output_sha256": "25a4fc9639ff6951",
@@ -154,7 +154,7 @@
       {
         "version": "0.1.17",
         "rc": 0,
-        "seconds": 3.78,
+        "seconds": 2.72,
         "stdout_tail": "FIXED: doctor --json returns a consistent structured report; rc=0 status='ok' provider='echo' checks=25 counts={'ok': 22, 'warn': 3} tally={'ok': 22, 'warn': 3} fields_complete=True\n",
         "stderr_tail": "",
         "output_sha256": "25a4fc9639ff6951",
@@ -165,7 +165,7 @@
       {
         "version": "0.1.18",
         "rc": 0,
-        "seconds": 3.73,
+        "seconds": 2.72,
         "stdout_tail": "FIXED: doctor --json returns a consistent structured report; rc=0 status='ok' provider='echo' checks=25 counts={'ok': 22, 'warn': 3} tally={'ok': 22, 'warn': 3} fields_complete=True\n",
         "stderr_tail": "",
         "output_sha256": "25a4fc9639ff6951",
@@ -174,7 +174,7 @@
       {
         "version": "0.1.18",
         "rc": 0,
-        "seconds": 3.68,
+        "seconds": 2.72,
         "stdout_tail": "FIXED: doctor --json returns a consistent structured report; rc=0 status='ok' provider='echo' checks=25 counts={'ok': 22, 'warn': 3} tally={'ok': 22, 'warn': 3} fields_complete=True\n",
         "stderr_tail": "",
         "output_sha256": "25a4fc9639ff6951",
@@ -185,7 +185,7 @@
       {
         "version": "0.1.19",
         "rc": 0,
-        "seconds": 3.78,
+        "seconds": 2.72,
         "stdout_tail": "FIXED: doctor --json returns a consistent structured report; rc=0 status='ok' provider='echo' checks=25 counts={'ok': 22, 'warn': 3} tally={'ok': 22, 'warn': 3} fields_complete=True\n",
         "stderr_tail": "",
         "output_sha256": "25a4fc9639ff6951",
@@ -194,7 +194,7 @@
       {
         "version": "0.1.19",
         "rc": 0,
-        "seconds": 3.78,
+        "seconds": 2.72,
         "stdout_tail": "FIXED: doctor --json returns a consistent structured report; rc=0 status='ok' provider='echo' checks=25 counts={'ok': 22, 'warn': 3} tally={'ok': 22, 'warn': 3} fields_complete=True\n",
         "stderr_tail": "",
         "output_sha256": "25a4fc9639ff6951",
@@ -205,7 +205,7 @@
       {
         "version": "0.1.20",
         "rc": 0,
-        "seconds": 3.84,
+        "seconds": 2.72,
         "stdout_tail": "FIXED: doctor --json returns a consistent structured report; rc=0 status='ok' provider='echo' checks=25 counts={'ok': 22, 'warn': 3} tally={'ok': 22, 'warn': 3} fields_complete=True\n",
         "stderr_tail": "",
         "output_sha256": "25a4fc9639ff6951",
@@ -214,7 +214,7 @@
       {
         "version": "0.1.20",
         "rc": 0,
-        "seconds": 3.83,
+        "seconds": 2.62,
         "stdout_tail": "FIXED: doctor --json returns a consistent structured report; rc=0 status='ok' provider='echo' checks=25 counts={'ok': 22, 'warn': 3} tally={'ok': 22, 'warn': 3} fields_complete=True\n",
         "stderr_tail": "",
         "output_sha256": "25a4fc9639ff6951",
@@ -225,7 +225,7 @@
       {
         "version": "0.1.21",
         "rc": 0,
-        "seconds": 3.78,
+        "seconds": 2.62,
         "stdout_tail": "FIXED: doctor --json returns a consistent structured report; rc=0 status='ok' provider='echo' checks=25 counts={'ok': 22, 'warn': 3} tally={'ok': 22, 'warn': 3} fields_complete=True\n",
         "stderr_tail": "",
         "output_sha256": "25a4fc9639ff6951",
@@ -234,7 +234,7 @@
       {
         "version": "0.1.21",
         "rc": 0,
-        "seconds": 3.88,
+        "seconds": 2.72,
         "stdout_tail": "FIXED: doctor --json returns a consistent structured report; rc=0 status='ok' provider='echo' checks=25 counts={'ok': 22, 'warn': 3} tally={'ok': 22, 'warn': 3} fields_complete=True\n",
         "stderr_tail": "",
         "output_sha256": "25a4fc9639ff6951",
@@ -245,7 +245,7 @@
       {
         "version": "0.1.22",
         "rc": 0,
-        "seconds": 3.79,
+        "seconds": 2.72,
         "stdout_tail": "FIXED: doctor --json returns a consistent structured report; rc=0 status='ok' provider='echo' checks=25 counts={'ok': 22, 'warn': 3} tally={'ok': 22, 'warn': 3} fields_complete=True\n",
         "stderr_tail": "",
         "output_sha256": "25a4fc9639ff6951",
@@ -254,7 +254,7 @@
       {
         "version": "0.1.22",
         "rc": 0,
-        "seconds": 3.83,
+        "seconds": 2.72,
         "stdout_tail": "FIXED: doctor --json returns a consistent structured report; rc=0 status='ok' provider='echo' checks=25 counts={'ok': 22, 'warn': 3} tally={'ok': 22, 'warn': 3} fields_complete=True\n",
         "stderr_tail": "",
         "output_sha256": "25a4fc9639ff6951",
@@ -265,7 +265,7 @@
       {
         "version": "0.1.23",
         "rc": 0,
-        "seconds": 3.88,
+        "seconds": 2.72,
         "stdout_tail": "FIXED: doctor --json returns a consistent structured report; rc=0 status='ok' provider='echo' checks=25 counts={'ok': 22, 'warn': 3} tally={'ok': 22, 'warn': 3} fields_complete=True\n",
         "stderr_tail": "",
         "output_sha256": "25a4fc9639ff6951",
@@ -274,7 +274,7 @@
       {
         "version": "0.1.23",
         "rc": 0,
-        "seconds": 3.93,
+        "seconds": 2.67,
         "stdout_tail": "FIXED: doctor --json returns a consistent structured report; rc=0 status='ok' provider='echo' checks=25 counts={'ok': 22, 'warn': 3} tally={'ok': 22, 'warn': 3} fields_complete=True\n",
         "stderr_tail": "",
         "output_sha256": "25a4fc9639ff6951",
@@ -285,7 +285,7 @@
       {
         "version": "0.1.24",
         "rc": 0,
-        "seconds": 3.93,
+        "seconds": 2.82,
         "stdout_tail": "FIXED: doctor --json returns a consistent structured report; rc=0 status='ok' provider='echo' checks=25 counts={'ok': 22, 'warn': 3} tally={'ok': 22, 'warn': 3} fields_complete=True\n",
         "stderr_tail": "",
         "output_sha256": "25a4fc9639ff6951",
@@ -294,7 +294,7 @@
       {
         "version": "0.1.24",
         "rc": 0,
-        "seconds": 3.98,
+        "seconds": 2.82,
         "stdout_tail": "FIXED: doctor --json returns a consistent structured report; rc=0 status='ok' provider='echo' checks=25 counts={'ok': 22, 'warn': 3} tally={'ok': 22, 'warn': 3} fields_complete=True\n",
         "stderr_tail": "",
         "output_sha256": "25a4fc9639ff6951",
@@ -305,7 +305,7 @@
       {
         "version": "0.1.25",
         "rc": 0,
-        "seconds": 3.98,
+        "seconds": 2.87,
         "stdout_tail": "FIXED: doctor --json returns a consistent structured report; rc=0 status='ok' provider='echo' checks=25 counts={'ok': 22, 'warn': 3} tally={'ok': 22, 'warn': 3} fields_complete=True\n",
         "stderr_tail": "",
         "output_sha256": "25a4fc9639ff6951",
@@ -314,7 +314,7 @@
       {
         "version": "0.1.25",
         "rc": 0,
-        "seconds": 4.03,
+        "seconds": 2.87,
         "stdout_tail": "FIXED: doctor --json returns a consistent structured report; rc=0 status='ok' provider='echo' checks=25 counts={'ok': 22, 'warn': 3} tally={'ok': 22, 'warn': 3} fields_complete=True\n",
         "stderr_tail": "",
         "output_sha256": "25a4fc9639ff6951",
@@ -325,7 +325,7 @@
       {
         "version": "0.1.26",
         "rc": 0,
-        "seconds": 3.98,
+        "seconds": 2.82,
         "stdout_tail": "FIXED: doctor --json returns a consistent structured report; rc=0 status='ok' provider='echo' checks=25 counts={'ok': 22, 'warn': 3} tally={'ok': 22, 'warn': 3} fields_complete=True\n",
         "stderr_tail": "",
         "output_sha256": "25a4fc9639ff6951",
@@ -334,7 +334,7 @@
       {
         "version": "0.1.26",
         "rc": 0,
-        "seconds": 4.03,
+        "seconds": 2.87,
         "stdout_tail": "FIXED: doctor --json returns a consistent structured report; rc=0 status='ok' provider='echo' checks=25 counts={'ok': 22, 'warn': 3} tally={'ok': 22, 'warn': 3} fields_complete=True\n",
         "stderr_tail": "",
         "output_sha256": "25a4fc9639ff6951",
@@ -345,7 +345,7 @@
       {
         "version": "0.1.27",
         "rc": 0,
-        "seconds": 3.98,
+        "seconds": 2.87,
         "stdout_tail": "FIXED: doctor --json returns a consistent structured report; rc=0 status='ok' provider='echo' checks=25 counts={'ok': 22, 'warn': 3} tally={'ok': 22, 'warn': 3} fields_complete=True\n",
         "stderr_tail": "",
         "output_sha256": "25a4fc9639ff6951",
@@ -354,7 +354,7 @@
       {
         "version": "0.1.27",
         "rc": 0,
-        "seconds": 3.98,
+        "seconds": 2.87,
         "stdout_tail": "FIXED: doctor --json returns a consistent structured report; rc=0 status='ok' provider='echo' checks=25 counts={'ok': 22, 'warn': 3} tally={'ok': 22, 'warn': 3} fields_complete=True\n",
         "stderr_tail": "",
         "output_sha256": "25a4fc9639ff6951",
@@ -365,7 +365,7 @@
       {
         "version": "dev",
         "rc": 0,
-        "seconds": 3.98,
+        "seconds": 2.82,
         "stdout_tail": "FIXED: doctor --json returns a consistent structured report; rc=0 status='ok' provider='echo' checks=25 counts={'ok': 22, 'warn': 3} tally={'ok': 22, 'warn': 3} fields_complete=True\n",
         "stderr_tail": "",
         "output_sha256": "25a4fc9639ff6951",
@@ -374,7 +374,7 @@
       {
         "version": "dev",
         "rc": 0,
-        "seconds": 3.88,
+        "seconds": 2.82,
         "stdout_tail": "FIXED: doctor --json returns a consistent structured report; rc=0 status='ok' provider='echo' checks=25 counts={'ok': 22, 'warn': 3} tally={'ok': 22, 'warn': 3} fields_complete=True\n",
         "stderr_tail": "",
         "output_sha256": "25a4fc9639ff6951",
@@ -406,7 +406,7 @@
   "check_sha": "e0d14a0193a8f7c6",
   "check": "probes/diagnostics__doctor_json_report.py",
   "host": {
-    "os": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+    "os": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.43",
     "python": "3.12 (uv)",
     "runner_python": "3.12.16"
   },
@@ -416,7 +416,7 @@
     "regressed": null,
     "note": "bug not reproduced on any tested release"
   },
-  "updated": "2026-12-17T12:41:18+00:00",
+  "updated": "2026-12-17T17:09:40+00:00",
   "dev_version": "0.1.27",
   "dev_commit": "fb0095b2c3c16c1129d11cbdfccad038e8a4d35d"
 }

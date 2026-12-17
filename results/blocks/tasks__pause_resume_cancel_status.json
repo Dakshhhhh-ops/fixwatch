@@ -5,7 +5,7 @@
       {
         "version": "0.1.10",
         "rc": 0,
-        "seconds": 6.99,
+        "seconds": 6.69,
         "stdout_tail": "FIXED: pause/resume/cancel are reflected by task.show; states=[('pause', 'paused', False), ('resume', 'active', True), ('cancel', 'cancelled', False)]\n",
         "stderr_tail": "",
         "output_sha256": "be74003e915a0482",
@@ -14,7 +14,7 @@
       {
         "version": "0.1.10",
         "rc": 0,
-        "seconds": 6.78,
+        "seconds": 6.74,
         "stdout_tail": "FIXED: pause/resume/cancel are reflected by task.show; states=[('pause', 'paused', False), ('resume', 'active', True), ('cancel', 'cancelled', False)]\n",
         "stderr_tail": "",
         "output_sha256": "be74003e915a0482",
@@ -25,7 +25,7 @@
       {
         "version": "0.1.11",
         "rc": 0,
-        "seconds": 6.88,
+        "seconds": 6.84,
         "stdout_tail": "FIXED: pause/resume/cancel are reflected by task.show; states=[('pause', 'paused', False), ('resume', 'active', True), ('cancel', 'cancelled', False)]\n",
         "stderr_tail": "",
         "output_sha256": "be74003e915a0482",
@@ -34,7 +34,7 @@
       {
         "version": "0.1.11",
         "rc": 0,
-        "seconds": 6.88,
+        "seconds": 6.74,
         "stdout_tail": "FIXED: pause/resume/cancel are reflected by task.show; states=[('pause', 'paused', False), ('resume', 'active', True), ('cancel', 'cancelled', False)]\n",
         "stderr_tail": "",
         "output_sha256": "be74003e915a0482",
@@ -54,7 +54,7 @@
       {
         "version": "0.1.12",
         "rc": 0,
-        "seconds": 6.99,
+        "seconds": 6.79,
         "stdout_tail": "FIXED: pause/resume/cancel are reflected by task.show; states=[('pause', 'paused', False), ('resume', 'active', True), ('cancel', 'cancelled', False)]\n",
         "stderr_tail": "",
         "output_sha256": "be74003e915a0482",
@@ -65,7 +65,7 @@
       {
         "version": "0.1.13",
         "rc": 0,
-        "seconds": 6.83,
+        "seconds": 6.84,
         "stdout_tail": "FIXED: pause/resume/cancel are reflected by task.show; states=[('pause', 'paused', False), ('resume', 'active', True), ('cancel', 'cancelled', False)]\n",
         "stderr_tail": "",
         "output_sha256": "be74003e915a0482",
@@ -74,7 +74,7 @@
       {
         "version": "0.1.13",
         "rc": 0,
-        "seconds": 6.63,
+        "seconds": 6.84,
         "stdout_tail": "FIXED: pause/resume/cancel are reflected by task.show; states=[('pause', 'paused', False), ('resume', 'active', True), ('cancel', 'cancelled', False)]\n",
         "stderr_tail": "",
         "output_sha256": "be74003e915a0482",
@@ -85,7 +85,7 @@
       {
         "version": "0.1.14",
         "rc": 0,
-        "seconds": 6.58,
+        "seconds": 6.74,
         "stdout_tail": "FIXED: pause/resume/cancel are reflected by task.show; states=[('pause', 'paused', False), ('resume', 'active', True), ('cancel', 'cancelled', False)]\n",
         "stderr_tail": "",
         "output_sha256": "be74003e915a0482",
@@ -94,7 +94,7 @@
       {
         "version": "0.1.14",
         "rc": 0,
-        "seconds": 6.58,
+        "seconds": 6.74,
         "stdout_tail": "FIXED: pause/resume/cancel are reflected by task.show; states=[('pause', 'paused', False), ('resume', 'active', True), ('cancel', 'cancelled', False)]\n",
         "stderr_tail": "",
         "output_sha256": "be74003e915a0482",
@@ -105,7 +105,7 @@
       {
         "version": "0.1.15",
         "rc": 0,
-        "seconds": 6.43,
+        "seconds": 6.74,
         "stdout_tail": "FIXED: pause/resume/cancel are reflected by task.show; states=[('pause', 'paused', False), ('resume', 'active', True), ('cancel', 'cancelled', False)]\n",
         "stderr_tail": "",
         "output_sha256": "be74003e915a0482",
@@ -114,7 +114,7 @@
       {
         "version": "0.1.15",
         "rc": 0,
-        "seconds": 6.63,
+        "seconds": 6.79,
         "stdout_tail": "FIXED: pause/resume/cancel are reflected by task.show; states=[('pause', 'paused', False), ('resume', 'active', True), ('cancel', 'cancelled', False)]\n",
         "stderr_tail": "",
         "output_sha256": "be74003e915a0482",
@@ -125,7 +125,7 @@
       {
         "version": "0.1.16",
         "rc": 0,
-        "seconds": 6.58,
+        "seconds": 6.79,
         "stdout_tail": "FIXED: pause/resume/cancel are reflected by task.show; states=[('pause', 'paused', False), ('resume', 'active', True), ('cancel', 'cancelled', False)]\n",
         "stderr_tail": "",
         "output_sha256": "be74003e915a0482",
@@ -134,7 +134,7 @@
       {
         "version": "0.1.16",
         "rc": 0,
-        "seconds": 6.63,
+        "seconds": 6.84,
         "stdout_tail": "FIXED: pause/resume/cancel are reflected by task.show; states=[('pause', 'paused', False), ('resume', 'active', True), ('cancel', 'cancelled', False)]\n",
         "stderr_tail": "",
         "output_sha256": "be74003e915a0482",
@@ -145,7 +145,7 @@
       {
         "version": "0.1.17",
         "rc": 0,
-        "seconds": 6.63,
+        "seconds": 6.69,
         "stdout_tail": "FIXED: pause/resume/cancel are reflected by task.show; states=[('pause', 'paused', False), ('resume', 'active', True), ('cancel', 'cancelled', False)]\n",
         "stderr_tail": "",
         "output_sha256": "be74003e915a0482",
@@ -154,7 +154,7 @@
       {
         "version": "0.1.17",
         "rc": 0,
-        "seconds": 6.58,
+        "seconds": 6.78,
         "stdout_tail": "FIXED: pause/resume/cancel are reflected by task.show; states=[('pause', 'paused', False), ('resume', 'active', True), ('cancel', 'cancelled', False)]\n",
         "stderr_tail": "",
         "output_sha256": "be74003e915a0482",
@@ -165,7 +165,7 @@
       {
         "version": "0.1.18",
         "rc": 0,
-        "seconds": 6.63,
+        "seconds": 6.78,
         "stdout_tail": "FIXED: pause/resume/cancel are reflected by task.show; states=[('pause', 'paused', False), ('resume', 'active', True), ('cancel', 'cancelled', False)]\n",
         "stderr_tail": "",
         "output_sha256": "be74003e915a0482",
@@ -174,7 +174,7 @@
       {
         "version": "0.1.18",
         "rc": 0,
-        "seconds": 6.63,
+        "seconds": 6.79,
         "stdout_tail": "FIXED: pause/resume/cancel are reflected by task.show; states=[('pause', 'paused', False), ('resume', 'active', True), ('cancel', 'cancelled', False)]\n",
         "stderr_tail": "",
         "output_sha256": "be74003e915a0482",
@@ -185,7 +185,7 @@
       {
         "version": "0.1.19",
         "rc": 0,
-        "seconds": 6.78,
+        "seconds": 7.04,
         "stdout_tail": "FIXED: pause/resume/cancel are reflected by task.show; states=[('pause', 'paused', False), ('resume', 'active', True), ('cancel', 'cancelled', False)]\n",
         "stderr_tail": "",
         "output_sha256": "be74003e915a0482",
@@ -194,7 +194,7 @@
       {
         "version": "0.1.19",
         "rc": 0,
-        "seconds": 6.68,
+        "seconds": 7.04,
         "stdout_tail": "FIXED: pause/resume/cancel are reflected by task.show; states=[('pause', 'paused', False), ('resume', 'active', True), ('cancel', 'cancelled', False)]\n",
         "stderr_tail": "",
         "output_sha256": "be74003e915a0482",
@@ -205,7 +205,7 @@
       {
         "version": "0.1.20",
         "rc": 0,
-        "seconds": 6.78,
+        "seconds": 6.99,
         "stdout_tail": "FIXED: pause/resume/cancel are reflected by task.show; states=[('pause', 'paused', False), ('resume', 'active', True), ('cancel', 'cancelled', False)]\n",
         "stderr_tail": "",
         "output_sha256": "be74003e915a0482",
@@ -214,7 +214,7 @@
       {
         "version": "0.1.20",
         "rc": 0,
-        "seconds": 7.03,
+        "seconds": 7.14,
         "stdout_tail": "FIXED: pause/resume/cancel are reflected by task.show; states=[('pause', 'paused', False), ('resume', 'active', True), ('cancel', 'cancelled', False)]\n",
         "stderr_tail": "",
         "output_sha256": "be74003e915a0482",
@@ -225,7 +225,7 @@
       {
         "version": "0.1.21",
         "rc": 0,
-        "seconds": 6.78,
+        "seconds": 7.04,
         "stdout_tail": "FIXED: pause/resume/cancel are reflected by task.show; states=[('pause', 'paused', False), ('resume', 'active', True), ('cancel', 'cancelled', False)]\n",
         "stderr_tail": "",
         "output_sha256": "be74003e915a0482",
@@ -234,7 +234,7 @@
       {
         "version": "0.1.21",
         "rc": 0,
-        "seconds": 6.88,
+        "seconds": 7.04,
         "stdout_tail": "FIXED: pause/resume/cancel are reflected by task.show; states=[('pause', 'paused', False), ('resume', 'active', True), ('cancel', 'cancelled', False)]\n",
         "stderr_tail": "",
         "output_sha256": "be74003e915a0482",
@@ -245,7 +245,7 @@
       {
         "version": "0.1.22",
         "rc": 0,
-        "seconds": 6.78,
+        "seconds": 6.99,
         "stdout_tail": "FIXED: pause/resume/cancel are reflected by task.show; states=[('pause', 'paused', False), ('resume', 'active', True), ('cancel', 'cancelled', False)]\n",
         "stderr_tail": "",
         "output_sha256": "be74003e915a0482",
@@ -254,7 +254,7 @@
       {
         "version": "0.1.22",
         "rc": 0,
-        "seconds": 6.78,
+        "seconds": 7.04,
         "stdout_tail": "FIXED: pause/resume/cancel are reflected by task.show; states=[('pause', 'paused', False), ('resume', 'active', True), ('cancel', 'cancelled', False)]\n",
         "stderr_tail": "",
         "output_sha256": "be74003e915a0482",
@@ -265,7 +265,7 @@
       {
         "version": "0.1.23",
         "rc": 0,
-        "seconds": 6.83,
+        "seconds": 7.04,
         "stdout_tail": "FIXED: pause/resume/cancel are reflected by task.show; states=[('pause', 'paused', False), ('resume', 'active', True), ('cancel', 'cancelled', False)]\n",
         "stderr_tail": "",
         "output_sha256": "be74003e915a0482",
@@ -274,7 +274,7 @@
       {
         "version": "0.1.23",
         "rc": 0,
-        "seconds": 6.83,
+        "seconds": 7.09,
         "stdout_tail": "FIXED: pause/resume/cancel are reflected by task.show; states=[('pause', 'paused', False), ('resume', 'active', True), ('cancel', 'cancelled', False)]\n",
         "stderr_tail": "",
         "output_sha256": "be74003e915a0482",
@@ -285,7 +285,7 @@
       {
         "version": "0.1.24",
         "rc": 0,
-        "seconds": 6.98,
+        "seconds": 7.19,
         "stdout_tail": "FIXED: pause/resume/cancel are reflected by task.show; states=[('pause', 'paused', False), ('resume', 'active', True), ('cancel', 'cancelled', False)]\n",
         "stderr_tail": "",
         "output_sha256": "be74003e915a0482",
@@ -294,7 +294,7 @@
       {
         "version": "0.1.24",
         "rc": 0,
-        "seconds": 7.08,
+        "seconds": 7.14,
         "stdout_tail": "FIXED: pause/resume/cancel are reflected by task.show; states=[('pause', 'paused', False), ('resume', 'active', True), ('cancel', 'cancelled', False)]\n",
         "stderr_tail": "",
         "output_sha256": "be74003e915a0482",
@@ -305,7 +305,7 @@
       {
         "version": "0.1.25",
         "rc": 0,
-        "seconds": 6.98,
+        "seconds": 7.14,
         "stdout_tail": "FIXED: pause/resume/cancel are reflected by task.show; states=[('pause', 'paused', False), ('resume', 'active', True), ('cancel', 'cancelled', False)]\n",
         "stderr_tail": "",
         "output_sha256": "be74003e915a0482",
@@ -314,7 +314,7 @@
       {
         "version": "0.1.25",
         "rc": 0,
-        "seconds": 6.93,
+        "seconds": 7.09,
         "stdout_tail": "FIXED: pause/resume/cancel are reflected by task.show; states=[('pause', 'paused', False), ('resume', 'active', True), ('cancel', 'cancelled', False)]\n",
         "stderr_tail": "",
         "output_sha256": "be74003e915a0482",
@@ -325,7 +325,7 @@
       {
         "version": "0.1.26",
         "rc": 0,
-        "seconds": 6.83,
+        "seconds": 7.19,
         "stdout_tail": "FIXED: pause/resume/cancel are reflected by task.show; states=[('pause', 'paused', False), ('resume', 'active', True), ('cancel', 'cancelled', False)]\n",
         "stderr_tail": "",
         "output_sha256": "be74003e915a0482",
@@ -334,7 +334,7 @@
       {
         "version": "0.1.26",
         "rc": 0,
-        "seconds": 6.88,
+        "seconds": 7.24,
         "stdout_tail": "FIXED: pause/resume/cancel are reflected by task.show; states=[('pause', 'paused', False), ('resume', 'active', True), ('cancel', 'cancelled', False)]\n",
         "stderr_tail": "",
         "output_sha256": "be74003e915a0482",
@@ -345,7 +345,7 @@
       {
         "version": "0.1.27",
         "rc": 0,
-        "seconds": 6.98,
+        "seconds": 7.14,
         "stdout_tail": "FIXED: pause/resume/cancel are reflected by task.show; states=[('pause', 'paused', False), ('resume', 'active', True), ('cancel', 'cancelled', False)]\n",
         "stderr_tail": "",
         "output_sha256": "be74003e915a0482",
@@ -354,7 +354,7 @@
       {
         "version": "0.1.27",
         "rc": 0,
-        "seconds": 6.98,
+        "seconds": 7.14,
         "stdout_tail": "FIXED: pause/resume/cancel are reflected by task.show; states=[('pause', 'paused', False), ('resume', 'active', True), ('cancel', 'cancelled', False)]\n",
         "stderr_tail": "",
         "output_sha256": "be74003e915a0482",
@@ -365,7 +365,7 @@
       {
         "version": "dev",
         "rc": 0,
-        "seconds": 7.08,
+        "seconds": 7.24,
         "stdout_tail": "FIXED: pause/resume/cancel are reflected by task.show; states=[('pause', 'paused', False), ('resume', 'active', True), ('cancel', 'cancelled', False)]\n",
         "stderr_tail": "",
         "output_sha256": "be74003e915a0482",
@@ -374,7 +374,7 @@
       {
         "version": "dev",
         "rc": 0,
-        "seconds": 6.98,
+        "seconds": 7.24,
         "stdout_tail": "FIXED: pause/resume/cancel are reflected by task.show; states=[('pause', 'paused', False), ('resume', 'active', True), ('cancel', 'cancelled', False)]\n",
         "stderr_tail": "",
         "output_sha256": "be74003e915a0482",
@@ -416,7 +416,7 @@
     "regressed": null,
     "note": "bug not reproduced on any tested release"
   },
-  "updated": "2026-12-17T12:44:44+00:00",
+  "updated": "2026-12-17T17:14:40+00:00",
   "dev_version": "0.1.27",
   "dev_commit": "fb0095b2c3c16c1129d11cbdfccad038e8a4d35d"
 }

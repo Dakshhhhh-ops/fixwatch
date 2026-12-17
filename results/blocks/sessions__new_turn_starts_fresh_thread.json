@@ -5,7 +5,7 @@
       {
         "version": "0.1.10",
         "rc": 3,
-        "seconds": 3.03,
+        "seconds": 3.39,
         "stdout_tail": "",
         "stderr_tail": "Traceback (most recent call last):\n  File \"~/work/fixwatch/fixwatch/probes/sessions__new_turn_starts_fresh_thread.py\", line 50, in <module>\n    obs = f\"thread1={r1.thread_id} thread2={r2.thread_id} old_turn_seen={saw('alpha-6172', mark)}\"\n                     ^^^^^^^^^^^^\nAttributeError: 'AgentRunResult' object has no attribute 'thread_id'\n",
         "output_sha256": "d72a01de25766891",
@@ -14,7 +14,7 @@
       {
         "version": "0.1.10",
         "rc": 3,
-        "seconds": 2.43,
+        "seconds": 2.83,
         "stdout_tail": "",
         "stderr_tail": "Traceback (most recent call last):\n  File \"~/work/fixwatch/fixwatch/probes/sessions__new_turn_starts_fresh_thread.py\", line 50, in <module>\n    obs = f\"thread1={r1.thread_id} thread2={r2.thread_id} old_turn_seen={saw('alpha-6172', mark)}\"\n                     ^^^^^^^^^^^^\nAttributeError: 'AgentRunResult' object has no attribute 'thread_id'\n",
         "output_sha256": "d72a01de25766891",
@@ -25,7 +25,7 @@
       {
         "version": "0.1.11",
         "rc": 3,
-        "seconds": 2.98,
+        "seconds": 3.55,
         "stdout_tail": "",
         "stderr_tail": "Traceback (most recent call last):\n  File \"~/work/fixwatch/fixwatch/probes/sessions__new_turn_starts_fresh_thread.py\", line 50, in <module>\n    obs = f\"thread1={r1.thread_id} thread2={r2.thread_id} old_turn_seen={saw('alpha-6172', mark)}\"\n                     ^^^^^^^^^^^^\nAttributeError: 'AgentRunResult' object has no attribute 'thread_id'\n",
         "output_sha256": "d72a01de25766891",
@@ -34,7 +34,7 @@
       {
         "version": "0.1.11",
         "rc": 3,
-        "seconds": 2.98,
+        "seconds": 2.83,
         "stdout_tail": "",
         "stderr_tail": "Traceback (most recent call last):\n  File \"~/work/fixwatch/fixwatch/probes/sessions__new_turn_starts_fresh_thread.py\", line 50, in <module>\n    obs = f\"thread1={r1.thread_id} thread2={r2.thread_id} old_turn_seen={saw('alpha-6172', mark)}\"\n                     ^^^^^^^^^^^^\nAttributeError: 'AgentRunResult' object has no attribute 'thread_id'\n",
         "output_sha256": "d72a01de25766891",
@@ -45,7 +45,7 @@
       {
         "version": "0.1.12",
         "rc": 3,
-        "seconds": 2.98,
+        "seconds": 3.53,
         "stdout_tail": "",
         "stderr_tail": "Traceback (most recent call last):\n  File \"~/work/fixwatch/fixwatch/probes/sessions__new_turn_starts_fresh_thread.py\", line 50, in <module>\n    obs = f\"thread1={r1.thread_id} thread2={r2.thread_id} old_turn_seen={saw('alpha-6172', mark)}\"\n                     ^^^^^^^^^^^^\nAttributeError: 'AgentRunResult' object has no attribute 'thread_id'\n",
         "output_sha256": "d72a01de25766891",
@@ -54,7 +54,7 @@
       {
         "version": "0.1.12",
         "rc": 3,
-        "seconds": 2.53,
+        "seconds": 2.83,
         "stdout_tail": "",
         "stderr_tail": "Traceback (most recent call last):\n  File \"~/work/fixwatch/fixwatch/probes/sessions__new_turn_starts_fresh_thread.py\", line 50, in <module>\n    obs = f\"thread1={r1.thread_id} thread2={r2.thread_id} old_turn_seen={saw('alpha-6172', mark)}\"\n                     ^^^^^^^^^^^^\nAttributeError: 'AgentRunResult' object has no attribute 'thread_id'\n",
         "output_sha256": "d72a01de25766891",
@@ -65,7 +65,7 @@
       {
         "version": "0.1.13",
         "rc": 3,
-        "seconds": 2.93,
+        "seconds": 3.38,
         "stdout_tail": "",
         "stderr_tail": "Traceback (most recent call last):\n  File \"~/work/fixwatch/fixwatch/probes/sessions__new_turn_starts_fresh_thread.py\", line 50, in <module>\n    obs = f\"thread1={r1.thread_id} thread2={r2.thread_id} old_turn_seen={saw('alpha-6172', mark)}\"\n                     ^^^^^^^^^^^^\nAttributeError: 'AgentRunResult' object has no attribute 'thread_id'\n",
         "output_sha256": "d72a01de25766891",
@@ -74,7 +74,7 @@
       {
         "version": "0.1.13",
         "rc": 3,
-        "seconds": 2.48,
+        "seconds": 3.14,
         "stdout_tail": "",
         "stderr_tail": "Traceback (most recent call last):\n  File \"~/work/fixwatch/fixwatch/probes/sessions__new_turn_starts_fresh_thread.py\", line 50, in <module>\n    obs = f\"thread1={r1.thread_id} thread2={r2.thread_id} old_turn_seen={saw('alpha-6172', mark)}\"\n                     ^^^^^^^^^^^^\nAttributeError: 'AgentRunResult' object has no attribute 'thread_id'\n",
         "output_sha256": "d72a01de25766891",
@@ -85,7 +85,7 @@
       {
         "version": "0.1.14",
         "rc": 3,
-        "seconds": 3.03,
+        "seconds": 3.39,
         "stdout_tail": "",
         "stderr_tail": "Traceback (most recent call last):\n  File \"~/work/fixwatch/fixwatch/probes/sessions__new_turn_starts_fresh_thread.py\", line 50, in <module>\n    obs = f\"thread1={r1.thread_id} thread2={r2.thread_id} old_turn_seen={saw('alpha-6172', mark)}\"\n                     ^^^^^^^^^^^^\nAttributeError: 'AgentRunResult' object has no attribute 'thread_id'\n",
         "output_sha256": "d72a01de25766891",
@@ -94,7 +94,7 @@
       {
         "version": "0.1.14",
         "rc": 3,
-        "seconds": 2.71,
+        "seconds": 2.83,
         "stdout_tail": "",
         "stderr_tail": "Traceback (most recent call last):\n  File \"~/work/fixwatch/fixwatch/probes/sessions__new_turn_starts_fresh_thread.py\", line 50, in <module>\n    obs = f\"thread1={r1.thread_id} thread2={r2.thread_id} old_turn_seen={saw('alpha-6172', mark)}\"\n                     ^^^^^^^^^^^^\nAttributeError: 'AgentRunResult' object has no attribute 'thread_id'\n",
         "output_sha256": "d72a01de25766891",
@@ -105,7 +105,7 @@
       {
         "version": "0.1.15",
         "rc": 3,
-        "seconds": 3.03,
+        "seconds": 3.39,
         "stdout_tail": "",
         "stderr_tail": "Traceback (most recent call last):\n  File \"~/work/fixwatch/fixwatch/probes/sessions__new_turn_starts_fresh_thread.py\", line 50, in <module>\n    obs = f\"thread1={r1.thread_id} thread2={r2.thread_id} old_turn_seen={saw('alpha-6172', mark)}\"\n                     ^^^^^^^^^^^^\nAttributeError: 'AgentRunResult' object has no attribute 'thread_id'\n",
         "output_sha256": "d72a01de25766891",
@@ -114,7 +114,7 @@
       {
         "version": "0.1.15",
         "rc": 3,
-        "seconds": 2.65,
+        "seconds": 2.78,
         "stdout_tail": "",
         "stderr_tail": "Traceback (most recent call last):\n  File \"~/work/fixwatch/fixwatch/probes/sessions__new_turn_starts_fresh_thread.py\", line 50, in <module>\n    obs = f\"thread1={r1.thread_id} thread2={r2.thread_id} old_turn_seen={saw('alpha-6172', mark)}\"\n                     ^^^^^^^^^^^^\nAttributeError: 'AgentRunResult' object has no attribute 'thread_id'\n",
         "output_sha256": "d72a01de25766891",
@@ -125,7 +125,7 @@
       {
         "version": "0.1.16",
         "rc": 3,
-        "seconds": 2.95,
+        "seconds": 3.29,
         "stdout_tail": "",
         "stderr_tail": "Traceback (most recent call last):\n  File \"~/work/fixwatch/fixwatch/probes/sessions__new_turn_starts_fresh_thread.py\", line 50, in <module>\n    obs = f\"thread1={r1.thread_id} thread2={r2.thread_id} old_turn_seen={saw('alpha-6172', mark)}\"\n                     ^^^^^^^^^^^^\nAttributeError: 'AgentRunResult' object has no attribute 'thread_id'\n",
         "output_sha256": "d72a01de25766891",
@@ -134,7 +134,7 @@
       {
         "version": "0.1.16",
         "rc": 3,
-        "seconds": 2.38,
+        "seconds": 2.98,
         "stdout_tail": "",
         "stderr_tail": "Traceback (most recent call last):\n  File \"~/work/fixwatch/fixwatch/probes/sessions__new_turn_starts_fresh_thread.py\", line 50, in <module>\n    obs = f\"thread1={r1.thread_id} thread2={r2.thread_id} old_turn_seen={saw('alpha-6172', mark)}\"\n                     ^^^^^^^^^^^^\nAttributeError: 'AgentRunResult' object has no attribute 'thread_id'\n",
         "output_sha256": "d72a01de25766891",
@@ -145,19 +145,19 @@
       {
         "version": "0.1.17",
         "rc": 0,
-        "seconds": 2.98,
-        "stdout_tail": "FIXED: a new turn starts a fresh thread; thread1=fwprobe:122c72ea62f8446e8ba8fc20811e74ba thread2=fwprobe:b3fe1a378e524fe180084af0a8988c82 old_turn_seen=False\n",
+        "seconds": 3.29,
+        "stdout_tail": "FIXED: a new turn starts a fresh thread; thread1=fwprobe:c2d095fb4ecd4e64bed315f4ab99253b thread2=fwprobe:afa48384916d472bad0877b79cab5138 old_turn_seen=False\n",
         "stderr_tail": "",
-        "output_sha256": "ced0af2851fb67dc",
+        "output_sha256": "34ab9521444e249d",
         "installed_sha256": "84e50edf39044917df8f15d9ffb432af97a95ba5c6a88d5af60004a87bc9df2c"
       },
       {
         "version": "0.1.17",
         "rc": 0,
-        "seconds": 2.88,
-        "stdout_tail": "FIXED: a new turn starts a fresh thread; thread1=fwprobe:07847123ae7749caaa91c841fc63cce1 thread2=fwprobe:18460640d3d6495d98ab58f542facc85 old_turn_seen=False\n",
+        "seconds": 3.29,
+        "stdout_tail": "FIXED: a new turn starts a fresh thread; thread1=fwprobe:dd1ed17baf874c429e1d52966f4f5c1a thread2=fwprobe:02142f8481c640c4adad87d59f8865bc old_turn_seen=False\n",
         "stderr_tail": "",
-        "output_sha256": "9c7fcd400c475e3d",
+        "output_sha256": "faa49e5049f1acc2",
         "installed_sha256": "84e50edf39044917df8f15d9ffb432af97a95ba5c6a88d5af60004a87bc9df2c"
       }
     ],
@@ -165,19 +165,19 @@
       {
         "version": "0.1.18",
         "rc": 0,
-        "seconds": 2.88,
-        "stdout_tail": "FIXED: a new turn starts a fresh thread; thread1=fwprobe:a0efaab28bcb44218cdee908719d94eb thread2=fwprobe:83f38deb80f94f73a319248a03fa58bb old_turn_seen=False\n",
+        "seconds": 3.34,
+        "stdout_tail": "FIXED: a new turn starts a fresh thread; thread1=fwprobe:f4103c72a31a47b499890426edaa8bf4 thread2=fwprobe:5f641a6bb02d41cdb1c62f19d24db36e old_turn_seen=False\n",
         "stderr_tail": "",
-        "output_sha256": "5ccc9bc2033f077b",
+        "output_sha256": "0c9cdfe13129b397",
         "installed_sha256": "3b13cba5ef9dc196c5a83126cbeed58c900367f99234478c78ef6d3577814169"
       },
       {
         "version": "0.1.18",
         "rc": 0,
-        "seconds": 3.03,
-        "stdout_tail": "FIXED: a new turn starts a fresh thread; thread1=fwprobe:806d08b3d2ee47a6b9fd527b6aaece10 thread2=fwprobe:aacc384ba25b40619aa830b3bd992816 old_turn_seen=False\n",
+        "seconds": 3.34,
+        "stdout_tail": "FIXED: a new turn starts a fresh thread; thread1=fwprobe:721de6cc8d1c4fa29b897bce06ab9525 thread2=fwprobe:188c42e4981443c68ffc3f20467cfa13 old_turn_seen=False\n",
         "stderr_tail": "",
-        "output_sha256": "0613ccfe81b34946",
+        "output_sha256": "999bc150a46b1718",
         "installed_sha256": "3b13cba5ef9dc196c5a83126cbeed58c900367f99234478c78ef6d3577814169"
       }
     ],
@@ -185,19 +185,19 @@
       {
         "version": "0.1.19",
         "rc": 0,
-        "seconds": 2.98,
-        "stdout_tail": "FIXED: a new turn starts a fresh thread; thread1=fwprobe:c6073da2fc214d9e86e4f5c4f2bb7401 thread2=fwprobe:3b0bbd7cb7f5419cb820286fdfab7069 old_turn_seen=False\n",
+        "seconds": 3.23,
+        "stdout_tail": "FIXED: a new turn starts a fresh thread; thread1=fwprobe:824775a13aea4f7d8a656e86ca27b243 thread2=fwprobe:cea483d99a9c420098e91652903a4640 old_turn_seen=False\n",
         "stderr_tail": "",
-        "output_sha256": "d2f35f1140216743",
+        "output_sha256": "b83030de32ec0e78",
         "installed_sha256": "186d310f1ef753b058dd6e48dfc1282bcbea0e52ba7c78314f063fafc8b27436"
       },
       {
         "version": "0.1.19",
         "rc": 0,
-        "seconds": 2.88,
-        "stdout_tail": "FIXED: a new turn starts a fresh thread; thread1=fwprobe:fce7e1d9b528478bba56c4d11e6b18f9 thread2=fwprobe:0bac919c1ee04089b96271f3d6f30dbf old_turn_seen=False\n",
+        "seconds": 3.23,
+        "stdout_tail": "FIXED: a new turn starts a fresh thread; thread1=fwprobe:ac10b6c1f11f4c55a9d53d8401aafd49 thread2=fwprobe:69b76aba3d0d4980a44596242936ed90 old_turn_seen=False\n",
         "stderr_tail": "",
-        "output_sha256": "1f412580857952c6",
+        "output_sha256": "de5f8a3fb0983881",
         "installed_sha256": "186d310f1ef753b058dd6e48dfc1282bcbea0e52ba7c78314f063fafc8b27436"
       }
     ],
@@ -205,19 +205,19 @@
       {
         "version": "0.1.20",
         "rc": 0,
-        "seconds": 2.88,
-        "stdout_tail": "FIXED: a new turn starts a fresh thread; thread1=fwprobe:fa1ae7fffa4c445d9319fa14ba58bae0 thread2=fwprobe:e6a61abd5ff849859c0a6a42b9371bb0 old_turn_seen=False\n",
+        "seconds": 3.23,
+        "stdout_tail": "FIXED: a new turn starts a fresh thread; thread1=fwprobe:b879ced54559496d9af016fc4895f97c thread2=fwprobe:26ae344681744f34a20e2ef5f2b07d03 old_turn_seen=False\n",
         "stderr_tail": "",
-        "output_sha256": "74d62e9b8f6d13d8",
+        "output_sha256": "856a713ef038a714",
         "installed_sha256": "afde81e7b3ed086b897b6a5a2850c9d274213f8444cf0a5edeb0f261cfa21e19"
       },
       {
         "version": "0.1.20",
         "rc": 0,
-        "seconds": 3.03,
-        "stdout_tail": "FIXED: a new turn starts a fresh thread; thread1=fwprobe:b6a89928dccc4ab2af3b8fa2fa7bc289 thread2=fwprobe:b8e245687bee4be2afa6c69b0ada4f2c old_turn_seen=False\n",
+        "seconds": 3.18,
+        "stdout_tail": "FIXED: a new turn starts a fresh thread; thread1=fwprobe:74331819cbb949b1967ed4f7b904e694 thread2=fwprobe:7d3f35b1180947208915518047c6b7a1 old_turn_seen=False\n",
         "stderr_tail": "",
-        "output_sha256": "a34f948064c5a856",
+        "output_sha256": "58f4706c6be136ff",
         "installed_sha256": "afde81e7b3ed086b897b6a5a2850c9d274213f8444cf0a5edeb0f261cfa21e19"
       }
     ],
@@ -225,19 +225,19 @@
       {
         "version": "0.1.21",
         "rc": 0,
-        "seconds": 2.88,
-        "stdout_tail": "FIXED: a new turn starts a fresh thread; thread1=fwprobe:1a91198d98da434699d87469715bc284 thread2=fwprobe:9aa58c3a96fa4e22b88caa8493b1f92c old_turn_seen=False\n",
+        "seconds": 3.18,
+        "stdout_tail": "FIXED: a new turn starts a fresh thread; thread1=fwprobe:e24e7cd394634895b183a6c91f93a729 thread2=fwprobe:53ae9d9766f94587922190eba7f5ea24 old_turn_seen=False\n",
         "stderr_tail": "",
-        "output_sha256": "f1ba215c8f26f5a3",
+        "output_sha256": "4896355c0d25ecb6",
         "installed_sha256": "6e444c362dbf880e865f278b38370a915297c457cabc145ebdc233ab93aa4833"
       },
       {
         "version": "0.1.21",
         "rc": 0,
-        "seconds": 2.98,
-        "stdout_tail": "FIXED: a new turn starts a fresh thread; thread1=fwprobe:087dbafd8df04dfe8f5a0ed34d071d2b thread2=fwprobe:7b1140561bf14045b7ab85e143d3bfcd old_turn_seen=False\n",
+        "seconds": 3.24,
+        "stdout_tail": "FIXED: a new turn starts a fresh thread; thread1=fwprobe:b7d4f84025e54848b9054679ec6271b1 thread2=fwprobe:b65ee89ff2d946288d4122d702fbf53b old_turn_seen=False\n",
         "stderr_tail": "",
-        "output_sha256": "deeab6285eaf6492",
+        "output_sha256": "2b764ffe6c7daf30",
         "installed_sha256": "6e444c362dbf880e865f278b38370a915297c457cabc145ebdc233ab93aa4833"
       }
     ],
@@ -245,19 +245,19 @@
       {
         "version": "0.1.22",
         "rc": 0,
-        "seconds": 2.98,
-        "stdout_tail": "FIXED: a new turn starts a fresh thread; thread1=fwprobe:3b7c54fb6b614b80ba85dbb8896f933c thread2=fwprobe:7b4ecdef9e634fffb65e958b8d41bb2e old_turn_seen=False\n",
+        "seconds": 3.14,
+        "stdout_tail": "FIXED: a new turn starts a fresh thread; thread1=fwprobe:3572914bdd764bc893949fc189b29f5e thread2=fwprobe:675bbab70e204fc38144c715abe4ca02 old_turn_seen=False\n",
         "stderr_tail": "",
-        "output_sha256": "7e6f3a57159cd729",
+        "output_sha256": "ad1c54429b047f50",
         "installed_sha256": "5f3ec671b74febf07818350aadcd4bfbf4c54d0706fcbfba6572605781683f4b"
       },
       {
         "version": "0.1.22",
         "rc": 0,
-        "seconds": 2.93,
-        "stdout_tail": "FIXED: a new turn starts a fresh thread; thread1=fwprobe:8cb290a6522a48779d1a6495ac1fe132 thread2=fwprobe:1f65b7dbd8a7439e89e3992bccc88e37 old_turn_seen=False\n",
+        "seconds": 3.23,
+        "stdout_tail": "FIXED: a new turn starts a fresh thread; thread1=fwprobe:8b401d449b3e4eccba2237d86844e615 thread2=fwprobe:aa1acd3c3eb945c9a61ac60934001bcd old_turn_seen=False\n",
         "stderr_tail": "",
-        "output_sha256": "ccf5a8361170a48d",
+        "output_sha256": "bb2c35b16af720e8",
         "installed_sha256": "5f3ec671b74febf07818350aadcd4bfbf4c54d0706fcbfba6572605781683f4b"
       }
     ],
@@ -265,19 +265,19 @@
       {
         "version": "0.1.23",
         "rc": 0,
-        "seconds": 3.03,
-        "stdout_tail": "FIXED: a new turn starts a fresh thread; thread1=fwprobe:03eb86862cfb4608941307e012b87f4d thread2=fwprobe:9ea34a45c3204f48accd32664ad14986 old_turn_seen=False\n",
+        "seconds": 3.23,
+        "stdout_tail": "FIXED: a new turn starts a fresh thread; thread1=fwprobe:2a42fbed20c84505ae2aa8e7e758af03 thread2=fwprobe:65cbe707e9814aa494f40be79c2dcbac old_turn_seen=False\n",
         "stderr_tail": "",
-        "output_sha256": "8ddbd256832c3ab2",
+        "output_sha256": "d811512a3e8e9eec",
         "installed_sha256": "04e5e0a8af9645b74fac1b74adb680508ce3de367739f23eac4ffa220d53affa"
       },
       {
         "version": "0.1.23",
         "rc": 0,
-        "seconds": 2.93,
-        "stdout_tail": "FIXED: a new turn starts a fresh thread; thread1=fwprobe:f47cbd67080448878edce3af34cb2c58 thread2=fwprobe:41e635a2a2144e118821b980d6b8f7ea old_turn_seen=False\n",
+        "seconds": 3.38,
+        "stdout_tail": "FIXED: a new turn starts a fresh thread; thread1=fwprobe:6c6dccbb624a4bf289e0828aaba17f39 thread2=fwprobe:5e316acf85344e9e9e732b561f1ae8be old_turn_seen=False\n",
         "stderr_tail": "",
-        "output_sha256": "334efcaad3499e35",
+        "output_sha256": "802c7af7a9723c4d",
         "installed_sha256": "04e5e0a8af9645b74fac1b74adb680508ce3de367739f23eac4ffa220d53affa"
       }
     ],
@@ -285,19 +285,19 @@
       {
         "version": "0.1.24",
         "rc": 0,
-        "seconds": 3.18,
-        "stdout_tail": "FIXED: a new turn starts a fresh thread; thread1=fwprobe:1fe044f7f0d14332b47dea2e26b2bdc4 thread2=fwprobe:65d40c3fdad843ebb0d5aecff688203d old_turn_seen=False\n",
+        "seconds": 3.34,
+        "stdout_tail": "FIXED: a new turn starts a fresh thread; thread1=fwprobe:f999620b97a44412a8a9f9ea0445bc9e thread2=fwprobe:cf47fdf13c384d99b9f236c932c8f6dc old_turn_seen=False\n",
         "stderr_tail": "",
-        "output_sha256": "1f3b82b3713da193",
+        "output_sha256": "a4a5626cde315478",
         "installed_sha256": "d93caac70fa0daed97bc32362dd9769ef607a5c75ab34e9c240dc59ce016c2ff"
       },
       {
         "version": "0.1.24",
         "rc": 0,
-        "seconds": 3.34,
-        "stdout_tail": "FIXED: a new turn starts a fresh thread; thread1=fwprobe:c570f0e040464e53adf598a6d76742a6 thread2=fwprobe:a8334d1da2e646128da8dfeddd49c9b7 old_turn_seen=False\n",
+        "seconds": 3.38,
+        "stdout_tail": "FIXED: a new turn starts a fresh thread; thread1=fwprobe:e3384db3e5a443be8c864e0de22cda5a thread2=fwprobe:98553eb6b1f341da9044ba0625755242 old_turn_seen=False\n",
         "stderr_tail": "",
-        "output_sha256": "f2c9551b228e2882",
+        "output_sha256": "e04af484986d3eb1",
         "installed_sha256": "d93caac70fa0daed97bc32362dd9769ef607a5c75ab34e9c240dc59ce016c2ff"
       }
     ],
@@ -305,19 +305,19 @@
       {
         "version": "0.1.25",
         "rc": 0,
-        "seconds": 2.93,
-        "stdout_tail": "FIXED: a new turn starts a fresh thread; thread1=fwprobe:3a5180e3c3bb4007a1fd134e86348a7c thread2=fwprobe:e5b36d93734446079be19a440db9eed0 old_turn_seen=False\n",
+        "seconds": 3.34,
+        "stdout_tail": "FIXED: a new turn starts a fresh thread; thread1=fwprobe:86d4ce88228a4abf9d4f22e41643cf84 thread2=fwprobe:6886487f907744e6932937f188d1f553 old_turn_seen=False\n",
         "stderr_tail": "",
-        "output_sha256": "9baac385aa69b27b",
+        "output_sha256": "3991313b9c229f90",
         "installed_sha256": "f3afb96cb733505a3a85a8ca1c4bdecf283fd9b33d91e6c21a02fed1ddea21ce"
       },
       {
         "version": "0.1.25",
         "rc": 0,
-        "seconds": 3.05,
-        "stdout_tail": "FIXED: a new turn starts a fresh thread; thread1=fwprobe:bcb36f91428348ccad8229bf4d332205 thread2=fwprobe:58f2708d23614309ba3683613c408164 old_turn_seen=False\n",
+        "seconds": 3.43,
+        "stdout_tail": "FIXED: a new turn starts a fresh thread; thread1=fwprobe:b0ca6d87415c43fbb97413c9041f8749 thread2=fwprobe:aff6e45d708948cb9c84fb56c1365718 old_turn_seen=False\n",
         "stderr_tail": "",
-        "output_sha256": "34083f7e51d5c3df",
+        "output_sha256": "ad0499987980baaf",
         "installed_sha256": "f3afb96cb733505a3a85a8ca1c4bdecf283fd9b33d91e6c21a02fed1ddea21ce"
       }
     ],
@@ -325,19 +325,19 @@
       {
         "version": "0.1.26",
         "rc": 0,
-        "seconds": 3.18,
-        "stdout_tail": "FIXED: a new turn starts a fresh thread; thread1=fwprobe:3619f48fdfb9404b91ee336550e9dca4 thread2=fwprobe:6f7d277b307e4f5783f74fa9bd3837d1 old_turn_seen=False\n",
+        "seconds": 3.44,
+        "stdout_tail": "FIXED: a new turn starts a fresh thread; thread1=fwprobe:ff7c94b18e0a4cf2a181e3178aa1433d thread2=fwprobe:cb9dd485e142421489f8edd5856b31ea old_turn_seen=False\n",
         "stderr_tail": "",
-        "output_sha256": "5adeabf065f69eef",
+        "output_sha256": "656d960aaf5c7293",
         "installed_sha256": "5979610bb7039f402bfa4342901661c106db22bb54736da506723ff53e168d5d"
       },
       {
         "version": "0.1.26",
         "rc": 0,
-        "seconds": 3.03,
-        "stdout_tail": "FIXED: a new turn starts a fresh thread; thread1=fwprobe:bdb757387be34aadb9fed8750f581e90 thread2=fwprobe:6e908d0395e54d6b93bbb14992d948d9 old_turn_seen=False\n",
+        "seconds": 3.33,
+        "stdout_tail": "FIXED: a new turn starts a fresh thread; thread1=fwprobe:ec29299078e740ee9124a05a1ddf5dad thread2=fwprobe:113f0a50e2fd4a94bc880233b63fde35 old_turn_seen=False\n",
         "stderr_tail": "",
-        "output_sha256": "4ef4a47cb4d6f5a9",
+        "output_sha256": "05b8cd9f0df994eb",
         "installed_sha256": "5979610bb7039f402bfa4342901661c106db22bb54736da506723ff53e168d5d"
       }
     ],
@@ -346,18 +346,18 @@
         "version": "0.1.27",
         "rc": 0,
         "seconds": 3.23,
-        "stdout_tail": "FIXED: a new turn starts a fresh thread; thread1=fwprobe:8d9bb37bad60402fbd7aac4f872d9ef1 thread2=fwprobe:953eaf2608414566a54dc607e676bc6a old_turn_seen=False\n",
+        "stdout_tail": "FIXED: a new turn starts a fresh thread; thread1=fwprobe:298d51789a3d431582daadf22b4dbefe thread2=fwprobe:71ce66b5d5754d7680687492fe1efb38 old_turn_seen=False\n",
         "stderr_tail": "",
-        "output_sha256": "fe4d87549d85535e",
+        "output_sha256": "e31dae4fe892bad5",
         "installed_sha256": "801da1b7e78a13567b96212af613e6bae7441a049cee6b501a29601c1dffc1d2"
       },
       {
         "version": "0.1.27",
         "rc": 0,
-        "seconds": 3.23,
-        "stdout_tail": "FIXED: a new turn starts a fresh thread; thread1=fwprobe:b8b0595f7aa64b9084aa5b7672321821 thread2=fwprobe:464253f79d3b4823b73768384bb5166e old_turn_seen=False\n",
+        "seconds": 3.28,
+        "stdout_tail": "FIXED: a new turn starts a fresh thread; thread1=fwprobe:cdeeb107bbcb42bcbd340b63874b4922 thread2=fwprobe:b2bd36ff39164c9a877787dbc91ada60 old_turn_seen=False\n",
         "stderr_tail": "",
-        "output_sha256": "8252373ef2435137",
+        "output_sha256": "22602e6268f9613c",
         "installed_sha256": "801da1b7e78a13567b96212af613e6bae7441a049cee6b501a29601c1dffc1d2"
       }
     ],
@@ -365,19 +365,19 @@
       {
         "version": "dev",
         "rc": 0,
-        "seconds": 3.53,
-        "stdout_tail": "FIXED: a new turn starts a fresh thread; thread1=fwprobe:146a89a4d2c6467d91425693b04b10ed thread2=fwprobe:962e6668738a420fb692125a7273bb92 old_turn_seen=False\n",
+        "seconds": 3.33,
+        "stdout_tail": "FIXED: a new turn starts a fresh thread; thread1=fwprobe:4a234f7a4c03463989442c7e96462838 thread2=fwprobe:8df72da1baaa49048eb6c30e5c32c611 old_turn_seen=False\n",
         "stderr_tail": "",
-        "output_sha256": "7d14af6d1efdf0f0",
+        "output_sha256": "368b568d889d5e3b",
         "installed_sha256": null
       },
       {
         "version": "dev",
         "rc": 0,
-        "seconds": 3.23,
-        "stdout_tail": "FIXED: a new turn starts a fresh thread; thread1=fwprobe:be85defc7d734acdb9f8d8fc0f8158e2 thread2=fwprobe:d47c8cad91084c6f84fb4af1c2bdb9b2 old_turn_seen=False\n",
+        "seconds": 3.38,
+        "stdout_tail": "FIXED: a new turn starts a fresh thread; thread1=fwprobe:25129ba069e443aa9971eb825520b2f4 thread2=fwprobe:01237c81fc1c44dc8ff9f472e5305e62 old_turn_seen=False\n",
         "stderr_tail": "",
-        "output_sha256": "8751bdd7deb9de67",
+        "output_sha256": "3415ef68798a4c07",
         "installed_sha256": null
       }
     ]
@@ -406,7 +406,7 @@
   "check_sha": "0b254049cb262ca5",
   "check": "probes/sessions__new_turn_starts_fresh_thread.py",
   "host": {
-    "os": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+    "os": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
     "python": "3.12 (uv)",
     "runner_python": "3.12.16"
   },
@@ -425,7 +425,7 @@
       "0.1.16": "ERROR"
     }
   },
-  "updated": "2026-12-17T12:39:38+00:00",
+  "updated": "2026-12-17T17:10:12+00:00",
   "dev_version": "0.1.27",
   "dev_commit": "fb0095b2c3c16c1129d11cbdfccad038e8a4d35d"
 }

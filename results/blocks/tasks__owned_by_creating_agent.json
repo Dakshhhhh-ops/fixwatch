@@ -5,7 +5,7 @@
       {
         "version": "0.1.10",
         "rc": 0,
-        "seconds": 9.19,
+        "seconds": 9.59,
         "stdout_tail": "FIXED: tasks are private to the scheduling agent; beta_list_has_task=False beta_show=error/POLICY_DENIED beta_cancel=error/POLICY_DENIED owner_state_after='active'\n",
         "stderr_tail": "",
         "output_sha256": "b20b4c9ac348267e",
@@ -14,7 +14,7 @@
       {
         "version": "0.1.10",
         "rc": 0,
-        "seconds": 5.48,
+        "seconds": 5.58,
         "stdout_tail": "FIXED: tasks are private to the scheduling agent; beta_list_has_task=False beta_show=error/POLICY_DENIED beta_cancel=error/POLICY_DENIED owner_state_after='active'\n",
         "stderr_tail": "",
         "output_sha256": "b20b4c9ac348267e",
@@ -25,7 +25,7 @@
       {
         "version": "0.1.11",
         "rc": 0,
-        "seconds": 8.79,
+        "seconds": 8.89,
         "stdout_tail": "FIXED: tasks are private to the scheduling agent; beta_list_has_task=False beta_show=error/POLICY_DENIED beta_cancel=error/POLICY_DENIED owner_state_after='active'\n",
         "stderr_tail": "",
         "output_sha256": "b20b4c9ac348267e",
@@ -34,7 +34,7 @@
       {
         "version": "0.1.11",
         "rc": 0,
-        "seconds": 5.33,
+        "seconds": 5.78,
         "stdout_tail": "FIXED: tasks are private to the scheduling agent; beta_list_has_task=False beta_show=error/POLICY_DENIED beta_cancel=error/POLICY_DENIED owner_state_after='active'\n",
         "stderr_tail": "",
         "output_sha256": "b20b4c9ac348267e",
@@ -45,7 +45,7 @@
       {
         "version": "0.1.12",
         "rc": 0,
-        "seconds": 9.04,
+        "seconds": 8.94,
         "stdout_tail": "FIXED: tasks are private to the scheduling agent; beta_list_has_task=False beta_show=error/POLICY_DENIED beta_cancel=error/POLICY_DENIED owner_state_after='active'\n",
         "stderr_tail": "",
         "output_sha256": "b20b4c9ac348267e",
@@ -54,7 +54,7 @@
       {
         "version": "0.1.12",
         "rc": 0,
-        "seconds": 5.83,
+        "seconds": 5.63,
         "stdout_tail": "FIXED: tasks are private to the scheduling agent; beta_list_has_task=False beta_show=error/POLICY_DENIED beta_cancel=error/POLICY_DENIED owner_state_after='active'\n",
         "stderr_tail": "",
         "output_sha256": "b20b4c9ac348267e",
@@ -65,7 +65,7 @@
       {
         "version": "0.1.13",
         "rc": 0,
-        "seconds": 9.39,
+        "seconds": 8.99,
         "stdout_tail": "FIXED: tasks are private to the scheduling agent; beta_list_has_task=False beta_show=error/POLICY_DENIED beta_cancel=error/POLICY_DENIED owner_state_after='active'\n",
         "stderr_tail": "",
         "output_sha256": "b20b4c9ac348267e",
@@ -74,7 +74,7 @@
       {
         "version": "0.1.13",
         "rc": 0,
-        "seconds": 5.88,
+        "seconds": 5.73,
         "stdout_tail": "FIXED: tasks are private to the scheduling agent; beta_list_has_task=False beta_show=error/POLICY_DENIED beta_cancel=error/POLICY_DENIED owner_state_after='active'\n",
         "stderr_tail": "",
         "output_sha256": "b20b4c9ac348267e",
@@ -85,7 +85,7 @@
       {
         "version": "0.1.14",
         "rc": 0,
-        "seconds": 9.54,
+        "seconds": 9.04,
         "stdout_tail": "FIXED: tasks are private to the scheduling agent; beta_list_has_task=False beta_show=error/POLICY_DENIED beta_cancel=error/POLICY_DENIED owner_state_after='active'\n",
         "stderr_tail": "",
         "output_sha256": "b20b4c9ac348267e",
@@ -94,7 +94,7 @@
       {
         "version": "0.1.14",
         "rc": 0,
-        "seconds": 6.08,
+        "seconds": 5.73,
         "stdout_tail": "FIXED: tasks are private to the scheduling agent; beta_list_has_task=False beta_show=error/POLICY_DENIED beta_cancel=error/POLICY_DENIED owner_state_after='active'\n",
         "stderr_tail": "",
         "output_sha256": "b20b4c9ac348267e",
@@ -105,7 +105,7 @@
       {
         "version": "0.1.15",
         "rc": 0,
-        "seconds": 9.69,
+        "seconds": 9.04,
         "stdout_tail": "FIXED: tasks are private to the scheduling agent; beta_list_has_task=False beta_show=error/POLICY_DENIED beta_cancel=error/POLICY_DENIED owner_state_after='active'\n",
         "stderr_tail": "",
         "output_sha256": "b20b4c9ac348267e",
@@ -114,7 +114,7 @@
       {
         "version": "0.1.15",
         "rc": 0,
-        "seconds": 6.19,
+        "seconds": 5.68,
         "stdout_tail": "FIXED: tasks are private to the scheduling agent; beta_list_has_task=False beta_show=error/POLICY_DENIED beta_cancel=error/POLICY_DENIED owner_state_after='active'\n",
         "stderr_tail": "",
         "output_sha256": "b20b4c9ac348267e",
@@ -125,7 +125,7 @@
       {
         "version": "0.1.16",
         "rc": 0,
-        "seconds": 9.74,
+        "seconds": 8.99,
         "stdout_tail": "FIXED: tasks are private to the scheduling agent; beta_list_has_task=False beta_show=error/POLICY_DENIED beta_cancel=error/POLICY_DENIED owner_state_after='active'\n",
         "stderr_tail": "",
         "output_sha256": "b20b4c9ac348267e",
@@ -134,7 +134,7 @@
       {
         "version": "0.1.16",
         "rc": 0,
-        "seconds": 6.03,
+        "seconds": 5.68,
         "stdout_tail": "FIXED: tasks are private to the scheduling agent; beta_list_has_task=False beta_show=error/POLICY_DENIED beta_cancel=error/POLICY_DENIED owner_state_after='active'\n",
         "stderr_tail": "",
         "output_sha256": "b20b4c9ac348267e",
@@ -145,7 +145,7 @@
       {
         "version": "0.1.17",
         "rc": 0,
-        "seconds": 9.94,
+        "seconds": 8.94,
         "stdout_tail": "FIXED: tasks are private to the scheduling agent; beta_list_has_task=False beta_show=error/POLICY_DENIED beta_cancel=error/POLICY_DENIED owner_state_after='active'\n",
         "stderr_tail": "",
         "output_sha256": "b20b4c9ac348267e",
@@ -154,7 +154,7 @@
       {
         "version": "0.1.17",
         "rc": 0,
-        "seconds": 6.34,
+        "seconds": 5.64,
         "stdout_tail": "FIXED: tasks are private to the scheduling agent; beta_list_has_task=False beta_show=error/POLICY_DENIED beta_cancel=error/POLICY_DENIED owner_state_after='active'\n",
         "stderr_tail": "",
         "output_sha256": "b20b4c9ac348267e",
@@ -165,7 +165,7 @@
       {
         "version": "0.1.18",
         "rc": 0,
-        "seconds": 9.45,
+        "seconds": 9.14,
         "stdout_tail": "FIXED: tasks are private to the scheduling agent; beta_list_has_task=False beta_show=error/POLICY_DENIED beta_cancel=error/POLICY_DENIED owner_state_after='active'\n",
         "stderr_tail": "",
         "output_sha256": "b20b4c9ac348267e",
@@ -185,7 +185,7 @@
       {
         "version": "0.1.19",
         "rc": 0,
-        "seconds": 9.49,
+        "seconds": 9.29,
         "stdout_tail": "FIXED: tasks are private to the scheduling agent; beta_list_has_task=False beta_show=error/POLICY_DENIED beta_cancel=error/POLICY_DENIED owner_state_after='active'\n",
         "stderr_tail": "",
         "output_sha256": "b20b4c9ac348267e",
@@ -194,7 +194,7 @@
       {
         "version": "0.1.19",
         "rc": 0,
-        "seconds": 5.83,
+        "seconds": 5.94,
         "stdout_tail": "FIXED: tasks are private to the scheduling agent; beta_list_has_task=False beta_show=error/POLICY_DENIED beta_cancel=error/POLICY_DENIED owner_state_after='active'\n",
         "stderr_tail": "",
         "output_sha256": "b20b4c9ac348267e",
@@ -205,7 +205,7 @@
       {
         "version": "0.1.20",
         "rc": 0,
-        "seconds": 9.59,
+        "seconds": 9.24,
         "stdout_tail": "FIXED: tasks are private to the scheduling agent; beta_list_has_task=False beta_show=error/POLICY_DENIED beta_cancel=error/POLICY_DENIED owner_state_after='active'\n",
         "stderr_tail": "",
         "output_sha256": "b20b4c9ac348267e",
@@ -214,7 +214,7 @@
       {
         "version": "0.1.20",
         "rc": 0,
-        "seconds": 6.49,
+        "seconds": 5.89,
         "stdout_tail": "FIXED: tasks are private to the scheduling agent; beta_list_has_task=False beta_show=error/POLICY_DENIED beta_cancel=error/POLICY_DENIED owner_state_after='active'\n",
         "stderr_tail": "",
         "output_sha256": "b20b4c9ac348267e",
@@ -225,7 +225,7 @@
       {
         "version": "0.1.21",
         "rc": 0,
-        "seconds": 9.89,
+        "seconds": 9.24,
         "stdout_tail": "FIXED: tasks are private to the scheduling agent; beta_list_has_task=False beta_show=error/POLICY_DENIED beta_cancel=error/POLICY_DENIED owner_state_after='active'\n",
         "stderr_tail": "",
         "output_sha256": "b20b4c9ac348267e",
@@ -234,7 +234,7 @@
       {
         "version": "0.1.21",
         "rc": 0,
-        "seconds": 6.23,
+        "seconds": 5.88,
         "stdout_tail": "FIXED: tasks are private to the scheduling agent; beta_list_has_task=False beta_show=error/POLICY_DENIED beta_cancel=error/POLICY_DENIED owner_state_after='active'\n",
         "stderr_tail": "",
         "output_sha256": "b20b4c9ac348267e",
@@ -245,7 +245,7 @@
       {
         "version": "0.1.22",
         "rc": 0,
-        "seconds": 9.74,
+        "seconds": 9.24,
         "stdout_tail": "FIXED: tasks are private to the scheduling agent; beta_list_has_task=False beta_show=error/POLICY_DENIED beta_cancel=error/POLICY_DENIED owner_state_after='active'\n",
         "stderr_tail": "",
         "output_sha256": "b20b4c9ac348267e",
@@ -254,7 +254,7 @@
       {
         "version": "0.1.22",
         "rc": 0,
-        "seconds": 6.28,
+        "seconds": 5.88,
         "stdout_tail": "FIXED: tasks are private to the scheduling agent; beta_list_has_task=False beta_show=error/POLICY_DENIED beta_cancel=error/POLICY_DENIED owner_state_after='active'\n",
         "stderr_tail": "",
         "output_sha256": "b20b4c9ac348267e",
@@ -265,7 +265,7 @@
       {
         "version": "0.1.23",
         "rc": 0,
-        "seconds": 9.74,
+        "seconds": 9.34,
         "stdout_tail": "FIXED: tasks are private to the scheduling agent; beta_list_has_task=False beta_show=error/POLICY_DENIED beta_cancel=error/POLICY_DENIED owner_state_after='active'\n",
         "stderr_tail": "",
         "output_sha256": "b20b4c9ac348267e",
@@ -274,7 +274,7 @@
       {
         "version": "0.1.23",
         "rc": 0,
-        "seconds": 6.23,
+        "seconds": 5.89,
         "stdout_tail": "FIXED: tasks are private to the scheduling agent; beta_list_has_task=False beta_show=error/POLICY_DENIED beta_cancel=error/POLICY_DENIED owner_state_after='active'\n",
         "stderr_tail": "",
         "output_sha256": "b20b4c9ac348267e",
@@ -285,7 +285,7 @@
       {
         "version": "0.1.24",
         "rc": 0,
-        "seconds": 10.44,
+        "seconds": 9.44,
         "stdout_tail": "FIXED: tasks are private to the scheduling agent; beta_list_has_task=False beta_show=error/POLICY_DENIED beta_cancel=error/POLICY_DENIED owner_state_after='active'\n",
         "stderr_tail": "",
         "output_sha256": "b20b4c9ac348267e",
@@ -294,7 +294,7 @@
       {
         "version": "0.1.24",
         "rc": 0,
-        "seconds": 6.28,
+        "seconds": 6.03,
         "stdout_tail": "FIXED: tasks are private to the scheduling agent; beta_list_has_task=False beta_show=error/POLICY_DENIED beta_cancel=error/POLICY_DENIED owner_state_after='active'\n",
         "stderr_tail": "",
         "output_sha256": "b20b4c9ac348267e",
@@ -305,7 +305,7 @@
       {
         "version": "0.1.25",
         "rc": 0,
-        "seconds": 9.64,
+        "seconds": 9.54,
         "stdout_tail": "FIXED: tasks are private to the scheduling agent; beta_list_has_task=False beta_show=error/POLICY_DENIED beta_cancel=error/POLICY_DENIED owner_state_after='active'\n",
         "stderr_tail": "",
         "output_sha256": "b20b4c9ac348267e",
@@ -314,7 +314,7 @@
       {
         "version": "0.1.25",
         "rc": 0,
-        "seconds": 6.08,
+        "seconds": 6.18,
         "stdout_tail": "FIXED: tasks are private to the scheduling agent; beta_list_has_task=False beta_show=error/POLICY_DENIED beta_cancel=error/POLICY_DENIED owner_state_after='active'\n",
         "stderr_tail": "",
         "output_sha256": "b20b4c9ac348267e",
@@ -325,7 +325,7 @@
       {
         "version": "0.1.26",
         "rc": 0,
-        "seconds": 9.69,
+        "seconds": 9.54,
         "stdout_tail": "FIXED: tasks are private to the scheduling agent; beta_list_has_task=False beta_show=error/POLICY_DENIED beta_cancel=error/POLICY_DENIED owner_state_after='active'\n",
         "stderr_tail": "",
         "output_sha256": "b20b4c9ac348267e",
@@ -334,7 +334,7 @@
       {
         "version": "0.1.26",
         "rc": 0,
-        "seconds": 6.28,
+        "seconds": 6.13,
         "stdout_tail": "FIXED: tasks are private to the scheduling agent; beta_list_has_task=False beta_show=error/POLICY_DENIED beta_cancel=error/POLICY_DENIED owner_state_after='active'\n",
         "stderr_tail": "",
         "output_sha256": "b20b4c9ac348267e",
@@ -345,7 +345,7 @@
       {
         "version": "0.1.27",
         "rc": 0,
-        "seconds": 9.89,
+        "seconds": 9.59,
         "stdout_tail": "FIXED: tasks are private to the scheduling agent; beta_list_has_task=False beta_show=error/POLICY_DENIED beta_cancel=error/POLICY_DENIED owner_state_after='active'\n",
         "stderr_tail": "",
         "output_sha256": "b20b4c9ac348267e",
@@ -354,7 +354,7 @@
       {
         "version": "0.1.27",
         "rc": 0,
-        "seconds": 6.54,
+        "seconds": 6.19,
         "stdout_tail": "FIXED: tasks are private to the scheduling agent; beta_list_has_task=False beta_show=error/POLICY_DENIED beta_cancel=error/POLICY_DENIED owner_state_after='active'\n",
         "stderr_tail": "",
         "output_sha256": "b20b4c9ac348267e",
@@ -365,7 +365,7 @@
       {
         "version": "dev",
         "rc": 0,
-        "seconds": 10.44,
+        "seconds": 9.54,
         "stdout_tail": "FIXED: tasks are private to the scheduling agent; beta_list_has_task=False beta_show=error/POLICY_DENIED beta_cancel=error/POLICY_DENIED owner_state_after='active'\n",
         "stderr_tail": "",
         "output_sha256": "b20b4c9ac348267e",
@@ -374,7 +374,7 @@
       {
         "version": "dev",
         "rc": 0,
-        "seconds": 6.33,
+        "seconds": 6.08,
         "stdout_tail": "FIXED: tasks are private to the scheduling agent; beta_list_has_task=False beta_show=error/POLICY_DENIED beta_cancel=error/POLICY_DENIED owner_state_after='active'\n",
         "stderr_tail": "",
         "output_sha256": "b20b4c9ac348267e",
@@ -416,7 +416,7 @@
     "regressed": null,
     "note": "bug not reproduced on any tested release"
   },
-  "updated": "2026-12-17T12:40:22+00:00",
+  "updated": "2026-12-17T17:10:13+00:00",
   "dev_version": "0.1.27",
   "dev_commit": "fb0095b2c3c16c1129d11cbdfccad038e8a4d35d"
 }
