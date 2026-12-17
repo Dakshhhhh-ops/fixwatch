@@ -5,7 +5,7 @@
       {
         "version": "0.1.17",
         "rc": 1,
-        "seconds": 3.07,
+        "seconds": 29.31,
         "stdout_tail": "BUG: (run_state, finish_reason, termination) = {'length': ('completed', 'stop', 'model_final'), 'content_filter': ('completed', 'stop', 'model_final')}\n",
         "stderr_tail": "",
         "output_sha256": "22083ac375bdf368",
@@ -14,7 +14,7 @@
       {
         "version": "0.1.17",
         "rc": 1,
-        "seconds": 3.12,
+        "seconds": 19.75,
         "stdout_tail": "BUG: (run_state, finish_reason, termination) = {'length': ('completed', 'stop', 'model_final'), 'content_filter': ('completed', 'stop', 'model_final')}\n",
         "stderr_tail": "",
         "output_sha256": "22083ac375bdf368",
@@ -23,7 +23,7 @@
       {
         "version": "0.1.17",
         "rc": 1,
-        "seconds": 3.12,
+        "seconds": 22.58,
         "stdout_tail": "BUG: (run_state, finish_reason, termination) = {'length': ('completed', 'stop', 'model_final'), 'content_filter': ('completed', 'stop', 'model_final')}\n",
         "stderr_tail": "",
         "output_sha256": "22083ac375bdf368",
@@ -34,7 +34,7 @@
       {
         "version": "0.1.18",
         "rc": 1,
-        "seconds": 3.12,
+        "seconds": 24.44,
         "stdout_tail": "BUG: (run_state, finish_reason, termination) = {'length': ('completed', 'stop', 'model_final'), 'content_filter': ('completed', 'stop', 'model_final')}\n",
         "stderr_tail": "",
         "output_sha256": "22083ac375bdf368",
@@ -43,7 +43,7 @@
       {
         "version": "0.1.18",
         "rc": 1,
-        "seconds": 3.12,
+        "seconds": 24.09,
         "stdout_tail": "BUG: (run_state, finish_reason, termination) = {'length': ('completed', 'stop', 'model_final'), 'content_filter': ('completed', 'stop', 'model_final')}\n",
         "stderr_tail": "",
         "output_sha256": "22083ac375bdf368",
@@ -52,7 +52,7 @@
       {
         "version": "0.1.18",
         "rc": 1,
-        "seconds": 3.17,
+        "seconds": 27.36,
         "stdout_tail": "BUG: (run_state, finish_reason, termination) = {'length': ('completed', 'stop', 'model_final'), 'content_filter': ('completed', 'stop', 'model_final')}\n",
         "stderr_tail": "",
         "output_sha256": "22083ac375bdf368",
@@ -63,7 +63,7 @@
       {
         "version": "0.1.19",
         "rc": 1,
-        "seconds": 3.27,
+        "seconds": 38.28,
         "stdout_tail": "BUG: (run_state, finish_reason, termination) = {'length': ('completed', 'stop', 'model_final'), 'content_filter': ('completed', 'stop', 'model_final')}\n",
         "stderr_tail": "",
         "output_sha256": "22083ac375bdf368",
@@ -72,7 +72,7 @@
       {
         "version": "0.1.19",
         "rc": 1,
-        "seconds": 3.12,
+        "seconds": 28.17,
         "stdout_tail": "BUG: (run_state, finish_reason, termination) = {'length': ('completed', 'stop', 'model_final'), 'content_filter': ('completed', 'stop', 'model_final')}\n",
         "stderr_tail": "",
         "output_sha256": "22083ac375bdf368",
@@ -81,7 +81,7 @@
       {
         "version": "0.1.19",
         "rc": 1,
-        "seconds": 3.17,
+        "seconds": 25.91,
         "stdout_tail": "BUG: (run_state, finish_reason, termination) = {'length': ('completed', 'stop', 'model_final'), 'content_filter': ('completed', 'stop', 'model_final')}\n",
         "stderr_tail": "",
         "output_sha256": "22083ac375bdf368",
@@ -92,7 +92,7 @@
       {
         "version": "0.1.20",
         "rc": 1,
-        "seconds": 3.17,
+        "seconds": 30.8,
         "stdout_tail": "BUG: (run_state, finish_reason, termination) = {'length': ('completed', 'stop', 'model_final'), 'content_filter': ('completed', 'stop', 'model_final')}\n",
         "stderr_tail": "",
         "output_sha256": "22083ac375bdf368",
@@ -101,7 +101,7 @@
       {
         "version": "0.1.20",
         "rc": 1,
-        "seconds": 3.12,
+        "seconds": 23.72,
         "stdout_tail": "BUG: (run_state, finish_reason, termination) = {'length': ('completed', 'stop', 'model_final'), 'content_filter': ('completed', 'stop', 'model_final')}\n",
         "stderr_tail": "",
         "output_sha256": "22083ac375bdf368",
@@ -110,7 +110,7 @@
       {
         "version": "0.1.20",
         "rc": 1,
-        "seconds": 3.07,
+        "seconds": 24.24,
         "stdout_tail": "BUG: (run_state, finish_reason, termination) = {'length': ('completed', 'stop', 'model_final'), 'content_filter': ('completed', 'stop', 'model_final')}\n",
         "stderr_tail": "",
         "output_sha256": "22083ac375bdf368",
@@ -121,7 +121,7 @@
       {
         "version": "0.1.21",
         "rc": 1,
-        "seconds": 3.12,
+        "seconds": 30.36,
         "stdout_tail": "BUG: (run_state, finish_reason, termination) = {'length': ('completed', 'stop', 'model_final'), 'content_filter': ('completed', 'stop', 'model_final')}\n",
         "stderr_tail": "",
         "output_sha256": "22083ac375bdf368",
@@ -130,7 +130,7 @@
       {
         "version": "0.1.21",
         "rc": 1,
-        "seconds": 3.12,
+        "seconds": 28.58,
         "stdout_tail": "BUG: (run_state, finish_reason, termination) = {'length': ('completed', 'stop', 'model_final'), 'content_filter': ('completed', 'stop', 'model_final')}\n",
         "stderr_tail": "",
         "output_sha256": "22083ac375bdf368",
@@ -139,7 +139,7 @@
       {
         "version": "0.1.21",
         "rc": 1,
-        "seconds": 3.17,
+        "seconds": 28.06,
         "stdout_tail": "BUG: (run_state, finish_reason, termination) = {'length': ('completed', 'stop', 'model_final'), 'content_filter': ('completed', 'stop', 'model_final')}\n",
         "stderr_tail": "",
         "output_sha256": "22083ac375bdf368",
@@ -150,7 +150,7 @@
       {
         "version": "0.1.22",
         "rc": 1,
-        "seconds": 3.17,
+        "seconds": 37.0,
         "stdout_tail": "BUG: (run_state, finish_reason, termination) = {'length': ('completed', 'stop', 'model_final'), 'content_filter': ('completed', 'stop', 'model_final')}\n",
         "stderr_tail": "",
         "output_sha256": "22083ac375bdf368",
@@ -159,7 +159,7 @@
       {
         "version": "0.1.22",
         "rc": 1,
-        "seconds": 3.12,
+        "seconds": 215.8,
         "stdout_tail": "BUG: (run_state, finish_reason, termination) = {'length': ('completed', 'stop', 'model_final'), 'content_filter': ('completed', 'stop', 'model_final')}\n",
         "stderr_tail": "",
         "output_sha256": "22083ac375bdf368",
@@ -168,7 +168,7 @@
       {
         "version": "0.1.22",
         "rc": 1,
-        "seconds": 3.07,
+        "seconds": 168.48,
         "stdout_tail": "BUG: (run_state, finish_reason, termination) = {'length': ('completed', 'stop', 'model_final'), 'content_filter': ('completed', 'stop', 'model_final')}\n",
         "stderr_tail": "",
         "output_sha256": "22083ac375bdf368",
@@ -179,7 +179,7 @@
       {
         "version": "0.1.23",
         "rc": 0,
-        "seconds": 3.12,
+        "seconds": 73.84,
         "stdout_tail": "FIXED: (run_state, finish_reason, termination) = {'length': ('completed', 'length', 'model_final'), 'content_filter': ('completed', 'content_filter', 'model_final')}; control stop\n",
         "stderr_tail": "",
         "output_sha256": "3870ec3f9718a60d",
@@ -188,7 +188,7 @@
       {
         "version": "0.1.23",
         "rc": 0,
-        "seconds": 3.12,
+        "seconds": 74.0,
         "stdout_tail": "FIXED: (run_state, finish_reason, termination) = {'length': ('completed', 'length', 'model_final'), 'content_filter': ('completed', 'content_filter', 'model_final')}; control stop\n",
         "stderr_tail": "",
         "output_sha256": "3870ec3f9718a60d",
@@ -197,7 +197,7 @@
       {
         "version": "0.1.23",
         "rc": 0,
-        "seconds": 3.17,
+        "seconds": 46.02,
         "stdout_tail": "FIXED: (run_state, finish_reason, termination) = {'length': ('completed', 'length', 'model_final'), 'content_filter': ('completed', 'content_filter', 'model_final')}; control stop\n",
         "stderr_tail": "",
         "output_sha256": "3870ec3f9718a60d",
@@ -208,7 +208,7 @@
       {
         "version": "0.1.24",
         "rc": 0,
-        "seconds": 3.22,
+        "seconds": 18.8,
         "stdout_tail": "FIXED: (run_state, finish_reason, termination) = {'length': ('completed', 'length', 'model_final'), 'content_filter': ('completed', 'content_filter', 'model_final')}; control stop\n",
         "stderr_tail": "",
         "output_sha256": "3870ec3f9718a60d",
@@ -217,7 +217,7 @@
       {
         "version": "0.1.24",
         "rc": 0,
-        "seconds": 3.22,
+        "seconds": 86.06,
         "stdout_tail": "FIXED: (run_state, finish_reason, termination) = {'length': ('completed', 'length', 'model_final'), 'content_filter': ('completed', 'content_filter', 'model_final')}; control stop\n",
         "stderr_tail": "",
         "output_sha256": "3870ec3f9718a60d",
@@ -226,7 +226,7 @@
       {
         "version": "0.1.24",
         "rc": 0,
-        "seconds": 3.22,
+        "seconds": 100.77,
         "stdout_tail": "FIXED: (run_state, finish_reason, termination) = {'length': ('completed', 'length', 'model_final'), 'content_filter': ('completed', 'content_filter', 'model_final')}; control stop\n",
         "stderr_tail": "",
         "output_sha256": "3870ec3f9718a60d",
@@ -237,7 +237,7 @@
       {
         "version": "0.1.25",
         "rc": 0,
-        "seconds": 3.27,
+        "seconds": 65.97,
         "stdout_tail": "FIXED: (run_state, finish_reason, termination) = {'length': ('completed', 'length', 'model_final'), 'content_filter': ('completed', 'content_filter', 'model_final')}; control stop\n",
         "stderr_tail": "",
         "output_sha256": "3870ec3f9718a60d",
@@ -246,7 +246,7 @@
       {
         "version": "0.1.25",
         "rc": 0,
-        "seconds": 3.27,
+        "seconds": 43.12,
         "stdout_tail": "FIXED: (run_state, finish_reason, termination) = {'length': ('completed', 'length', 'model_final'), 'content_filter': ('completed', 'content_filter', 'model_final')}; control stop\n",
         "stderr_tail": "",
         "output_sha256": "3870ec3f9718a60d",
@@ -255,7 +255,7 @@
       {
         "version": "0.1.25",
         "rc": 0,
-        "seconds": 3.22,
+        "seconds": 40.64,
         "stdout_tail": "FIXED: (run_state, finish_reason, termination) = {'length': ('completed', 'length', 'model_final'), 'content_filter': ('completed', 'content_filter', 'model_final')}; control stop\n",
         "stderr_tail": "",
         "output_sha256": "3870ec3f9718a60d",
@@ -266,7 +266,7 @@
       {
         "version": "0.1.26",
         "rc": 0,
-        "seconds": 3.22,
+        "seconds": 33.52,
         "stdout_tail": "FIXED: (run_state, finish_reason, termination) = {'length': ('completed', 'length', 'model_final'), 'content_filter': ('completed', 'content_filter', 'model_final')}; control stop\n",
         "stderr_tail": "",
         "output_sha256": "3870ec3f9718a60d",
@@ -275,7 +275,7 @@
       {
         "version": "0.1.26",
         "rc": 0,
-        "seconds": 3.22,
+        "seconds": 22.06,
         "stdout_tail": "FIXED: (run_state, finish_reason, termination) = {'length': ('completed', 'length', 'model_final'), 'content_filter': ('completed', 'content_filter', 'model_final')}; control stop\n",
         "stderr_tail": "",
         "output_sha256": "3870ec3f9718a60d",
@@ -284,7 +284,7 @@
       {
         "version": "0.1.26",
         "rc": 0,
-        "seconds": 3.27,
+        "seconds": 17.99,
         "stdout_tail": "FIXED: (run_state, finish_reason, termination) = {'length': ('completed', 'length', 'model_final'), 'content_filter': ('completed', 'content_filter', 'model_final')}; control stop\n",
         "stderr_tail": "",
         "output_sha256": "3870ec3f9718a60d",
@@ -295,7 +295,7 @@
       {
         "version": "0.1.27",
         "rc": 0,
-        "seconds": 3.22,
+        "seconds": 19.16,
         "stdout_tail": "FIXED: (run_state, finish_reason, termination) = {'length': ('completed', 'length', 'model_final'), 'content_filter': ('completed', 'content_filter', 'model_final')}; control stop\n",
         "stderr_tail": "",
         "output_sha256": "3870ec3f9718a60d",
@@ -304,7 +304,7 @@
       {
         "version": "0.1.27",
         "rc": 0,
-        "seconds": 3.22,
+        "seconds": 16.91,
         "stdout_tail": "FIXED: (run_state, finish_reason, termination) = {'length': ('completed', 'length', 'model_final'), 'content_filter': ('completed', 'content_filter', 'model_final')}; control stop\n",
         "stderr_tail": "",
         "output_sha256": "3870ec3f9718a60d",
@@ -313,7 +313,7 @@
       {
         "version": "0.1.27",
         "rc": 0,
-        "seconds": 3.27,
+        "seconds": 17.33,
         "stdout_tail": "FIXED: (run_state, finish_reason, termination) = {'length': ('completed', 'length', 'model_final'), 'content_filter': ('completed', 'content_filter', 'model_final')}; control stop\n",
         "stderr_tail": "",
         "output_sha256": "3870ec3f9718a60d",
@@ -324,7 +324,7 @@
       {
         "version": "dev",
         "rc": 0,
-        "seconds": 3.22,
+        "seconds": 18.5,
         "stdout_tail": "FIXED: (run_state, finish_reason, termination) = {'length': ('completed', 'length', 'model_final'), 'content_filter': ('completed', 'content_filter', 'model_final')}; control stop\n",
         "stderr_tail": "",
         "output_sha256": "3870ec3f9718a60d",
@@ -333,7 +333,7 @@
       {
         "version": "dev",
         "rc": 0,
-        "seconds": 3.27,
+        "seconds": 16.8,
         "stdout_tail": "FIXED: (run_state, finish_reason, termination) = {'length': ('completed', 'length', 'model_final'), 'content_filter': ('completed', 'content_filter', 'model_final')}; control stop\n",
         "stderr_tail": "",
         "output_sha256": "3870ec3f9718a60d",
@@ -342,7 +342,7 @@
       {
         "version": "dev",
         "rc": 0,
-        "seconds": 3.22,
+        "seconds": 17.36,
         "stdout_tail": "FIXED: (run_state, finish_reason, termination) = {'length': ('completed', 'length', 'model_final'), 'content_filter': ('completed', 'content_filter', 'model_final')}; control stop\n",
         "stderr_tail": "",
         "output_sha256": "3870ec3f9718a60d",
@@ -364,19 +364,19 @@
     "0.1.27": "FIXED",
     "dev": "FIXED"
   },
-  "check_sha": "6d2d31b9026aab8a",
+  "check_sha": "a4dcc811bca5dbd7",
   "check": "checks/602.py",
   "host": {
-    "os": "Linux-7.0.0-1021-aws-x86_64-with-glibc2.43",
+    "os": "Windows-11-10.0.26300-SP0",
     "python": "3.12 (uv)",
-    "runner_python": "3.12.16"
+    "runner_python": "3.12.15"
   },
   "verdict": {
     "verdict": "FIXED",
     "first_fixed_in": "0.1.23",
     "regressed": null
   },
-  "updated": "2026-12-17T12:49:59+00:00",
+  "updated": "2026-12-17T17:01:26+00:00",
   "dev_version": "0.1.27",
-  "dev_commit": "fb0095b2c3c16c1129d11cbdfccad038e8a4d35d"
+  "dev_commit": "9240d6d7673e79846eb6714c0e7451fc4306984f"
 }

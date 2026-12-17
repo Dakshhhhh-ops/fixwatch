@@ -3,7 +3,7 @@
   "title": "import_omx allows out-of-bundle table paths, drops heterogeneous SQLite columns, fails on keyword columns, and ignores fatal verification",
   "checklist_source": "https://github.com/openminion/openminion/issues/827#issuecomment-7131141106",
   "check": "checks/827.py",
-  "check_tests": "Calls installed export_omx/import_omx on temp SQLite DBs for four cases: keyword column round trip, heterogeneous JSONL rows into a populated destination, a ../ manifest path, and a patched fatal run_verification.",
+  "check_tests": "Calls installed export_omx/import_omx on temp SQLite DBs for seven cases: keyword column round trip, a healthy import next to an unrelated existing table, heterogeneous JSONL rows into a populated destination (must be rejected, destination exactly [(7,'existing')]), a ../ manifest path, a patched fatal run_verification into a new DB and into a populated destination, and a duplicate-primary-key insertion failure into a populated destination.",
   "items": [
     {
       "item": "Use the first published version containing #830 and record package/version identity",
@@ -23,7 +23,7 @@
     {
       "item": "Reject malformed/heterogeneous rows without modifying existing destination data",
       "status": "partial",
-      "note": "Heterogeneous rows are rejected with destination row (7,'existing') intact; non-object JSONL lines and row_count mismatch are not tested."
+      "note": "Heterogeneous rows must be rejected with a \"column\" error and the destination must stay exactly [(7,'existing')]; an import that is not rejected is BUG whatever it wrote. 0.1.25+ passes, 0.1.23/0.1.24 import [(1, None), (2, None)]. Non-object JSONL lines and row_count mismatch are not tested."
     },
     {
       "item": "Keyword-column round trips preserved",
@@ -33,17 +33,17 @@
     {
       "item": "Refuse fatal verification before destructive replacement",
       "status": "partial",
-      "note": "With run_verification patched to fatal, 0.1.25+ returns success=False; the check imports into a new DB so it does not show existing data was left untouched."
+      "note": "With run_verification patched to fatal (patch confirmed hit), 0.1.25+ returns success=False with the fatal message, into a new DB and into a destination holding (7,'existing'). The refusal is not before replacement: in every wheel and on dev the verification runs after the replacement commits, and the populated destination ends as [(1,'ok')]. PR #830 states it reports the failure without claiming rollback, so preservation on a fatal verification cannot be shown with the published package."
     },
     {
       "item": "Roll back table replacement on an insertion failure",
-      "status": "gap",
-      "note": "Docstring lists rollback on insertion failure as not checked."
+      "status": "covered",
+      "note": "A duplicate primary key on the second JSONL row makes the insert fail; the import reports failure naming the UNIQUE constraint and the destination stays exactly [(7,'existing')] with no partial rows. This already held on 0.1.23/0.1.24, so the case has no BUG control of its own."
     },
     {
       "item": "Healthy round trip",
-      "status": "partial",
-      "note": "Case 1 is a healthy single-table round trip, but only for a keyword-column table; a general multi-table round trip is not run."
+      "status": "covered",
+      "note": "Case 1 round-trips a keyword-column table, and case 2 imports a two-row notes table into a destination holding an unrelated table: the import succeeds and both notes=[(1,'a'),(2,'b')] and other=[(5,'keep')] are present on every wheel."
     }
   ],
   "overall": "partial"

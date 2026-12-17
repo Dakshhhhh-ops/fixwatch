@@ -5,7 +5,7 @@
       {
         "version": "0.1.24",
         "rc": 1,
-        "seconds": 1.37,
+        "seconds": 10.89,
         "stdout_tail": "BUG: success path: judge exception swallowed, turn finished as done; blocked path: judge exception swallowed, no closure.verdict marker\n",
         "stderr_tail": "",
         "output_sha256": "7adae11396091ca2",
@@ -14,7 +14,7 @@
       {
         "version": "0.1.24",
         "rc": 1,
-        "seconds": 1.37,
+        "seconds": 8.05,
         "stdout_tail": "BUG: success path: judge exception swallowed, turn finished as done; blocked path: judge exception swallowed, no closure.verdict marker\n",
         "stderr_tail": "",
         "output_sha256": "7adae11396091ca2",
@@ -23,7 +23,7 @@
       {
         "version": "0.1.24",
         "rc": 1,
-        "seconds": 1.42,
+        "seconds": 6.83,
         "stdout_tail": "BUG: success path: judge exception swallowed, turn finished as done; blocked path: judge exception swallowed, no closure.verdict marker\n",
         "stderr_tail": "",
         "output_sha256": "7adae11396091ca2",
@@ -34,7 +34,7 @@
       {
         "version": "0.1.25",
         "rc": 0,
-        "seconds": 1.42,
+        "seconds": 8.01,
         "stdout_tail": "FIXED: success path -> act_closure_unverified; blocked kept, closure.verdict=unverified\n",
         "stderr_tail": "",
         "output_sha256": "6caddd94da764897",
@@ -43,7 +43,7 @@
       {
         "version": "0.1.25",
         "rc": 0,
-        "seconds": 1.42,
+        "seconds": 8.0,
         "stdout_tail": "FIXED: success path -> act_closure_unverified; blocked kept, closure.verdict=unverified\n",
         "stderr_tail": "",
         "output_sha256": "6caddd94da764897",
@@ -52,7 +52,7 @@
       {
         "version": "0.1.25",
         "rc": 0,
-        "seconds": 1.42,
+        "seconds": 7.67,
         "stdout_tail": "FIXED: success path -> act_closure_unverified; blocked kept, closure.verdict=unverified\n",
         "stderr_tail": "",
         "output_sha256": "6caddd94da764897",
@@ -63,7 +63,7 @@
       {
         "version": "0.1.26",
         "rc": 0,
-        "seconds": 1.42,
+        "seconds": 9.67,
         "stdout_tail": "FIXED: success path -> act_closure_unverified; blocked kept, closure.verdict=unverified\n",
         "stderr_tail": "",
         "output_sha256": "6caddd94da764897",
@@ -72,7 +72,7 @@
       {
         "version": "0.1.26",
         "rc": 0,
-        "seconds": 1.47,
+        "seconds": 7.66,
         "stdout_tail": "FIXED: success path -> act_closure_unverified; blocked kept, closure.verdict=unverified\n",
         "stderr_tail": "",
         "output_sha256": "6caddd94da764897",
@@ -81,7 +81,7 @@
       {
         "version": "0.1.26",
         "rc": 0,
-        "seconds": 1.42,
+        "seconds": 6.74,
         "stdout_tail": "FIXED: success path -> act_closure_unverified; blocked kept, closure.verdict=unverified\n",
         "stderr_tail": "",
         "output_sha256": "6caddd94da764897",
@@ -92,7 +92,7 @@
       {
         "version": "0.1.27",
         "rc": 0,
-        "seconds": 1.42,
+        "seconds": 7.97,
         "stdout_tail": "FIXED: success path -> act_closure_unverified; blocked kept, closure.verdict=unverified\n",
         "stderr_tail": "",
         "output_sha256": "6caddd94da764897",
@@ -101,7 +101,7 @@
       {
         "version": "0.1.27",
         "rc": 0,
-        "seconds": 1.42,
+        "seconds": 6.99,
         "stdout_tail": "FIXED: success path -> act_closure_unverified; blocked kept, closure.verdict=unverified\n",
         "stderr_tail": "",
         "output_sha256": "6caddd94da764897",
@@ -110,7 +110,7 @@
       {
         "version": "0.1.27",
         "rc": 0,
-        "seconds": 1.42,
+        "seconds": 6.53,
         "stdout_tail": "FIXED: success path -> act_closure_unverified; blocked kept, closure.verdict=unverified\n",
         "stderr_tail": "",
         "output_sha256": "6caddd94da764897",
@@ -121,7 +121,7 @@
       {
         "version": "dev",
         "rc": 0,
-        "seconds": 1.42,
+        "seconds": 7.45,
         "stdout_tail": "FIXED: success path -> act_closure_unverified; blocked kept, closure.verdict=unverified\n",
         "stderr_tail": "",
         "output_sha256": "6caddd94da764897",
@@ -130,7 +130,7 @@
       {
         "version": "dev",
         "rc": 0,
-        "seconds": 1.42,
+        "seconds": 8.5,
         "stdout_tail": "FIXED: success path -> act_closure_unverified; blocked kept, closure.verdict=unverified\n",
         "stderr_tail": "",
         "output_sha256": "6caddd94da764897",
@@ -139,7 +139,7 @@
       {
         "version": "dev",
         "rc": 0,
-        "seconds": 1.42,
+        "seconds": 11.64,
         "stdout_tail": "FIXED: success path -> act_closure_unverified; blocked kept, closure.verdict=unverified\n",
         "stderr_tail": "",
         "output_sha256": "6caddd94da764897",
@@ -154,19 +154,19 @@
     "0.1.27": "FIXED",
     "dev": "FIXED"
   },
-  "check_sha": "7d66883493f288cb",
+  "check_sha": "d4e38752df7af5d5",
   "check": "checks/905.py",
   "host": {
-    "os": "Linux-7.0.0-1021-aws-x86_64-with-glibc2.43",
+    "os": "Windows-11-10.0.26300-SP0",
     "python": "3.12 (uv)",
-    "runner_python": "3.12.16"
+    "runner_python": "3.12.15"
   },
   "verdict": {
     "verdict": "FIXED",
     "first_fixed_in": "0.1.25",
     "regressed": null
   },
-  "updated": "2026-12-17T13:05:50+00:00",
+  "updated": "2026-12-17T16:21:03+00:00",
   "dev_version": "0.1.27",
-  "dev_commit": "fb0095b2c3c16c1129d11cbdfccad038e8a4d35d"
+  "dev_commit": "9240d6d7673e79846eb6714c0e7451fc4306984f"
 }

@@ -3,7 +3,7 @@
   "title": "Agent shared-runtime Handoff/subagent fails with ToolRuntimeError when sharing a @tool function",
   "checklist_source": "https://github.com/openminion/openminion/issues/973#issuecomment-7398241957",
   "check": "checks/973.py",
-  "check_tests": "On one echo-config APIRuntime, calls the private Agent._register_tools_for_run for a parent and then a child sharing the same @tool, checks the child adds nothing and the tool survives child cleanup, and that a distinct same-name tool raises ToolRuntimeError.",
+  "check_tests": "On one echo-config APIRuntime, calls the private Agent._register_tools_for_run for a parent and then a child sharing the same @tool, checks the child adds nothing and the tool survives child cleanup, and that a distinct same-name tool is refused with a \"Tool already registered\" ToolRuntimeError.",
   "items": [
     {
       "item": "Record the released/installed version containing this commit (merge 3e57d47a)",
@@ -23,7 +23,7 @@
     {
       "item": "Distinct-name collision still refused",
       "status": "partial",
-      "note": "distinct_collision_raises=True, but any ToolRuntimeError counts and rollback is not checked."
+      "note": "distinct_collision_raises=True only for a ToolRuntimeError naming \"already registered\" (any other exits 3); rollback is not checked."
     },
     {
       "item": "Visibility, risk/profile state and outer registrations survive ordinary return",

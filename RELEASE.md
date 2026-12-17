@@ -2,7 +2,7 @@
 
 ## Unreleased (2026-12-17)
 
-- `fixwatch checklist` writes `CHECKLIST_MAP.md` from `data/checklist/<issue>.json`. It maps every golden check to its issue's remaining acceptance checklist and marks each item covered, partial, gap or hold. Totals: 372 items, 33 covered, 127 partial, 201 gap, 11 hold. No issue is fully covered (52 partial, 1 gap). Asked for on openminion/openminion#1217.
+- `fixwatch checklist` writes `CHECKLIST_MAP.md` from `data/checklist/<issue>.json`. It maps every golden check to its issue's remaining acceptance checklist and marks each item covered, partial, gap or hold. Totals: 372 items, 35 covered, 126 partial, 200 gap, 11 hold. No issue is fully covered (52 partial, 1 gap). Asked for on openminion/openminion#1217.
 - Installed-wheel verification: the runner downloads each released wheel, checks its sha256 against `data/wheels.json`, installs that file and records `installed_sha256` on every run. A mismatch or a missing PyPI hash is an install error. Older cached venvs are verified once on next use. `ACCEPTANCE.md` shows the PyPI hash and whether the installed one matched. CI run 50053945600 re-ran all 53 checks this way; every released-wheel run records its hash and all match PyPI. Asked for on openminion/openminion#1217.
 
 ## v0.1.0 (2026-12-16)
