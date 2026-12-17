@@ -1,0 +1,14 @@
+{
+ "variant": "departures",
+ "bpm": 100,
+ "bar_s": 2.4,
+ "first_downbeat": 1.29,
+ "drop_bar": 16,
+ "drop_t": 39.69,
+ "recap_bar": 57,
+ "recap_t": 138.09,
+ "swell_bar": 67,
+ "swell_t": 162.09,
+ "recap_pickup_t": 138.09,
+ "duration": 170.267
+}

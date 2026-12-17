@@ -1,0 +1,284 @@
+1
+00:00:00,000 --> 00:00:02,990
+Sixty-eight OpenMinion issues are labelled
+
+2
+00:00:02,840 --> 00:00:03,870
+awaiting release.
+
+3
+00:00:04,800 --> 00:00:06,630
+Which of those fixes are already
+
+4
+00:00:06,480 --> 00:00:07,850
+in the package you installed?
+
+5
+00:00:09,540 --> 00:00:11,170
+Fixwatch checks each one on the
+
+6
+00:00:11,020 --> 00:00:12,730
+wheels people actually install.
+
+7
+00:00:14,060 --> 00:00:15,330
+One check per issue.
+
+8
+00:00:15,920 --> 00:00:17,850
+Three runs on every released wheel,
+
+9
+00:00:17,700 --> 00:00:18,630
+plus dev.
+
+10
+00:00:19,940 --> 00:00:21,370
+FIXED only counts if the same
+
+11
+00:00:21,220 --> 00:00:23,130
+check said BUG on an older wheel.
+
+12
+00:00:24,800 --> 00:00:25,770
+Issue 384:
+
+13
+00:00:26,420 --> 00:00:27,810
+BUG on the first two wheels,
+
+14
+00:00:28,020 --> 00:00:29,270
+fixed from the third on.
+
+15
+00:00:29,120 --> 00:00:32,410
+1,179 runs.
+
+16
+00:00:32,800 --> 00:00:33,910
+Every hash matches.
+
+17
+00:00:35,240 --> 00:00:37,350
+53 of the 68 can be
+
+18
+00:00:37,200 --> 00:00:38,070
+checked from a wheel.
+
+19
+00:00:39,420 --> 00:00:41,850
+All 53 already shipped their fix.
+
+20
+00:00:42,720 --> 00:00:44,150
+They're waiting on acceptance,
+
+21
+00:00:44,400 --> 00:00:45,430
+not on a release.
+
+22
+00:00:46,840 --> 00:00:48,010
+Where does a model fit?
+
+23
+00:00:48,980 --> 00:00:51,690
+An OpenMinion agent on local qwen3:8b
+
+24
+00:00:51,540 --> 00:00:54,090
+gets one read-only tool and issue 384.
+
+25
+00:00:55,400 --> 00:00:56,630
+Its answer:
+
+26
+00:00:56,840 --> 00:00:58,950
+first wheel 0.1.12,
+
+27
+00:00:59,260 --> 00:00:59,910
+fix #405,
+
+28
+00:01:00,540 --> 00:01:01,890
+BUG on the two wheels before.
+
+29
+00:01:03,260 --> 00:01:05,110
+Plain code checks it against the
+
+30
+00:01:04,960 --> 00:01:06,790
+stored result: ACCEPTED.
+
+31
+00:01:07,760 --> 00:01:10,290
+A second agent drafts the maintainer note,
+
+32
+00:01:10,520 --> 00:01:11,830
+and every number in it is
+
+33
+00:01:11,680 --> 00:01:13,150
+checked before it's accepted.
+
+34
+00:01:14,520 --> 00:01:15,290
+Upstream,
+
+35
+00:01:15,500 --> 00:01:17,970
+the maintainer called it useful acceptance evidence.
+
+36
+00:01:18,460 --> 00:01:20,570
+But FIXED is narrower than closure.
+
+37
+00:01:21,360 --> 00:01:23,610
+So every check is now mapped
+
+38
+00:01:23,460 --> 00:01:24,850
+to its thread's checklist.
+
+39
+00:01:26,520 --> 00:01:27,630
+372 items:
+
+40
+00:01:28,060 --> 00:01:28,890
+33 covered,
+
+41
+00:01:29,060 --> 00:01:30,170
+127 partial,
+
+42
+00:01:30,580 --> 00:01:31,670
+201 gaps,
+
+43
+00:01:31,880 --> 00:01:32,630
+11 on hold.
+
+44
+00:01:33,640 --> 00:01:35,190
+Then the SDK itself:
+
+45
+00:01:35,540 --> 00:01:37,230
+36 probes on every release.
+
+46
+00:01:37,700 --> 00:01:38,910
+33 work today.
+
+47
+00:01:39,820 --> 00:01:41,050
+Three never have:
+
+48
+00:01:41,340 --> 00:01:43,490
+a subagent drops its parent's profile,
+
+49
+00:01:43,840 --> 00:01:45,810
+the capability report disables the
+
+50
+00:01:45,660 --> 00:01:46,510
+serving provider,
+
+51
+00:01:46,740 --> 00:01:48,830
+and a ProviderError loses its code.
+
+52
+00:01:50,160 --> 00:01:50,950
+Underneath:
+
+53
+00:01:51,060 --> 00:01:52,850
+issues and their fixes from GitHub,
+
+54
+00:01:53,260 --> 00:01:55,010
+a hash-checked environment per wheel,
+
+55
+00:01:55,460 --> 00:01:57,250
+strict BUG and FIXED markers.
+
+56
+00:01:58,440 --> 00:01:59,410
+Agents that propose,
+
+57
+00:01:59,720 --> 00:02:00,790
+a gate that decides,
+
+58
+00:02:01,200 --> 00:02:03,250
+then CI and a live dashboard.
+
+59
+00:02:04,600 --> 00:02:06,150
+Every awaiting-release fix,
+
+60
+00:02:06,260 --> 00:02:07,670
+tested on every wheel.
+
+61
+00:02:08,500 --> 00:02:10,750
+A model's unproven script, refused.
+
+62
+00:02:11,780 --> 00:02:13,430
+53 of 53 fixes,
+
+63
+00:02:13,580 --> 00:02:14,390
+already shipped.
+
+64
+00:02:15,340 --> 00:02:16,530
+Not done yet:
+
+65
+00:02:16,800 --> 00:02:17,470
+a Portal run,
+
+66
+00:02:17,740 --> 00:02:19,230
+and a model that writes checks
+
+67
+00:02:19,080 --> 00:02:19,790
+that hold.
+
+68
+00:02:21,060 --> 00:02:23,470
+Sixty-eight issues said awaiting release.
+
+69
+00:02:24,120 --> 00:02:25,430
+Now each has evidence,
+
+70
+00:02:25,640 --> 00:02:27,250
+or a reason why not.
+
+71
+00:02:28,560 --> 00:02:29,190
+Fixwatch.
+

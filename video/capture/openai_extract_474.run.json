@@ -1,0 +1,11 @@
+{
+ "cmd": "uv run --no-sync fixwatch extract --issue 474 --auto-approve",
+ "rc": 0,
+ "seconds": 50.1,
+ "lines": [
+  {
+   "t": 48.54,
+   "line": "#474: NO_RUNNABLE_REPRO - agent never ran a check; reply: 'openminion: I could not safely update the task conditions. Please r"
+  }
+ ]
+}

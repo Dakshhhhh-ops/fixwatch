@@ -1,0 +1,243 @@
+[
+ {
+  "scene": "S01",
+  "id": "s01a",
+  "caption": "Sixty-eight OpenMinion issues are labelled awaiting release.",
+  "spoken": "Sixty-eight Open Minion issues are labeled awaiting release.",
+  "exaggeration": 0.55,
+  "cfg": 0.4
+ },
+ {
+  "scene": "S01",
+  "id": "s01b",
+  "caption": "Which of those fixes are already in the package you installed?",
+  "spoken": "Which of those fixes are already in the package you installed?",
+  "exaggeration": 0.6,
+  "cfg": 0.35
+ },
+ {
+  "scene": "S02",
+  "id": "s02a",
+  "caption": "Fixwatch checks each one on the wheels people actually install.",
+  "spoken": "Fixwatch checks each one on the wheels people actually install.",
+  "exaggeration": 0.55,
+  "cfg": 0.4
+ },
+ {
+  "scene": "S03",
+  "id": "s03a",
+  "caption": "One check per issue. Three runs on every released wheel, plus dev.",
+  "spoken": "One check per issue. Three runs on every released wheel, plus dev.",
+  "exaggeration": 0.5,
+  "cfg": 0.4
+ },
+ {
+  "scene": "S03",
+  "id": "s03b",
+  "caption": "FIXED only counts if the same check said BUG on an older wheel.",
+  "spoken": "Fixed only counts if the same check said bug on an older wheel.",
+  "exaggeration": 0.55,
+  "cfg": 0.4
+ },
+ {
+  "scene": "S04",
+  "id": "s04a",
+  "caption": "Issue 384: BUG on the first two wheels, fixed from the third on.",
+  "spoken": "Issue three eighty-four: bug on the first two wheels, fixed from the third on.",
+  "exaggeration": 0.5,
+  "cfg": 0.4,
+  "pauseBefore": 0.3
+ },
+ {
+  "scene": "S04",
+  "id": "s04c",
+  "caption": "1,179 runs. Every hash matches.",
+  "spoken": "One thousand, one hundred seventy-nine runs. Every hash matches.",
+  "exaggeration": 0.6,
+  "cfg": 0.35
+ },
+ {
+  "scene": "S05",
+  "id": "s05a",
+  "caption": "53 of the 68 can be checked from a wheel.",
+  "spoken": "Fifty-three of the sixty-eight can be checked from a wheel.",
+  "exaggeration": 0.5,
+  "cfg": 0.4
+ },
+ {
+  "scene": "S05",
+  "id": "s05b",
+  "caption": "All 53 already shipped their fix.",
+  "spoken": "All fifty-three already shipped their fix.",
+  "exaggeration": 0.65,
+  "cfg": 0.35,
+  "pauseBefore": 0.5
+ },
+ {
+  "scene": "S05",
+  "id": "s05c",
+  "caption": "They're waiting on acceptance, not on a release.",
+  "spoken": "They're waiting on acceptance, not on a release.",
+  "exaggeration": 0.55,
+  "cfg": 0.4
+ },
+ {
+  "scene": "S06",
+  "id": "s06a",
+  "caption": "Where does a model fit?",
+  "spoken": "Where does a model fit?",
+  "exaggeration": 0.6,
+  "cfg": 0.35
+ },
+ {
+  "scene": "S06",
+  "id": "s06b",
+  "caption": "An OpenMinion agent on local qwen3:8b gets one read-only tool and issue 384.",
+  "spoken": "An Open Minion agent on local Qwen three, eight B, gets one read-only tool and issue three eighty-four.",
+  "exaggeration": 0.5,
+  "cfg": 0.4
+ },
+ {
+  "scene": "S06",
+  "id": "s06c",
+  "caption": "Its answer: first wheel 0.1.12, fix #405, BUG on the two wheels before.",
+  "spoken": "Its answer: first wheel zero point one point twelve, fix four oh five, bug on the two wheels before.",
+  "exaggeration": 0.5,
+  "cfg": 0.4,
+  "pauseBefore": 0.3
+ },
+ {
+  "scene": "S06",
+  "id": "s06d",
+  "caption": "Plain code checks it against the stored result: ACCEPTED.",
+  "spoken": "Plain code checks it against the stored result. Accepted.",
+  "exaggeration": 0.7,
+  "cfg": 0.3,
+  "pauseBefore": 0.4
+ },
+ {
+  "scene": "S07",
+  "id": "s07a",
+  "caption": "A second agent drafts the maintainer note, and every number in it is checked before it's accepted.",
+  "spoken": "A second agent drafts the maintainer note, and every number in it is checked before it's accepted.",
+  "exaggeration": 0.5,
+  "cfg": 0.4
+ },
+ {
+  "scene": "S08",
+  "id": "s08a",
+  "caption": "Upstream, the maintainer called it useful acceptance evidence. But FIXED is narrower than closure.",
+  "spoken": "Upstream, the maintainer called it useful acceptance evidence. But fixed is narrower than closure.",
+  "exaggeration": 0.55,
+  "cfg": 0.4,
+  "pauseBefore": 0.3
+ },
+ {
+  "scene": "S08",
+  "id": "s08b",
+  "caption": "So every check is now mapped to its thread's checklist.",
+  "spoken": "So every check is now mapped to its thread's checklist.",
+  "exaggeration": 0.7,
+  "cfg": 0.35
+ },
+ {
+  "scene": "S08",
+  "id": "s08c",
+  "caption": "372 items: 35 covered, 126 partial, 200 gaps, 11 on hold.",
+  "spoken": "Three seventy-two items. Thirty-five covered, one twenty-six partial, two hundred gaps, eleven on hold.",
+  "exaggeration": 0.55,
+  "cfg": 0.4,
+  "pauseBefore": 0.3
+ },
+ {
+  "scene": "S09",
+  "id": "s09a",
+  "caption": "Then the SDK itself: 36 probes on every release. 33 work today.",
+  "spoken": "Then the SDK itself: thirty-six probes on every release. Thirty-three work today.",
+  "exaggeration": 0.5,
+  "cfg": 0.4
+ },
+ {
+  "scene": "S09",
+  "id": "s09b",
+  "caption": "Three never have: a subagent drops its parent's profile, the capability report disables the serving provider, and a ProviderError loses its code.",
+  "spoken": "Three never have: a subagent drops its parent's profile, the capability report disables the serving provider, and a provider error loses its code.",
+  "exaggeration": 0.55,
+  "cfg": 0.4
+ },
+ {
+  "scene": "S10",
+  "id": "s10a",
+  "caption": "Underneath: issues and their fixes from GitHub, a hash-checked environment per wheel, strict BUG and FIXED markers.",
+  "spoken": "Underneath: issues and their fixes from GitHub, a hash-checked environment per wheel, strict bug and fixed markers.",
+  "exaggeration": 0.45,
+  "cfg": 0.45
+ },
+ {
+  "scene": "S10",
+  "id": "s10b",
+  "caption": "Agents that propose, a gate that decides, then CI and a live dashboard.",
+  "spoken": "Agents that propose, a gate that decides, then CI, and a live dashboard.",
+  "exaggeration": 0.5,
+  "cfg": 0.4
+ },
+ {
+  "scene": "S10",
+  "id": "s10c",
+  "caption": "On a hosted model, the same agent wrote checks for three issues. Plain code confirmed each one.",
+  "spoken": "On a hosted model, the same agent wrote checks for three issues. Plain code confirmed each one.",
+  "exaggeration": 0.5,
+  "cfg": 0.3,
+  "pauseBefore": 0.3
+ },
+ {
+  "scene": "S11",
+  "id": "s11a",
+  "caption": "Every awaiting-release fix, tested on every wheel.",
+  "spoken": "Every awaiting-release fix, tested on every wheel.",
+  "exaggeration": 0.85,
+  "cfg": 0.32
+ },
+ {
+  "scene": "S11",
+  "id": "s11b",
+  "caption": "A model's unproven script, refused.",
+  "spoken": "A model's unproven script, refused.",
+  "exaggeration": 0.85,
+  "cfg": 0.32
+ },
+ {
+  "scene": "S11",
+  "id": "s11c",
+  "caption": "53 of 53 fixes, already shipped.",
+  "spoken": "Fifty-three of fifty-three fixes, already shipped.",
+  "exaggeration": 0.75,
+  "cfg": 0.3
+ },
+ {
+  "scene": "S12",
+  "id": "s12a",
+  "caption": "Not done yet: a Portal run, and a model that writes checks that hold.",
+  "spoken": "Not done yet: a Portal run, and a model that writes checks that hold.",
+  "exaggeration": 0.5,
+  "cfg": 0.4
+ },
+ {
+  "scene": "S12",
+  "id": "s12b",
+  "caption": "Sixty-eight issues said awaiting release. Now each has evidence, or a reason why not.",
+  "spoken": "Sixty-eight issues said awaiting release. Now each has evidence, or a reason why not.",
+  "exaggeration": 0.6,
+  "cfg": 0.35,
+  "pauseBefore": 0.3
+ },
+ {
+  "scene": "S12",
+  "id": "s12c",
+  "caption": "Fixwatch.",
+  "spoken": "Fix watch.",
+  "exaggeration": 0.6,
+  "cfg": 0.35,
+  "pauseBefore": 0.3
+ }
+]

@@ -1,0 +1,1148 @@
+{
+ "_note": "Fixwatch demo film. One scene per narrated beat (ids = narration.json scenes, for vo_timeline.py); each beat is cut into shots of 5 s or less by share, so shots follow the voice timing. Durations are placeholders until vo_timeline --write. Every number on screen is a {data.path} template filled from src/data.json (scripts/build_data.py reads the repo). Cue seconds inside a group are from the group's first shot: re-fit them to the voice once timeline.json exists.",
+ "title": "Fixwatch",
+ "fps": 30,
+ "width": 1920,
+ "height": 1080,
+ "theme": {
+  "bg": "#fafaf8",
+  "surface": "#ffffff",
+  "fg": "#1c1e21",
+  "muted": "#565c63",
+  "accent": "#1f55a6",
+  "accent2": "#1f55a6",
+  "good": "#14532d",
+  "bad": "#7d1c0e",
+  "display": "Inter",
+  "mono": "IBMPlexMono"
+ },
+ "scenes": [
+  {
+   "id": "S01",
+   "type": "multi",
+   "duration": 10,
+   "beat": "68 issues awaiting release; product is frame 1",
+   "shots": [
+    {
+     "type": "screen",
+     "shot": "D1",
+     "url": "dakshhhhh-ops.github.io/fixwatch",
+     "label": "live page · captured {captures.D1.date}",
+     "flaprow": {
+      "lines": [
+       {
+        "states": [
+         {
+          "text": "AWAITING RELEASE",
+          "at": 1.0
+         }
+        ]
+       }
+      ],
+      "box": {
+       "x": 1000,
+       "y": 900,
+       "w": 820,
+       "h": 120
+      }
+     },
+     "share": 4.6,
+     "group": "d1",
+     "startWide": true,
+     "zoomMin": 1.3,
+     "zooms": [
+      {
+       "at": 1.0,
+       "dur": 0.9,
+       "box": {
+        "x": 247,
+        "y": 198,
+        "w": 356,
+        "h": 140
+       },
+       "scale": 2.0
+      }
+     ]
+    },
+    {
+     "type": "screen",
+     "shot": "D1",
+     "url": "dakshhhhh-ops.github.io/fixwatch",
+     "label": "live page · captured {captures.D1.date}",
+     "flaprow": {
+      "lines": [
+       {
+        "states": [
+         {
+          "text": "AWAITING RELEASE",
+          "at": 1.0
+         }
+        ]
+       }
+      ],
+      "box": {
+       "x": 1000,
+       "y": 900,
+       "w": 820,
+       "h": 120
+      }
+     },
+     "share": 5.4,
+     "group": "d1",
+     "startWide": true,
+     "zoomMin": 1.3,
+     "zooms": [
+      {
+       "at": 1.0,
+       "dur": 0.9,
+       "box": {
+        "x": 247,
+        "y": 198,
+        "w": 356,
+        "h": 140
+       },
+       "scale": 2.0
+      }
+     ]
+    }
+   ],
+   "transition": {
+    "type": "blur",
+    "dur": 0.4
+   }
+  },
+  {
+   "id": "S02",
+   "type": "multi",
+   "duration": 6,
+   "beat": "Fixwatch checks each one on the wheels people install",
+   "shots": [
+    {
+     "type": "flaptitle",
+     "lines": [
+      {
+       "states": [
+        {
+         "text": "FIXWATCH",
+         "at": 0.2
+        }
+       ]
+      }
+     ],
+     "strip": true,
+     "dark": true,
+     "share": 3.4,
+     "group": "t"
+    },
+    {
+     "type": "flaptitle",
+     "lines": [
+      {
+       "states": [
+        {
+         "text": "FIXWATCH",
+         "at": 0.2
+        }
+       ]
+      }
+     ],
+     "strip": true,
+     "dark": true,
+     "share": 2.6,
+     "group": "t",
+     "punch": 1.25,
+     "pfocus": [
+      0.5,
+      0.42
+     ]
+    }
+   ],
+   "transition": {
+    "type": "cascade",
+    "dur": 0.7
+   }
+  },
+  {
+   "id": "S03",
+   "type": "multi",
+   "duration": 13,
+   "beat": "one check, 3 runs per wheel; FIXED needs BUG on an older wheel",
+   "shots": [
+    {
+     "type": "board",
+     "preset": "row",
+     "focus": 384,
+     "rowFlipAt": 1.6,
+     "rowStagger": 0.22,
+     "introAt": 0,
+     "notes": [
+      {
+       "at": 6.4,
+       "dur": 2.6,
+       "text": "{readme.repeats} runs per cell",
+       "version": "first",
+       "dy": 60
+      },
+      {
+       "at": 9.4,
+       "dur": 3.4,
+       "text": "BUG on {row.control} · the control",
+       "version": "0.1.10",
+       "dx": -40,
+       "dy": 60,
+       "anchor": "left"
+      }
+     ],
+     "share": 4.4,
+     "group": "b"
+    },
+    {
+     "type": "board",
+     "preset": "row",
+     "rowFlipAt": 1.6,
+     "rowStagger": 0.22,
+     "introAt": 0,
+     "notes": [
+      {
+       "at": 6.4,
+       "dur": 2.6,
+       "text": "{readme.repeats} runs per cell",
+       "version": "first",
+       "dy": 60
+      },
+      {
+       "at": 9.4,
+       "dur": 3.4,
+       "text": "BUG on {row.control} · the control",
+       "version": "0.1.10",
+       "dx": -40,
+       "dy": 60,
+       "anchor": "left"
+      }
+     ],
+     "share": 4.4,
+     "group": "b",
+     "punch": 1.15,
+     "pfocus": [
+      0.45,
+      0.45
+     ]
+    },
+    {
+     "type": "board",
+     "preset": "row",
+     "focus": 384,
+     "rowFlipAt": 1.6,
+     "rowStagger": 0.22,
+     "introAt": 0,
+     "notes": [
+      {
+       "at": 6.4,
+       "dur": 2.6,
+       "text": "{readme.repeats} runs per cell",
+       "version": "first",
+       "dy": 60
+      },
+      {
+       "at": 9.4,
+       "dur": 3.4,
+       "text": "BUG on {row.control} · the control",
+       "version": "0.1.10",
+       "dx": -40,
+       "dy": 60,
+       "anchor": "left"
+      }
+     ],
+     "share": 4.2,
+     "group": "b"
+    }
+   ],
+   "transition": {
+    "type": "fade",
+    "dur": 0.3
+   }
+  },
+  {
+   "id": "S04",
+   "type": "multi",
+   "duration": 14,
+   "beat": "#384 detail; hash-checked wheels; 1,179/1,179 (on screen)",
+   "shots": [
+    {
+     "type": "screen",
+     "shot": "D1",
+     "url": "dakshhhhh-ops.github.io/fixwatch",
+     "label": "live page · captured {captures.D1.date}",
+     "trimBefore": 8.5,
+     "zoomMin": 1.9,
+     "share": 4.6,
+     "group": "d"
+    },
+    {
+     "type": "screen",
+     "shot": "D1",
+     "url": "dakshhhhh-ops.github.io/fixwatch",
+     "label": "live page · captured {captures.D1.date}",
+     "trimBefore": 8.5,
+     "zoomMin": 1.9,
+     "share": 4.6,
+     "group": "d"
+    },
+    {
+     "type": "screen",
+     "shot": "D1",
+     "url": "dakshhhhh-ops.github.io/fixwatch",
+     "label": "live page · captured {captures.D1.date}",
+     "trimBefore": 8.5,
+     "zoomMin": 1.9,
+     "share": 4.8,
+     "group": "d"
+    }
+   ],
+   "overlays": [
+    {
+     "kind": "label",
+     "text": "Each released wheel is hash-checked against PyPI before install",
+     "at": 8.6,
+     "dur": 5.2,
+     "x": 0.5,
+     "y": 0.82,
+     "tone": "plain"
+    },
+    {
+     "kind": "label",
+     "text": "{readme.runsLabel} / {readme.runsLabel} sha256 matched",
+     "at": 9.4,
+     "dur": 4.4,
+     "x": 0.5,
+     "y": 0.9,
+     "tone": "good"
+    }
+   ],
+   "transition": {
+    "type": "fade",
+    "dur": 0.4
+   }
+  },
+  {
+   "id": "S05",
+   "type": "multi",
+   "duration": 14,
+   "beat": "53 of 68 checkable; all 53 shipped; acceptance not release",
+   "shots": [
+    {
+     "type": "board",
+     "preset": "wide",
+     "statusAt": 2.0,
+     "skipsAt": 0.8,
+     "histAt": 6.0,
+     "title": "{dash.counts.checkable} of {dash.counts.labelled} checkable from a wheel · {dash.counts.shipped} shipped",
+     "share": 5,
+     "group": "w"
+    },
+    {
+     "type": "board",
+     "preset": "wide",
+     "statusAt": 2.0,
+     "skipsAt": 0.8,
+     "histAt": 6.0,
+     "title": "{dash.counts.checkable} of {dash.counts.labelled} checkable from a wheel · {dash.counts.shipped} shipped",
+     "share": 5,
+     "group": "w",
+     "punch": 1.2,
+     "pfocus": [
+      0.25,
+      0.6
+     ]
+    },
+    {
+     "type": "screen",
+     "shot": "G3",
+     "url": "github.com/Dakshhhhh-ops/fixwatch/actions",
+     "label": "CI run {readme.ciRun} · captured {captures.G3.date}",
+     "zoomMin": 2.0,
+     "share": 4
+    }
+   ],
+   "riserInto": true,
+   "transition": {
+    "type": "cascade",
+    "dur": 0.7
+   }
+  },
+  {
+   "id": "S06",
+   "type": "multi",
+   "duration": 27,
+   "beat": "why not ask the model; recorded run; the #384 refusal; 0.6 s silence",
+   "shots": [
+    {
+     "type": "refusal",
+     "replayAt": 1.2,
+     "replayDur": 11,
+     "spinAt": 15.5,
+     "slamAt": 21.5,
+     "share": 4.5,
+     "group": "r"
+    },
+    {
+     "type": "refusal",
+     "replayAt": 1.2,
+     "replayDur": 11,
+     "spinAt": 15.5,
+     "slamAt": 21.5,
+     "share": 4.5,
+     "group": "r"
+    },
+    {
+     "type": "refusal",
+     "replayAt": 1.2,
+     "replayDur": 11,
+     "spinAt": 15.5,
+     "slamAt": 21.5,
+     "share": 4.5,
+     "group": "r"
+    },
+    {
+     "type": "refusal",
+     "replayAt": 1.2,
+     "replayDur": 11,
+     "spinAt": 15.5,
+     "slamAt": 21.5,
+     "share": 4,
+     "group": "r"
+    },
+    {
+     "type": "refusal",
+     "replayAt": 1.2,
+     "replayDur": 11,
+     "spinAt": 15.5,
+     "slamAt": 21.5,
+     "share": 4.5,
+     "group": "r"
+    },
+    {
+     "type": "refusal",
+     "replayAt": 1.2,
+     "replayDur": 11,
+     "spinAt": 15.5,
+     "slamAt": 21.5,
+     "share": 5,
+     "group": "r"
+    }
+   ],
+   "transition": {
+    "type": "cut"
+   }
+  },
+  {
+   "id": "S07",
+   "type": "multi",
+   "duration": 9,
+   "beat": "second agent drafts the digest; numbers checked",
+   "shots": [
+    {
+     "type": "ledger",
+     "mode": "digest",
+     "pill": true,
+     "title": "Maintainer digest, drafted by the summarize agent",
+     "head": "{agents.digest.status} · {agents.digest.issues} issues · {agents.digest.llmCalls} LLM calls · {agents.digest.minutes} min · approval: {agents.digest.approval}",
+     "lines": 3,
+     "at": 0.6,
+     "stagger": 0.7,
+     "share": 4.5,
+     "group": "l"
+    },
+    {
+     "type": "ledger",
+     "mode": "digest",
+     "pill": true,
+     "title": "Maintainer digest, drafted by the summarize agent",
+     "head": "{agents.digest.status} · {agents.digest.issues} issues · {agents.digest.llmCalls} LLM calls · {agents.digest.minutes} min · approval: {agents.digest.approval}",
+     "lines": 3,
+     "at": 0.6,
+     "stagger": 0.7,
+     "share": 4.5,
+     "group": "l"
+    }
+   ],
+   "transition": {
+    "type": "cascade",
+    "dur": 0.7
+   }
+  },
+  {
+   "id": "S08",
+   "type": "multi",
+   "duration": 21,
+   "beat": "maintainer reply; checklist map; 372 items wall",
+   "shots": [
+    {
+     "type": "screen",
+     "shot": "G4",
+     "url": "github.com/openminion/openminion/issues/1217",
+     "label": "live page · this reply cites CI run {readme.prevRun}",
+     "zoomMin": 2.0,
+     "callouts": [
+      {
+       "at": 5.6,
+       "dur": 2.3,
+       "text": "“no bulk closure follows from FIXED counts”",
+       "x": 760,
+       "y": 500
+      }
+     ],
+     "share": 4,
+     "group": "q"
+    },
+    {
+     "type": "screen",
+     "shot": "G4",
+     "url": "github.com/openminion/openminion/issues/1217",
+     "label": "live page · this reply cites CI run {readme.prevRun}",
+     "zoomMin": 2.0,
+     "callouts": [
+      {
+       "at": 5.6,
+       "dur": 2.3,
+       "text": "“no bulk closure follows from FIXED counts”",
+       "x": 760,
+       "y": 500
+      }
+     ],
+     "share": 4,
+     "group": "q"
+    },
+    {
+     "type": "screen",
+     "shot": "G2",
+     "url": "github.com/Dakshhhhh-ops/fixwatch/blob/main/CHECKLIST_MAP.md",
+     "label": "captured {captures.G2.date}",
+     "zoomMin": 1.6,
+     "share": 4
+    },
+    {
+     "type": "wall",
+     "cues": {
+      "covered": 0.8,
+      "partial": 2.0,
+      "gap": 3.2,
+      "hold": 4.4
+     },
+     "pullAt": 5.6,
+     "share": 4.5,
+     "group": "wl"
+    },
+    {
+     "type": "wall",
+     "cues": {
+      "covered": 0.8,
+      "partial": 2.0,
+      "gap": 3.2,
+      "hold": 4.4
+     },
+     "pullAt": 5.6,
+     "share": 4.5,
+     "group": "wl"
+    }
+   ],
+   "transition": {
+    "type": "slide",
+    "dur": 0.5,
+    "dir": "from-right"
+   }
+  },
+  {
+   "id": "S09",
+   "type": "multi",
+   "duration": 17,
+   "beat": "36 probes, 33 work; three never have",
+   "shots": [
+    {
+     "type": "screen",
+     "shot": "G1",
+     "url": "github.com/Dakshhhhh-ops/fixwatch/blob/main/BLOCKS_MATRIX.md",
+     "label": "captured {captures.G1.date}",
+     "trimBefore": 4.0,
+     "zoomMin": 2.0,
+     "overlays": [
+      {
+       "kind": "label",
+       "text": "Probe x version · {blocks.versions.0} → dev",
+       "at": 0.4,
+       "dur": 3.4,
+       "x": 0.5,
+       "y": 0.06,
+       "tone": "plain"
+      }
+     ],
+     "share": 4
+    },
+    {
+     "type": "probes",
+     "sweepAt": 0.3,
+     "cues": [
+      3.6,
+      6.6,
+      9.6
+     ],
+     "share": 3.6,
+     "group": "p"
+    },
+    {
+     "type": "probes",
+     "sweepAt": 0.3,
+     "cues": [
+      3.6,
+      6.6,
+      9.6
+     ],
+     "share": 3,
+     "group": "p"
+    },
+    {
+     "type": "probes",
+     "sweepAt": 0.3,
+     "cues": [
+      3.6,
+      6.6,
+      9.6
+     ],
+     "share": 3,
+     "group": "p"
+    },
+    {
+     "type": "probes",
+     "sweepAt": 0.3,
+     "cues": [
+      3.6,
+      6.6,
+      9.6
+     ],
+     "share": 3.4,
+     "group": "p"
+    }
+   ],
+   "transition": {
+    "type": "blur",
+    "dur": 0.5
+   }
+  },
+  {
+   "id": "S10",
+   "type": "multi",
+   "duration": 23,
+   "beat": "Under the hood + model-to-job table",
+   "shots": [
+    {
+     "type": "arch3d",
+     "title": "Under the hood",
+     "layers": [
+      {
+       "id": "gh",
+       "label": "GitHub issues + fix PRs",
+       "sub": "{dash.counts.labelled} awaiting-release issues"
+      },
+      {
+       "id": "venv",
+       "label": "One venv per wheel",
+       "sub": "sha256 checked against PyPI"
+      },
+      {
+       "id": "checks",
+       "label": "Check scripts",
+       "sub": "strict BUG: / FIXED: markers"
+      },
+      {
+       "id": "agents",
+       "label": "OpenMinion agents propose",
+       "sub": "extractor · summarize · ask"
+      },
+      {
+       "id": "gate",
+       "label": "The gate decides",
+       "sub": "BUG on the reported wheel + control"
+      },
+      {
+       "id": "ci",
+       "label": "CI + live dashboard",
+       "sub": "run {readme.ciRun}"
+      }
+     ],
+     "satellites": [
+      {
+       "id": "model",
+       "label": "{model.name} · local Ollama"
+      }
+     ],
+     "traces": [
+      {
+       "from": "agents",
+       "to": "model",
+       "at": 9.5
+      }
+     ],
+     "cues": {
+      "gh": 0.6,
+      "venv": 2.2,
+      "checks": 3.8,
+      "agents": 5.6,
+      "gate": 7.0,
+      "ci": 8.4
+     },
+     "blockedAt": "gate",
+     "blockedText": "{agents.extractor384.status} (#384)",
+     "share": 5.4,
+     "group": "a"
+    },
+    {
+     "type": "arch3d",
+     "title": "Under the hood",
+     "layers": [
+      {
+       "id": "gh",
+       "label": "GitHub issues + fix PRs",
+       "sub": "{dash.counts.labelled} awaiting-release issues"
+      },
+      {
+       "id": "venv",
+       "label": "One venv per wheel",
+       "sub": "sha256 checked against PyPI"
+      },
+      {
+       "id": "checks",
+       "label": "Check scripts",
+       "sub": "strict BUG: / FIXED: markers"
+      },
+      {
+       "id": "agents",
+       "label": "OpenMinion agents propose",
+       "sub": "extractor · summarize · ask"
+      },
+      {
+       "id": "gate",
+       "label": "The gate decides",
+       "sub": "BUG on the reported wheel + control"
+      },
+      {
+       "id": "ci",
+       "label": "CI + live dashboard",
+       "sub": "run {readme.ciRun}"
+      }
+     ],
+     "satellites": [
+      {
+       "id": "model",
+       "label": "{model.name} · local Ollama"
+      }
+     ],
+     "traces": [
+      {
+       "from": "agents",
+       "to": "model",
+       "at": 9.5
+      }
+     ],
+     "cues": {
+      "gh": 0.6,
+      "venv": 2.2,
+      "checks": 3.8,
+      "agents": 5.6,
+      "gate": 7.0,
+      "ci": 8.4
+     },
+     "blockedAt": "gate",
+     "blockedText": "{agents.extractor384.status} (#384)",
+     "share": 5.3,
+     "group": "a",
+     "punch": 1.08,
+     "pfocus": [
+      0.4,
+      0.5
+     ]
+    },
+    {
+     "type": "arch3d",
+     "title": "Under the hood",
+     "layers": [
+      {
+       "id": "gh",
+       "label": "GitHub issues + fix PRs",
+       "sub": "{dash.counts.labelled} awaiting-release issues"
+      },
+      {
+       "id": "venv",
+       "label": "One venv per wheel",
+       "sub": "sha256 checked against PyPI"
+      },
+      {
+       "id": "checks",
+       "label": "Check scripts",
+       "sub": "strict BUG: / FIXED: markers"
+      },
+      {
+       "id": "agents",
+       "label": "OpenMinion agents propose",
+       "sub": "extractor · summarize · ask"
+      },
+      {
+       "id": "gate",
+       "label": "The gate decides",
+       "sub": "BUG on the reported wheel + control"
+      },
+      {
+       "id": "ci",
+       "label": "CI + live dashboard",
+       "sub": "run {readme.ciRun}"
+      }
+     ],
+     "satellites": [
+      {
+       "id": "model",
+       "label": "{model.name} · local Ollama"
+      }
+     ],
+     "traces": [
+      {
+       "from": "agents",
+       "to": "model",
+       "at": 9.5
+      }
+     ],
+     "cues": {
+      "gh": 0.6,
+      "venv": 2.2,
+      "checks": 3.8,
+      "agents": 5.6,
+      "gate": 7.0,
+      "ci": 8.4
+     },
+     "blockedAt": "gate",
+     "blockedText": "{agents.extractor384.status} (#384)",
+     "share": 5.3,
+     "group": "a"
+    },
+    {
+     "type": "ledger",
+     "mode": "table",
+     "title": "Which model did which job",
+     "columns": [
+      "model",
+      "job",
+      "result"
+     ],
+     "at": 0.4,
+     "stagger": 0.45,
+     "rows": [
+      {
+       "cells": [
+        "{model.name} (local)",
+        "extractor, #384",
+        "{agents.extractor384.status}"
+       ],
+       "tone": "bug"
+      },
+      {
+       "cells": [
+        "{model.name} (local)",
+        "maintainer digest",
+        "{agents.digest.status}"
+       ],
+       "tone": "ok"
+      },
+      {
+       "cells": [
+        "{model.name} (local)",
+        "ask, #384",
+        "{ask.verdict}"
+       ],
+       "tone": "ok"
+      },
+      {
+       "cells": [
+        "scripted offline model",
+        "{blocks.count} SDK probes",
+        "{blocks.passNewest}/{blocks.count} PASS"
+       ],
+       "tone": "plain"
+      },
+      {
+       "cells": [
+        "Cortensor Portal",
+        "none",
+        "not tested (no Portal key)"
+       ],
+       "tone": "hold"
+      }
+     ],
+     "share": 3.5,
+     "group": "t"
+    },
+    {
+     "type": "ledger",
+     "mode": "table",
+     "title": "Which model did which job",
+     "columns": [
+      "model",
+      "job",
+      "result"
+     ],
+     "at": 0.4,
+     "stagger": 0.45,
+     "rows": [
+      {
+       "cells": [
+        "{model.name} (local)",
+        "extractor, #384",
+        "{agents.extractor384.status}"
+       ],
+       "tone": "bug"
+      },
+      {
+       "cells": [
+        "{model.name} (local)",
+        "maintainer digest",
+        "{agents.digest.status}"
+       ],
+       "tone": "ok"
+      },
+      {
+       "cells": [
+        "{model.name} (local)",
+        "ask, #384",
+        "{ask.verdict}"
+       ],
+       "tone": "ok"
+      },
+      {
+       "cells": [
+        "scripted offline model",
+        "{blocks.count} SDK probes",
+        "{blocks.passNewest}/{blocks.count} PASS"
+       ],
+       "tone": "plain"
+      },
+      {
+       "cells": [
+        "Cortensor Portal",
+        "none",
+        "not tested (no Portal key)"
+       ],
+       "tone": "hold"
+      }
+     ],
+     "share": 3.5,
+     "group": "t",
+     "punch": 1.05,
+     "pfocus": [
+      0.5,
+      0.4
+     ]
+    }
+   ],
+   "transition": {
+    "type": "fade",
+    "dur": 0.4
+   }
+  },
+  {
+   "id": "S11",
+   "type": "multi",
+   "duration": 11,
+   "beat": "recap",
+   "shots": [
+    {
+     "type": "kinetic",
+     "lines": [
+      "Every awaiting-release fix, tested on every wheel.",
+      "A model's unproven script, refused.",
+      "{dash.counts.shipped} of {dash.counts.checkable} fixes, already shipped."
+     ],
+     "lineAt": [
+      0.3,
+      3.6,
+      6.8
+     ],
+     "emphasis": [
+      "wheel.",
+      "refused.",
+      "already",
+      "shipped."
+     ],
+     "share": 3.4,
+     "group": "k"
+    },
+    {
+     "type": "kinetic",
+     "lines": [
+      "Every awaiting-release fix, tested on every wheel.",
+      "A model's unproven script, refused.",
+      "{dash.counts.shipped} of {dash.counts.checkable} fixes, already shipped."
+     ],
+     "lineAt": [
+      0.3,
+      3.6,
+      6.8
+     ],
+     "emphasis": [
+      "wheel.",
+      "refused.",
+      "already",
+      "shipped."
+     ],
+     "share": 3.3,
+     "group": "k",
+     "punch": 1.08,
+     "pfocus": [
+      0.5,
+      0.5
+     ]
+    },
+    {
+     "type": "kinetic",
+     "lines": [
+      "Every awaiting-release fix, tested on every wheel.",
+      "A model's unproven script, refused.",
+      "{dash.counts.shipped} of {dash.counts.checkable} fixes, already shipped."
+     ],
+     "lineAt": [
+      0.3,
+      3.6,
+      6.8
+     ],
+     "emphasis": [
+      "wheel.",
+      "refused.",
+      "already",
+      "shipped."
+     ],
+     "share": 4.3,
+     "group": "k",
+     "punch": 1.15,
+     "pfocus": [
+      0.5,
+      0.62
+     ]
+    }
+   ],
+   "transition": {
+    "type": "cascade",
+    "dur": 0.7
+   }
+  },
+  {
+   "id": "S12",
+   "type": "multi",
+   "duration": 13,
+   "beat": "labels resolve; PR #210 next to the #1217 reply; not done yet; Fixwatch.",
+   "shots": [
+    {
+     "type": "flaptitle",
+     "lines": [
+      {
+       "states": [
+        {
+         "text": "AWAITING",
+         "at": -1
+        },
+        {
+         "text": "{dash.counts.checkable} EVIDENCE",
+         "at": 1.2
+        }
+       ]
+      },
+      {
+       "states": [
+        {
+         "text": "RELEASE",
+         "at": -1
+        },
+        {
+         "text": "{dash.skips.length} TYPED REASON",
+         "at": 1.8
+        }
+       ]
+      }
+     ],
+     "share": 4,
+     "group": "f"
+    },
+    {
+     "type": "flaptitle",
+     "lines": [
+      {
+       "states": [
+        {
+         "text": "AWAITING",
+         "at": -1
+        },
+        {
+         "text": "{dash.counts.checkable} EVIDENCE",
+         "at": 1.2
+        }
+       ]
+      },
+      {
+       "states": [
+        {
+         "text": "RELEASE",
+         "at": -1
+        },
+        {
+         "text": "{dash.skips.length} TYPED REASON",
+         "at": 1.8
+        }
+       ]
+      }
+     ],
+     "share": 3,
+     "group": "f",
+     "punch": 1.2,
+     "pfocus": [
+      0.5,
+      0.5
+     ]
+    },
+    {
+     "type": "pair",
+     "share": 6,
+     "left": {
+      "shot": "G5",
+      "label": "PR #210 · cortensor/community-projects"
+     },
+     "right": {
+      "shot": "G4",
+      "label": "#1217 reply · cites CI run {readme.prevRun}"
+     },
+     "overlays": [
+      {
+       "kind": "label",
+       "text": "Built on a laptop with a {model.vram} GPU and free local models",
+       "at": 1.0,
+       "dur": 4.6,
+       "x": 0.5,
+       "y": 0.92,
+       "tone": "plain"
+      }
+     ]
+    }
+   ],
+   "transition": {
+    "type": "fade",
+    "dur": 0.5
+   }
+  },
+  {
+   "id": "END",
+   "type": "endcard",
+   "duration": 5,
+   "name": "Fixwatch",
+   "tagline": "Awaiting-release fixes, checked on the wheels people install.",
+   "links": [
+    "github.com/Dakshhhhh-ops/fixwatch",
+    "dakshhhhh-ops.github.io/fixwatch",
+    "Cortensor Hackathon #5 · PR #210"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+{
+ "cmd": "uv run --no-sync fixwatch extract --issue 766 --auto-approve",
+ "rc": 0,
+ "seconds": 82.0,
+ "lines": [
+  {
+   "t": 79.47,
+   "line": "#766: READY - exit 1 on 0.1.22"
+  }
+ ]
+}

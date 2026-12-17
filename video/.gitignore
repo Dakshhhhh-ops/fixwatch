@@ -1,0 +1,16 @@
+# rendered media and caches stay local; the film is rebuilt from the sources here
+*.mp4
+*.wav
+*.mp3
+*.webm
+node_modules/
+film/out/
+qa/
+narration/takes/
+narration/audition/
+refs/
+audio/cand/
+audio/sfx/
+*.jpeg
+*.jpg
+*.log

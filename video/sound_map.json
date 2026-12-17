@@ -1,0 +1,126 @@
+{
+  "duration": 170.267,
+  "note": "Re-timed from narration/timeline.json and film/public/captions/captions.json (voice-first, 17 Dec). S06 is now the ask run: the flap stops and the music cuts just before 'ACCEPTED'. Composed pluck ostinato + sub pulse ~100 bpm; split-flap clatter is the motif. Music 8-12 dB under voice.",
+  "beats": [
+    {
+      "t": 0,
+      "energy": 2,
+      "name": "cold_open_dashboard"
+    },
+    {
+      "t": 8.93,
+      "energy": 2,
+      "name": "turn_wordmark"
+    },
+    {
+      "t": 13.67,
+      "energy": 3,
+      "name": "method_board"
+    },
+    {
+      "t": 23.93,
+      "energy": 3,
+      "name": "hero_384_dialog"
+    },
+    {
+      "t": 34.83,
+      "energy": 3,
+      "name": "result_build"
+    },
+    {
+      "t": 39.69,
+      "energy": 5,
+      "name": "all_53_drop"
+    },
+    {
+      "t": 47.47,
+      "energy": 2,
+      "name": "why_not_a_model"
+    },
+    {
+      "t": 65.05,
+      "energy": 4,
+      "name": "flap_spin"
+    },
+    {
+      "t": 66.75,
+      "energy": 1,
+      "name": "refusal_silence"
+    },
+    {
+      "t": 67.35,
+      "energy": 2,
+      "name": "refused_return"
+    },
+    {
+      "t": 69.43,
+      "energy": 2,
+      "name": "digest_accepted"
+    },
+    {
+      "t": 75.73,
+      "energy": 2,
+      "name": "maintainer_reply"
+    },
+    {
+      "t": 83.24,
+      "energy": 3,
+      "name": "checklist_wall"
+    },
+    {
+      "t": 96.67,
+      "energy": 3,
+      "name": "blocks_probes"
+    },
+    {
+      "t": 113.07,
+      "energy": 2,
+      "name": "under_the_hood"
+    },
+    {
+      "t": 137.67,
+      "energy": 5,
+      "name": "recap_lift"
+    },
+    {
+      "t": 148.73,
+      "energy": 3,
+      "name": "close"
+    },
+    {
+      "t": 161.48,
+      "energy": 4,
+      "name": "wordmark_swell"
+    },
+    {
+      "t": 165.27,
+      "energy": 1,
+      "name": "end_card"
+    }
+  ],
+  "hits": {
+    "turn": 8.933,
+    "all_53": 39.69,
+    "refusal_stop": 66.75,
+    "refusal_thud": 67.35,
+    "checklist_wall": 88.06,
+    "recap": 138.19,
+    "fixwatch": 162.14
+  },
+  "silences": [
+    {
+      "t": 66.75,
+      "dur": 0.6,
+      "why": "music cut while the S06 flap spins its last 0.6 s; the flap lands on the narrator's 'ACCEPTED'"
+    }
+  ],
+  "sfx": {
+    "flap_clatter": "signature transitions (S03, S06, S08, S12), every flap word and number landing",
+    "flap_hard_stop": "S06 flap stop before 'ACCEPTED', at refusal_stop",
+    "low_thud": "S06 under 'ACCEPTED', at refusal_thud",
+    "click_tick": "capture clicks (D1, D2) from captures/*.events.json",
+    "soft_hit": "S04 counter, S09 three FAIL rows, S11 recap lines",
+    "slab_thunk": "S10 arch3d slabs, cued to their words",
+    "gate_knock": "S10 blocked packet"
+  }
+}

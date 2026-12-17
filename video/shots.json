@@ -1,0 +1,463 @@
+{
+ "base": "https://dakshhhhh-ops.github.io/fixwatch/",
+ "viewport": [
+  1920,
+  1080
+ ],
+ "dpr": 1.25,
+ "colorScheme": "light",
+ "out": "capture",
+ "shots": [
+  {
+   "id": "D1",
+   "note": "S01 + S04: stats strip, heatmap, #384 row, detail dialog with verdict, sha256, control and outputs",
+   "steps": [
+    {
+     "goto": "/fixwatch/"
+    },
+    {
+     "hold": 1500
+    },
+    {
+     "zoom": "dl.stats"
+    },
+    {
+     "hold": 1800
+    },
+    {
+     "zoom": "#matrix"
+    },
+    {
+     "hold": 1200
+    },
+    {
+     "hover": "tr:has(button.issue[data-n=\"384\"]) td.ok.first",
+     "ms": 900
+    },
+    {
+     "hold": 1200
+    },
+    {
+     "click": "button.issue[data-n=\"384\"]",
+     "ms": 800
+    },
+    {
+     "waitFor": "#detail[open]",
+     "timeout": 10000
+    },
+    {
+     "hold": 800
+    },
+    {
+     "zoom": "#d-body dd:nth-of-type(1)"
+    },
+    {
+     "hold": 1800
+    },
+    {
+     "zoom": "#d-body dd:nth-of-type(3)"
+    },
+    {
+     "hold": 2200
+    },
+    {
+     "zoom": "#d-body dd:nth-of-type(4)"
+    },
+    {
+     "hold": 1500
+    },
+    {
+     "zoom": "#d-body dd:nth-of-type(7)"
+    },
+    {
+     "hold": 1800
+    },
+    {
+     "zoom": "#d-body dd:nth-of-type(8)"
+    },
+    {
+     "hold": 1800
+    },
+    {
+     "press": "Escape"
+    },
+    {
+     "hold": 1000
+    }
+   ]
+  },
+  {
+   "id": "D2",
+   "note": "S05: the 36-row filter, first-fixed histogram, the 15 typed skips",
+   "steps": [
+    {
+     "goto": "/fixwatch/"
+    },
+    {
+     "hold": 1000
+    },
+    {
+     "click": "label[for=\"t-none\"]",
+     "ms": 800
+    },
+    {
+     "hold": 1500
+    },
+    {
+     "zoom": "#count"
+    },
+    {
+     "hold": 1200
+    },
+    {
+     "click": "label[for=\"t-all\"]",
+     "ms": 600
+    },
+    {
+     "hold": 600
+    },
+    {
+     "zoom": "#h-hist"
+    },
+    {
+     "hold": 600
+    },
+    {
+     "zoom": "section:has(#h-hist)"
+    },
+    {
+     "hold": 2500
+    },
+    {
+     "zoom": "section:has(#h-skips)"
+    },
+    {
+     "hold": 2500
+    }
+   ]
+  },
+  {
+   "id": "D3",
+   "note": "#474 detail dialog: verdict first fixed in 0.1.25, sha256, control 0.1.14-0.1.24, thread held, first FIXED / last BUG runs",
+   "steps": [
+    {
+     "goto": "/fixwatch/"
+    },
+    {
+     "hold": 1200
+    },
+    {
+     "hover": "tr:has(button.issue[data-n=\"474\"]) td.ok.first",
+     "ms": 900
+    },
+    {
+     "hold": 1000
+    },
+    {
+     "click": "button.issue[data-n=\"474\"]",
+     "ms": 800
+    },
+    {
+     "waitFor": "#detail[open]",
+     "timeout": 10000
+    },
+    {
+     "hold": 800
+    },
+    {
+     "zoom": "#d-body dd:nth-of-type(1)"
+    },
+    {
+     "hold": 1800
+    },
+    {
+     "zoom": "#d-body dd:nth-of-type(3)"
+    },
+    {
+     "hold": 1800
+    },
+    {
+     "zoom": "#d-body dd:nth-of-type(4)"
+    },
+    {
+     "hold": 1500
+    },
+    {
+     "zoom": "#d-body dd:nth-of-type(5)"
+    },
+    {
+     "hold": 1800
+    },
+    {
+     "zoom": "#d-body dd:nth-of-type(7)"
+    },
+    {
+     "hold": 1800
+    },
+    {
+     "zoom": "#d-body dd:nth-of-type(8)"
+    },
+    {
+     "hold": 1800
+    },
+    {
+     "press": "Escape"
+    },
+    {
+     "hold": 1000
+    }
+   ]
+  },
+  {
+   "id": "G1",
+   "note": "S09: BLOCKS_MATRIX.md on GitHub, both tables, the three all-FAIL rows, then the matrix scrolled right to 0.1.27 and dev",
+   "steps": [
+    {
+     "goto": "https://github.com/Dakshhhhh-ops/fixwatch/blob/main/BLOCKS_MATRIX.md"
+    },
+    {
+     "hold": 1500
+    },
+    {
+     "zoom": "article table >> nth=0"
+    },
+    {
+     "hold": 1500
+    },
+    {
+     "zoom": "article table >> nth=1"
+    },
+    {
+     "hold": 1200
+    },
+    {
+     "zoom": "article tr:has(code:text-is(\"delegation__subagent_keeps_parent_profile\"))"
+    },
+    {
+     "hold": 2200
+    },
+    {
+     "zoom": "article tr:has(code:text-is(\"diagnostics__capability_report_selected_provider\"))"
+    },
+    {
+     "hold": 2200
+    },
+    {
+     "zoom": "article tr:has(code:text-is(\"models__custom_provider_error_code_kept\"))"
+    },
+    {
+     "hold": 2200
+    },
+    {
+     "hover": "article tr:has(code:text-is(\"diagnostics__capability_report_selected_provider\"))",
+     "ms": 700
+    },
+    {
+     "scrollX": 1400,
+     "scrollMs": 1200
+    },
+    {
+     "hold": 1000
+    },
+    {
+     "zoom": "article tr:has(code:text-is(\"delegation__subagent_keeps_parent_profile\"))"
+    },
+    {
+     "hold": 800
+    },
+    {
+     "zoom": "article tr:has(code:text-is(\"diagnostics__capability_report_selected_provider\"))"
+    },
+    {
+     "hold": 800
+    },
+    {
+     "zoom": "article tr:has(code:text-is(\"models__custom_provider_error_code_kept\"))"
+    },
+    {
+     "hold": 2500
+    }
+   ]
+  },
+  {
+   "id": "G2",
+   "note": "S08: CHECKLIST_MAP.md totals, the #384 and #474 rows, then the #474 checklist section",
+   "steps": [
+    {
+     "goto": "https://github.com/Dakshhhhh-ops/fixwatch/blob/main/CHECKLIST_MAP.md"
+    },
+    {
+     "hold": 1500
+    },
+    {
+     "zoom": "article p:has-text(\"Checklist items: 372\")"
+    },
+    {
+     "hold": 2500
+    },
+    {
+     "zoom": "article tr:has(a:text-is(\"#384\"))"
+    },
+    {
+     "hold": 1800
+    },
+    {
+     "zoom": "article tr:has(a:text-is(\"#474\"))"
+    },
+    {
+     "hold": 1800
+    },
+    {
+     "zoom": "article div.markdown-heading:has(h2:text-matches(\"^#474 \"))"
+    },
+    {
+     "hold": 1800
+    },
+    {
+     "zoom": "article div.markdown-heading:has(h2:text-matches(\"^#474 \")) ~ markdown-accessiblity-table >> nth=0"
+    },
+    {
+     "hold": 3000
+    }
+   ]
+  },
+  {
+   "id": "G3",
+   "note": "S05: the green Linux CI run 50053945600 and its jobs",
+   "steps": [
+    {
+     "goto": "https://github.com/Dakshhhhh-ops/fixwatch/actions/runs/50053945600"
+    },
+    {
+     "hold": 2000
+    },
+    {
+     "zoom": "span.h4:text-is(\"Success\")"
+    },
+    {
+     "hold": 1800
+    },
+    {
+     "zoom": "streaming-graph-job:has(span.css-truncate:text-is(\"golden\"))"
+    },
+    {
+     "hold": 1500
+    },
+    {
+     "zoom": "streaming-graph-job:has(span.css-truncate:text-is(\"blocks-report\"))"
+    },
+    {
+     "hold": 1500
+    }
+   ]
+  },
+  {
+   "id": "G4",
+   "note": "S08: openminion#1217, the maintainer's reply",
+   "steps": [
+    {
+     "goto": "https://github.com/openminion/openminion/issues/1217"
+    },
+    {
+     "hold": 1500
+    },
+    {
+     "zoom": "p:has-text(\"Yes, this is useful acceptance evidence\")"
+    },
+    {
+     "hold": 2500
+    },
+    {
+     "zoom": "p:has-text(\"no bulk closure follows from FIXED counts\")"
+    },
+    {
+     "hold": 2500
+    }
+   ]
+  },
+  {
+   "id": "G5",
+   "note": "S12: PR #210 on cortensor/community-projects",
+   "steps": [
+    {
+     "goto": "https://github.com/cortensor/community-projects/pull/210"
+    },
+    {
+     "hold": 1500
+    },
+    {
+     "zoom": "h1:has-text(\"add fixwatch\")"
+    },
+    {
+     "hold": 2500
+    },
+    {
+     "scroll": 500
+    },
+    {
+     "hold": 1500
+    }
+   ]
+  },
+  {
+   "id": "G6",
+   "note": "S09: upstream issue openminion#1258 filed from the always-FAIL probe",
+   "steps": [
+    {
+     "goto": "https://github.com/openminion/openminion/issues/1258"
+    },
+    {
+     "hold": 1500
+    },
+    {
+     "zoom": "h1 bdi"
+    },
+    {
+     "hold": 2200
+    },
+    {
+     "zoom": "p:has-text(\"With no provider allowlist in config\")"
+    },
+    {
+     "hold": 2500
+    },
+    {
+     "scroll": 500
+    },
+    {
+     "hold": 1500
+    }
+   ]
+  },
+  {
+   "id": "G7",
+   "note": "S09: upstream issue openminion#1259 filed from the always-FAIL probe",
+   "steps": [
+    {
+     "goto": "https://github.com/openminion/openminion/issues/1259"
+    },
+    {
+     "hold": 1500
+    },
+    {
+     "zoom": "h1 bdi"
+    },
+    {
+     "hold": 2200
+    },
+    {
+     "zoom": "p:has-text(\"When a provider raises the public\")"
+    },
+    {
+     "hold": 2500
+    },
+    {
+     "scroll": 500
+    },
+    {
+     "hold": 1500
+    }
+   ]
+  }
+ ]
+}

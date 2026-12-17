@@ -1,0 +1,15 @@
+{
+ "cmd": "uv run --no-sync fixwatch extract --issue 384 --auto-approve",
+ "rc": 0,
+ "seconds": 1214.3,
+ "lines": [
+  {
+   "t": 1213.02,
+   "line": "preflight: qwen3-8b-12k num_ctx 12288"
+  },
+  {
+   "t": 1213.02,
+   "line": "#384: transient failure, kept the existing check and results: agent never ran a check; reply: 'error: TurnTimeoutError: Turn execution timed out after 1200.00 sec"
+  }
+ ]
+}

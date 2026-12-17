@@ -1,0 +1,2925 @@
+{
+ "dash": {
+  "versions": [
+   "0.1.10",
+   "0.1.11",
+   "0.1.12",
+   "0.1.13",
+   "0.1.14",
+   "0.1.15",
+   "0.1.16",
+   "0.1.17",
+   "0.1.18",
+   "0.1.19",
+   "0.1.20",
+   "0.1.21",
+   "0.1.22",
+   "0.1.23",
+   "0.1.24",
+   "0.1.25",
+   "0.1.26",
+   "0.1.27",
+   "dev"
+  ],
+  "newest": "0.1.27",
+  "counts": {
+   "labelled": 68,
+   "checkable": 53,
+   "shipped": 53,
+   "unverified": 36
+  },
+  "hist": [
+   [
+    "0.1.12",
+    1
+   ],
+   [
+    "0.1.13",
+    0
+   ],
+   [
+    "0.1.14",
+    0
+   ],
+   [
+    "0.1.15",
+    0
+   ],
+   [
+    "0.1.16",
+    0
+   ],
+   [
+    "0.1.17",
+    1
+   ],
+   [
+    "0.1.18",
+    3
+   ],
+   [
+    "0.1.19",
+    0
+   ],
+   [
+    "0.1.20",
+    0
+   ],
+   [
+    "0.1.21",
+    1
+   ],
+   [
+    "0.1.22",
+    1
+   ],
+   [
+    "0.1.23",
+    5
+   ],
+   [
+    "0.1.24",
+    19
+   ],
+   [
+    "0.1.25",
+    15
+   ],
+   [
+    "0.1.26",
+    7
+   ],
+   [
+    "0.1.27",
+    0
+   ]
+  ],
+  "rows": [
+   {
+    "n": 384,
+    "cells": [
+     "BUG",
+     "BUG",
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok"
+    ],
+    "first": "0.1.12",
+    "verdict": "FIXED",
+    "control": "0.1.10 to 0.1.11"
+   },
+   {
+    "n": 474,
+    "cells": [
+     "",
+     "",
+     "",
+     "",
+     "BUG",
+     "BUG",
+     "BUG",
+     "BUG",
+     "BUG",
+     "BUG",
+     "BUG",
+     "BUG",
+     "BUG",
+     "BUG",
+     "BUG",
+     "ok",
+     "ok",
+     "ok",
+     "ok"
+    ],
+    "first": "0.1.25",
+    "verdict": "FIXED",
+    "control": "0.1.14 to 0.1.24"
+   },
+   {
+    "n": 478,
+    "cells": [
+     "",
+     "",
+     "",
+     "",
+     "BUG",
+     "BUG",
+     "BUG",
+     "BUG",
+     "BUG",
+     "BUG",
+     "BUG",
+     "BUG",
+     "BUG",
+     "BUG",
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok"
+    ],
+    "first": "0.1.24",
+    "verdict": "FIXED",
+    "control": "0.1.14 to 0.1.23"
+   },
+   {
+    "n": 483,
+    "cells": [
+     "",
+     "",
+     "",
+     "",
+     "BUG",
+     "BUG",
+     "BUG",
+     "BUG",
+     "BUG",
+     "BUG",
+     "BUG",
+     "BUG",
+     "BUG",
+     "BUG",
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok"
+    ],
+    "first": "0.1.24",
+    "verdict": "FIXED",
+    "control": "0.1.14 to 0.1.23"
+   },
+   {
+    "n": 484,
+    "cells": [
+     "",
+     "",
+     "",
+     "",
+     "BUG",
+     "BUG",
+     "BUG",
+     "BUG",
+     "BUG",
+     "BUG",
+     "BUG",
+     "BUG",
+     "BUG",
+     "BUG",
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok"
+    ],
+    "first": "0.1.24",
+    "verdict": "FIXED",
+    "control": "0.1.14 to 0.1.23"
+   },
+   {
+    "n": 490,
+    "cells": [
+     "",
+     "",
+     "",
+     "",
+     "BUG",
+     "BUG",
+     "BUG",
+     "BUG",
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok"
+    ],
+    "first": "0.1.18",
+    "verdict": "FIXED",
+    "control": "0.1.14 to 0.1.17"
+   },
+   {
+    "n": 492,
+    "cells": [
+     "",
+     "",
+     "",
+     "",
+     "BUG",
+     "BUG",
+     "BUG",
+     "BUG",
+     "BUG",
+     "BUG",
+     "BUG",
+     "BUG",
+     "BUG",
+     "BUG",
+     "BUG",
+     "ok",
+     "ok",
+     "ok",
+     "ok"
+    ],
+    "first": "0.1.25",
+    "verdict": "FIXED",
+    "control": "0.1.14 to 0.1.24"
+   },
+   {
+    "n": 556,
+    "cells": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "BUG",
+     "BUG",
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok"
+    ],
+    "first": "0.1.18",
+    "verdict": "FIXED",
+    "control": "0.1.16 to 0.1.17"
+   },
+   {
+    "n": 557,
+    "cells": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "BUG",
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok"
+    ],
+    "first": "0.1.17",
+    "verdict": "FIXED",
+    "control": "0.1.16"
+   },
+   {
+    "n": 564,
+    "cells": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "BUG",
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok"
+    ],
+    "first": "0.1.18",
+    "verdict": "FIXED",
+    "control": "0.1.17"
+   },
+   {
+    "n": 602,
+    "cells": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "BUG",
+     "BUG",
+     "BUG",
+     "BUG",
+     "BUG",
+     "BUG",
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok"
+    ],
+    "first": "0.1.23",
+    "verdict": "FIXED",
+    "control": "0.1.17 to 0.1.22"
+   },
+   {
+    "n": 612,
+    "cells": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "BUG",
+     "BUG",
+     "BUG",
+     "BUG",
+     "BUG",
+     "BUG",
+     "BUG",
+     "ok",
+     "ok",
+     "ok",
+     "ok"
+    ],
+    "first": "0.1.25",
+    "verdict": "FIXED",
+    "control": "0.1.18 to 0.1.24"
+   },
+   {
+    "n": 639,
+    "cells": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "BUG",
+     "BUG",
+     "BUG",
+     "BUG",
+     "BUG",
+     "BUG",
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok"
+    ],
+    "first": "0.1.24",
+    "verdict": "FIXED",
+    "control": "0.1.18 to 0.1.23"
+   },
+   {
+    "n": 654,
+    "cells": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "BUG",
+     "BUG",
+     "BUG",
+     "BUG",
+     "BUG",
+     "BUG",
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok"
+    ],
+    "first": "0.1.24",
+    "verdict": "FIXED",
+    "control": "0.1.18 to 0.1.23"
+   },
+   {
+    "n": 663,
+    "cells": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "BUG",
+     "BUG",
+     "BUG",
+     "BUG",
+     "BUG",
+     "BUG",
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok"
+    ],
+    "first": "0.1.24",
+    "verdict": "FIXED",
+    "control": "0.1.18 to 0.1.23"
+   },
+   {
+    "n": 677,
+    "cells": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "BUG",
+     "BUG",
+     "BUG",
+     "BUG",
+     "BUG",
+     "BUG",
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok"
+    ],
+    "first": "0.1.24",
+    "verdict": "FIXED",
+    "control": "0.1.18 to 0.1.23"
+   },
+   {
+    "n": 678,
+    "cells": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "BUG",
+     "BUG",
+     "BUG",
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok"
+    ],
+    "first": "0.1.21",
+    "verdict": "FIXED",
+    "control": "0.1.18 to 0.1.20"
+   },
+   {
+    "n": 679,
+    "cells": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "BUG",
+     "BUG",
+     "BUG",
+     "BUG",
+     "BUG",
+     "BUG",
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok"
+    ],
+    "first": "0.1.24",
+    "verdict": "FIXED",
+    "control": "0.1.18 to 0.1.23"
+   },
+   {
+    "n": 707,
+    "cells": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "BUG",
+     "BUG",
+     "BUG",
+     "BUG",
+     "BUG",
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok"
+    ],
+    "first": "0.1.24",
+    "verdict": "FIXED",
+    "control": "0.1.19 to 0.1.23"
+   },
+   {
+    "n": 717,
+    "cells": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "BUG",
+     "BUG",
+     "BUG",
+     "BUG",
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok"
+    ],
+    "first": "0.1.24",
+    "verdict": "FIXED",
+    "control": "0.1.20 to 0.1.23"
+   },
+   {
+    "n": 745,
+    "cells": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "BUG",
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok"
+    ],
+    "first": "0.1.22",
+    "verdict": "FIXED",
+    "control": "0.1.21"
+   },
+   {
+    "n": 751,
+    "cells": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "BUG",
+     "BUG",
+     "BUG",
+     "BUG",
+     "ok",
+     "ok",
+     "ok",
+     "ok"
+    ],
+    "first": "0.1.25",
+    "verdict": "FIXED",
+    "control": "0.1.21 to 0.1.24"
+   },
+   {
+    "n": 752,
+    "cells": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "BUG",
+     "BUG",
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok"
+    ],
+    "first": "0.1.23",
+    "verdict": "FIXED",
+    "control": "0.1.21 to 0.1.22"
+   },
+   {
+    "n": 766,
+    "cells": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "BUG",
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok"
+    ],
+    "first": "0.1.23",
+    "verdict": "FIXED",
+    "control": "0.1.22"
+   },
+   {
+    "n": 767,
+    "cells": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "BUG",
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok"
+    ],
+    "first": "0.1.23",
+    "verdict": "FIXED",
+    "control": "0.1.22"
+   },
+   {
+    "n": 769,
+    "cells": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "BUG",
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok"
+    ],
+    "first": "0.1.23",
+    "verdict": "FIXED",
+    "control": "0.1.22"
+   },
+   {
+    "n": 783,
+    "cells": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "BUG",
+     "BUG",
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok"
+    ],
+    "first": "0.1.24",
+    "verdict": "FIXED",
+    "control": "0.1.22 to 0.1.23"
+   },
+   {
+    "n": 784,
+    "cells": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "BUG",
+     "BUG",
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok"
+    ],
+    "first": "0.1.24",
+    "verdict": "FIXED",
+    "control": "0.1.22 to 0.1.23"
+   },
+   {
+    "n": 790,
+    "cells": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "BUG",
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok"
+    ],
+    "first": "0.1.24",
+    "verdict": "FIXED",
+    "control": "0.1.23"
+   },
+   {
+    "n": 803,
+    "cells": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "BUG",
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok"
+    ],
+    "first": "0.1.24",
+    "verdict": "FIXED",
+    "control": "0.1.23"
+   },
+   {
+    "n": 805,
+    "cells": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "BUG",
+     "BUG",
+     "ok",
+     "ok",
+     "ok",
+     "ok"
+    ],
+    "first": "0.1.25",
+    "verdict": "FIXED",
+    "control": "0.1.23 to 0.1.24"
+   },
+   {
+    "n": 813,
+    "cells": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "BUG",
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok"
+    ],
+    "first": "0.1.24",
+    "verdict": "FIXED",
+    "control": "0.1.23"
+   },
+   {
+    "n": 821,
+    "cells": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "BUG",
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok"
+    ],
+    "first": "0.1.24",
+    "verdict": "FIXED",
+    "control": "0.1.23"
+   },
+   {
+    "n": 823,
+    "cells": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "BUG",
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok"
+    ],
+    "first": "0.1.24",
+    "verdict": "FIXED",
+    "control": "0.1.23"
+   },
+   {
+    "n": 824,
+    "cells": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "BUG",
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok"
+    ],
+    "first": "0.1.24",
+    "verdict": "FIXED",
+    "control": "0.1.23"
+   },
+   {
+    "n": 825,
+    "cells": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "BUG",
+     "BUG",
+     "ok",
+     "ok",
+     "ok",
+     "ok"
+    ],
+    "first": "0.1.25",
+    "verdict": "FIXED",
+    "control": "0.1.23 to 0.1.24"
+   },
+   {
+    "n": 826,
+    "cells": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "BUG",
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok"
+    ],
+    "first": "0.1.24",
+    "verdict": "FIXED",
+    "control": "0.1.23"
+   },
+   {
+    "n": 827,
+    "cells": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "BUG",
+     "BUG",
+     "ok",
+     "ok",
+     "ok",
+     "ok"
+    ],
+    "first": "0.1.25",
+    "verdict": "FIXED",
+    "control": "0.1.23 to 0.1.24"
+   },
+   {
+    "n": 857,
+    "cells": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "BUG",
+     "ok",
+     "ok",
+     "ok",
+     "ok"
+    ],
+    "first": "0.1.25",
+    "verdict": "FIXED",
+    "control": "0.1.24"
+   },
+   {
+    "n": 868,
+    "cells": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "n/a",
+     "BUG",
+     "ok",
+     "ok",
+     "ok"
+    ],
+    "first": "0.1.26",
+    "verdict": "FIXED",
+    "control": "0.1.25"
+   },
+   {
+    "n": 874,
+    "cells": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "BUG",
+     "ok",
+     "ok",
+     "ok",
+     "ok"
+    ],
+    "first": "0.1.25",
+    "verdict": "FIXED",
+    "control": "0.1.24"
+   },
+   {
+    "n": 891,
+    "cells": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "BUG",
+     "ok",
+     "ok",
+     "ok",
+     "ok"
+    ],
+    "first": "0.1.25",
+    "verdict": "FIXED",
+    "control": "0.1.24"
+   },
+   {
+    "n": 905,
+    "cells": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "BUG",
+     "ok",
+     "ok",
+     "ok",
+     "ok"
+    ],
+    "first": "0.1.25",
+    "verdict": "FIXED",
+    "control": "0.1.24"
+   },
+   {
+    "n": 907,
+    "cells": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "BUG",
+     "ok",
+     "ok",
+     "ok",
+     "ok"
+    ],
+    "first": "0.1.25",
+    "verdict": "FIXED",
+    "control": "0.1.24"
+   },
+   {
+    "n": 910,
+    "cells": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "BUG",
+     "ok",
+     "ok",
+     "ok",
+     "ok"
+    ],
+    "first": "0.1.25",
+    "verdict": "FIXED",
+    "control": "0.1.24"
+   },
+   {
+    "n": 913,
+    "cells": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "BUG",
+     "ok",
+     "ok",
+     "ok",
+     "ok"
+    ],
+    "first": "0.1.25",
+    "verdict": "FIXED",
+    "control": "0.1.24"
+   },
+   {
+    "n": 915,
+    "cells": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "BUG",
+     "ok",
+     "ok",
+     "ok",
+     "ok"
+    ],
+    "first": "0.1.25",
+    "verdict": "FIXED",
+    "control": "0.1.24"
+   },
+   {
+    "n": 941,
+    "cells": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "BUG",
+     "BUG",
+     "ok",
+     "ok",
+     "ok"
+    ],
+    "first": "0.1.26",
+    "verdict": "FIXED",
+    "control": "0.1.24 to 0.1.25"
+   },
+   {
+    "n": 947,
+    "cells": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "BUG",
+     "BUG",
+     "ok",
+     "ok",
+     "ok"
+    ],
+    "first": "0.1.26",
+    "verdict": "FIXED",
+    "control": "0.1.24 to 0.1.25"
+   },
+   {
+    "n": 950,
+    "cells": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "BUG",
+     "BUG",
+     "ok",
+     "ok",
+     "ok"
+    ],
+    "first": "0.1.26",
+    "verdict": "FIXED",
+    "control": "0.1.24 to 0.1.25"
+   },
+   {
+    "n": 968,
+    "cells": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "BUG",
+     "ok",
+     "ok",
+     "ok"
+    ],
+    "first": "0.1.26",
+    "verdict": "FIXED",
+    "control": "0.1.25"
+   },
+   {
+    "n": 973,
+    "cells": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "BUG",
+     "ok",
+     "ok",
+     "ok"
+    ],
+    "first": "0.1.26",
+    "verdict": "FIXED",
+    "control": "0.1.25"
+   },
+   {
+    "n": 1029,
+    "cells": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "BUG",
+     "ok",
+     "ok",
+     "ok"
+    ],
+    "first": "0.1.26",
+    "verdict": "FIXED",
+    "control": "0.1.25"
+   }
+  ],
+  "skips": [
+   {
+    "n": 446,
+    "status": "NEEDS_SERVICE"
+   },
+   {
+    "n": 526,
+    "status": "FIX_NOT_IN_WHEEL"
+   },
+   {
+    "n": 527,
+    "status": "FLAKY_UPSTREAM"
+   },
+   {
+    "n": 709,
+    "status": "NOT_IN_WHEEL"
+   },
+   {
+    "n": 779,
+    "status": "FIX_NOT_IN_WHEEL"
+   },
+   {
+    "n": 797,
+    "status": "NEEDS_MODEL"
+   },
+   {
+    "n": 1005,
+    "status": "FIX_NOT_IN_WHEEL"
+   },
+   {
+    "n": 1051,
+    "status": "NOT_IN_WHEEL"
+   },
+   {
+    "n": 1052,
+    "status": "NOT_IN_WHEEL"
+   },
+   {
+    "n": 1054,
+    "status": "FIX_NOT_IN_WHEEL"
+   },
+   {
+    "n": 1107,
+    "status": "NOT_IN_WHEEL"
+   },
+   {
+    "n": 1109,
+    "status": "NOT_IN_WHEEL"
+   },
+   {
+    "n": 1111,
+    "status": "NOT_IN_WHEEL"
+   },
+   {
+    "n": 1113,
+    "status": "NOT_IN_WHEEL"
+   },
+   {
+    "n": 1133,
+    "status": "FIX_NOT_IN_WHEEL"
+   }
+  ],
+  "devCommit": "fb0095b2c3c16c1129d11cbdfccad038e8a4d35d",
+  "updated": "2026-12-17"
+ },
+ "checklist": {
+  "total": 372,
+  "covered": 35,
+  "partial": 126,
+  "gap": 200,
+  "hold": 11
+ },
+ "blocks": {
+  "versions": [
+   "0.1.10",
+   "0.1.11",
+   "0.1.12",
+   "0.1.13",
+   "0.1.14",
+   "0.1.15",
+   "0.1.16",
+   "0.1.17",
+   "0.1.18",
+   "0.1.19",
+   "0.1.20",
+   "0.1.21",
+   "0.1.22",
+   "0.1.23",
+   "0.1.24",
+   "0.1.25",
+   "0.1.26",
+   "0.1.27",
+   "dev"
+  ],
+  "newest": "0.1.27",
+  "probes": [
+   {
+    "name": "agent__provider_failure_not_completed",
+    "cells": [
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS"
+    ]
+   },
+   {
+    "name": "agent__run_completes_with_stats",
+    "cells": [
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS"
+    ]
+   },
+   {
+    "name": "agent__tool_call_counted_in_stats",
+    "cells": [
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS"
+    ]
+   },
+   {
+    "name": "agent__turn_timeout_honoured",
+    "cells": [
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS"
+    ]
+   },
+   {
+    "name": "delegation__handoff_returns_child_result",
+    "cells": [
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS"
+    ]
+   },
+   {
+    "name": "delegation__handoff_typed_output_returned",
+    "cells": [
+     "FAIL",
+     "FAIL",
+     "FAIL",
+     "FAIL",
+     "FAIL",
+     "FAIL",
+     "FAIL",
+     "FAIL",
+     "FAIL",
+     "FAIL",
+     "FAIL",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS"
+    ]
+   },
+   {
+    "name": "delegation__subagent_keeps_parent_profile",
+    "cells": [
+     "FAIL",
+     "FAIL",
+     "FAIL",
+     "FAIL",
+     "FAIL",
+     "FAIL",
+     "FAIL",
+     "FAIL",
+     "FAIL",
+     "FAIL",
+     "FAIL",
+     "FAIL",
+     "FAIL",
+     "FAIL",
+     "FAIL",
+     "FAIL",
+     "FAIL",
+     "FAIL",
+     "FAIL"
+    ]
+   },
+   {
+    "name": "delegation__subagent_tools_scoped_and_cleaned",
+    "cells": [
+     "err",
+     "err",
+     "err",
+     "err",
+     "err",
+     "err",
+     "err",
+     "err",
+     "err",
+     "err",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS"
+    ]
+   },
+   {
+    "name": "diagnostics__capability_report_selected_provider",
+    "cells": [
+     "FAIL",
+     "FAIL",
+     "FAIL",
+     "FAIL",
+     "FAIL",
+     "FAIL",
+     "FAIL",
+     "FAIL",
+     "FAIL",
+     "FAIL",
+     "FAIL",
+     "FAIL",
+     "FAIL",
+     "FAIL",
+     "FAIL",
+     "FAIL",
+     "FAIL",
+     "FAIL",
+     "FAIL"
+    ]
+   },
+   {
+    "name": "diagnostics__doctor_json_report",
+    "cells": [
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS"
+    ]
+   },
+   {
+    "name": "diagnostics__tool_inventory_and_schema",
+    "cells": [
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS"
+    ]
+   },
+   {
+    "name": "memory__critique_isolated_per_agent",
+    "cells": [
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS"
+    ]
+   },
+   {
+    "name": "memory__disabled_blocks_injection",
+    "cells": [
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS"
+    ]
+   },
+   {
+    "name": "memory__notes_isolated_per_agent",
+    "cells": [
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS"
+    ]
+   },
+   {
+    "name": "memory__write_then_recall_new_session",
+    "cells": [
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS"
+    ]
+   },
+   {
+    "name": "models__custom_provider_error_code_kept",
+    "cells": [
+     "FAIL",
+     "FAIL",
+     "FAIL",
+     "FAIL",
+     "FAIL",
+     "FAIL",
+     "FAIL",
+     "FAIL",
+     "FAIL",
+     "FAIL",
+     "FAIL",
+     "FAIL",
+     "FAIL",
+     "FAIL",
+     "FAIL",
+     "FAIL",
+     "FAIL",
+     "FAIL",
+     "FAIL"
+    ]
+   },
+   {
+    "name": "models__provider_config_loads",
+    "cells": [
+     "err",
+     "err",
+     "err",
+     "err",
+     "err",
+     "err",
+     "err",
+     "err",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS"
+    ]
+   },
+   {
+    "name": "models__provider_error_code_kept",
+    "cells": [
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS"
+    ]
+   },
+   {
+    "name": "models__provider_timeout_config_honoured",
+    "cells": [
+     "err",
+     "err",
+     "err",
+     "err",
+     "err",
+     "err",
+     "err",
+     "err",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS"
+    ]
+   },
+   {
+    "name": "permissions__denial_stops_tool",
+    "cells": [
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS"
+    ]
+   },
+   {
+    "name": "permissions__max_calls_per_tool",
+    "cells": [
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS"
+    ]
+   },
+   {
+    "name": "permissions__no_callback_blocks_dangerous",
+    "cells": [
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS"
+    ]
+   },
+   {
+    "name": "sessions__history_survives_new_runtime",
+    "cells": [
+     "n/a",
+     "n/a",
+     "n/a",
+     "n/a",
+     "n/a",
+     "n/a",
+     "n/a",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS"
+    ]
+   },
+   {
+    "name": "sessions__new_turn_starts_fresh_thread",
+    "cells": [
+     "err",
+     "err",
+     "err",
+     "err",
+     "err",
+     "err",
+     "err",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS"
+    ]
+   },
+   {
+    "name": "sessions__resume_continues_latest_thread",
+    "cells": [
+     "n/a",
+     "n/a",
+     "n/a",
+     "n/a",
+     "n/a",
+     "n/a",
+     "n/a",
+     "n/a",
+     "n/a",
+     "n/a",
+     "n/a",
+     "n/a",
+     "n/a",
+     "n/a",
+     "n/a",
+     "n/a",
+     "PASS",
+     "PASS",
+     "PASS"
+    ]
+   },
+   {
+    "name": "sessions__thread_continues_with_history",
+    "cells": [
+     "n/a",
+     "n/a",
+     "n/a",
+     "n/a",
+     "n/a",
+     "n/a",
+     "n/a",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS"
+    ]
+   },
+   {
+    "name": "skills__admitted_skill_in_catalogue",
+    "cells": [
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS"
+    ]
+   },
+   {
+    "name": "skills__declared_id_honoured",
+    "cells": [
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS"
+    ]
+   },
+   {
+    "name": "skills__ingest_listed_as_pending",
+    "cells": [
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS"
+    ]
+   },
+   {
+    "name": "tasks__owned_by_creating_agent",
+    "cells": [
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS"
+    ]
+   },
+   {
+    "name": "tasks__pause_resume_cancel_status",
+    "cells": [
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS"
+    ]
+   },
+   {
+    "name": "tasks__schedule_then_list_and_show",
+    "cells": [
+     "FAIL",
+     "FAIL",
+     "FAIL",
+     "FAIL",
+     "FAIL",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS"
+    ]
+   },
+   {
+    "name": "tools__dangerous_asks_approval",
+    "cells": [
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS"
+    ]
+   },
+   {
+    "name": "tools__positional_only_args",
+    "cells": [
+     "FAIL",
+     "FAIL",
+     "FAIL",
+     "FAIL",
+     "FAIL",
+     "FAIL",
+     "FAIL",
+     "FAIL",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS"
+    ]
+   },
+   {
+    "name": "tools__read_only_skips_approval",
+    "cells": [
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS"
+    ]
+   },
+   {
+    "name": "tools__schema_from_signature",
+    "cells": [
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS"
+    ]
+   }
+  ],
+  "count": 36,
+  "passNewest": 33,
+  "alwaysFail": [
+   "delegation__subagent_keeps_parent_profile",
+   "diagnostics__capability_report_selected_provider",
+   "models__custom_provider_error_code_kept"
+  ]
+ },
+ "readme": {
+  "runs": 1179,
+  "runsLabel": "1,179",
+  "allHashesMatch": true,
+  "ciRun": "50109072892",
+  "repeats": 3,
+  "g3Run": "50053945600",
+  "prevRun": "49826767530",
+  "portalNotTested": true
+ },
+ "model": {
+  "name": "qwen3:8b",
+  "gpu": "RTX 4050",
+  "vram": "6 GB"
+ },
+ "agents": {
+  "extractor384": {
+   "status": "CANNOT_REPRODUCE",
+   "toolCalls": 3,
+   "llmCalls": 16,
+   "seconds": 999.7,
+   "version": "0.1.10",
+   "reason": "3 try_check runs, none exited 1 on 0.1.10",
+   "date": "16 Dec 2026",
+   "proved": 0
+  },
+  "hosted": {
+   "model": "gpt-4.1-mini",
+   "issues": 5,
+   "proved": 3,
+   "r766": {
+    "errFrom": "0.1.23",
+    "verdict": "INCONCLUSIVE"
+   }
+  },
+  "digest": {
+   "status": "ACCEPTED",
+   "issues": 36,
+   "llmCalls": 9,
+   "minutes": 21.2,
+   "approval": "auto"
+  }
+ },
+ "extract": {
+  "cmd": "fixwatch extract 384",
+  "rc": 0,
+  "seconds": 999.7,
+  "lines": [
+   {
+    "t": 0.0,
+    "line": "$ fixwatch extract 384"
+   },
+   {
+    "t": 66.65,
+    "line": "turn 0  [act] tool try_check"
+   },
+   {
+    "t": 133.29,
+    "line": "  try_check 0.1.10  exit_code 1  stdout: (empty)"
+   },
+   {
+    "t": 199.94,
+    "line": "    config file not found: <tmp>\\config.yaml"
+   },
+   {
+    "t": 266.59,
+    "line": "turn 0  [act] tool try_check"
+   },
+   {
+    "t": 333.23,
+    "line": "turn 1  [act] tool try_check"
+   },
+   {
+    "t": 399.88,
+    "line": "  try_check 0.1.10  exit_code 1  stdout: (empty)"
+   },
+   {
+    "t": 466.53,
+    "line": "    config file not found: <tmp>\\config.yaml"
+   },
+   {
+    "t": 533.17,
+    "line": "turn 1  [act] tool try_check"
+   },
+   {
+    "t": 599.82,
+    "line": "turn 1  [act] tool try_check"
+   },
+   {
+    "t": 666.47,
+    "line": "turn 2  [act] tool try_check"
+   },
+   {
+    "t": 733.11,
+    "line": "  try_check 0.1.10  exit_code 1  stdout: (empty)"
+   },
+   {
+    "t": 799.76,
+    "line": "    config file not found: <tmp>\\config.yaml"
+   },
+   {
+    "t": 866.41,
+    "line": "turn 2  [act] tool try_check"
+   },
+   {
+    "t": 933.05,
+    "line": "turn 2  [act] tool try_check"
+   },
+   {
+    "t": 999.7,
+    "line": "384: CANNOT_REPRODUCE"
+   }
+  ],
+  "stub": true,
+  "status": "CANNOT_REPRODUCE",
+  "recordedButUnusable": {
+   "seconds": 1214.3,
+   "lastLine": "#384: transient failure, kept the existing check and results: agent never ran a check; reply: 'error: TurnTimeoutError: Turn execution timed out after 1200.00 s",
+   "lineTimes": [
+    1213.02
+   ]
+  }
+ },
+ "ask": {
+  "cmd": "uv run --no-sync fixwatch ask --issue 384",
+  "rc": 0,
+  "seconds": 152.7,
+  "lines": [
+   {
+    "t": 17.11,
+    "line": "agent: OpenMinion Agent, one READ_ONLY tool (read_result)   question: #384"
+   },
+   {
+    "t": 151.42,
+    "line": "tool calls: read_result(384)"
+   },
+   {
+    "t": 151.42,
+    "line": "model answer: openminion: - #384: first wheel 0.1.12; accepted fix #405; BUG on 0.1.10 to 0.1.11"
+   },
+   {
+    "t": 151.42,
+    "line": "check against results/golden/384.json: ACCEPTED"
+   },
+   {
+    "t": 151.42,
+    "line": "6 LLM calls, 134.3 s"
+   }
+  ],
+  "stub": false,
+  "date": "17 Dec 2026",
+  "verdict": "ACCEPTED",
+  "llmCalls": 6,
+  "agentSeconds": 134.3,
+  "agentStart": 17.11
+ },
+ "captures": {
+  "D1": {
+   "src": "capture/D1.mp4",
+   "events": "capture/D1.events.json",
+   "date": "17 Dec 2026"
+  },
+  "D2": {
+   "src": "capture/D2.mp4",
+   "events": "capture/D2.events.json",
+   "date": "17 Dec 2026"
+  },
+  "D3": {
+   "src": "capture/D3.mp4",
+   "events": "capture/D3.events.json",
+   "date": "17 Dec 2026"
+  },
+  "G1": {
+   "src": "capture/G1.mp4",
+   "events": "capture/G1.events.json",
+   "date": "17 Dec 2026"
+  },
+  "G2": {
+   "src": "capture/G2.mp4",
+   "events": "capture/G2.events.json",
+   "date": "17 Dec 2026"
+  },
+  "G3": {
+   "src": "capture/G3.mp4",
+   "events": "capture/G3.events.json",
+   "date": "17 Dec 2026"
+  },
+  "G4": {
+   "src": "capture/G4.mp4",
+   "events": "capture/G4.events.json",
+   "date": "17 Dec 2026"
+  },
+  "G5": {
+   "src": "capture/G5.mp4",
+   "events": "capture/G5.events.json",
+   "date": "17 Dec 2026"
+  },
+  "G6": {
+   "src": "capture/G6.mp4",
+   "events": "capture/G6.events.json",
+   "date": "17 Dec 2026"
+  },
+  "G7": {
+   "src": "capture/G7.mp4",
+   "events": "capture/G7.events.json",
+   "date": "17 Dec 2026"
+  }
+ },
+ "digest": [
+  {
+   "line": "Issue 474: First wheel 0.1.25, accepted fix 500, 833. Bug control: 0.1.14 to 0.1.24.",
+   "n": 474,
+   "first": "0.1.25",
+   "ok": true
+  },
+  {
+   "line": "Issue 478: First wheel 0.1.24, accepted fix 796. Bug control: 0.1.14 to 0.1.23.",
+   "n": 478,
+   "first": "0.1.24",
+   "ok": true
+  },
+  {
+   "line": "Issue 483: First wheel 0.1.24, accepted fix 505, 816. Bug control: 0.1.14 to 0.1.23.",
+   "n": 483,
+   "first": "0.1.24",
+   "ok": true
+  },
+  {
+   "line": "Issue 492: First wheel 0.1.25, accepted fix 515. Bug control: 0.1.14 to 0.1.24.",
+   "n": 492,
+   "first": "0.1.25",
+   "ok": true
+  },
+  {
+   "line": "Issue 557: First wheel 0.1.17, accepted fix 558. Bug control: 0.1.16.",
+   "n": 557,
+   "first": "0.1.17",
+   "ok": true
+  },
+  {
+   "line": "Issue 564: First wheel 0.1.18, accepted fix 565. Bug control: 0.1.17.",
+   "n": 564,
+   "first": "0.1.18",
+   "ok": true
+  },
+  {
+   "line": "Issue 612: First wheel 0.1.25, accepted fix 833. Bug control: 0.1.18 to 0.1.24.",
+   "n": 612,
+   "first": "0.1.25",
+   "ok": true
+  },
+  {
+   "line": "Issue 654: First wheel 0.1.24, accepted fix 798. Bug control: 0.1.18 to 0.1.23.",
+   "n": 654,
+   "first": "0.1.24",
+   "ok": true
+  },
+  {
+   "line": "Issue 663: First wheel 0.1.24, accepted fix 799. Bug control: 0.1.18 to 0.1.23.",
+   "n": 663,
+   "first": "0.1.24",
+   "ok": true
+  },
+  {
+   "line": "Issue 677: First wheel 0.1.24, accepted fix 683. Bug control: 0.1.18 to 0.1.23.",
+   "n": 677,
+   "first": "0.1.24",
+   "ok": true
+  },
+  {
+   "line": "Issue 679: First wheel 0.1.24, accepted fix 680. Bug control: 0.1.18 to 0.1.23.",
+   "n": 679,
+   "first": "0.1.24",
+   "ok": true
+  },
+  {
+   "line": "Issue 751: First wheel 0.1.25, accepted fix 890. Bug control: 0.1.21 to 0.1.24.",
+   "n": 751,
+   "first": "0.1.25",
+   "ok": true
+  },
+  {
+   "line": "Issue 766: First wheel 0.1.23, accepted fix 771. Bug control: 0.1.22.",
+   "n": 766,
+   "first": "0.1.23",
+   "ok": true
+  },
+  {
+   "line": "Issue 769: First wheel 0.1.23, accepted fix 772. Bug control: 0.1.22.",
+   "n": 769,
+   "first": "0.1.23",
+   "ok": true
+  },
+  {
+   "line": "Issue 784: First wheel 0.1.24, accepted fix 787. Bug control: 0.1.22 to 0.1.23.",
+   "n": 784,
+   "first": "0.1.24",
+   "ok": true
+  },
+  {
+   "line": "Issue 790: First wheel 0.1.24, accepted fix 802. Bug control: 0.1.23.",
+   "n": 790,
+   "first": "0.1.24",
+   "ok": true
+  },
+  {
+   "line": "Issue 805: First wheel 0.1.25, accepted fix 815. Bug control: 0.1.23 to 0.1.24.",
+   "n": 805,
+   "first": "0.1.25",
+   "ok": true
+  },
+  {
+   "line": "Issue 821: First wheel 0.1.24, accepted fix 822. Bug control: 0.1.23.",
+   "n": 821,
+   "first": "0.1.24",
+   "ok": true
+  },
+  {
+   "line": "Issue 823: First wheel 0.1.24, accepted fix 828. Bug control: 0.1.23.",
+   "n": 823,
+   "first": "0.1.24",
+   "ok": true
+  },
+  {
+   "line": "Issue 824: First wheel 0.1.24, accepted fix 829. Bug control: 0.1.23.",
+   "n": 824,
+   "first": "0.1.24",
+   "ok": true
+  },
+  {
+   "line": "Issue 825: First wheel 0.1.25, accepted fix 831. Bug control: 0.1.23 to 0.1.24.",
+   "n": 825,
+   "first": "0.1.25",
+   "ok": true
+  },
+  {
+   "line": "Issue 826: First wheel 0.1.24, accepted fix 832. Bug control: 0.1.23.",
+   "n": 826,
+   "first": "0.1.24",
+   "ok": true
+  },
+  {
+   "line": "Issue 827: First wheel 0.1.25, accepted fix 830. Bug control: 0.1.23 to 0.1.24.",
+   "n": 827,
+   "first": "0.1.25",
+   "ok": true
+  },
+  {
+   "line": "Issue 857: First wheel 0.1.25, accepted fix 871. Bug control: 0.1.24.",
+   "n": 857,
+   "first": "0.1.25",
+   "ok": true
+  },
+  {
+   "line": "Issue 874: First wheel 0.1.25, accepted fix 864. Bug control: 0.1.24.",
+   "n": 874,
+   "first": "0.1.25",
+   "ok": true
+  },
+  {
+   "line": "Issue 891: First wheel 0.1.25, accepted fix 892. Bug control: 0.1.24.",
+   "n": 891,
+   "first": "0.1.25",
+   "ok": true
+  },
+  {
+   "line": "Issue 905: First wheel 0.1.25, accepted fix 906. Bug control: 0.1.24.",
+   "n": 905,
+   "first": "0.1.25",
+   "ok": true
+  },
+  {
+   "line": "Issue 907: First wheel 0.1.25, accepted fix 908. Bug control: 0.1.24.",
+   "n": 907,
+   "first": "0.1.25",
+   "ok": true
+  },
+  {
+   "line": "Issue 910: First wheel 0.1.25, accepted fix 911. Bug control: 0.1.24.",
+   "n": 910,
+   "first": "0.1.25",
+   "ok": true
+  },
+  {
+   "line": "Issue 913: First wheel 0.1.25, accepted fix 914. Bug control: 0.1.24.",
+   "n": 913,
+   "first": "0.1.25",
+   "ok": true
+  },
+  {
+   "line": "Issue 915: First wheel 0.1.25, accepted fix 916. Bug control: 0.1.24.",
+   "n": 915,
+   "first": "0.1.25",
+   "ok": true
+  },
+  {
+   "line": "Issue 941: First wheel 0.1.26, accepted fix 942. Bug control: 0.1.24 to 0.1.25.",
+   "n": 941,
+   "first": "0.1.26",
+   "ok": true
+  },
+  {
+   "line": "Issue 947: First wheel 0.1.26, accepted fix 948. Bug control: 0.1.24 to 0.1.25.",
+   "n": 947,
+   "first": "0.1.26",
+   "ok": true
+  },
+  {
+   "line": "Issue 950: First wheel 0.1.26, accepted fix 951. Bug control: 0.1.24 to 0.1.25.",
+   "n": 950,
+   "first": "0.1.26",
+   "ok": true
+  },
+  {
+   "line": "Issue 968: First wheel 0.1.26, accepted fix 983. Bug control: 0.1.25.",
+   "n": 968,
+   "first": "0.1.26",
+   "ok": true
+  },
+  {
+   "line": "Issue 973: First wheel 0.1.26, accepted fix 974. Bug control: 0.1.25.",
+   "n": 973,
+   "first": "0.1.26",
+   "ok": true
+  }
+ ]
+}
