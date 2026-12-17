@@ -69,7 +69,7 @@ The model gets the argument names and types, either as a native `tools` payload 
 
 **Actual**
 
-`OllamaProviderConfig.tool_call_strategy` defaults to `"fallback"`. The OpenAI, OpenRouter, Groq, Cerebras and Cortensor configs in the same file default to `"hybrid"`, and Anthropic to `"native"`. With `fallback` the adapter sends no `tools` payload. It adds a text instruction instead, which lists each tool only as `- <name>: <description>` and asks for `{"tool_calls":[{"name":"<tool_name>","arguments":{}}]}`. The parameter schema is never shown. In Fixwatch the 8B model then had to write a multi-line Python script as an escaped JSON string inside free text. We saw code arrive escaped twice and scripts pasted into the reply instead of a tool call, and Fixwatch added two workarounds for that (`normalise()` and `run_reply_code()` in `fixwatch/extract.py`).
+`OllamaProviderConfig.tool_call_strategy` defaults to `"fallback"`. The OpenAI, OpenRouter, Groq, Cerebras and Cortensor configs in the same file default to `"hybrid"` or `"native"`. With `fallback` the adapter sends no `tools` payload. It adds a text instruction instead, which lists each tool only as `- <name>: <description>` and asks for `{"tool_calls":[{"name":"<tool_name>","arguments":{}}]}`. The parameter schema is never shown. In Fixwatch the 8B model then had to write a multi-line Python script as an escaped JSON string inside free text. We saw code arrive escaped twice and scripts pasted into the reply instead of a tool call, and Fixwatch added two workarounds for that (`normalise()` and `run_reply_code()` in `fixwatch/extract.py`).
 
 **Version**
 

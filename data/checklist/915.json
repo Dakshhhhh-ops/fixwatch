@@ -1,0 +1,50 @@
+{
+  "issue": 915,
+  "title": "memory: add a manual memctl consolidate command over the existing cycle",
+  "checklist_source": "https://github.com/openminion/openminion/issues/915#issuecomment-7314063606",
+  "check": "checks/915.py",
+  "check_tests": "Runs `memctl consolidate --help` from the installed wheel and checks it exits 0 and lists --session-id, --agent-id, --target-scope, --force and --json; it never runs a consolidation cycle.",
+  "items": [
+    {
+      "item": "Identify the published version/artifact (and import path) that contains the fix",
+      "status": "partial",
+      "note": "Release identity is only the version label per run (FIXED from 0.1.25); no per-run wheel digest or import path is recorded, and PyPI metadata hashes are not proof of the installed artifact."
+    },
+    {
+      "item": "Successful manual consolidation through the actual CLI",
+      "status": "gap",
+      "note": "Help only; a real run needs a model and the check does not run one."
+    },
+    {
+      "item": "Provider/model selection (--model, config, primary)",
+      "status": "gap",
+      "note": "Not exercised; --model is not even asserted in help."
+    },
+    {
+      "item": "Invalid/missing configuration refused before provider construction",
+      "status": "gap",
+      "note": "No configuration is supplied or broken."
+    },
+    {
+      "item": "Store-read failure reporting",
+      "status": "gap",
+      "note": "No store failure is injected."
+    },
+    {
+      "item": "No-write refusal and eligibility neighbors (incl. --force gate bypass reported)",
+      "status": "gap",
+      "note": "No eligibility gate or --force run is exercised."
+    },
+    {
+      "item": "Handle cleanup",
+      "status": "gap",
+      "note": "Not exercised."
+    },
+    {
+      "item": "Truthful exit codes and output facts",
+      "status": "partial",
+      "note": "Only the help exit code and the presence of required flags are shown; no run output, JSON facts or non-zero refusal exits."
+    }
+  ],
+  "overall": "partial"
+}

@@ -1,0 +1,55 @@
+{
+  "issue": 913,
+  "title": "runtime: persist audit events and record kill-switch interventions",
+  "checklist_source": "https://github.com/openminion/openminion/issues/913#issuecomment-7328282018",
+  "check": "checks/913.py",
+  "check_tests": "Calls runtime_manager.kill_switch() with no active turns on an echo-config APIRuntime, closes it, and checks a fresh APIRuntime reads an intervention_issued event with policy_ref kill_switch from the durable ControlPlaneAuditLog.",
+  "items": [
+    {
+      "item": "Identify the published version/artifact (and import path) that contains the fix",
+      "status": "partial",
+      "note": "Release identity is only the version label per run (FIXED from 0.1.25); no per-run wheel digest or import path is recorded, and PyPI metadata hashes are not proof of the installed artifact."
+    },
+    {
+      "item": "Manager kill with zero traces records the aggregate event, read back after restart",
+      "status": "partial",
+      "note": "Output shows the aggregate intervention_issued read back via ControlPlaneAuditLog by a new runtime; the restart is a new APIRuntime in the same process, not a separate process."
+    },
+    {
+      "item": "Manager kill with active traces writes per-trace records, read after restart",
+      "status": "gap",
+      "note": "No active turns exist when the kill runs."
+    },
+    {
+      "item": "SafetyService.kill session event and no-session aggregate",
+      "status": "gap",
+      "note": "The brain safety-service kill path is not called."
+    },
+    {
+      "item": "Exact actor/target/policy fields on the records",
+      "status": "partial",
+      "note": "Only kind and policy_ref are asserted; actor, target, session and timestamp are not."
+    },
+    {
+      "item": "Sink failure gives ordinary diagnostics without blocking the kill",
+      "status": "gap",
+      "note": "No audit sink failure is injected."
+    },
+    {
+      "item": "Cancellation propagation after terminal state, and cleanup",
+      "status": "gap",
+      "note": "No turns to cancel."
+    },
+    {
+      "item": "Alternate-agent sharing and close behavior",
+      "status": "gap",
+      "note": "Single default agent; close is used but not asserted."
+    },
+    {
+      "item": "Bounded-read overflow is explicit; retention stays with the controlplane janitor",
+      "status": "gap",
+      "note": "Not exercised."
+    }
+  ],
+  "overall": "partial"
+}

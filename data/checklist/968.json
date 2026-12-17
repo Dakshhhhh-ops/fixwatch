@@ -1,0 +1,30 @@
+{
+  "issue": 968,
+  "title": "cli: global --demo flag is ignored by `openminion run`",
+  "checklist_source": "https://github.com/openminion/openminion/issues/968#issuecomment-7575162442",
+  "check": "checks/968.py",
+  "check_tests": "Reads installed `openminion --help` for the corrected --demo wording and runs `openminion --demo --no-interactive run` with no config, expecting rc=2 and 'config file not found'.",
+  "items": [
+    {
+      "item": "Identify the published version/artifact (and import path) that contains the fix",
+      "status": "partial",
+      "note": "Release identity is only the version label per run (FIXED from 0.1.26); no per-run wheel digest or import path is recorded, and PyPI metadata hashes are not proof of the installed artifact."
+    },
+    {
+      "item": "Installed `openminion --help` describes the bare interactive launch only",
+      "status": "covered",
+      "note": "Help contains 'Bare `openminion` launch only' and 'Subcommands such as `run` ignore it' and no longer says 'without external credentials' on 0.1.26+."
+    },
+    {
+      "item": "`--demo --no-interactive run` with no config reports the missing config, not an echo provider",
+      "status": "covered",
+      "note": "rc=2 with 'config file not found' on 0.1.26, 0.1.27 and dev."
+    },
+    {
+      "item": "Released getting-started guidance describes the explicit echo configuration path accurately",
+      "status": "gap",
+      "note": "The docs are not checked (not part of the installed wheel run)."
+    }
+  ],
+  "overall": "partial"
+}

@@ -1,0 +1,50 @@
+{
+  "issue": 823,
+  "title": "SSM transport can leave dispatched attempts unfinished or mark failed/missing-code invocations succeeded",
+  "checklist_source": "https://github.com/openminion/openminion/issues/823#issuecomment-7061126638",
+  "check": "checks/823.py",
+  "check_tests": "Runs SsmTransport.run from the installed wheel against a fake boto client returning five malformed/contradictory invocations and requires each to raise the SSM invalid/unknown-outcome RuntimeError.",
+  "items": [
+    {
+      "item": "Bind the installed published version to the delivered #828 source",
+      "status": "gap",
+      "note": "The check imports whatever wheel is installed and records only the version string; it does not show the wheel contains merge f1eaab99."
+    },
+    {
+      "item": "Documented SSM terminal statuses handled correctly",
+      "status": "partial",
+      "note": "Only malformed Success/Cancelled/Failed payloads and a missing Status are fed; well-formed Pending/InProgress/Delayed/TimedOut/Cancelling paths are not exercised."
+    },
+    {
+      "item": "Malformed/missing/contradictory response facts yield an unknown outcome",
+      "status": "partial",
+      "note": "0.1.24+ prints FIXED: all 5 cases raise the SSM RuntimeError at the transport, but OpsService's remote_outcome=\"unknown\" / status=\"failed\" record is not checked."
+    },
+    {
+      "item": "Genuine nonzero exits and cancellation/timeout -1 sentinels preserved without invented success",
+      "status": "gap",
+      "note": "No case with a real Failed nonzero exit code or a Cancelled/TimedOut -1 sentinel is run; the check only asserts that bad payloads raise."
+    },
+    {
+      "item": "One persisted terminal attempt with released claim",
+      "status": "gap",
+      "note": "The docstring says persisted attempt/claim release is not checked (needs OpsService)."
+    },
+    {
+      "item": "Repeated-plan idempotency",
+      "status": "gap",
+      "note": "Not exercised; the docstring lists it under not checked."
+    },
+    {
+      "item": "Live AWS delivery (beyond controlled AWS-client fixtures)",
+      "status": "gap",
+      "note": "The check uses a fake client with no network; the thread says such fixtures do not establish live AWS delivery."
+    },
+    {
+      "item": "Preserve failure, permission, replay and cleanup neighbors",
+      "status": "gap",
+      "note": "No neighbouring OpsService failure, permission, replay or cleanup behaviour is exercised."
+    }
+  ],
+  "overall": "partial"
+}
