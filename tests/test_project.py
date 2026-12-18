@@ -80,3 +80,22 @@ def test_try_check_runs_nothing_until_the_issue_was_read(demo, monkeypatch):
     assert "read_issue first" in call(check, code="import demo_pkg", version="1.2")["error"] and not ran
     assert call(read)["title"] == "t"
     assert call(check, code="import demo_pkg", version="1.2")["exit_code"] == 1 and len(ran) == 1
+
+
+def test_a_turn_the_sdk_turned_down_is_sent_again(demo, monkeypatch, tmp_path):
+    """The canned refusal is retried; a normal reply is not."""
+    from types import SimpleNamespace
+    sent, answers = [], [extract.TASK_REFUSED, "REFUSE NO_RUNNABLE_REPRO: needs a display"]
+
+    class FakeAgent:
+        def __init__(self, **k): ...
+        def __enter__(self): return self
+        def __exit__(self, *a): ...
+        def run_stream(self, text, **k):
+            sent.append(text)
+            return SimpleNamespace(text=answers[len(sent) - 1], stats=None)
+    monkeypatch.setattr(extract, "Agent", FakeAgent)
+    monkeypatch.setattr(extract, "TRACES", tmp_path)
+    res = extract.extract({"number": 7, "title": "t", "body": "SECRET BODY", "createdAt": "2026-02-15T00:00:00Z"}, project=demo)
+    assert len(sent) == 2 and sent[0] == sent[1] and "SECRET BODY" not in sent[0]
+    assert (res.status, res.code, res.usage["turns"]) == ("NO_RUNNABLE_REPRO", None, 2)

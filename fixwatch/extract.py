@@ -476,14 +476,17 @@ def extract(issue: dict, auto_approve: bool = False, agent_id: str | None = None
         tools = [make_read_issue(issue, version, reads), try_check] if project else [make_read_fix(fix, reads), try_check]
         with Agent(instructions=instructions_for(issue["number"], project), tools=tools, agent_id=agent_id,
                    session_id=f"fixwatch-extract-{key}") as agent:
-            for _ in range(1 + FEEDBACK_ROUNDS):
-                result = agent.run_stream(message, on_delta=on_delta, approval_callback=approve, timeout_seconds=1200)
-                add_usage(usage, result.stats)
-                reply = result.text
-                replies.append(reply)
-                if log or TASK_REFUSED not in reply:
-                    break  # the SDK turned the first tool call down and nothing ran: only then is the same request sent again
-                turn[0] += 1
+            def ask(text: str) -> str:
+                for _ in range(1 + FEEDBACK_ROUNDS):
+                    ran = len(log)
+                    result = agent.run_stream(text, on_delta=on_delta, approval_callback=approve, timeout_seconds=1200)
+                    add_usage(usage, result.stats)
+                    replies.append(result.text)
+                    if len(log) > ran or TASK_REFUSED not in result.text:
+                        break  # otherwise the SDK turned the first tool call down and nothing ran: send the same request again
+                    turn[0] += 1
+                return result.text
+            reply = ask(message)
             run_reply_code(reply, version, log, approve, try_check)
             run_controls(version, log, approve, project)
             for _ in range(FEEDBACK_ROUNDS):
@@ -494,14 +497,10 @@ def extract(issue: dict, auto_approve: bool = False, agent_id: str | None = None
                 turn[0] += 1
                 # A fresh turn, not thread_id=: continuing the thread returns the canned
                 # "could not safely update the task conditions" reply on 0.1.27 (see BUILDING_BLOCKS_TESTED.md).
-                result = agent.run_stream(
+                reply = ask(
                     message + "\n\nYour previous check was:\n```python\n" + last["code"] + "\n```\n"
                     + feedback(last, version, why, module) + f"\nstdout:\n{runner.tail(last['stdout'], 300)}\nstderr:\n{last['stderr']}\n"
-                    f"Fix the check and call try_check again with version='{version}'.",
-                    on_delta=on_delta, approval_callback=approve, timeout_seconds=1200)
-                add_usage(usage, result.stats)
-                reply = result.text
-                replies.append(reply)
+                    f"Fix the check and call try_check again with version='{version}'.")
                 run_reply_code(reply, version, log, approve, try_check)
                 run_controls(version, log, approve, project)
     except ProviderError as e:
