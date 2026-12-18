@@ -24,6 +24,7 @@ from pydantic import BaseModel
 
 from . import runner
 from .lease import hold_turns_longer
+from .review import review_script
 from .verdict import vkey
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -41,12 +42,13 @@ FEEDBACK_ROUNDS = 2
 class CheckScript(BaseModel):
     issue: int
     status: Literal["READY", "NO_RUNNABLE_REPRO", "NEEDS_SECRET", "NEEDS_SERVICE", "CANNOT_REPRODUCE",
-                    "FIX_NOT_IN_WHEEL"]
+                    "FIX_NOT_IN_WHEEL", "VETOED", "UNREVIEWED"]
     reason: str
     code: Optional[str] = None
     attempts: list[dict] = []
     replies: list[str] = []
     usage: dict = {}
+    agents: list[dict] = []  # `fixwatch issue` only: what every other agent answered, and what it cost
 
 
 INSTRUCTIONS = """You turn an OpenMinion GitHub bug report into a standalone Python check script, and you test it.
@@ -446,6 +448,21 @@ def feedback(last: dict, version: str, why: str | None = None, module: str = "op
     return f"Your check crashed with exit code {last['rc']} on {version}."
 
 
+def issue_text(issue: dict) -> str:
+    return f"{issue['title']}\n\n{trim_body(issue['body'])}"
+
+
+def reviewed(res: CheckScript, reviews: dict[str, dict]) -> CheckScript:
+    """The gate's result after the review: an accepted script needs an approval, a refused one stays refused."""
+    if res.status != "READY":
+        return res
+    r = reviews.get(res.code) or {"verdict": "UNREVIEWED"}
+    if r["verdict"] == "APPROVED":
+        return res
+    why = f"the reviewer says: {r['problem']}" if r["verdict"] == "VETOED" else "the reviewer gave no answer that plain code could check"
+    return res.model_copy(update={"status": r["verdict"], "code": None, "reason": why})
+
+
 def extract(issue: dict, auto_approve: bool = False, agent_id: str | None = None,
             fix: dict | None = None, project=None) -> CheckScript:
     """`project` is any other PyPI package (project.Project); None is openminion, whose fix PRs are known."""
@@ -457,6 +474,8 @@ def extract(issue: dict, auto_approve: bool = False, agent_id: str | None = None
         return CheckScript(issue=issue["number"], status="FIX_NOT_IN_WHEEL", reason=why, usage=usage)
     log: list[dict] = []
     reads: list = []
+    agents: list[dict] = []
+    reviews: dict[str, dict] = {}  # script -> its review
     message = (f"Write one check script for {project.package} issue #{issue['number']}. Call read_issue first, then "
                f"try_check(code=<script>, version='{version}')." if project else
                f"Issue #{issue['number']}: {issue['title']}\nReported version: {version}\n\n"
@@ -472,6 +491,10 @@ def extract(issue: dict, auto_approve: bool = False, agent_id: str | None = None
     def on_delta(ev: object) -> None:  # payload shape is not documented: log it generically, trimmed
         d = ev if isinstance(ev, dict) else getattr(ev, "model_dump", lambda: {"repr": repr(ev)})()
         trace.write(json.dumps({"turn": turn[0]} | {str(k): scrub(str(v))[:200] for k, v in d.items() if v not in (None, "", [], {})}) + "\n")
+
+    def result() -> CheckScript:
+        res = decide(issue["number"], version, log, reply, replies, module)
+        return reviewed(res, reviews) if project else res
 
     hold_turns_longer()
     try:
@@ -498,14 +521,23 @@ def extract(issue: dict, auto_approve: bool = False, agent_id: str | None = None
                         break  # otherwise the SDK turned the first tool call down and nothing ran: send the same request again
                     turn[0] += 1
                 return result.text
+            def check_script() -> None:
+                run_reply_code(reply, version, log, approve, try_check)
+                run_controls(version, log, approve, project)
+                code = last_proof(version, log)
+                if project and code and code not in reviews:
+                    shown = next(c for c in log if c["code"] == code and outcome(c) == "BUG")
+                    reviews[code] = review_script(agent, issue_text(issue), code, f"{shown['stdout']}\n{shown['stderr']}".strip())
+                    agents.append(reviews[code])
+                    print(f"reviewer: {reviews[code]['verdict']} {reviews[code].get('problem', '')}".rstrip())
+
             reply = ask(message)
-            run_reply_code(reply, version, log, approve, try_check)
-            run_controls(version, log, approve, project)
+            check_script()
             for _ in range(FEEDBACK_ROUNDS):
-                if not log or decide(issue["number"], version, log, reply, module=module).status == "READY" or "REFUSE" in reply:
+                if not log or result().status in ("READY", "UNREVIEWED") or "REFUSE" in reply:
                     break
                 last = [c for c in log if c["by"] not in ("control", "disguised")][-1]
-                why = refusal(last["code"], log, module) if outcome(last) == "BUG" else None
+                why = (refusal(last["code"], log, module) or result().reason) if outcome(last) == "BUG" else None
                 turn[0] += 1
                 # A fresh turn, not thread_id=: continuing the thread returns the canned
                 # "could not safely update the task conditions" reply on 0.1.27 (see BUILDING_BLOCKS_TESTED.md).
@@ -513,8 +545,7 @@ def extract(issue: dict, auto_approve: bool = False, agent_id: str | None = None
                     message + "\n\nYour previous check was:\n```python\n" + last["code"] + "\n```\n"
                     + feedback(last, version, why, module) + f"\nstdout:\n{runner.tail(last['stdout'], 300)}\nstderr:\n{last['stderr']}\n"
                     f"Fix the check and call try_check again with version='{version}'.")
-                run_reply_code(reply, version, log, approve, try_check)
-                run_controls(version, log, approve, project)
+                check_script()
     except ProviderError as e:
         reply = f"provider error: {e.code}"
     except Exception as e:  # e.g. a uv install failure inside try_check: keep the runs already recorded
@@ -524,4 +555,4 @@ def extract(issue: dict, auto_approve: bool = False, agent_id: str | None = None
         if not Path(trace.name).stat().st_size:  # nothing streamed: leave no empty file
             Path(trace.name).unlink()
     usage["read_issue_calls" if project else "read_fix_calls"] = len(reads)
-    return decide(issue["number"], version, log, reply, replies, module).model_copy(update={"usage": usage})
+    return result().model_copy(update={"usage": usage, "agents": agents})

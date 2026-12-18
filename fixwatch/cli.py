@@ -204,7 +204,7 @@ def cmd_issue(a) -> None:
     preflight(a.agent)
     p, issue = from_pypi(a.package, a.module), fetch_issue(a.url)
     res = extract(issue, auto_approve=a.auto_approve, agent_id=a.agent, project=p)
-    rec = {"issue": a.url, "title": issue["title"], "gate": res.status, "reason": res.reason, "attempts": res.attempts, "usage": res.usage}
+    rec = {"issue": a.url, "title": issue["title"], "gate": res.status, "reason": res.reason, "attempts": res.attempts, "usage": res.usage, "agents": res.agents}
     print(f"gate: {'ACCEPTED' if res.code else 'REFUSED'}: {res.reason}")
     name = str(issue["number"])
     save(rec, a.out / p.package, name, res.code)

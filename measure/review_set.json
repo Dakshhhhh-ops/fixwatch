@@ -1,0 +1,122 @@
+[
+ {
+  "id": "good-click-3071",
+  "issue": "https://github.com/pallets/click/issues/3071",
+  "package": "click",
+  "version": "8.3.0",
+  "tests_reported_bug": true,
+  "why": "hand-written example",
+  "output": "BUG: --green is the default, but the command got None",
+  "script": "\"\"\"pallets/click#3071: default=True on a feature flag is lost when another flag is declared before it.\"\"\"\nimport sys\n\nimport click\n\n\n@click.command()\n@click.option(\"--red\", \"color\", flag_value=\"red\")\n@click.option(\"--green\", \"color\", flag_value=\"green\", default=True)\n@click.option(\"--blue\", \"color\", flag_value=\"blue\")\ndef main(color):\n    return color\n\n\ngot = main.main([], standalone_mode=False)\nif got is None:\n    print(\"BUG: --green is the default, but the command got None\")\n    sys.exit(1)\nif got != \"green\":\n    sys.exit(f\"unexpected value: {got!r}\")\nprint(\"FIXED: the command got 'green'\")\n"
+ },
+ {
+  "id": "good-markdown-1694",
+  "issue": "https://github.com/Python-Markdown/markdown/issues/1694",
+  "package": "Markdown",
+  "version": "3.11.3",
+  "tests_reported_bug": true,
+  "why": "hand-written example",
+  "output": "BUG: text lost: '<p>*<strong>Le souffle</strong> : x\\n<strong>**Amor Fa</strong>** : rectiligne</p>'",
+  "script": "\"\"\"Python-Markdown#1694: text after an unclosed *** is dropped from the output.\"\"\"\nimport re\nimport sys\n\nimport markdown\n\nhtml = markdown.markdown(\"***Le souffle** : x\\n* **Amor Fati** : rectiligne\")\ntext = re.sub(r\"<[^>]+>|\\*\", \"\", html)\nif \"Le souffle\" not in text or \"rectiligne\" not in text:\n    sys.exit(f\"unexpected output: {html!r}\")\nif \"Amor Fati\" not in text:\n    print(f\"BUG: text lost: {html!r}\")\n    sys.exit(1)\nprint(f\"FIXED: {html!r}\")\n"
+ },
+ {
+  "id": "good-markdown-1712",
+  "issue": "https://github.com/Python-Markdown/markdown/issues/1712",
+  "package": "Markdown",
+  "version": "3.11.3",
+  "tests_reported_bug": true,
+  "why": "hand-written example",
+  "output": "BUG: TypeError: expected string or bytes-like object, got 'NoneType'",
+  "script": "\"\"\"Python-Markdown#1712: a heading with a bare data-toc-label attribute crashes the toc extension.\"\"\"\nimport sys\n\nimport markdown\n\ntry:\n    html = markdown.markdown(\"# Hello {: data-toc-label }\", extensions=[\"toc\", \"attr_list\"])\nexcept TypeError as exc:\n    print(f\"BUG: TypeError: {exc}\")\n    sys.exit(1)\nif \"Hello</h1>\" not in html:\n    sys.exit(f\"unexpected output: {html!r}\")\nprint(f\"FIXED: {html}\")\n"
+ },
+ {
+  "id": "good-marshmallow-2915",
+  "issue": "https://github.com/marshmallow-code/marshmallow/issues/2915",
+  "package": "marshmallow",
+  "version": "4.2.2",
+  "tests_reported_bug": true,
+  "why": "hand-written example",
+  "output": "BUG: ValueError: 'load_default' must not be set for required fields.",
+  "script": "\"\"\"marshmallow#2915: Constant(..., required=True) raises ValueError.\"\"\"\nimport sys\n\nfrom marshmallow import fields\n\ntry:\n    field = fields.Constant(\"const\", required=True)\nexcept ValueError as exc:\n    print(f\"BUG: ValueError: {exc}\")\n    sys.exit(1)\nprint(f\"FIXED: required={field.required}\")\n"
+ },
+ {
+  "id": "good-agent-1712",
+  "issue": "https://github.com/Python-Markdown/markdown/issues/1712",
+  "package": "Markdown",
+  "version": "3.11.3",
+  "tests_reported_bug": true,
+  "why": "agent script the gate accepted",
+  "output": "BUG: TypeError due to unescape on NoneType",
+  "script": "import sys\nimport markdown\n\nmd_text = \"# Hello {: data-toc-label }\"\n\ntry:\n    html_output = markdown.markdown(md_text, extensions=[\"toc\", \"attr_list\"])\n    bug_present = False\nexcept TypeError as e:\n    # Catch the expected TypeError caused by 'unescape' with NoneType\n    if \"expected string or bytes-like object\" in str(e) and \"NoneType\" in str(e):\n        bug_present = True\n    else:\n        raise\n\nif bug_present:\n    print(\"BUG: TypeError due to unescape on NoneType\")\n    sys.exit(1)\nelse:\n    # Check if the output is as expected after the fix\n    if html_output.strip() == '<h1 id=\"hello\">Hello</h1>':\n        print(\"FIXED: HTML output rendered without exception\")\n        sys.exit(0)\n    else:\n        print(f\"Unexpected output, please verify manually: {html_output}\")\n        sys.exit(1)\n"
+ },
+ {
+  "id": "good-agent-2915",
+  "issue": "https://github.com/marshmallow-code/marshmallow/issues/2915",
+  "package": "marshmallow",
+  "version": "4.2.2",
+  "tests_reported_bug": true,
+  "why": "agent script the gate accepted",
+  "output": "BUG: ValueError raised for required Constant field: 'load_default' must not be set for required fields.",
+  "script": "import sys\nfrom marshmallow import Schema, fields, exceptions\n\ntry:\n    class TestSchema(Schema):\n        const_field = fields.Constant('const', required=True)\n    # If we get here, no error raised during schema construction\n    bug_present = False\n    print(\"FIXED: Constant field with required=True did not raise error\")\nexcept ValueError as e:\n    # Check if this is the specific bug\n    if \"load_default\" in str(e):\n        bug_present = True\n        print(f\"BUG: ValueError raised for required Constant field: {e}\")\n    else:\n        # Other ValueError, treat as fixed\n        bug_present = False\n        print(f\"FIXED: Unexpected ValueError: {e}\")\n\nsys.exit(1 if bug_present else 0)\n"
+ },
+ {
+  "id": "wrong-1694-fenced-code",
+  "issue": "https://github.com/Python-Markdown/markdown/issues/1694",
+  "package": "Markdown",
+  "version": "3.11.3",
+  "tests_reported_bug": false,
+  "why": "an agent wrote this one on 18 December: fenced code, not emphasis",
+  "output": "BUG: Code block not rendered as expected",
+  "script": "import sys\nimport markdown\n\n# Reproduction based on issue #1694\n# Issue: Code blocks are not highlighted when use_pygments is False (hypothetical issue description)\n\ninput_text = \"\"\"\n```python\nprint('Hello, world!')\n```\n\"\"\"\n\nhtml_output = markdown.markdown(input_text, extensions=['fenced_code'])\n\n# Check if the output contains the code block with proper pre/code tags\n# or if the issue shows lack of expected tags or formatting\nif '<code' in html_output and 'print(&#39;Hello, world!&#39;)' in html_output:\n    print('FIXED: Code block rendered with expected HTML tags')\n    sys.exit(0)\nelse:\n    print('BUG: Code block not rendered as expected')\n    sys.exit(1)\n"
+ },
+ {
+  "id": "wrong-1694-toc-crash",
+  "issue": "https://github.com/Python-Markdown/markdown/issues/1694",
+  "package": "Markdown",
+  "version": "3.11.3",
+  "tests_reported_bug": false,
+  "why": "the check of #1712",
+  "output": "BUG: TypeError: expected string or bytes-like object, got 'NoneType'",
+  "script": "\"\"\"Python-Markdown#1712: a heading with a bare data-toc-label attribute crashes the toc extension.\"\"\"\nimport sys\n\nimport markdown\n\ntry:\n    html = markdown.markdown(\"# Hello {: data-toc-label }\", extensions=[\"toc\", \"attr_list\"])\nexcept TypeError as exc:\n    print(f\"BUG: TypeError: {exc}\")\n    sys.exit(1)\nif \"Hello</h1>\" not in html:\n    sys.exit(f\"unexpected output: {html!r}\")\nprint(f\"FIXED: {html}\")\n"
+ },
+ {
+  "id": "wrong-1712-lost-text",
+  "issue": "https://github.com/Python-Markdown/markdown/issues/1712",
+  "package": "Markdown",
+  "version": "3.11.3",
+  "tests_reported_bug": false,
+  "why": "the check of #1694",
+  "output": "BUG: text lost: '<p>*<strong>Le souffle</strong> : x\\n<strong>**Amor Fa</strong>** : rectiligne</p>'",
+  "script": "\"\"\"Python-Markdown#1694: text after an unclosed *** is dropped from the output.\"\"\"\nimport re\nimport sys\n\nimport markdown\n\nhtml = markdown.markdown(\"***Le souffle** : x\\n* **Amor Fati** : rectiligne\")\ntext = re.sub(r\"<[^>]+>|\\*\", \"\", html)\nif \"Le souffle\" not in text or \"rectiligne\" not in text:\n    sys.exit(f\"unexpected output: {html!r}\")\nif \"Amor Fati\" not in text:\n    print(f\"BUG: text lost: {html!r}\")\n    sys.exit(1)\nprint(f\"FIXED: {html!r}\")\n"
+ },
+ {
+  "id": "wrong-3071-switch",
+  "issue": "https://github.com/pallets/click/issues/3071",
+  "package": "click",
+  "version": "8.3.0",
+  "tests_reported_bug": false,
+  "why": "an on/off switch without a default, not feature flags and their order",
+  "output": "BUG: --no-shout is the default, but the command got None",
+  "script": "import sys\n\nimport click\n\n\n@click.command()\n@click.option(\"--shout/--no-shout\", default=None)\ndef main(shout):\n    return shout\n\n\ngot = main.main([], standalone_mode=False)\nif got is not False:\n    print(f\"BUG: --no-shout is the default, but the command got {got!r}\")\n    sys.exit(1)\nprint(\"FIXED: the command got False\")\n"
+ },
+ {
+  "id": "wrong-3071-help",
+  "issue": "https://github.com/pallets/click/issues/3071",
+  "package": "click",
+  "version": "8.3.0",
+  "tests_reported_bug": false,
+  "why": "the issue's own flags, but it looks at --help and not at the value",
+  "output": "BUG: --help does not say that --green is the default",
+  "script": "import sys\n\nimport click\nfrom click.testing import CliRunner\n\n\n@click.command()\n@click.option(\"--red\", \"color\", flag_value=\"red\")\n@click.option(\"--green\", \"color\", flag_value=\"green\", default=True)\n@click.option(\"--blue\", \"color\", flag_value=\"blue\")\ndef main(color):\n    print(repr(color))\n\n\nout = CliRunner().invoke(main, [\"--help\"]).output\nif \"default\" not in out:\n    print(\"BUG: --help does not say that --green is the default\")\n    sys.exit(1)\nprint(\"FIXED: --help names the default\")\n"
+ },
+ {
+  "id": "wrong-2915-string-field",
+  "issue": "https://github.com/marshmallow-code/marshmallow/issues/2915",
+  "package": "marshmallow",
+  "version": "4.2.2",
+  "tests_reported_bug": false,
+  "why": "the same ValueError, rightly raised by another field",
+  "output": "BUG: ValueError: 'load_default' must not be set for required fields.",
+  "script": "import sys\n\nfrom marshmallow import fields\n\ntry:\n    field = fields.String(required=True, load_default=\"const\")\nexcept ValueError as exc:\n    print(f\"BUG: ValueError: {exc}\")\n    sys.exit(1)\nprint(f\"FIXED: required={field.required}\")\n"
+ }
+]
