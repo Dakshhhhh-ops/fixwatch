@@ -1050,7 +1050,7 @@
      "satellites": [
       {
        "id": "model",
-       "label": "{model.name} · local Ollama"
+       "label": "Cortensor Portal · {ask.model}"
       }
      ],
      "traces": [
@@ -1112,7 +1112,7 @@
      "satellites": [
       {
        "id": "model",
-       "label": "{model.name} · local Ollama"
+       "label": "Cortensor Portal · {ask.model}"
       }
      ],
      "traces": [
@@ -1179,7 +1179,7 @@
      "satellites": [
       {
        "id": "model",
-       "label": "{model.name} · local Ollama"
+       "label": "Cortensor Portal · {ask.model}"
       }
      ],
      "traces": [
@@ -1217,6 +1217,14 @@
      "rows": [
       {
        "cells": [
+        "{ask.model} (Cortensor Portal)",
+        "agent asked about #384",
+        "{ask.verdict} by plain code"
+       ],
+       "tone": "ok"
+      },
+      {
+       "cells": [
         "{model.name} (local)",
         "extractor · {agents.extractor384.proved} proved",
         "{agents.extractor384.status} (#384)"
@@ -1242,14 +1250,6 @@
       },
       {
        "cells": [
-        "{model.name} (local)",
-        "ask, #384",
-        "{ask.verdict}"
-       ],
-       "tone": "ok"
-      },
-      {
-       "cells": [
         "scripted offline model",
         "{blocks.count} SDK probes",
         "{blocks.passNewest}/{blocks.count} PASS"
@@ -1258,9 +1258,9 @@
       },
       {
        "cells": [
-        "Cortensor Portal",
-        "none",
-        "not tested (no Portal key)"
+        "oss-20b (Cortensor Portal)",
+        "prompt length test",
+        "prompt cut, no error"
        ],
        "tone": "hold"
       }
@@ -1268,7 +1268,7 @@
      "share": 4.88,
      "group": "t",
      "spot": {
-      "row": 1,
+      "row": 2,
       "at": 1.2,
       "until": 7.2
      }
@@ -1287,6 +1287,14 @@
      "rows": [
       {
        "cells": [
+        "{ask.model} (Cortensor Portal)",
+        "agent asked about #384",
+        "{ask.verdict} by plain code"
+       ],
+       "tone": "ok"
+      },
+      {
+       "cells": [
         "{model.name} (local)",
         "extractor · {agents.extractor384.proved} proved",
         "{agents.extractor384.status} (#384)"
@@ -1312,14 +1320,6 @@
       },
       {
        "cells": [
-        "{model.name} (local)",
-        "ask, #384",
-        "{ask.verdict}"
-       ],
-       "tone": "ok"
-      },
-      {
-       "cells": [
         "scripted offline model",
         "{blocks.count} SDK probes",
         "{blocks.passNewest}/{blocks.count} PASS"
@@ -1328,9 +1328,9 @@
       },
       {
        "cells": [
-        "Cortensor Portal",
-        "none",
-        "not tested (no Portal key)"
+        "oss-20b (Cortensor Portal)",
+        "prompt length test",
+        "prompt cut, no error"
        ],
        "tone": "hold"
       }
@@ -1343,7 +1343,7 @@
       0.4
      ],
      "spot": {
-      "row": 1,
+      "row": 2,
       "at": 1.2,
       "until": 7.2
      }
@@ -1528,10 +1528,10 @@
    "shots": [
     {
      "type": "kinetic",
-     "kicker": "Not done yet",
+     "kicker": "Run on Cortensor",
      "lines": [
-      "A Cortensor Portal run",
-      "Model-written checks that all hold (3 of 5 so far)"
+      "The agent ran on the Cortensor Portal",
+      "Still open: model-written checks that all hold (3 of 5 so far)"
      ],
      "lineAt": [
       1.57,
@@ -1660,7 +1660,7 @@
    "links": [
     "github.com/Dakshhhhh-ops/fixwatch",
     "dakshhhhh-ops.github.io/fixwatch",
-    "Cortensor Hackathon #5 · PR #210"
+    "Cortensor Portal run · PR #210"
    ]
   }
  ],

@@ -168,8 +168,8 @@
    "id": "s06b",
    "scene": "S06",
    "start": 63.022,
-   "end": 68.822,
-   "caption": "An OpenMinion agent on local qwen3:8b gets one read-only tool and issue 384."
+   "end": 68.441,
+   "caption": "An OpenMinion agent on Cortensor's own network gets one read-only tool and issue 384."
   },
   {
    "id": "s06c",
@@ -273,8 +273,8 @@
    "id": "s12a",
    "scene": "S12",
    "start": 162.283,
-   "end": 166.163,
-   "caption": "Not done yet: a Portal run, and a model whose checks hold every time."
+   "end": 165.622,
+   "caption": "We ran it on the Cortensor Portal, and reported what broke there."
   },
   {
    "id": "s12b",

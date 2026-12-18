@@ -94,8 +94,7 @@ def readme() -> dict:
             # shortcut: the G3 capture shows run #22 on commit d9ae7d9; re-capture G3 to drop this pin
             "g3Run": need(r"(\d+) on d9ae7d9", t, "run in the G3 capture").group(1),
             "prevRun": need(r"(?:The previous run,|The earlier runs, \d+ on \w+ and) (\d+) on", t, "previous CI run").group(1),
-            "snapshot": __import__("datetime").date.fromisoformat(need(r"68 issues were open under `status:awaiting-release` on (\d{4}-\d\d-\d\d)", t, "snapshot date").group(1)).strftime("%d %b %Y"),
-            "portalNotTested": "The Cortensor Portal was not tested" in t}
+            "snapshot": __import__("datetime").date.fromisoformat(need(r"68 issues were open under `status:awaiting-release` on (\d{4}-\d\d-\d\d)", t, "snapshot date").group(1)).strftime("%d %b %Y")}
 
 
 def model() -> dict:
@@ -183,7 +182,7 @@ def ask() -> dict:
         d["date"] = __import__("datetime").date.fromtimestamp(p.stat().st_mtime).strftime("%d %b %Y")
     else:
         lines = ["agent: (waiting for the recorded run)", "tool calls: ...", "model answer: ...", "check against results/golden/384.json: ...", "..."]
-        d = {"cmd": "fixwatch ask --issue 384", "rc": 0, "seconds": 150.0, "stub": True, "date": "",
+        d = {"cmd": "fixwatch ask --issue 384", "model": "gemma4", "rc": 0, "seconds": 150.0, "stub": True, "date": "",
              "lines": [{"t": round(150.0 * (i + 1) / len(lines), 1), "line": l} for i, l in enumerate(lines)]}
     m = next((re.search(r"check against \S+: (\w+)", l["line"]) for l in reversed(d["lines"]) if "check against" in l["line"]), None)
     d["verdict"] = m.group(1) if m else None
@@ -193,6 +192,12 @@ def ask() -> dict:
     d["llmCalls"], d["agentSeconds"] = (int(u.group(1)), float(u.group(2))) if u else (None, None)
     d["agentStart"] = next((l["t"] for l in d["lines"] if l["line"].startswith("agent:")), 0.0)
     return d
+
+
+def portal() -> dict:
+    """The Cortensor Portal prompt-length test (portal/context_limit.jsonl): the first filler size whose codeword was lost."""
+    rows = [json.loads(l) for l in read(ROOT / "portal" / "context_limit.jsonl").splitlines() if l.strip()]
+    return {"cutFrom": f"{min(r['filler_words'] for r in rows if r.get('http') == 200 and not r['codeword_seen']):,}"}
 
 
 def link(name: str) -> bool:
@@ -241,7 +246,7 @@ def digest(dash: dict) -> list[dict]:
 def main() -> None:
     PUBLIC.mkdir(exist_ok=True)
     data = {"dash": dashboard(), "checklist": checklist(), "blocks": blocks(), "readme": readme(), "model": model(),
-            "agents": agents(), "extract": extract(), "ask": ask(), "captures": captures()}
+            "agents": agents(), "extract": extract(), "ask": ask(), "portal": portal(), "captures": captures()}
     data["digest"] = digest(data["dash"])
     c = data["dash"]["counts"]
     assert c["shipped"] <= c["checkable"] <= c["labelled"]

@@ -7,7 +7,7 @@ import { ramp } from "../lib/anim";
 import { CamRig, Flap, Hall, Step, useFontsReady } from "../world/flap";
 
 
-/** S06. Left: the replay of the real `fixwatch ask --issue 384` run on local Ollama (video/capture/ask_384.json),
+/** S06. Left: the replay of the real `fixwatch ask --issue 384` run on the Cortensor Portal (video/capture/ask_384.json),
  *  lines appearing at t / N (N = the command's wall time / replay seconds). The run printed its result lines all at
  *  once at the end; the answer is held for the line that speaks it and the check for the line that names it.
  *  Right: one giant flap spins through the board's words and slams onto the plain-code check's verdict.
@@ -120,7 +120,7 @@ export const Refusal: React.FC<RefusalProps> = (p) => {
         padding: `0 ${T.safeX}px`, background: P.accent, color: "#fff", fontFamily: T.monoFont, fontWeight: 600, fontSize: 28, whiteSpace: "nowrap",
         opacity: ramp(f, 0, 9) }}>
         <span style={{ width: 18, height: 18, borderRadius: 9, background: "#fff", opacity: now < X.seconds ? 0.5 + 0.5 * Math.abs(Math.sin(f / 9)) : 0.35 }} />
-        <span>{X.stub ? "PLACEHOLDER · run not recorded yet" : `RECORDED MODEL RUN · ${D.model.name} · local Ollama · ${X.date}`}</span>
+        <span>{X.stub ? "PLACEHOLDER · run not recorded yet" : `RECORDED ON THE CORTENSOR PORTAL · ${X.model} · ${X.date}`}</span>
         <span style={{ marginLeft: "auto", textAlign: "right", lineHeight: 1.1 }}>
           <span style={{ fontSize: 38, fontWeight: 700 }}>{clock(Math.min(now, X.seconds))}</span>
           <span style={{ display: "block", fontSize: 26, opacity: 0.85 }}>of {clock(X.seconds)} wall time · compressed ×{N}</span>

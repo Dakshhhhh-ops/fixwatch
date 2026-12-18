@@ -9,7 +9,7 @@ Issue 384: BUG on the first two wheels, fixed from the third on.
 All 53 already shipped their fix.
 They're waiting on acceptance, not on a release.
 Where does a model fit?
-An OpenMinion agent on local qwen3:8b gets one read-only tool and issue 384.
+An OpenMinion agent on Cortensor's own network gets one read-only tool and issue 384.
 Its answer: first wheel 0.1.12, fix #405, BUG on the two wheels before.
 Plain code checks it against the stored result: ACCEPTED.
 A second agent drafts the maintainer note, and every number in it is checked before it's accepted.
@@ -24,6 +24,6 @@ On a hosted model, the same agent wrote checks for three issues. Plain code conf
 Every checkable fix, tested on every wheel since the report.
 A model's unproven script, refused.
 53 of 53 fixes, already shipped.
-Not done yet: a Portal run, and a model whose checks hold every time.
+We ran it on the Cortensor Portal, and reported what broke there.
 Sixty-eight issues said awaiting release. Now each has evidence, or a reason why not.
 Fixwatch.

@@ -10,7 +10,7 @@
  {"scene": "S05", "id": "s05b", "caption": "All 53 already shipped their fix.", "spoken": "All fifty-three already shipped their fix.", "exaggeration": 0.65, "cfg": 0.35, "pauseBefore": 0.5},
  {"scene": "S05", "id": "s05c", "caption": "They're waiting on acceptance, not on a release.", "spoken": "They're waiting on acceptance, not on a release.", "exaggeration": 0.55, "cfg": 0.4},
  {"scene": "S06", "id": "s06a", "caption": "Where does a model fit?", "spoken": "Where does a model fit?", "exaggeration": 0.6, "cfg": 0.35},
- {"scene": "S06", "id": "s06b", "caption": "An OpenMinion agent on local qwen3:8b gets one read-only tool and issue 384.", "spoken": "An Open Minion agent on local Qwen three, eight B, gets one read-only tool and issue three eighty-four.", "exaggeration": 0.5, "cfg": 0.4},
+ {"scene": "S06", "id": "s06b", "caption": "An OpenMinion agent on Cortensor's own network gets one read-only tool and issue 384.", "spoken": "An Open Minion agent on Cor tensor's own network gets one read-only tool and issue three eighty-four.", "exaggeration": 0.5, "cfg": 0.4},
  {"scene": "S06", "id": "s06c", "caption": "Its answer: first wheel 0.1.12, fix #405, BUG on the two wheels before.", "spoken": "Its answer: first wheel zero point one point twelve, fix four oh five, bug on the two wheels before.", "exaggeration": 0.5, "cfg": 0.4, "pauseBefore": 0.3},
  {"scene": "S06", "id": "s06d", "caption": "Plain code checks it against the stored result: ACCEPTED.", "spoken": "Plain code checks it against the stored result. Accepted.", "exaggeration": 0.7, "cfg": 0.3, "pauseBefore": 0.4},
  {"scene": "S07", "id": "s07a", "caption": "A second agent drafts the maintainer note, and every number in it is checked before it's accepted.", "spoken": "A second agent drafts the maintainer note, and every number in it is checked before it's accepted.", "exaggeration": 0.5, "cfg": 0.4},
@@ -25,7 +25,7 @@
  {"scene": "S11", "id": "s11a", "caption": "Every checkable fix, tested on every wheel since the report.", "spoken": "Every checkable fix, tested on every wheel since the report.", "exaggeration": 0.85, "cfg": 0.32},
  {"scene": "S11", "id": "s11b", "caption": "A model's unproven script, refused.", "spoken": "A model's unproven script, refused.", "exaggeration": 0.85, "cfg": 0.32},
  {"scene": "S11", "id": "s11c", "caption": "53 of 53 fixes, already shipped.", "spoken": "Fifty-three of fifty-three fixes, already shipped.", "exaggeration": 0.75, "cfg": 0.3},
- {"scene": "S12", "id": "s12a", "caption": "Not done yet: a Portal run, and a model whose checks hold every time.", "spoken": "Not done yet: a Portal run, and a model whose checks hold every time.", "exaggeration": 0.5, "cfg": 0.4, "pauseBefore": 0.25},
+ {"scene": "S12", "id": "s12a", "caption": "We ran it on the Cortensor Portal, and reported what broke there.", "spoken": "We ran it on the Cor tensor Portal, and reported what broke there.", "exaggeration": 0.5, "cfg": 0.4, "pauseBefore": 0.25},
  {"scene": "S12", "id": "s12b", "caption": "Sixty-eight issues said awaiting release. Now each has evidence, or a reason why not.", "spoken": "Sixty-eight issues said awaiting release. Now each has evidence, or a reason why not.", "exaggeration": 0.6, "cfg": 0.35, "pauseBefore": 0.57},
  {"scene": "S12", "id": "s12c", "caption": "Fixwatch.", "spoken": "Fix watch.", "exaggeration": 0.6, "cfg": 0.35, "pauseBefore": 0.3}
 ]

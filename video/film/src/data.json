@@ -2963,8 +2963,7 @@
   "repeats": 3,
   "g3Run": "50053945600",
   "prevRun": "49826767530",
-  "snapshot": "15 Dec 2026",
-  "portalNotTested": true
+  "snapshot": "15 Dec 2026"
  },
  "model": {
   "name": "qwen3:8b",
@@ -3082,28 +3081,29 @@
  },
  "ask": {
   "cmd": "uv run --no-sync fixwatch ask --issue 384",
+  "model": "oss-20b",
   "rc": 0,
-  "seconds": 152.7,
+  "seconds": 468.8,
   "lines": [
    {
-    "t": 17.11,
+    "t": 6.12,
     "line": "agent: OpenMinion Agent, one READ_ONLY tool (read_result)   question: #384"
    },
    {
-    "t": 151.42,
+    "t": 467.61,
     "line": "tool calls: read_result(384)"
    },
    {
-    "t": 151.42,
+    "t": 467.61,
     "line": "model answer: openminion: - #384: first wheel 0.1.12; accepted fix #405; BUG on 0.1.10 to 0.1.11"
    },
    {
-    "t": 151.42,
+    "t": 467.61,
     "line": "check against results/golden/384.json: ACCEPTED"
    },
    {
-    "t": 151.42,
-    "line": "6 LLM calls, 134.3 s"
+    "t": 467.61,
+    "line": "4 LLM calls, 461.5 s"
    }
   ],
   "stub": false,
@@ -3129,11 +3129,14 @@
    },
    "held": "kept open for the #527 approval-cancellation race; closure checklist incomplete"
   },
-  "date": "17 Dec 2026",
+  "date": "19 Dec 2026",
   "verdict": "ACCEPTED",
-  "llmCalls": 6,
-  "agentSeconds": 134.3,
-  "agentStart": 17.11
+  "llmCalls": 4,
+  "agentSeconds": 461.5,
+  "agentStart": 6.12
+ },
+ "portal": {
+  "cutFrom": "6,000"
  },
  "captures": {
   "D1": {

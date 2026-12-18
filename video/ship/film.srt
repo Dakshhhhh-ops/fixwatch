@@ -91,11 +91,11 @@ not on a release.
 Where does a model fit?
 
 24
-00:01:03,059 --> 00:01:05,659
-An OpenMinion agent on local qwen3:8b
+00:01:03,040 --> 00:01:05,480
+An OpenMinion agent on Cortensor's own network
 
 25
-00:01:05,659 --> 00:01:08,249
+00:01:05,480 --> 00:01:08,380
 gets one read-only tool and issue 384.
 
 26
@@ -271,33 +271,25 @@ A model's unproven script, refused.
 already shipped.
 
 69
-00:02:42,060 --> 00:02:43,270
-Not done yet:
+00:02:42,300 --> 00:02:43,980
+We ran it on the Cortensor Portal,
 
 70
-00:02:43,440 --> 00:02:44,110
-a Portal run,
+00:02:44,050 --> 00:02:45,650
+and reported what broke there.
 
 71
-00:02:44,260 --> 00:02:45,380
-and a model whose checks hold
-
-72
-00:02:45,380 --> 00:02:46,190
-every time.
-
-73
 00:02:47,680 --> 00:02:49,890
 Sixty-eight issues said awaiting release.
 
-74
+72
 00:02:50,500 --> 00:02:51,850
 Now each has evidence,
 
-75
+73
 00:02:52,040 --> 00:02:53,670
 or a reason why not.
 
-76
+74
 00:02:55,140 --> 00:03:03,390
 Fixwatch.
