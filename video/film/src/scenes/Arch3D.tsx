@@ -25,7 +25,7 @@ export type Arch3DProps = {
   dur: number;
 };
 
-const GAP = 0.78, W3 = 4.4, D3 = 2.7, H3 = 0.2;
+export const GAP = 0.78, W3 = 4.4, D3 = 2.7, H3 = 0.2;
 const camAt = (f: number, dur: number) => {
   const t = Math.min(1, f / Math.max(1, dur));
   const e = OUT(t);
@@ -111,15 +111,15 @@ export const Arch3D: React.FC<Arch3DProps> = (p) => {
   );
 };
 
-type StackProps = Arch3DProps & { y0: number; riseAt: number[]; doneAt: number; blockIdx: number; humanIdx: number;
+export type StackProps = Arch3DProps & { noCam?: boolean; y0: number; riseAt: number[]; doneAt: number; blockIdx: number; humanIdx: number;
   dangerStart: number; dangerStop: number; humanPulse: number };
 
-const Stack: React.FC<StackProps> = (p) => {
+export const Stack: React.FC<StackProps> = (p) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
   const { camera } = useThree();
   const c = camAt(f, p.dur);
-  camera.position.copy(c.pos); camera.lookAt(c.look); camera.updateMatrixWorld();
+  if (!p.noCam) { camera.position.copy(c.pos); camera.lookAt(c.look); camera.updateMatrixWorld(); }
   const accent = useMemo(() => new THREE.Color(T.accent), []);
   const n = p.layers.length;
   const step = Math.round(fps * 0.45); // time per layer for a packet (move + pause)
@@ -139,9 +139,9 @@ const Stack: React.FC<StackProps> = (p) => {
   }), [p.traces]);
   return (
     <>
-      <hemisphereLight args={[P.bg, P.line, 1.4]} />
+      {!p.noCam && <><hemisphereLight args={[P.bg, P.line, 1.4]} />
       <directionalLight position={[5, 9, 6]} intensity={1.5} />
-      <pointLight position={[-5, 2, 5]} intensity={25} color={accent} />
+      <pointLight position={[-5, 2, 5]} intensity={25} color={accent} /></>}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, p.y0 - 0.9, 0]}>
         <circleGeometry args={[7, 64]} />
         <meshBasicMaterial color={P.ink} transparent opacity={0.06} />
@@ -154,12 +154,12 @@ const Stack: React.FC<StackProps> = (p) => {
         return (
           <group key={l.id} position={[0, p.y0 + i * GAP - (1 - r) * 1.2, 0]} scale={0.6 + 0.4 * r}>
             <RoundedBox args={[W3, H3, D3]} radius={0.06} smoothness={4}>
-              <meshPhysicalMaterial color={blocked > 0 ? P.bug : P.ink} metalness={0} roughness={0.8} clearcoat={0}
-                transparent opacity={r} emissive={blocked > 0 ? P.bug : P.err} emissiveIntensity={(isActive ? 0.9 : 0.0) + pulse * 0.8 + blocked * 0.6} />
+              <meshPhysicalMaterial color={blocked > 0 ? P.bug : "#1d56ad"} metalness={0} roughness={0.8} clearcoat={0}
+                transparent opacity={r} emissive={blocked > 0 ? P.bug : "#1d56ad"} emissiveIntensity={(isActive ? 0.6 : 0.0) + pulse * 0.8 + blocked * 0.6} />
             </RoundedBox>
             <mesh position={[0, H3 / 2 + 0.002, 0]} rotation={[-Math.PI / 2, 0, 0]}>
               <planeGeometry args={[W3 - 0.3, D3 - 0.3]} />
-              <meshBasicMaterial color={P.bg} transparent opacity={r * (isActive ? 0.5 : 0.18)} wireframe />
+              <meshStandardMaterial color="#f3e7c8" roughness={0.7} transparent opacity={r} />
             </mesh>
           </group>
         );

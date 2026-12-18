@@ -18,6 +18,51 @@
  },
  "scenes": [
   {
+   "id": "S00",
+   "type": "hook",
+   "duration": 13.0,
+   "leadIn": 1.3,
+   "min": 13.0,
+   "blurSamples": 6,
+   "beat": "cold open, one take, the problem only: macro on #384's split-flap -> pull back up a station hall over a board of 68 issues settling on AWAITING RELEASE -> round the board's edge, up to the version header -> on 'installed?' #384's leaf lets go, catches half-way and hangs (unresolved; the film's close lands it) -> quiet hold -> calm move out through the hall's side arch to a platform edge: one track into the haze, a train's headlamp far down the line. Last frame = src/scenes/hook/handoff.ts",
+   "transition": {
+    "type": "fade",
+    "dur": 0.8
+   },
+   "sfx": [
+    {
+     "at": 0,
+     "sfx": "hook_room",
+     "db": -27,
+     "align": "start"
+    },
+    {
+     "at": 0,
+     "sfx": "hook_macro",
+     "db": -12,
+     "align": "start"
+    },
+    {
+     "at": 0,
+     "sfx": "hook_clatter",
+     "db": -21,
+     "align": "start"
+    },
+    {
+     "at": 0,
+     "sfx": "hook_air",
+     "db": -26,
+     "align": "start"
+    },
+    {
+     "at": 0,
+     "sfx": "hook_rail",
+     "db": -24,
+     "align": "start"
+    }
+   ]
+  },
+  {
    "id": "S01",
    "type": "multi",
    "duration": 8.933,
@@ -724,9 +769,9 @@
      "pill": true,
      "title": "Maintainer digest, drafted by the summarize agent",
      "head": "{agents.digest.status} · {agents.digest.issues} issues · {agents.digest.llmCalls} LLM calls · {agents.digest.minutes} min · approval: {agents.digest.approval}",
-     "lines": 3,
+     "lines": 5,
      "at": 0.6,
-     "stagger": 0.7,
+     "stagger": 0.42,
      "share": 3.07,
      "group": "l"
     },
@@ -736,9 +781,9 @@
      "pill": true,
      "title": "Maintainer digest, drafted by the summarize agent",
      "head": "{agents.digest.status} · {agents.digest.issues} issues · {agents.digest.llmCalls} LLM calls · {agents.digest.minutes} min · approval: {agents.digest.approval}",
-     "lines": 3,
+     "lines": 5,
      "at": 0.6,
-     "stagger": 0.7,
+     "stagger": 0.42,
      "share": 3.23,
      "group": "l"
     }
@@ -868,7 +913,7 @@
    "id": "S09",
    "type": "multi",
    "duration": 16.4,
-   "beat": "36 probes, 33 work; three never have",
+   "beat": "37 probes, 33 work; three never have",
    "shots": [
     {
      "type": "screen",
@@ -894,20 +939,20 @@
      "type": "probes",
      "sweepAt": 0.2,
      "cues": [
-      5.98,
-      8.4,
-      11.56
+      6.34,
+      8.76,
+      11.92
      ],
-     "share": 5.78,
+     "share": 6.14,
      "group": "p"
     },
     {
      "type": "probes",
      "sweepAt": 0.2,
      "cues": [
-      5.98,
-      8.4,
-      11.56
+      6.34,
+      8.76,
+      11.92
      ],
      "share": 2.42,
      "group": "p"
@@ -916,9 +961,9 @@
      "type": "probes",
      "sweepAt": 0.2,
      "cues": [
-      5.98,
-      8.4,
-      11.56
+      6.34,
+      8.76,
+      11.92
      ],
      "share": 3.16,
      "group": "p"
@@ -927,11 +972,11 @@
      "type": "probes",
      "sweepAt": 0.2,
      "cues": [
-      5.98,
-      8.4,
-      11.56
+      6.34,
+      8.76,
+      11.92
      ],
-     "share": 2.79,
+     "share": 2.43,
      "group": "p"
     }
    ],
@@ -941,24 +986,25 @@
    },
    "sfx": [
     {
-     "at": 8.23,
+     "at": 8.59,
      "sfx": "hit",
      "db": -16,
      "align": "peak"
     },
     {
-     "at": 10.65,
+     "at": 11.01,
      "sfx": "hit",
      "db": -16,
      "align": "peak"
     },
     {
-     "at": 13.81,
+     "at": 14.17,
      "sfx": "hit",
      "db": -16,
      "align": "peak"
     }
-   ]
+   ],
+   "hold": 0.09
   },
   {
    "id": "S10",
@@ -1176,7 +1222,7 @@
         "{agents.extractor384.status} (#384)"
        ],
        "tone": "bug",
-       "note": "earlier extractor run, {agents.extractor384.date}: {agents.extractor384.reason}, so plain code refused its script"
+       "note": "earlier extractor run, {agents.extractor384.date}: {agents.extractor384.toolCalls} tries on {agents.extractor384.version} crashed without a BUG: line, so plain code refused its script"
       },
       {
        "cells": [
@@ -1220,7 +1266,12 @@
       }
      ],
      "share": 4.88,
-     "group": "t"
+     "group": "t",
+     "spot": {
+      "row": 1,
+      "at": 1.2,
+      "until": 7.2
+     }
     },
     {
      "type": "ledger",
@@ -1241,7 +1292,7 @@
         "{agents.extractor384.status} (#384)"
        ],
        "tone": "bug",
-       "note": "earlier extractor run, {agents.extractor384.date}: {agents.extractor384.reason}, so plain code refused its script"
+       "note": "earlier extractor run, {agents.extractor384.date}: {agents.extractor384.toolCalls} tries on {agents.extractor384.version} crashed without a BUG: line, so plain code refused its script"
       },
       {
        "cells": [
@@ -1290,7 +1341,12 @@
      "pfocus": [
       0.5,
       0.4
-     ]
+     ],
+     "spot": {
+      "row": 1,
+      "at": 1.2,
+      "until": 7.2
+     }
     }
    ],
    "transition": {
@@ -1352,7 +1408,7 @@
     {
      "type": "kinetic",
      "lines": [
-      "Every awaiting-release fix, tested on every wheel.",
+      "Every checkable fix, tested on every wheel since the report.",
       "A model's unproven script, refused.",
       "{dash.counts.shipped} of {dash.counts.checkable} fixes, already shipped."
      ],
@@ -1362,7 +1418,8 @@
       7.71
      ],
      "emphasis": [
-      "wheel.",
+      "every",
+      "wheel",
       "refused.",
       "already",
       "shipped."
@@ -1373,7 +1430,7 @@
     {
      "type": "kinetic",
      "lines": [
-      "Every awaiting-release fix, tested on every wheel.",
+      "Every checkable fix, tested on every wheel since the report.",
       "A model's unproven script, refused.",
       "{dash.counts.shipped} of {dash.counts.checkable} fixes, already shipped."
      ],
@@ -1383,7 +1440,8 @@
       7.71
      ],
      "emphasis": [
-      "wheel.",
+      "every",
+      "wheel",
       "refused.",
       "already",
       "shipped."
@@ -1410,7 +1468,7 @@
     {
      "type": "kinetic",
      "lines": [
-      "Every awaiting-release fix, tested on every wheel.",
+      "Every checkable fix, tested on every wheel since the report.",
       "A model's unproven script, refused.",
       "{dash.counts.shipped} of {dash.counts.checkable} fixes, already shipped."
      ],
@@ -1420,7 +1478,8 @@
       7.71
      ],
      "emphasis": [
-      "wheel.",
+      "every",
+      "wheel",
       "refused.",
       "already",
       "shipped."
@@ -1458,7 +1517,8 @@
      "db": -14,
      "align": "peak"
     }
-   ]
+   ],
+   "hold": 0.383
   },
   {
    "id": "S12",
@@ -1471,7 +1531,7 @@
      "kicker": "Not done yet",
      "lines": [
       "A Cortensor Portal run",
-      "A model that writes checks that hold"
+      "Model-written checks that all hold (3 of 5 so far)"
      ],
      "lineAt": [
       1.57,
@@ -1552,16 +1612,16 @@
      "share": 3.42,
      "left": {
       "shot": "G5",
-      "label": "PR #210 · cortensor/community-projects"
+      "label": "PR #210 · community-projects"
      },
      "right": {
       "shot": "G4",
-      "label": "#1217 reply · cites CI run {readme.prevRun}"
+      "label": "#1217 · cites run {readme.prevRun}"
      },
      "overlays": [
       {
        "kind": "label",
-       "text": "Built on a laptop with a {model.vram} GPU and free local models",
+       "text": "Built on a laptop with a {model.vram} GPU. Extractor on {agents.hosted.model}: {agents.hosted.cost} in API calls",
        "at": 0.3,
        "dur": 3.02,
        "x": 0.5,

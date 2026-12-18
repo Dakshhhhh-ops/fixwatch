@@ -12,8 +12,8 @@ import { BoardFrame, CamKey, CamRig, Flap, Hall, useFontsReady } from "../world/
 export type WallProps = { cues: { covered: number; partial: number; gap: number; hold: number }; pullAt?: number; dur: number };
 
 const KEYS = ["covered", "partial", "gap", "hold"] as const;
-const LOOK = { covered: { bg: P.ok, name: "covered" }, partial: { bg: P.okBg, name: "partial" },
-  gap: { bg: P.bugBg, name: "gaps" }, hold: { bg: P.errBg, name: "on hold" } };
+const LOOK = { covered: { bg: P.ok, fg: P.okBg, name: "covered" }, partial: { bg: P.okBg, fg: P.ok, name: "partial" },
+  gap: { bg: P.bugBg, fg: P.bug, name: "gaps" }, hold: { bg: P.errBg, fg: P.err, name: "on hold" } };
 
 /** Columns × rows near a wide 2.4:1 band; exact when the total has such a divisor. */
 const grid = (n: number) => {
@@ -77,5 +77,42 @@ export const Wall: React.FC<WallProps> = ({ cues, pullAt, dur }) => {
         })}
       </div>
     </AbsoluteFill>
+  );
+};
+
+/** 3D content only (no canvas, camera or hall), for the continuous hall. */
+export const WallGroup: React.FC<WallProps> = ({ cues, pullAt, dur }) => {
+  const f = useCurrentFrame();
+  const { fps, width: W, height: H } = useVideoConfig();
+  const ready = true;
+  const C = D.checklist;
+  const { c: cols, r: rows } = grid(C.total);
+  const PXw = 0.62, PYw = 0.48, TW = 0.56, TH = 0.42;
+  const x0 = -((cols - 1) * PXw) / 2, y0 = ((rows - 1) * PYw) / 2;
+  const sec = (s: number) => Math.round(s * fps);
+  const groupOf: (typeof KEYS[number])[] = [];
+  KEYS.forEach((k) => { for (let i = 0; i < C[k]; i++) groupOf.push(k); });
+  const startIdx: Record<string, number> = {};
+  let acc = 0; KEYS.forEach((k) => { startIdx[k] = acc; acc += C[k]; });
+  const durS = dur / fps, pull = pullAt ?? durS - 2.2;
+  const cam: CamKey[] = [
+    { t: 0, pos: [x0 - 2, 0.6, 7.5], look: [x0 + 6, 0, 0], fov: 36 },
+    { t: Math.max(0.5, pull - 0.4), pos: [x0 + cols * PXw * 0.62, 0.2, 9], look: [x0 + cols * PXw * 0.7, 0, 0], fov: 36 },
+    { t: pull + 1.4, pos: [0, -0.6, 17], look: [0, -0.4, 0], fov: 36 },
+    { t: durS, pos: [0, -0.6, 17.8], look: [0, -0.4, 0], fov: 36 },
+  ];
+  const counted = (k: typeof KEYS[number]) => Math.round(C[k] * ramp(f, sec(cues[k]), sec(0.9)));
+  const totalShown = Math.round(C.total * ramp(f, 0, sec(0.9)));
+  return (
+    <>
+          <BoardFrame w={cols * PXw} h={rows * PYw} position={[0, 0, 0]} />
+          {groupOf.map((k, i) => {
+            const cx = i % cols, cy = Math.floor(i / cols);
+            const j = i - startIdx[k]; // wave inside the group
+            const no = `#${C.items[k][j]}`; // the issue this checklist item belongs to
+            return <Flap key={i} seq={[{ label: "", bg: P.ink, at: -99 }, { label: no, bg: "#b9bcc2", fg: "#6d7178", at: -20 + cx * 2 + cy }, { label: no, bg: LOOK[k].bg, fg: LOOK[k].fg, at: sec(cues[k]) + Math.round((j / Math.max(1, C[k])) * sec(0.8)) }]}
+              size={[TW, TH]} position={[x0 + cx * PXw, y0 - cy * PYw, 0]} flipFrames={5} />;
+          })}
+    </>
   );
 };

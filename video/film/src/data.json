@@ -97,6 +97,7 @@
   "rows": [
    {
     "n": 384,
+    "title": "Agent.run returns run_state=\"completed\" when the runtime hits an internal error",
     "cells": [
      "BUG",
      "BUG",
@@ -124,6 +125,7 @@
    },
    {
     "n": 474,
+    "title": "@tool handler crashes with TypeError for functions with positional-only parameters",
     "cells": [
      "",
      "",
@@ -151,6 +153,7 @@
    },
    {
     "n": 478,
+    "title": "Freshness/grounding guard requires no live evidence for news/finance/regulation/shopping/sports domains",
     "cells": [
      "",
      "",
@@ -178,6 +181,7 @@
    },
    {
     "n": 483,
+    "title": "segments_to_messages emits 'memory' and 'self_awareness' system segments after the user turn_input",
     "cells": [
      "",
      "",
@@ -205,6 +209,7 @@
    },
    {
     "n": 484,
+    "title": "BlobStoreFS loses content-addressability when identical content is stored under two extensions",
     "cells": [
      "",
      "",
@@ -232,6 +237,7 @@
    },
    {
     "n": 490,
+    "title": "utility.calculate_expression raises raw Python exceptions for negative powers and complex results",
     "cells": [
      "",
      "",
@@ -259,6 +265,7 @@
    },
    {
     "n": 492,
+    "title": "file.find and file.search glob patterns match across path separators (over-matching)",
     "cells": [
      "",
      "",
@@ -286,6 +293,7 @@
    },
    {
     "n": 556,
+    "title": "openminion run --session returns the settled first turn instead of continuing the session",
     "cells": [
      "",
      "",
@@ -313,6 +321,7 @@
    },
    {
     "n": 557,
+    "title": "Shared Python 3.11 CI failure in execution allowlist tests",
     "cells": [
      "",
      "",
@@ -340,6 +349,7 @@
    },
    {
     "n": 564,
+    "title": "Migration v14 fails on SQLite < 3.33 (UPDATE ... FROM), blocking first run on Ubuntu 20.04",
     "cells": [
      "",
      "",
@@ -367,6 +377,7 @@
    },
    {
     "n": 602,
+    "title": "brain: truncated or safety-filtered provider responses are reported as a normal stop",
     "cells": [
      "",
      "",
@@ -394,6 +405,7 @@
    },
    {
     "n": 612,
+    "title": "tools: async @tool handlers are never awaited; the tool result is a coroutine object",
     "cells": [
      "",
      "",
@@ -421,6 +433,7 @@
    },
    {
     "n": 639,
+    "title": "trace: recordings cannot be re-executed and failures have no layer attribution",
     "cells": [
      "",
      "",
@@ -448,6 +461,7 @@
    },
    {
     "n": 654,
+    "title": "Kubernetes exec can leave a dispatched attempt unfinished when the exit status is missing",
     "cells": [
      "",
      "",
@@ -475,6 +489,7 @@
    },
    {
     "n": 663,
+    "title": "Reject malformed RPC nonce values during blockchain preparation and send checks",
     "cells": [
      "",
      "",
@@ -502,6 +517,7 @@
    },
    {
     "n": 677,
+    "title": "expired memory records stay retrievable: expires_at is only honoured by a manual `memory gc`",
     "cells": [
      "",
      "",
@@ -529,6 +545,7 @@
    },
    {
     "n": 678,
+    "title": "destructive-action approval gate is unwired dead code and hardcodes a vendor model",
     "cells": [
      "",
      "",
@@ -556,6 +573,7 @@
    },
    {
     "n": 679,
+    "title": "no-progress counter ends productive turns: two failures of the same tool/error anywhere in a turn terminate it",
     "cells": [
      "",
      "",
@@ -583,6 +601,7 @@
    },
    {
     "n": 707,
+    "title": "cli: `/model setup` asks for a connection number without showing the provider list",
     "cells": [
      "",
      "",
@@ -610,6 +629,7 @@
    },
    {
     "n": 717,
+    "title": "Provider retry ignores Retry-After on 429, so a per-minute rate limit always ends the turn",
     "cells": [
      "",
      "",
@@ -637,6 +657,7 @@
    },
    {
     "n": 745,
+    "title": "README `Agent` + `@tool` snippet stops at a policy confirmation: its bare `lookup_order` is the #464 pattern, and the `@tool` risk options are undocumented",
     "cells": [
      "",
      "",
@@ -664,6 +685,7 @@
    },
    {
     "n": 751,
+    "title": "cli: `openminion time <subcommand>` fails with tool_not_found on the default daemon route",
     "cells": [
      "",
      "",
@@ -691,6 +713,7 @@
    },
    {
     "n": 752,
+    "title": "cli: bare `openminion replay` crashes with AttributeError instead of usage",
     "cells": [
      "",
      "",
@@ -718,6 +741,7 @@
    },
    {
     "n": 766,
+    "title": "storage: empty storage.path (\"\") in agents.json resolves to data_root directory and fails with sqlite3.OperationalError",
     "cells": [
      "",
      "",
@@ -745,6 +769,7 @@
    },
    {
     "n": 767,
+    "title": "cli: add `config diff` so an import can be previewed before it overwrites the config",
     "cells": [
      "",
      "",
@@ -772,6 +797,7 @@
    },
    {
     "n": 769,
+    "title": "[0.1.22] Runtime bootstrap fails on Windows (WinError 206) because browser-playwright artifact dirs are created under the CWD even when no browser tool is used",
     "cells": [
      "",
      "",
@@ -799,6 +825,7 @@
    },
    {
     "n": 783,
+    "title": "brain: the per-loop read cache keeps serving stale results after writes it does not recognise (grep results, exec writes, alias argument names)",
     "cells": [
      "",
      "",
@@ -826,6 +853,7 @@
    },
    {
     "n": 784,
+    "title": "freshness: a verb-plus-tool-noun message skips classification and proceeds with the neutral contract",
     "cells": [
      "",
      "",
@@ -853,6 +881,7 @@
    },
    {
     "n": 790,
+    "title": "tools: the prompt truncates every tool output string at a fixed 1200 chars, and agent_loop_tool_result_max_chars does not govern it",
     "cells": [
      "",
      "",
@@ -880,6 +909,7 @@
    },
    {
     "n": 803,
+    "title": "AgentOutputValidationError reports \"Invalid JSON\" when the recovered JSON object fails the schema",
     "cells": [
      "",
      "",
@@ -907,6 +937,7 @@
    },
    {
     "n": 805,
+    "title": "memctl cannot run in the standard layout: it requires a memory.yaml file that nothing creates",
     "cells": [
      "",
      "",
@@ -934,6 +965,7 @@
    },
    {
     "n": 813,
+    "title": "tool: add file.mkdir and file.copy to the file family",
     "cells": [
      "",
      "",
@@ -961,6 +993,7 @@
    },
    {
     "n": 821,
+    "title": "fetch URL policy crashes or misclassifies malformed IPv6 URLs, invalid/zero ports, and embedded whitespace or control characters",
     "cells": [
      "",
      "",
@@ -988,6 +1021,7 @@
    },
    {
     "n": 823,
+    "title": "SSM transport can leave dispatched attempts unfinished or mark failed/missing-code invocations succeeded",
     "cells": [
      "",
      "",
@@ -1015,6 +1049,7 @@
    },
    {
     "n": 824,
+    "title": "memory: purge_soft_deleted compares expires_at as text, deleting live offset/non-expiry records and skipping expired offset/Z records",
     "cells": [
      "",
      "",
@@ -1042,6 +1077,7 @@
    },
    {
     "n": 825,
+    "title": "context: RepoMapCache.refresh drops all subdirectory symbols and returns empty symbols after save_to/load_from",
     "cells": [
      "",
      "",
@@ -1069,6 +1105,7 @@
    },
    {
     "n": 826,
+    "title": "session: diff_session_branches hashes session_id/timestamps into refs and carry_forward_branch_fields drops summary refs",
     "cells": [
      "",
      "",
@@ -1096,6 +1133,7 @@
    },
    {
     "n": 827,
+    "title": "import_omx allows out-of-bundle table paths, drops heterogeneous SQLite columns, fails on keyword columns, and ignores fatal verification",
     "cells": [
      "",
      "",
@@ -1123,6 +1161,7 @@
    },
    {
     "n": 857,
+    "title": "session: SQLiteSessionStore(\":memory:\").close() leaks temporary storage directory on disk",
     "cells": [
      "",
      "",
@@ -1150,6 +1189,7 @@
    },
    {
     "n": 868,
+    "title": "Security repair child scope overwrites concurrently committed task metadata",
     "cells": [
      "",
      "",
@@ -1177,6 +1217,7 @@
    },
    {
     "n": 874,
+    "title": "gateway: omitting default_channel in agents.json raises RuntimeError even when channel_authenticity mode=warn",
     "cells": [
      "",
      "",
@@ -1204,6 +1245,7 @@
    },
    {
     "n": 891,
+    "title": "cli: add a compact session timeline and /timeline slash",
     "cells": [
      "",
      "",
@@ -1231,6 +1273,7 @@
    },
    {
     "n": 905,
+    "title": "brain: fail closed when the closure judge raises",
     "cells": [
      "",
      "",
@@ -1258,6 +1301,7 @@
    },
    {
     "n": 907,
+    "title": "runtime: remove Pyodide from the sandbox registry and mark it untrusted",
     "cells": [
      "",
      "",
@@ -1285,6 +1329,7 @@
    },
    {
     "n": 910,
+    "title": "approvals: persist pending approval requests and add a restart-safe pending list",
     "cells": [
      "",
      "",
@@ -1312,6 +1357,7 @@
    },
    {
     "n": 913,
+    "title": "runtime: persist audit events and record kill-switch interventions",
     "cells": [
      "",
      "",
@@ -1339,6 +1385,7 @@
    },
    {
     "n": 915,
+    "title": "memory: add a manual memctl consolidate command over the existing cycle",
     "cells": [
      "",
      "",
@@ -1366,6 +1413,7 @@
    },
    {
     "n": 941,
+    "title": "api: Agent.run() has no resume option, so a new Agent on an existing session_id always starts a new thread",
     "cells": [
      "",
      "",
@@ -1393,6 +1441,7 @@
    },
    {
     "n": 947,
+    "title": "sessions continue: add --last for the most recent active session",
     "cells": [
      "",
      "",
@@ -1420,6 +1469,7 @@
    },
    {
     "n": 950,
+    "title": "memory: re-superseding an already-superseded record raises raw sqlite3.IntegrityError instead of InvalidArgumentError",
     "cells": [
      "",
      "",
@@ -1447,6 +1497,7 @@
    },
    {
     "n": 968,
+    "title": "cli: global --demo flag is ignored by `openminion run`",
     "cells": [
      "",
      "",
@@ -1474,6 +1525,7 @@
    },
    {
     "n": 973,
+    "title": "Agent shared-runtime Handoff/subagent fails with ToolRuntimeError when sharing a @tool function",
     "cells": [
      "",
      "",
@@ -1501,6 +1553,7 @@
    },
    {
     "n": 1029,
+    "title": "cli(timeline): build_timeline does not project durable approval.requested / approval.resolved events as approval entries",
     "cells": [
      "",
      "",
@@ -1593,6 +1646,388 @@
   "updated": "2026-12-17"
  },
  "checklist": {
+  "items": {
+   "covered": [
+    384,
+    484,
+    490,
+    556,
+    602,
+    654,
+    663,
+    678,
+    679,
+    717,
+    752,
+    769,
+    783,
+    783,
+    784,
+    813,
+    824,
+    825,
+    825,
+    827,
+    827,
+    827,
+    857,
+    868,
+    868,
+    874,
+    891,
+    907,
+    907,
+    907,
+    941,
+    941,
+    950,
+    968,
+    968
+   ],
+   "partial": [
+    384,
+    474,
+    474,
+    474,
+    478,
+    478,
+    478,
+    483,
+    483,
+    483,
+    484,
+    484,
+    484,
+    490,
+    490,
+    492,
+    492,
+    556,
+    557,
+    602,
+    612,
+    612,
+    612,
+    639,
+    639,
+    639,
+    639,
+    654,
+    654,
+    654,
+    663,
+    663,
+    663,
+    677,
+    677,
+    677,
+    677,
+    678,
+    678,
+    679,
+    679,
+    707,
+    707,
+    707,
+    707,
+    717,
+    745,
+    751,
+    751,
+    751,
+    752,
+    752,
+    752,
+    766,
+    766,
+    766,
+    766,
+    767,
+    767,
+    767,
+    769,
+    783,
+    783,
+    783,
+    784,
+    784,
+    790,
+    790,
+    790,
+    803,
+    803,
+    805,
+    805,
+    813,
+    821,
+    821,
+    821,
+    821,
+    823,
+    823,
+    823,
+    824,
+    824,
+    824,
+    824,
+    825,
+    826,
+    826,
+    827,
+    827,
+    827,
+    827,
+    827,
+    857,
+    868,
+    868,
+    874,
+    874,
+    891,
+    891,
+    905,
+    905,
+    905,
+    907,
+    910,
+    910,
+    910,
+    913,
+    913,
+    913,
+    915,
+    915,
+    941,
+    941,
+    947,
+    947,
+    950,
+    950,
+    968,
+    973,
+    973,
+    973,
+    973,
+    1029,
+    1029,
+    1029
+   ],
+   "gap": [
+    384,
+    384,
+    384,
+    384,
+    384,
+    474,
+    474,
+    474,
+    474,
+    474,
+    478,
+    478,
+    478,
+    478,
+    478,
+    483,
+    483,
+    483,
+    483,
+    484,
+    484,
+    484,
+    490,
+    490,
+    492,
+    492,
+    492,
+    492,
+    492,
+    556,
+    556,
+    556,
+    556,
+    556,
+    557,
+    557,
+    557,
+    557,
+    557,
+    557,
+    564,
+    564,
+    564,
+    564,
+    564,
+    602,
+    602,
+    602,
+    602,
+    602,
+    612,
+    612,
+    612,
+    639,
+    639,
+    654,
+    654,
+    654,
+    654,
+    663,
+    663,
+    677,
+    677,
+    677,
+    677,
+    677,
+    678,
+    679,
+    707,
+    707,
+    717,
+    717,
+    717,
+    717,
+    717,
+    745,
+    745,
+    745,
+    751,
+    751,
+    751,
+    751,
+    752,
+    752,
+    752,
+    766,
+    766,
+    766,
+    767,
+    767,
+    767,
+    767,
+    769,
+    769,
+    769,
+    769,
+    769,
+    783,
+    783,
+    783,
+    784,
+    784,
+    784,
+    784,
+    790,
+    790,
+    790,
+    803,
+    803,
+    803,
+    803,
+    805,
+    805,
+    805,
+    805,
+    805,
+    813,
+    813,
+    813,
+    813,
+    813,
+    813,
+    821,
+    821,
+    821,
+    821,
+    823,
+    823,
+    823,
+    823,
+    824,
+    824,
+    825,
+    825,
+    825,
+    825,
+    825,
+    826,
+    826,
+    826,
+    826,
+    826,
+    826,
+    857,
+    857,
+    857,
+    857,
+    868,
+    868,
+    868,
+    874,
+    874,
+    874,
+    891,
+    891,
+    891,
+    891,
+    891,
+    891,
+    891,
+    905,
+    905,
+    907,
+    910,
+    910,
+    910,
+    910,
+    910,
+    910,
+    913,
+    913,
+    913,
+    913,
+    913,
+    915,
+    915,
+    915,
+    915,
+    915,
+    915,
+    941,
+    941,
+    941,
+    941,
+    947,
+    947,
+    947,
+    947,
+    947,
+    950,
+    950,
+    950,
+    968,
+    973,
+    973,
+    973,
+    1029,
+    1029,
+    1029,
+    1029
+   ],
+   "hold": [
+    384,
+    474,
+    478,
+    639,
+    678,
+    679,
+    717,
+    752,
+    790,
+    803,
+    1029
+   ]
+  },
   "total": 372,
   "covered": 35,
   "partial": 126,
@@ -1994,6 +2429,30 @@
      "FAIL",
      "FAIL",
      "FAIL",
+     "FAIL",
+     "FAIL",
+     "FAIL",
+     "FAIL",
+     "FAIL",
+     "FAIL",
+     "FAIL",
+     "FAIL",
+     "FAIL",
+     "FAIL",
+     "FAIL"
+    ]
+   },
+   {
+    "name": "models__oversized_request_not_retried",
+    "cells": [
+     "err",
+     "err",
+     "err",
+     "err",
+     "err",
+     "err",
+     "err",
+     "err",
      "FAIL",
      "FAIL",
      "FAIL",
@@ -2488,7 +2947,7 @@
     ]
    }
   ],
-  "count": 36,
+  "count": 37,
   "passNewest": 33,
   "alwaysFail": [
    "delegation__subagent_keeps_parent_profile",
@@ -2504,6 +2963,7 @@
   "repeats": 3,
   "g3Run": "50053945600",
   "prevRun": "49826767530",
+  "snapshot": "15 Dec 2026",
   "portalNotTested": true
  },
  "model": {
@@ -2523,6 +2983,7 @@
    "proved": 0
   },
   "hosted": {
+   "cost": "$0.08",
    "model": "gpt-4.1-mini",
    "issues": 5,
    "proved": 3,
@@ -2646,6 +3107,28 @@
    }
   ],
   "stub": false,
+  "facts": {
+   "issue": 384,
+   "verdict": "FIXED",
+   "first_wheel": "0.1.12",
+   "accepted_fix": [
+    405
+   ],
+   "bug_control": "0.1.10 to 0.1.11",
+   "bug_versions": [
+    "0.1.10",
+    "0.1.11"
+   ],
+   "published_verification": {
+    "by": "reporter+maintainer",
+    "url": "https://github.com/openminion/openminion/issues/384#issuecomment-6496938972",
+    "versions": [
+     "0.1.12",
+     "0.1.15"
+    ]
+   },
+   "held": "kept open for the #527 approval-cancellation race; closure checklist incomplete"
+  },
   "date": "17 Dec 2026",
   "verdict": "ACCEPTED",
   "llmCalls": 6,
@@ -2671,12 +3154,12 @@
   "G1": {
    "src": "capture/G1.mp4",
    "events": "capture/G1.events.json",
-   "date": "17 Dec 2026"
+   "date": "18 Dec 2026"
   },
   "G2": {
    "src": "capture/G2.mp4",
    "events": "capture/G2.events.json",
-   "date": "17 Dec 2026"
+   "date": "18 Dec 2026"
   },
   "G3": {
    "src": "capture/G3.mp4",

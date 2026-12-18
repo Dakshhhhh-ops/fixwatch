@@ -93,3 +93,46 @@ const WheelStrip: React.FC<{ dark?: boolean }> = ({ dark }) => {
     </div>
   );
 };
+
+/** 3D content only (no canvas, camera or hall), for the continuous hall. */
+export const FlapBoardGroup: React.FC<FlapTitleProps> = ({ lines, strip, dark, overlay, box, sub, subAt = 1.2, cam, dur }) => {
+  const f = useCurrentFrame();
+  const { fps, width: W, height: H } = useVideoConfig();
+  const ready = true;
+  const sec = (s: number) => Math.round(s * fps);
+  const texts = lines.map((l) => l.states.map((s) => ({ text: fill(s.text).toUpperCase(), at: s.at })));
+  const width = Math.max(...texts.flat().map((s) => s.text.length));
+  const CW = 0.82, CH = 1.18, PXc = 0.9, PYc = 1.42;
+  const x0 = -((width - 1) * PXc) / 2, yTop = ((lines.length - 1) * PYc) / 2 + 0.3;
+  const durS = dur / fps;
+  const bw = box?.w ?? W, bh = box?.h ?? H;
+  const fit = ((width * PXc + 0.6) / 2) / Math.tan((34 / 2) * Math.PI / 180) / (bw / bh); // distance that fits the row
+  const k: CamKey[] = cam ?? (box ? [
+    { t: 0, pos: [0, 0.3, fit * 1.04], look: [0, 0.3, 0], fov: 34 },
+    { t: durS, pos: [0, 0.3, fit * 1.0], look: [0, 0.3, 0], fov: 34 },
+  ] : [
+    { t: 0, pos: [0, -0.8, 19], look: [0, 0, 0], fov: 34 },
+    { t: durS, pos: [0, -0.4, 16.8], look: [0, 0.1, 0], fov: 34 },
+  ]);
+  const seqFor = (li: number, ci: number): Step[] => {
+    const seq: Step[] = [];
+    texts[li].forEach((st, si) => {
+      const pad = Math.floor((width - st.text.length) / 2);
+      const ch = st.text[ci - pad] ?? " ";
+      const start = sec(st.at) + ci * 2;
+      const spins = ch === " " ? 0 : 3 + Math.floor(rand(li * 97 + ci * 13 + si) * 4);
+      for (let s = 0; s < spins; s++) seq.push({ label: GLYPHS[Math.floor(rand(li * 31 + ci * 7 + s + si * 5) * GLYPHS.length)], at: start + s * 3 });
+      seq.push({ label: ch === " " ? "" : ch, at: start + spins * 3 });
+    });
+    return seq;
+  };
+  return (
+    <>
+          <BoardFrame w={width * PXc + 0.2} h={lines.length * PYc} position={[0, yTop - ((lines.length - 1) * PYc) / 2, 0]} />
+          {texts.map((_, li) => Array.from({ length: width }).map((__, ci) => (
+            <Flap key={`${li}-${ci}`} seq={seqFor(li, ci)} size={[CW, CH]} position={[x0 + ci * PXc, yTop - li * PYc, 0]} flipFrames={3}
+              blank={{ label: "", res: 256 }} />
+          )))}
+    </>
+  );
+};

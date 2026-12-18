@@ -22,6 +22,7 @@ type Base = { id: string; duration: number; transition?: Transition; overlays?: 
 export type Scene = Base &
   (
     | { type: "kinetic"; lines: string[]; emphasis?: string[]; kicker?: string; align?: "center" | "left"; lineAt?: number[] }
+    | ({ type: "hook" } & Omit<import("./scenes/Hook").HookProps, "dur">)
     | ({ type: "board" } & Omit<import("./scenes/Board").BoardProps, "dur">)
     | ({ type: "refusal" } & Omit<import("./scenes/Refusal").RefusalProps, "dur">)
     | ({ type: "wall" } & Omit<import("./scenes/Wall").WallProps, "dur">)

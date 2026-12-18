@@ -19,6 +19,9 @@ ROOT = VIDEO.parent
 PUBLIC = FILM / "public"
 
 
+TITLES = {i["number"]: i["title"] for i in json.loads((ROOT / "data" / "issues_full.json").read_text(encoding="utf-8"))}
+
+
 def read(p: Path) -> str:
     return p.read_text(encoding="utf-8")
 
@@ -39,7 +42,7 @@ def dashboard() -> dict:
     d = json.loads(need(r'<script type="application/json" id="data">(.*?)</script>', html, "dashboard data").group(1))
     return {
         "versions": d["versions"], "newest": d["newest"], "counts": d["counts"], "hist": d["hist"],
-        "rows": [{"n": r["n"], "cells": r["cells"], "first": r["first"], "verdict": r["verdict"],
+        "rows": [{"n": r["n"], "title": TITLES[r["n"]], "cells": r["cells"], "first": r["first"], "verdict": r["verdict"],
                   "control": r.get("control")} for r in d["rows"]],
         "skips": [{"n": s["n"], "status": s["status"]} for s in d["skips"]],
         "devCommit": d.get("dev_commit"), "updated": d.get("updated"),
@@ -51,7 +54,12 @@ def checklist() -> dict:
              read(ROOT / "CHECKLIST_MAP.md"), "checklist totals")
     total, cov, par, gap, hold = (num(x) for x in m.groups())
     assert cov + par + gap + hold == total, "checklist parts do not add up"
-    return {"total": total, "covered": cov, "partial": par, "gap": gap, "hold": hold}
+    items = {"covered": [], "partial": [], "gap": [], "hold": []}  # status -> the issue number of each item
+    for p in sorted((ROOT / "data" / "checklist").glob("*.json"), key=lambda p: int(p.stem)):
+        d = json.loads(read(p))
+        for x in d["items"]: items[x["status"]].append(d["issue"])
+    assert [len(v) for v in items.values()] == [cov, par, gap, hold], "data/checklist does not match CHECKLIST_MAP.md"
+    return {"items": items, "total": total, "covered": cov, "partial": par, "gap": gap, "hold": hold}
 
 
 def blocks() -> dict:
@@ -70,8 +78,6 @@ def blocks() -> dict:
     i = versions.index(newest)
     files = sorted(p.stem for p in (ROOT / "results" / "blocks").glob("*.json"))
     assert files == sorted(p["name"] for p in probes), "BLOCKS_MATRIX.md and results/blocks disagree"
-    # the film narrates the Linux CI run; a probe run only locally (Windows host) stays out of the count
-    probes = [p for p in probes if json.loads(read(ROOT / "results" / "blocks" / f"{p['name']}.json"))["host"]["os"].startswith("Linux")]
     return {
         "versions": versions, "newest": newest, "probes": probes, "count": len(probes),
         "passNewest": sum(p["cells"][i] == "PASS" for p in probes),
@@ -88,6 +94,7 @@ def readme() -> dict:
             # shortcut: the G3 capture shows run #22 on commit d9ae7d9; re-capture G3 to drop this pin
             "g3Run": need(r"(\d+) on d9ae7d9", t, "run in the G3 capture").group(1),
             "prevRun": need(r"(?:The previous run,|The earlier runs, \d+ on \w+ and) (\d+) on", t, "previous CI run").group(1),
+            "snapshot": __import__("datetime").date.fromisoformat(need(r"68 issues were open under `status:awaiting-release` on (\d{4}-\d\d-\d\d)", t, "snapshot date").group(1)).strftime("%d %b %Y"),
             "portalNotTested": "The Cortensor Portal was not tested" in t}
 
 
@@ -114,7 +121,7 @@ def agents() -> dict:
                          # shortcut: the run date the film showed before the log was renamed; file mtimes now say 17-18 Dec
                          "date": "16 Dec 2026",
                          "proved": sum(v.get("status") == "READY" for v in local.values() if isinstance(v, dict))},
-        "hosted": {"model": need(r"On OpenAI `([^`]+)`", read(ROOT / "README.md"), "hosted model").group(1),
+        "hosted": {"cost": f"${float(need(r'\(\$([\d.]+) spent in total', read(ROOT / "README.md"), "hosted cost").group(1)):.2f}", "model": need(r"On OpenAI `([^`]+)`", read(ROOT / "README.md"), "hosted model").group(1),
                    "issues": len(list(cap.glob("openai_extract_*.run.json"))),
                    "proved": num(need(r"(\d+)/\d+ verdicts agree", agree, "agree count").group(1)),
                    "r766": {"errFrom": err766, "verdict": re.search(r"'verdict': '(\w+)'", m766[-1]).group(1)}},
@@ -172,6 +179,7 @@ def ask() -> dict:
     p = VIDEO / "capture" / "ask_384.json"
     if p.exists():
         d = json.loads(read(p)); d["stub"] = False
+        d["facts"] = json.loads(read(VIDEO / "capture" / "ask_384.facts.json"))  # summarize.load_facts()[384], what read_result returns
         d["date"] = __import__("datetime").date.fromtimestamp(p.stat().st_mtime).strftime("%d %b %Y")
     else:
         lines = ["agent: (waiting for the recorded run)", "tool calls: ...", "model answer: ...", "check against results/golden/384.json: ...", "..."]

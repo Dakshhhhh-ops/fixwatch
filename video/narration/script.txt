@@ -1,7 +1,7 @@
 Sixty-eight OpenMinion issues are labelled awaiting release.
 Which of those fixes are already in the package you installed?
 Fixwatch checks each one on the wheels people actually install.
-One check per issue. Three runs on every released wheel, plus dev.
+One check per issue. Three runs on every wheel since the report, plus dev.
 FIXED only counts if the same check said BUG on an older wheel.
 Issue 384: BUG on the first two wheels, fixed from the third on.
 1,179 runs. Every hash matches.
@@ -16,14 +16,14 @@ A second agent drafts the maintainer note, and every number in it is checked bef
 Upstream, the maintainer called it useful acceptance evidence. But FIXED is narrower than closure.
 So every check is now mapped to its thread's checklist.
 372 items: 35 covered, 126 partial, 200 gaps, 11 on hold.
-Then the SDK itself: 36 probes on every release. 33 work today.
+Then the SDK itself: 37 probes on every release. 33 work today.
 Three never have: a subagent drops its parent's profile, the capability report disables the serving provider, and a ProviderError loses its code.
 Underneath: issues and their fixes from GitHub, a hash-checked environment per wheel, strict BUG and FIXED markers.
 Agents that propose, a gate that decides, then CI and a live dashboard.
 On a hosted model, the same agent wrote checks for three issues. Plain code confirmed each one.
-Every awaiting-release fix, tested on every wheel.
+Every checkable fix, tested on every wheel since the report.
 A model's unproven script, refused.
 53 of 53 fixes, already shipped.
-Not done yet: a Portal run, and a model that writes checks that hold.
+Not done yet: a Portal run, and a model whose checks hold every time.
 Sixty-eight issues said awaiting release. Now each has evidence, or a reason why not.
 Fixwatch.

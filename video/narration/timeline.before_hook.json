@@ -1,0 +1,288 @@
+{
+ "duration": 170.267,
+ "scenes": [
+  {
+   "id": "S01",
+   "start": 0.0,
+   "duration": 8.933,
+   "voice": true
+  },
+  {
+   "id": "S02",
+   "start": 8.933,
+   "duration": 4.733,
+   "voice": true
+  },
+  {
+   "id": "S03",
+   "start": 13.667,
+   "duration": 10.267,
+   "voice": true
+  },
+  {
+   "id": "S04",
+   "start": 23.933,
+   "duration": 10.9,
+   "voice": true
+  },
+  {
+   "id": "S05",
+   "start": 34.833,
+   "duration": 12.633,
+   "voice": true
+  },
+  {
+   "id": "S06",
+   "start": 47.467,
+   "duration": 21.967,
+   "voice": true
+  },
+  {
+   "id": "S07",
+   "start": 69.433,
+   "duration": 6.3,
+   "voice": true
+  },
+  {
+   "id": "S08",
+   "start": 75.733,
+   "duration": 20.933,
+   "voice": true
+  },
+  {
+   "id": "S09",
+   "start": 96.667,
+   "duration": 16.4,
+   "voice": true
+  },
+  {
+   "id": "S10",
+   "start": 113.067,
+   "duration": 24.6,
+   "voice": true
+  },
+  {
+   "id": "S11",
+   "start": 137.667,
+   "duration": 11.067,
+   "voice": true
+  },
+  {
+   "id": "S12",
+   "start": 148.733,
+   "duration": 16.533,
+   "voice": true
+  },
+  {
+   "id": "END",
+   "start": 165.267,
+   "duration": 5.0,
+   "voice": false
+  }
+ ],
+ "lines": [
+  {
+   "id": "s01a",
+   "scene": "S01",
+   "start": 0.3,
+   "end": 4.18,
+   "caption": "Sixty-eight OpenMinion issues are labelled awaiting release."
+  },
+  {
+   "id": "s01b",
+   "scene": "S01",
+   "start": 4.73,
+   "end": 8.17,
+   "caption": "Which of those fixes are already in the package you installed?"
+  },
+  {
+   "id": "s02a",
+   "scene": "S02",
+   "start": 9.233,
+   "end": 13.113,
+   "caption": "Fixwatch checks each one on the wheels people actually install."
+  },
+  {
+   "id": "s03a",
+   "scene": "S03",
+   "start": 13.967,
+   "end": 18.847,
+   "caption": "One check per issue. Three runs on every released wheel, plus dev."
+  },
+  {
+   "id": "s03b",
+   "scene": "S03",
+   "start": 19.567,
+   "end": 23.327,
+   "caption": "FIXED only counts if the same check said BUG on an older wheel."
+  },
+  {
+   "id": "s04a",
+   "scene": "S04",
+   "start": 24.533,
+   "end": 29.333,
+   "caption": "Issue 384: BUG on the first two wheels, fixed from the third on."
+  },
+  {
+   "id": "s04c",
+   "scene": "S04",
+   "start": 29.901,
+   "end": 34.181,
+   "caption": "1,179 runs. Every hash matches."
+  },
+  {
+   "id": "s05a",
+   "scene": "S05",
+   "start": 35.133,
+   "end": 38.333,
+   "caption": "53 of the 68 can be checked from a wheel."
+  },
+  {
+   "id": "s05b",
+   "scene": "S05",
+   "start": 39.449,
+   "end": 41.969,
+   "caption": "All 53 already shipped their fix."
+  },
+  {
+   "id": "s05c",
+   "scene": "S05",
+   "start": 42.707,
+   "end": 45.707,
+   "caption": "They're waiting on acceptance, not on a release."
+  },
+  {
+   "id": "s06a",
+   "scene": "S06",
+   "start": 47.767,
+   "end": 49.287,
+   "caption": "Where does a model fit?"
+  },
+  {
+   "id": "s06b",
+   "scene": "S06",
+   "start": 50.023,
+   "end": 55.823,
+   "caption": "An OpenMinion agent on local qwen3:8b gets one read-only tool and issue 384."
+  },
+  {
+   "id": "s06c",
+   "scene": "S06",
+   "start": 56.832,
+   "end": 63.312,
+   "caption": "Its answer: first wheel 0.1.12, fix #405, BUG on the two wheels before."
+  },
+  {
+   "id": "s06d",
+   "scene": "S06",
+   "start": 64.345,
+   "end": 68.185,
+   "caption": "Plain code checks it against the stored result: ACCEPTED."
+  },
+  {
+   "id": "s07a",
+   "scene": "S07",
+   "start": 69.733,
+   "end": 75.093,
+   "caption": "A second agent drafts the maintainer note, and every number in it is checked before it's accepted."
+  },
+  {
+   "id": "s08a",
+   "scene": "S08",
+   "start": 76.333,
+   "end": 82.773,
+   "caption": "Upstream, the maintainer called it useful acceptance evidence. But FIXED is narrower than closure."
+  },
+  {
+   "id": "s08b",
+   "scene": "S08",
+   "start": 83.377,
+   "end": 87.057,
+   "caption": "So every check is now mapped to its thread's checklist."
+  },
+  {
+   "id": "s08c",
+   "scene": "S08",
+   "start": 88.085,
+   "end": 94.725,
+   "caption": "372 items: 35 covered, 126 partial, 200 gaps, 11 on hold."
+  },
+  {
+   "id": "s09a",
+   "scene": "S09",
+   "start": 96.967,
+   "end": 102.487,
+   "caption": "Then the SDK itself: 36 probes on every release. 33 work today."
+  },
+  {
+   "id": "s09b",
+   "scene": "S09",
+   "start": 103.061,
+   "end": 112.421,
+   "caption": "Three never have: a subagent drops its parent's profile, the capability report disables the serving provider, and a ProviderError loses its code."
+  },
+  {
+   "id": "s10a",
+   "scene": "S10",
+   "start": 113.367,
+   "end": 120.887,
+   "caption": "Underneath: issues and their fixes from GitHub, a hash-checked environment per wheel, strict BUG and FIXED markers."
+  },
+  {
+   "id": "s10b",
+   "scene": "S10",
+   "start": 121.509,
+   "end": 126.789,
+   "caption": "Agents that propose, a gate that decides, then CI and a live dashboard."
+  },
+  {
+   "id": "s10c",
+   "scene": "S10",
+   "start": 127.834,
+   "end": 133.994,
+   "caption": "On a hosted model, the same agent wrote checks for three issues. Plain code confirmed each one."
+  },
+  {
+   "id": "s11a",
+   "scene": "S11",
+   "start": 137.967,
+   "end": 141.327,
+   "caption": "Every awaiting-release fix, tested on every wheel."
+  },
+  {
+   "id": "s11b",
+   "scene": "S11",
+   "start": 141.919,
+   "end": 144.399,
+   "caption": "A model's unproven script, refused."
+  },
+  {
+   "id": "s11c",
+   "scene": "S11",
+   "start": 145.116,
+   "end": 148.156,
+   "caption": "53 of 53 fixes, already shipped."
+  },
+  {
+   "id": "s12a",
+   "scene": "S12",
+   "start": 149.033,
+   "end": 153.433,
+   "caption": "Not done yet: a Portal run, and a model that writes checks that hold."
+  },
+  {
+   "id": "s12b",
+   "scene": "S12",
+   "start": 154.297,
+   "end": 160.937,
+   "caption": "Sixty-eight issues said awaiting release. Now each has evidence, or a reason why not."
+  },
+  {
+   "id": "s12c",
+   "scene": "S12",
+   "start": 161.924,
+   "end": 162.964,
+   "caption": "Fixwatch."
+  }
+ ]
+}

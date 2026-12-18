@@ -18,6 +18,7 @@ export type LedgerProps = {
   rows?: { cells: string[]; tone?: "ok" | "bug" | "plain" | "hold"; note?: string }[];
   columns?: string[];
   at?: number; stagger?: number; pill?: boolean;
+  spot?: { row: number; at: number; until: number }; // table: the row being spoken about (s)
   dur: number;
 };
 
@@ -72,10 +73,11 @@ export const Ledger: React.FC<LedgerProps> = (p) => {
             fontFamily: T.font, fontWeight: 600, fontSize: 30, color: P.muted }}>{p.columns.map((c) => <span key={c}>{c}</span>)}</div></FlapIn>}
           {(p.rows ?? []).map((r, i) => {
             const [bg, fg] = tone(r.tone);
+            const k = p.spot ? ramp(f, p.spot.at * fps, 10) * (1 - ramp(f, p.spot.until * fps, 12)) : 0, on = i === p.spot?.row;
             return (
               <FlapIn key={i} at={at + st * (i + 1)}>
                 <div style={{ display: "grid", gridTemplateColumns: "1.1fr 1fr 1.3fr", gap: 18, alignItems: "center", background: P.panel,
-                  border: `1px solid ${P.line}`, borderRadius: 14, padding: "20px 28px", fontFamily: T.monoFont, fontSize: 32, color: P.ink }}>
+                  opacity: on ? 1 : 1 - 0.55 * k, outline: on ? `${5 * k}px solid ${P.accent}` : undefined, border: `1px solid ${P.line}`, borderRadius: 14, padding: "20px 28px", fontFamily: T.monoFont, fontSize: 32, color: P.ink }}>
                   {r.cells.map((c, j) => j === r.cells.length - 1
                     ? <span key={j} style={{ justifySelf: "start", background: bg, color: fg, fontWeight: 700, padding: "6px 16px", borderRadius: 8 }}>{fill(c)}</span>
                     : <span key={j} style={{ fontWeight: j === 0 ? 600 : 400 }}>{fill(c)}</span>)}

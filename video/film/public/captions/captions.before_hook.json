@@ -1,0 +1,2207 @@
+[
+ {
+  "text": "Sixty-eight",
+  "startMs": 0,
+  "endMs": 900,
+  "timestampMs": 450,
+  "confidence": 1
+ },
+ {
+  "text": " OpenMinion",
+  "startMs": 900,
+  "endMs": 1800,
+  "timestampMs": 1350,
+  "confidence": 1
+ },
+ {
+  "text": " issues",
+  "startMs": 1800,
+  "endMs": 2200,
+  "timestampMs": 2000,
+  "confidence": 1
+ },
+ {
+  "text": " are",
+  "startMs": 2200,
+  "endMs": 2560,
+  "timestampMs": 2380,
+  "confidence": 1
+ },
+ {
+  "text": " labelled",
+  "startMs": 2560,
+  "endMs": 2840,
+  "timestampMs": 2700,
+  "confidence": 1
+ },
+ {
+  "text": " awaiting",
+  "startMs": 2840,
+  "endMs": 3220,
+  "timestampMs": 3030,
+  "confidence": 1
+ },
+ {
+  "text": " release.",
+  "startMs": 3220,
+  "endMs": 3720,
+  "timestampMs": 3470,
+  "confidence": 1
+ },
+ {
+  "text": " Which",
+  "startMs": 4800,
+  "endMs": 5060,
+  "timestampMs": 4930,
+  "confidence": 1
+ },
+ {
+  "text": " of",
+  "startMs": 5060,
+  "endMs": 5220,
+  "timestampMs": 5140,
+  "confidence": 1
+ },
+ {
+  "text": " those",
+  "startMs": 5220,
+  "endMs": 5420,
+  "timestampMs": 5320,
+  "confidence": 1
+ },
+ {
+  "text": " fixes",
+  "startMs": 5420,
+  "endMs": 5660,
+  "timestampMs": 5540,
+  "confidence": 1
+ },
+ {
+  "text": " are",
+  "startMs": 5660,
+  "endMs": 6120,
+  "timestampMs": 5890,
+  "confidence": 1
+ },
+ {
+  "text": " already",
+  "startMs": 6120,
+  "endMs": 6480,
+  "timestampMs": 6300,
+  "confidence": 1
+ },
+ {
+  "text": " in",
+  "startMs": 6480,
+  "endMs": 6660,
+  "timestampMs": 6570,
+  "confidence": 1
+ },
+ {
+  "text": " the",
+  "startMs": 6660,
+  "endMs": 6780,
+  "timestampMs": 6720,
+  "confidence": 1
+ },
+ {
+  "text": " package",
+  "startMs": 6780,
+  "endMs": 7100,
+  "timestampMs": 6940,
+  "confidence": 1
+ },
+ {
+  "text": " you",
+  "startMs": 7100,
+  "endMs": 7320,
+  "timestampMs": 7210,
+  "confidence": 1
+ },
+ {
+  "text": " installed?",
+  "startMs": 7320,
+  "endMs": 7700,
+  "timestampMs": 7510,
+  "confidence": 1
+ },
+ {
+  "text": " Fixwatch",
+  "startMs": 9560,
+  "endMs": 9920,
+  "timestampMs": 9740,
+  "confidence": 1
+ },
+ {
+  "text": " checks",
+  "startMs": 9920,
+  "endMs": 10220,
+  "timestampMs": 10070,
+  "confidence": 1
+ },
+ {
+  "text": " each",
+  "startMs": 10220,
+  "endMs": 10500,
+  "timestampMs": 10360,
+  "confidence": 1
+ },
+ {
+  "text": " one",
+  "startMs": 10500,
+  "endMs": 10740,
+  "timestampMs": 10620,
+  "confidence": 1
+ },
+ {
+  "text": " on",
+  "startMs": 10740,
+  "endMs": 10880,
+  "timestampMs": 10810,
+  "confidence": 1
+ },
+ {
+  "text": " the",
+  "startMs": 10880,
+  "endMs": 11020,
+  "timestampMs": 10950,
+  "confidence": 1
+ },
+ {
+  "text": " wheels",
+  "startMs": 11020,
+  "endMs": 11220,
+  "timestampMs": 11120,
+  "confidence": 1
+ },
+ {
+  "text": " people",
+  "startMs": 11220,
+  "endMs": 11560,
+  "timestampMs": 11390,
+  "confidence": 1
+ },
+ {
+  "text": " actually",
+  "startMs": 11560,
+  "endMs": 12120,
+  "timestampMs": 11840,
+  "confidence": 1
+ },
+ {
+  "text": " install.",
+  "startMs": 12120,
+  "endMs": 12580,
+  "timestampMs": 12350,
+  "confidence": 1
+ },
+ {
+  "text": " One",
+  "startMs": 14060,
+  "endMs": 14420,
+  "timestampMs": 14240,
+  "confidence": 1
+ },
+ {
+  "text": " check",
+  "startMs": 14420,
+  "endMs": 14640,
+  "timestampMs": 14530,
+  "confidence": 1
+ },
+ {
+  "text": " per",
+  "startMs": 14640,
+  "endMs": 14880,
+  "timestampMs": 14760,
+  "confidence": 1
+ },
+ {
+  "text": " issue.",
+  "startMs": 14880,
+  "endMs": 15200,
+  "timestampMs": 15040,
+  "confidence": 1
+ },
+ {
+  "text": " Three",
+  "startMs": 15920,
+  "endMs": 16240,
+  "timestampMs": 16080,
+  "confidence": 1
+ },
+ {
+  "text": " runs",
+  "startMs": 16240,
+  "endMs": 16520,
+  "timestampMs": 16380,
+  "confidence": 1
+ },
+ {
+  "text": " on",
+  "startMs": 16520,
+  "endMs": 16780,
+  "timestampMs": 16650,
+  "confidence": 1
+ },
+ {
+  "text": " every",
+  "startMs": 16780,
+  "endMs": 17040,
+  "timestampMs": 16910,
+  "confidence": 1
+ },
+ {
+  "text": " released",
+  "startMs": 17040,
+  "endMs": 17360,
+  "timestampMs": 17200,
+  "confidence": 1
+ },
+ {
+  "text": " wheel,",
+  "startMs": 17360,
+  "endMs": 17700,
+  "timestampMs": 17530,
+  "confidence": 1
+ },
+ {
+  "text": " plus",
+  "startMs": 17700,
+  "endMs": 18120,
+  "timestampMs": 17910,
+  "confidence": 1
+ },
+ {
+  "text": " dev.",
+  "startMs": 18120,
+  "endMs": 18480,
+  "timestampMs": 18300,
+  "confidence": 1
+ },
+ {
+  "text": " FIXED",
+  "startMs": 19940,
+  "endMs": 19940,
+  "timestampMs": 19940,
+  "confidence": 1
+ },
+ {
+  "text": " only",
+  "startMs": 19940,
+  "endMs": 20300,
+  "timestampMs": 20120,
+  "confidence": 1
+ },
+ {
+  "text": " counts",
+  "startMs": 20300,
+  "endMs": 20620,
+  "timestampMs": 20460,
+  "confidence": 1
+ },
+ {
+  "text": " if",
+  "startMs": 20620,
+  "endMs": 20860,
+  "timestampMs": 20740,
+  "confidence": 1
+ },
+ {
+  "text": " the",
+  "startMs": 20860,
+  "endMs": 21000,
+  "timestampMs": 20930,
+  "confidence": 1
+ },
+ {
+  "text": " same",
+  "startMs": 21000,
+  "endMs": 21220,
+  "timestampMs": 21110,
+  "confidence": 1
+ },
+ {
+  "text": " check",
+  "startMs": 21220,
+  "endMs": 21460,
+  "timestampMs": 21340,
+  "confidence": 1
+ },
+ {
+  "text": " said",
+  "startMs": 21460,
+  "endMs": 21720,
+  "timestampMs": 21590,
+  "confidence": 1
+ },
+ {
+  "text": " BUG",
+  "startMs": 21720,
+  "endMs": 22000,
+  "timestampMs": 21860,
+  "confidence": 1
+ },
+ {
+  "text": " on",
+  "startMs": 22000,
+  "endMs": 22300,
+  "timestampMs": 22150,
+  "confidence": 1
+ },
+ {
+  "text": " an",
+  "startMs": 22300,
+  "endMs": 22420,
+  "timestampMs": 22360,
+  "confidence": 1
+ },
+ {
+  "text": " older",
+  "startMs": 22420,
+  "endMs": 22700,
+  "timestampMs": 22560,
+  "confidence": 1
+ },
+ {
+  "text": " wheel.",
+  "startMs": 22700,
+  "endMs": 22980,
+  "timestampMs": 22840,
+  "confidence": 1
+ },
+ {
+  "text": " Issue",
+  "startMs": 24800,
+  "endMs": 25040,
+  "timestampMs": 24920,
+  "confidence": 1
+ },
+ {
+  "text": " 384:",
+  "startMs": 25040,
+  "endMs": 25620,
+  "timestampMs": 25330,
+  "confidence": 1
+ },
+ {
+  "text": " BUG",
+  "startMs": 26420,
+  "endMs": 26480,
+  "timestampMs": 26450,
+  "confidence": 1
+ },
+ {
+  "text": " on",
+  "startMs": 26480,
+  "endMs": 26680,
+  "timestampMs": 26580,
+  "confidence": 1
+ },
+ {
+  "text": " the",
+  "startMs": 26680,
+  "endMs": 26800,
+  "timestampMs": 26740,
+  "confidence": 1
+ },
+ {
+  "text": " first",
+  "startMs": 26800,
+  "endMs": 26960,
+  "timestampMs": 26880,
+  "confidence": 1
+ },
+ {
+  "text": " two",
+  "startMs": 26960,
+  "endMs": 27240,
+  "timestampMs": 27100,
+  "confidence": 1
+ },
+ {
+  "text": " wheels,",
+  "startMs": 27240,
+  "endMs": 27660,
+  "timestampMs": 27450,
+  "confidence": 1
+ },
+ {
+  "text": " fixed",
+  "startMs": 28020,
+  "endMs": 28160,
+  "timestampMs": 28090,
+  "confidence": 1
+ },
+ {
+  "text": " from",
+  "startMs": 28160,
+  "endMs": 28420,
+  "timestampMs": 28290,
+  "confidence": 1
+ },
+ {
+  "text": " the",
+  "startMs": 28420,
+  "endMs": 28580,
+  "timestampMs": 28500,
+  "confidence": 1
+ },
+ {
+  "text": " third",
+  "startMs": 28580,
+  "endMs": 28800,
+  "timestampMs": 28690,
+  "confidence": 1
+ },
+ {
+  "text": " on.",
+  "startMs": 28800,
+  "endMs": 29120,
+  "timestampMs": 28960,
+  "confidence": 1
+ },
+ {
+  "text": " 1,179",
+  "startMs": 29120,
+  "endMs": 31900,
+  "timestampMs": 30510,
+  "confidence": 1
+ },
+ {
+  "text": " runs.",
+  "startMs": 31900,
+  "endMs": 32260,
+  "timestampMs": 32080,
+  "confidence": 1
+ },
+ {
+  "text": " Every",
+  "startMs": 32800,
+  "endMs": 33020,
+  "timestampMs": 32910,
+  "confidence": 1
+ },
+ {
+  "text": " hash",
+  "startMs": 33020,
+  "endMs": 33280,
+  "timestampMs": 33150,
+  "confidence": 1
+ },
+ {
+  "text": " matches.",
+  "startMs": 33280,
+  "endMs": 33740,
+  "timestampMs": 33510,
+  "confidence": 1
+ },
+ {
+  "text": " 53",
+  "startMs": 35240,
+  "endMs": 35860,
+  "timestampMs": 35550,
+  "confidence": 1
+ },
+ {
+  "text": " of",
+  "startMs": 35860,
+  "endMs": 36000,
+  "timestampMs": 35930,
+  "confidence": 1
+ },
+ {
+  "text": " the",
+  "startMs": 36000,
+  "endMs": 36140,
+  "timestampMs": 36070,
+  "confidence": 1
+ },
+ {
+  "text": " 68",
+  "startMs": 36140,
+  "endMs": 36700,
+  "timestampMs": 36420,
+  "confidence": 1
+ },
+ {
+  "text": " can",
+  "startMs": 36700,
+  "endMs": 37040,
+  "timestampMs": 36870,
+  "confidence": 1
+ },
+ {
+  "text": " be",
+  "startMs": 37040,
+  "endMs": 37200,
+  "timestampMs": 37120,
+  "confidence": 1
+ },
+ {
+  "text": " checked",
+  "startMs": 37200,
+  "endMs": 37400,
+  "timestampMs": 37300,
+  "confidence": 1
+ },
+ {
+  "text": " from",
+  "startMs": 37400,
+  "endMs": 37640,
+  "timestampMs": 37520,
+  "confidence": 1
+ },
+ {
+  "text": " a",
+  "startMs": 37640,
+  "endMs": 37760,
+  "timestampMs": 37700,
+  "confidence": 1
+ },
+ {
+  "text": " wheel.",
+  "startMs": 37760,
+  "endMs": 37920,
+  "timestampMs": 37840,
+  "confidence": 1
+ },
+ {
+  "text": " All",
+  "startMs": 39688,
+  "endMs": 39860,
+  "timestampMs": 39774,
+  "confidence": 1
+ },
+ {
+  "text": " 53",
+  "startMs": 39860,
+  "endMs": 40480,
+  "timestampMs": 40170,
+  "confidence": 1
+ },
+ {
+  "text": " already",
+  "startMs": 40480,
+  "endMs": 40880,
+  "timestampMs": 40680,
+  "confidence": 1
+ },
+ {
+  "text": " shipped",
+  "startMs": 40880,
+  "endMs": 41240,
+  "timestampMs": 41060,
+  "confidence": 1
+ },
+ {
+  "text": " their",
+  "startMs": 41240,
+  "endMs": 41460,
+  "timestampMs": 41350,
+  "confidence": 1
+ },
+ {
+  "text": " fix.",
+  "startMs": 41460,
+  "endMs": 41700,
+  "timestampMs": 41580,
+  "confidence": 1
+ },
+ {
+  "text": " They're",
+  "startMs": 42720,
+  "endMs": 43080,
+  "timestampMs": 42900,
+  "confidence": 1
+ },
+ {
+  "text": " waiting",
+  "startMs": 43080,
+  "endMs": 43300,
+  "timestampMs": 43190,
+  "confidence": 1
+ },
+ {
+  "text": " on",
+  "startMs": 43300,
+  "endMs": 43480,
+  "timestampMs": 43390,
+  "confidence": 1
+ },
+ {
+  "text": " acceptance,",
+  "startMs": 43480,
+  "endMs": 44000,
+  "timestampMs": 43740,
+  "confidence": 1
+ },
+ {
+  "text": " not",
+  "startMs": 44400,
+  "endMs": 44600,
+  "timestampMs": 44500,
+  "confidence": 1
+ },
+ {
+  "text": " on",
+  "startMs": 44600,
+  "endMs": 44900,
+  "timestampMs": 44750,
+  "confidence": 1
+ },
+ {
+  "text": " a",
+  "startMs": 44900,
+  "endMs": 45000,
+  "timestampMs": 44950,
+  "confidence": 1
+ },
+ {
+  "text": " release.",
+  "startMs": 45000,
+  "endMs": 45300,
+  "timestampMs": 45150,
+  "confidence": 1
+ },
+ {
+  "text": " Where",
+  "startMs": 47960,
+  "endMs": 48120,
+  "timestampMs": 48040,
+  "confidence": 1
+ },
+ {
+  "text": " does",
+  "startMs": 48120,
+  "endMs": 48320,
+  "timestampMs": 48220,
+  "confidence": 1
+ },
+ {
+  "text": " a",
+  "startMs": 48320,
+  "endMs": 48480,
+  "timestampMs": 48400,
+  "confidence": 1
+ },
+ {
+  "text": " model",
+  "startMs": 48480,
+  "endMs": 48640,
+  "timestampMs": 48560,
+  "confidence": 1
+ },
+ {
+  "text": " fit?",
+  "startMs": 48640,
+  "endMs": 48980,
+  "timestampMs": 48810,
+  "confidence": 1
+ },
+ {
+  "text": " An",
+  "startMs": 50060,
+  "endMs": 50320,
+  "timestampMs": 50190,
+  "confidence": 1
+ },
+ {
+  "text": " OpenMinion",
+  "startMs": 50320,
+  "endMs": 50760,
+  "timestampMs": 50540,
+  "confidence": 1
+ },
+ {
+  "text": " agent",
+  "startMs": 50760,
+  "endMs": 51140,
+  "timestampMs": 50950,
+  "confidence": 1
+ },
+ {
+  "text": " on",
+  "startMs": 51140,
+  "endMs": 51460,
+  "timestampMs": 51300,
+  "confidence": 1
+ },
+ {
+  "text": " local",
+  "startMs": 51460,
+  "endMs": 51740,
+  "timestampMs": 51600,
+  "confidence": 1
+ },
+ {
+  "text": " qwen3:8b",
+  "startMs": 51740,
+  "endMs": 52660,
+  "timestampMs": 52200,
+  "confidence": 1
+ },
+ {
+  "text": " gets",
+  "startMs": 52660,
+  "endMs": 53040,
+  "timestampMs": 52850,
+  "confidence": 1
+ },
+ {
+  "text": " one",
+  "startMs": 53040,
+  "endMs": 53360,
+  "timestampMs": 53200,
+  "confidence": 1
+ },
+ {
+  "text": " read-only",
+  "startMs": 53360,
+  "endMs": 53720,
+  "timestampMs": 53540,
+  "confidence": 1
+ },
+ {
+  "text": " tool",
+  "startMs": 53720,
+  "endMs": 54040,
+  "timestampMs": 53880,
+  "confidence": 1
+ },
+ {
+  "text": " and",
+  "startMs": 54040,
+  "endMs": 54380,
+  "timestampMs": 54210,
+  "confidence": 1
+ },
+ {
+  "text": " issue",
+  "startMs": 54380,
+  "endMs": 54580,
+  "timestampMs": 54480,
+  "confidence": 1
+ },
+ {
+  "text": " 384.",
+  "startMs": 54580,
+  "endMs": 55100,
+  "timestampMs": 54840,
+  "confidence": 1
+ },
+ {
+  "text": " Its",
+  "startMs": 56540,
+  "endMs": 57220,
+  "timestampMs": 56880,
+  "confidence": 1
+ },
+ {
+  "text": " answer:",
+  "startMs": 57220,
+  "endMs": 57600,
+  "timestampMs": 57410,
+  "confidence": 1
+ },
+ {
+  "text": " first",
+  "startMs": 57960,
+  "endMs": 58140,
+  "timestampMs": 58050,
+  "confidence": 1
+ },
+ {
+  "text": " wheel",
+  "startMs": 58140,
+  "endMs": 58380,
+  "timestampMs": 58260,
+  "confidence": 1
+ },
+ {
+  "text": " 0.1.12,",
+  "startMs": 58380,
+  "endMs": 59960,
+  "timestampMs": 59170,
+  "confidence": 1
+ },
+ {
+  "text": " fix",
+  "startMs": 60400,
+  "endMs": 60460,
+  "timestampMs": 60430,
+  "confidence": 1
+ },
+ {
+  "text": " #405,",
+  "startMs": 60460,
+  "endMs": 60880,
+  "timestampMs": 60670,
+  "confidence": 1
+ },
+ {
+  "text": " BUG",
+  "startMs": 61660,
+  "endMs": 61740,
+  "timestampMs": 61700,
+  "confidence": 1
+ },
+ {
+  "text": " on",
+  "startMs": 61740,
+  "endMs": 61900,
+  "timestampMs": 61820,
+  "confidence": 1
+ },
+ {
+  "text": " the",
+  "startMs": 61900,
+  "endMs": 62020,
+  "timestampMs": 61960,
+  "confidence": 1
+ },
+ {
+  "text": " two",
+  "startMs": 62020,
+  "endMs": 62200,
+  "timestampMs": 62110,
+  "confidence": 1
+ },
+ {
+  "text": " wheels",
+  "startMs": 62200,
+  "endMs": 62420,
+  "timestampMs": 62310,
+  "confidence": 1
+ },
+ {
+  "text": " before.",
+  "startMs": 62420,
+  "endMs": 62860,
+  "timestampMs": 62640,
+  "confidence": 1
+ },
+ {
+  "text": " Plain",
+  "startMs": 64400,
+  "endMs": 64780,
+  "timestampMs": 64590,
+  "confidence": 1
+ },
+ {
+  "text": " code",
+  "startMs": 64780,
+  "endMs": 65100,
+  "timestampMs": 64940,
+  "confidence": 1
+ },
+ {
+  "text": " checks",
+  "startMs": 65100,
+  "endMs": 65440,
+  "timestampMs": 65270,
+  "confidence": 1
+ },
+ {
+  "text": " it",
+  "startMs": 65440,
+  "endMs": 65620,
+  "timestampMs": 65530,
+  "confidence": 1
+ },
+ {
+  "text": " against",
+  "startMs": 65620,
+  "endMs": 65900,
+  "timestampMs": 65760,
+  "confidence": 1
+ },
+ {
+  "text": " the",
+  "startMs": 65900,
+  "endMs": 66100,
+  "timestampMs": 66000,
+  "confidence": 1
+ },
+ {
+  "text": " stored",
+  "startMs": 66100,
+  "endMs": 66420,
+  "timestampMs": 66260,
+  "confidence": 1
+ },
+ {
+  "text": " result:",
+  "startMs": 66420,
+  "endMs": 66900,
+  "timestampMs": 66660,
+  "confidence": 1
+ },
+ {
+  "text": " ACCEPTED.",
+  "startMs": 67343,
+  "endMs": 68040,
+  "timestampMs": 67691,
+  "confidence": 1
+ },
+ {
+  "text": " A",
+  "startMs": 69360,
+  "endMs": 70040,
+  "timestampMs": 69700,
+  "confidence": 1
+ },
+ {
+  "text": " second",
+  "startMs": 70040,
+  "endMs": 70320,
+  "timestampMs": 70180,
+  "confidence": 1
+ },
+ {
+  "text": " agent",
+  "startMs": 70320,
+  "endMs": 70660,
+  "timestampMs": 70490,
+  "confidence": 1
+ },
+ {
+  "text": " drafts",
+  "startMs": 70660,
+  "endMs": 71120,
+  "timestampMs": 70890,
+  "confidence": 1
+ },
+ {
+  "text": " the",
+  "startMs": 71120,
+  "endMs": 71340,
+  "timestampMs": 71230,
+  "confidence": 1
+ },
+ {
+  "text": " maintainer",
+  "startMs": 71340,
+  "endMs": 71780,
+  "timestampMs": 71560,
+  "confidence": 1
+ },
+ {
+  "text": " note,",
+  "startMs": 71780,
+  "endMs": 72000,
+  "timestampMs": 71890,
+  "confidence": 1
+ },
+ {
+  "text": " and",
+  "startMs": 72380,
+  "endMs": 72500,
+  "timestampMs": 72440,
+  "confidence": 1
+ },
+ {
+  "text": " every",
+  "startMs": 72500,
+  "endMs": 72800,
+  "timestampMs": 72650,
+  "confidence": 1
+ },
+ {
+  "text": " number",
+  "startMs": 72800,
+  "endMs": 72980,
+  "timestampMs": 72890,
+  "confidence": 1
+ },
+ {
+  "text": " in",
+  "startMs": 72980,
+  "endMs": 73260,
+  "timestampMs": 73120,
+  "confidence": 1
+ },
+ {
+  "text": " it",
+  "startMs": 73260,
+  "endMs": 73380,
+  "timestampMs": 73320,
+  "confidence": 1
+ },
+ {
+  "text": " is",
+  "startMs": 73380,
+  "endMs": 73560,
+  "timestampMs": 73470,
+  "confidence": 1
+ },
+ {
+  "text": " checked",
+  "startMs": 73560,
+  "endMs": 73860,
+  "timestampMs": 73710,
+  "confidence": 1
+ },
+ {
+  "text": " before",
+  "startMs": 73860,
+  "endMs": 74200,
+  "timestampMs": 74030,
+  "confidence": 1
+ },
+ {
+  "text": " it's",
+  "startMs": 74200,
+  "endMs": 74380,
+  "timestampMs": 74290,
+  "confidence": 1
+ },
+ {
+  "text": " accepted.",
+  "startMs": 74380,
+  "endMs": 74820,
+  "timestampMs": 74600,
+  "confidence": 1
+ },
+ {
+  "text": " Upstream,",
+  "startMs": 76460,
+  "endMs": 77020,
+  "timestampMs": 76740,
+  "confidence": 1
+ },
+ {
+  "text": " the",
+  "startMs": 77380,
+  "endMs": 77420,
+  "timestampMs": 77400,
+  "confidence": 1
+ },
+ {
+  "text": " maintainer",
+  "startMs": 77420,
+  "endMs": 77900,
+  "timestampMs": 77660,
+  "confidence": 1
+ },
+ {
+  "text": " called",
+  "startMs": 77900,
+  "endMs": 78100,
+  "timestampMs": 78000,
+  "confidence": 1
+ },
+ {
+  "text": " it",
+  "startMs": 78100,
+  "endMs": 78380,
+  "timestampMs": 78240,
+  "confidence": 1
+ },
+ {
+  "text": " useful",
+  "startMs": 78380,
+  "endMs": 78700,
+  "timestampMs": 78540,
+  "confidence": 1
+ },
+ {
+  "text": " acceptance",
+  "startMs": 78700,
+  "endMs": 79200,
+  "timestampMs": 78950,
+  "confidence": 1
+ },
+ {
+  "text": " evidence.",
+  "startMs": 79200,
+  "endMs": 79680,
+  "timestampMs": 79440,
+  "confidence": 1
+ },
+ {
+  "text": " But",
+  "startMs": 80340,
+  "endMs": 80580,
+  "timestampMs": 80460,
+  "confidence": 1
+ },
+ {
+  "text": " FIXED",
+  "startMs": 80580,
+  "endMs": 80920,
+  "timestampMs": 80750,
+  "confidence": 1
+ },
+ {
+  "text": " is",
+  "startMs": 80920,
+  "endMs": 81340,
+  "timestampMs": 81130,
+  "confidence": 1
+ },
+ {
+  "text": " narrower",
+  "startMs": 81340,
+  "endMs": 81700,
+  "timestampMs": 81520,
+  "confidence": 1
+ },
+ {
+  "text": " than",
+  "startMs": 81700,
+  "endMs": 82000,
+  "timestampMs": 81850,
+  "confidence": 1
+ },
+ {
+  "text": " closure.",
+  "startMs": 82000,
+  "endMs": 82280,
+  "timestampMs": 82140,
+  "confidence": 1
+ },
+ {
+  "text": " So",
+  "startMs": 83240,
+  "endMs": 83840,
+  "timestampMs": 83540,
+  "confidence": 1
+ },
+ {
+  "text": " every",
+  "startMs": 84060,
+  "endMs": 84360,
+  "timestampMs": 84210,
+  "confidence": 1
+ },
+ {
+  "text": " check",
+  "startMs": 84360,
+  "endMs": 84600,
+  "timestampMs": 84480,
+  "confidence": 1
+ },
+ {
+  "text": " is",
+  "startMs": 84600,
+  "endMs": 84780,
+  "timestampMs": 84690,
+  "confidence": 1
+ },
+ {
+  "text": " now",
+  "startMs": 84780,
+  "endMs": 85020,
+  "timestampMs": 84900,
+  "confidence": 1
+ },
+ {
+  "text": " mapped",
+  "startMs": 85020,
+  "endMs": 85320,
+  "timestampMs": 85170,
+  "confidence": 1
+ },
+ {
+  "text": " to",
+  "startMs": 85320,
+  "endMs": 85580,
+  "timestampMs": 85450,
+  "confidence": 1
+ },
+ {
+  "text": " its",
+  "startMs": 85580,
+  "endMs": 85740,
+  "timestampMs": 85660,
+  "confidence": 1
+ },
+ {
+  "text": " thread's",
+  "startMs": 85740,
+  "endMs": 86000,
+  "timestampMs": 85870,
+  "confidence": 1
+ },
+ {
+  "text": " checklist.",
+  "startMs": 86000,
+  "endMs": 86560,
+  "timestampMs": 86280,
+  "confidence": 1
+ },
+ {
+  "text": " 372",
+  "startMs": 88060,
+  "endMs": 89040,
+  "timestampMs": 88550,
+  "confidence": 1
+ },
+ {
+  "text": " items:",
+  "startMs": 89040,
+  "endMs": 89400,
+  "timestampMs": 89220,
+  "confidence": 1
+ },
+ {
+  "text": " 35",
+  "startMs": 90080,
+  "endMs": 90480,
+  "timestampMs": 90280,
+  "confidence": 1
+ },
+ {
+  "text": " covered,",
+  "startMs": 90480,
+  "endMs": 90780,
+  "timestampMs": 90630,
+  "confidence": 1
+ },
+ {
+  "text": " 126",
+  "startMs": 91220,
+  "endMs": 91800,
+  "timestampMs": 91510,
+  "confidence": 1
+ },
+ {
+  "text": " partial,",
+  "startMs": 91800,
+  "endMs": 92160,
+  "timestampMs": 91980,
+  "confidence": 1
+ },
+ {
+  "text": " 200",
+  "startMs": 92640,
+  "endMs": 93020,
+  "timestampMs": 92830,
+  "confidence": 1
+ },
+ {
+  "text": " gaps,",
+  "startMs": 93020,
+  "endMs": 93320,
+  "timestampMs": 93170,
+  "confidence": 1
+ },
+ {
+  "text": " 11",
+  "startMs": 93800,
+  "endMs": 93880,
+  "timestampMs": 93840,
+  "confidence": 1
+ },
+ {
+  "text": " on",
+  "startMs": 93880,
+  "endMs": 94140,
+  "timestampMs": 94010,
+  "confidence": 1
+ },
+ {
+  "text": " hold.",
+  "startMs": 94140,
+  "endMs": 94360,
+  "timestampMs": 94250,
+  "confidence": 1
+ },
+ {
+  "text": " Then",
+  "startMs": 96780,
+  "endMs": 97380,
+  "timestampMs": 97080,
+  "confidence": 1
+ },
+ {
+  "text": " the",
+  "startMs": 97380,
+  "endMs": 97540,
+  "timestampMs": 97460,
+  "confidence": 1
+ },
+ {
+  "text": " SDK",
+  "startMs": 97540,
+  "endMs": 97960,
+  "timestampMs": 97750,
+  "confidence": 1
+ },
+ {
+  "text": " itself:",
+  "startMs": 97960,
+  "endMs": 98400,
+  "timestampMs": 98180,
+  "confidence": 1
+ },
+ {
+  "text": " 36",
+  "startMs": 98920,
+  "endMs": 99340,
+  "timestampMs": 99130,
+  "confidence": 1
+ },
+ {
+  "text": " probes",
+  "startMs": 99340,
+  "endMs": 99620,
+  "timestampMs": 99480,
+  "confidence": 1
+ },
+ {
+  "text": " on",
+  "startMs": 99620,
+  "endMs": 99880,
+  "timestampMs": 99750,
+  "confidence": 1
+ },
+ {
+  "text": " every",
+  "startMs": 99880,
+  "endMs": 100120,
+  "timestampMs": 100000,
+  "confidence": 1
+ },
+ {
+  "text": " release.",
+  "startMs": 100120,
+  "endMs": 100440,
+  "timestampMs": 100280,
+  "confidence": 1
+ },
+ {
+  "text": " 33",
+  "startMs": 101080,
+  "endMs": 101480,
+  "timestampMs": 101280,
+  "confidence": 1
+ },
+ {
+  "text": " work",
+  "startMs": 101480,
+  "endMs": 101720,
+  "timestampMs": 101600,
+  "confidence": 1
+ },
+ {
+  "text": " today.",
+  "startMs": 101720,
+  "endMs": 102100,
+  "timestampMs": 101910,
+  "confidence": 1
+ },
+ {
+  "text": " Three",
+  "startMs": 103220,
+  "endMs": 103580,
+  "timestampMs": 103400,
+  "confidence": 1
+ },
+ {
+  "text": " never",
+  "startMs": 103580,
+  "endMs": 103920,
+  "timestampMs": 103750,
+  "confidence": 1
+ },
+ {
+  "text": " have:",
+  "startMs": 103920,
+  "endMs": 104280,
+  "timestampMs": 104100,
+  "confidence": 1
+ },
+ {
+  "text": " a",
+  "startMs": 104700,
+  "endMs": 104900,
+  "timestampMs": 104800,
+  "confidence": 1
+ },
+ {
+  "text": " subagent",
+  "startMs": 104900,
+  "endMs": 105280,
+  "timestampMs": 105090,
+  "confidence": 1
+ },
+ {
+  "text": " drops",
+  "startMs": 105280,
+  "endMs": 105720,
+  "timestampMs": 105500,
+  "confidence": 1
+ },
+ {
+  "text": " its",
+  "startMs": 105720,
+  "endMs": 105980,
+  "timestampMs": 105850,
+  "confidence": 1
+ },
+ {
+  "text": " parent's",
+  "startMs": 105980,
+  "endMs": 106380,
+  "timestampMs": 106180,
+  "confidence": 1
+ },
+ {
+  "text": " profile,",
+  "startMs": 106380,
+  "endMs": 106700,
+  "timestampMs": 106540,
+  "confidence": 1
+ },
+ {
+  "text": " the",
+  "startMs": 106700,
+  "endMs": 107320,
+  "timestampMs": 107010,
+  "confidence": 1
+ },
+ {
+  "text": " capability",
+  "startMs": 107320,
+  "endMs": 107720,
+  "timestampMs": 107520,
+  "confidence": 1
+ },
+ {
+  "text": " report",
+  "startMs": 107720,
+  "endMs": 108280,
+  "timestampMs": 108000,
+  "confidence": 1
+ },
+ {
+  "text": " disables",
+  "startMs": 108280,
+  "endMs": 108800,
+  "timestampMs": 108540,
+  "confidence": 1
+ },
+ {
+  "text": " the",
+  "startMs": 108800,
+  "endMs": 109040,
+  "timestampMs": 108920,
+  "confidence": 1
+ },
+ {
+  "text": " serving",
+  "startMs": 109040,
+  "endMs": 109300,
+  "timestampMs": 109170,
+  "confidence": 1
+ },
+ {
+  "text": " provider,",
+  "startMs": 109300,
+  "endMs": 109740,
+  "timestampMs": 109520,
+  "confidence": 1
+ },
+ {
+  "text": " and",
+  "startMs": 110100,
+  "endMs": 110340,
+  "timestampMs": 110220,
+  "confidence": 1
+ },
+ {
+  "text": " a",
+  "startMs": 110340,
+  "endMs": 110480,
+  "timestampMs": 110410,
+  "confidence": 1
+ },
+ {
+  "text": " ProviderError",
+  "startMs": 110480,
+  "endMs": 111160,
+  "timestampMs": 110820,
+  "confidence": 1
+ },
+ {
+  "text": " loses",
+  "startMs": 111160,
+  "endMs": 111480,
+  "timestampMs": 111320,
+  "confidence": 1
+ },
+ {
+  "text": " its",
+  "startMs": 111480,
+  "endMs": 111740,
+  "timestampMs": 111610,
+  "confidence": 1
+ },
+ {
+  "text": " code.",
+  "startMs": 111740,
+  "endMs": 112060,
+  "timestampMs": 111900,
+  "confidence": 1
+ },
+ {
+  "text": " Underneath:",
+  "startMs": 113600,
+  "endMs": 114160,
+  "timestampMs": 113880,
+  "confidence": 1
+ },
+ {
+  "text": " issues",
+  "startMs": 114420,
+  "endMs": 114660,
+  "timestampMs": 114540,
+  "confidence": 1
+ },
+ {
+  "text": " and",
+  "startMs": 114660,
+  "endMs": 114920,
+  "timestampMs": 114790,
+  "confidence": 1
+ },
+ {
+  "text": " their",
+  "startMs": 114920,
+  "endMs": 115080,
+  "timestampMs": 115000,
+  "confidence": 1
+ },
+ {
+  "text": " fixes",
+  "startMs": 115080,
+  "endMs": 115320,
+  "timestampMs": 115200,
+  "confidence": 1
+ },
+ {
+  "text": " from",
+  "startMs": 115320,
+  "endMs": 115700,
+  "timestampMs": 115510,
+  "confidence": 1
+ },
+ {
+  "text": " GitHub,",
+  "startMs": 115700,
+  "endMs": 116060,
+  "timestampMs": 115880,
+  "confidence": 1
+ },
+ {
+  "text": " a",
+  "startMs": 116580,
+  "endMs": 116720,
+  "timestampMs": 116650,
+  "confidence": 1
+ },
+ {
+  "text": " hash-checked",
+  "startMs": 116720,
+  "endMs": 117160,
+  "timestampMs": 116940,
+  "confidence": 1
+ },
+ {
+  "text": " environment",
+  "startMs": 117160,
+  "endMs": 117580,
+  "timestampMs": 117370,
+  "confidence": 1
+ },
+ {
+  "text": " per",
+  "startMs": 117580,
+  "endMs": 117920,
+  "timestampMs": 117750,
+  "confidence": 1
+ },
+ {
+  "text": " wheel,",
+  "startMs": 117920,
+  "endMs": 118220,
+  "timestampMs": 118070,
+  "confidence": 1
+ },
+ {
+  "text": " strict",
+  "startMs": 118800,
+  "endMs": 118940,
+  "timestampMs": 118870,
+  "confidence": 1
+ },
+ {
+  "text": " BUG",
+  "startMs": 118940,
+  "endMs": 119300,
+  "timestampMs": 119120,
+  "confidence": 1
+ },
+ {
+  "text": " and",
+  "startMs": 119660,
+  "endMs": 119720,
+  "timestampMs": 119690,
+  "confidence": 1
+ },
+ {
+  "text": " FIXED",
+  "startMs": 119720,
+  "endMs": 119980,
+  "timestampMs": 119850,
+  "confidence": 1
+ },
+ {
+  "text": " markers.",
+  "startMs": 119980,
+  "endMs": 120400,
+  "timestampMs": 120190,
+  "confidence": 1
+ },
+ {
+  "text": " Agents",
+  "startMs": 121800,
+  "endMs": 122000,
+  "timestampMs": 121900,
+  "confidence": 1
+ },
+ {
+  "text": " that",
+  "startMs": 122000,
+  "endMs": 122220,
+  "timestampMs": 122110,
+  "confidence": 1
+ },
+ {
+  "text": " propose,",
+  "startMs": 122220,
+  "endMs": 122620,
+  "timestampMs": 122420,
+  "confidence": 1
+ },
+ {
+  "text": " a",
+  "startMs": 123100,
+  "endMs": 123220,
+  "timestampMs": 123160,
+  "confidence": 1
+ },
+ {
+  "text": " gate",
+  "startMs": 123220,
+  "endMs": 123380,
+  "timestampMs": 123300,
+  "confidence": 1
+ },
+ {
+  "text": " that",
+  "startMs": 123380,
+  "endMs": 123560,
+  "timestampMs": 123470,
+  "confidence": 1
+ },
+ {
+  "text": " decides,",
+  "startMs": 123560,
+  "endMs": 124020,
+  "timestampMs": 123790,
+  "confidence": 1
+ },
+ {
+  "text": " then",
+  "startMs": 124540,
+  "endMs": 124640,
+  "timestampMs": 124590,
+  "confidence": 1
+ },
+ {
+  "text": " CI",
+  "startMs": 124640,
+  "endMs": 125020,
+  "timestampMs": 124830,
+  "confidence": 1
+ },
+ {
+  "text": " and",
+  "startMs": 125400,
+  "endMs": 125660,
+  "timestampMs": 125530,
+  "confidence": 1
+ },
+ {
+  "text": " a",
+  "startMs": 125660,
+  "endMs": 125780,
+  "timestampMs": 125720,
+  "confidence": 1
+ },
+ {
+  "text": " live",
+  "startMs": 125780,
+  "endMs": 125960,
+  "timestampMs": 125870,
+  "confidence": 1
+ },
+ {
+  "text": " dashboard.",
+  "startMs": 125960,
+  "endMs": 126440,
+  "timestampMs": 126200,
+  "confidence": 1
+ },
+ {
+  "text": " On",
+  "startMs": 127920,
+  "endMs": 128180,
+  "timestampMs": 128050,
+  "confidence": 1
+ },
+ {
+  "text": " a",
+  "startMs": 128180,
+  "endMs": 128300,
+  "timestampMs": 128240,
+  "confidence": 1
+ },
+ {
+  "text": " hosted",
+  "startMs": 128300,
+  "endMs": 128540,
+  "timestampMs": 128420,
+  "confidence": 1
+ },
+ {
+  "text": " model,",
+  "startMs": 128540,
+  "endMs": 128900,
+  "timestampMs": 128720,
+  "confidence": 1
+ },
+ {
+  "text": " the",
+  "startMs": 129200,
+  "endMs": 129300,
+  "timestampMs": 129250,
+  "confidence": 1
+ },
+ {
+  "text": " same",
+  "startMs": 129300,
+  "endMs": 129560,
+  "timestampMs": 129430,
+  "confidence": 1
+ },
+ {
+  "text": " agent",
+  "startMs": 129560,
+  "endMs": 129880,
+  "timestampMs": 129720,
+  "confidence": 1
+ },
+ {
+  "text": " wrote",
+  "startMs": 129880,
+  "endMs": 130120,
+  "timestampMs": 130000,
+  "confidence": 1
+ },
+ {
+  "text": " checks",
+  "startMs": 130120,
+  "endMs": 130400,
+  "timestampMs": 130260,
+  "confidence": 1
+ },
+ {
+  "text": " for",
+  "startMs": 130400,
+  "endMs": 130680,
+  "timestampMs": 130540,
+  "confidence": 1
+ },
+ {
+  "text": " three",
+  "startMs": 130680,
+  "endMs": 131000,
+  "timestampMs": 130840,
+  "confidence": 1
+ },
+ {
+  "text": " issues.",
+  "startMs": 131000,
+  "endMs": 131400,
+  "timestampMs": 131200,
+  "confidence": 1
+ },
+ {
+  "text": " Plain",
+  "startMs": 132160,
+  "endMs": 132300,
+  "timestampMs": 132230,
+  "confidence": 1
+ },
+ {
+  "text": " code",
+  "startMs": 132300,
+  "endMs": 132600,
+  "timestampMs": 132450,
+  "confidence": 1
+ },
+ {
+  "text": " confirmed",
+  "startMs": 132600,
+  "endMs": 133020,
+  "timestampMs": 132810,
+  "confidence": 1
+ },
+ {
+  "text": " each",
+  "startMs": 133020,
+  "endMs": 133260,
+  "timestampMs": 133140,
+  "confidence": 1
+ },
+ {
+  "text": " one.",
+  "startMs": 133260,
+  "endMs": 133600,
+  "timestampMs": 133430,
+  "confidence": 1
+ },
+ {
+  "text": " Every",
+  "startMs": 138191,
+  "endMs": 138460,
+  "timestampMs": 138325,
+  "confidence": 1
+ },
+ {
+  "text": " awaiting-release",
+  "startMs": 138460,
+  "endMs": 139180,
+  "timestampMs": 138820,
+  "confidence": 1
+ },
+ {
+  "text": " fix,",
+  "startMs": 139180,
+  "endMs": 139540,
+  "timestampMs": 139360,
+  "confidence": 1
+ },
+ {
+  "text": " tested",
+  "startMs": 139980,
+  "endMs": 140040,
+  "timestampMs": 140010,
+  "confidence": 1
+ },
+ {
+  "text": " on",
+  "startMs": 140040,
+  "endMs": 140320,
+  "timestampMs": 140180,
+  "confidence": 1
+ },
+ {
+  "text": " every",
+  "startMs": 140320,
+  "endMs": 140660,
+  "timestampMs": 140490,
+  "confidence": 1
+ },
+ {
+  "text": " wheel.",
+  "startMs": 140660,
+  "endMs": 141040,
+  "timestampMs": 140850,
+  "confidence": 1
+ },
+ {
+  "text": " A",
+  "startMs": 142060,
+  "endMs": 142240,
+  "timestampMs": 142150,
+  "confidence": 1
+ },
+ {
+  "text": " model's",
+  "startMs": 142240,
+  "endMs": 142620,
+  "timestampMs": 142430,
+  "confidence": 1
+ },
+ {
+  "text": " unproven",
+  "startMs": 142620,
+  "endMs": 143020,
+  "timestampMs": 142820,
+  "confidence": 1
+ },
+ {
+  "text": " script,",
+  "startMs": 143020,
+  "endMs": 143380,
+  "timestampMs": 143200,
+  "confidence": 1
+ },
+ {
+  "text": " refused.",
+  "startMs": 143720,
+  "endMs": 144060,
+  "timestampMs": 143890,
+  "confidence": 1
+ },
+ {
+  "text": " 53",
+  "startMs": 145380,
+  "endMs": 145840,
+  "timestampMs": 145610,
+  "confidence": 1
+ },
+ {
+  "text": " of",
+  "startMs": 145840,
+  "endMs": 146020,
+  "timestampMs": 145930,
+  "confidence": 1
+ },
+ {
+  "text": " 53",
+  "startMs": 146020,
+  "endMs": 146540,
+  "timestampMs": 146280,
+  "confidence": 1
+ },
+ {
+  "text": " fixes,",
+  "startMs": 146540,
+  "endMs": 146820,
+  "timestampMs": 146680,
+  "confidence": 1
+ },
+ {
+  "text": " already",
+  "startMs": 147160,
+  "endMs": 147440,
+  "timestampMs": 147300,
+  "confidence": 1
+ },
+ {
+  "text": " shipped.",
+  "startMs": 147440,
+  "endMs": 147800,
+  "timestampMs": 147620,
+  "confidence": 1
+ },
+ {
+  "text": " Not",
+  "startMs": 148960,
+  "endMs": 149440,
+  "timestampMs": 149200,
+  "confidence": 1
+ },
+ {
+  "text": " done",
+  "startMs": 149440,
+  "endMs": 149640,
+  "timestampMs": 149540,
+  "confidence": 1
+ },
+ {
+  "text": " yet:",
+  "startMs": 149640,
+  "endMs": 149860,
+  "timestampMs": 149750,
+  "confidence": 1
+ },
+ {
+  "text": " a",
+  "startMs": 150160,
+  "endMs": 150300,
+  "timestampMs": 150230,
+  "confidence": 1
+ },
+ {
+  "text": " Portal",
+  "startMs": 150300,
+  "endMs": 150540,
+  "timestampMs": 150420,
+  "confidence": 1
+ },
+ {
+  "text": " run,",
+  "startMs": 150540,
+  "endMs": 150820,
+  "timestampMs": 150680,
+  "confidence": 1
+ },
+ {
+  "text": " and",
+  "startMs": 151160,
+  "endMs": 151300,
+  "timestampMs": 151230,
+  "confidence": 1
+ },
+ {
+  "text": " a",
+  "startMs": 151300,
+  "endMs": 151400,
+  "timestampMs": 151350,
+  "confidence": 1
+ },
+ {
+  "text": " model",
+  "startMs": 151400,
+  "endMs": 151600,
+  "timestampMs": 151500,
+  "confidence": 1
+ },
+ {
+  "text": " that",
+  "startMs": 151600,
+  "endMs": 151820,
+  "timestampMs": 151710,
+  "confidence": 1
+ },
+ {
+  "text": " writes",
+  "startMs": 151820,
+  "endMs": 152120,
+  "timestampMs": 151970,
+  "confidence": 1
+ },
+ {
+  "text": " checks",
+  "startMs": 152320,
+  "endMs": 152580,
+  "timestampMs": 152450,
+  "confidence": 1
+ },
+ {
+  "text": " that",
+  "startMs": 152580,
+  "endMs": 152820,
+  "timestampMs": 152700,
+  "confidence": 1
+ },
+ {
+  "text": " hold.",
+  "startMs": 152820,
+  "endMs": 153140,
+  "timestampMs": 152980,
+  "confidence": 1
+ },
+ {
+  "text": " Sixty-eight",
+  "startMs": 154680,
+  "endMs": 155160,
+  "timestampMs": 154920,
+  "confidence": 1
+ },
+ {
+  "text": " issues",
+  "startMs": 155160,
+  "endMs": 155480,
+  "timestampMs": 155320,
+  "confidence": 1
+ },
+ {
+  "text": " said",
+  "startMs": 155480,
+  "endMs": 155860,
+  "timestampMs": 155670,
+  "confidence": 1
+ },
+ {
+  "text": " awaiting",
+  "startMs": 156080,
+  "endMs": 156300,
+  "timestampMs": 156190,
+  "confidence": 1
+ },
+ {
+  "text": " release.",
+  "startMs": 156300,
+  "endMs": 156740,
+  "timestampMs": 156520,
+  "confidence": 1
+ },
+ {
+  "text": " Now",
+  "startMs": 157500,
+  "endMs": 157760,
+  "timestampMs": 157630,
+  "confidence": 1
+ },
+ {
+  "text": " each",
+  "startMs": 157760,
+  "endMs": 158040,
+  "timestampMs": 157900,
+  "confidence": 1
+ },
+ {
+  "text": " has",
+  "startMs": 158040,
+  "endMs": 158320,
+  "timestampMs": 158180,
+  "confidence": 1
+ },
+ {
+  "text": " evidence,",
+  "startMs": 158320,
+  "endMs": 158700,
+  "timestampMs": 158510,
+  "confidence": 1
+ },
+ {
+  "text": " or",
+  "startMs": 159040,
+  "endMs": 159260,
+  "timestampMs": 159150,
+  "confidence": 1
+ },
+ {
+  "text": " a",
+  "startMs": 159260,
+  "endMs": 159560,
+  "timestampMs": 159410,
+  "confidence": 1
+ },
+ {
+  "text": " reason",
+  "startMs": 159560,
+  "endMs": 159840,
+  "timestampMs": 159700,
+  "confidence": 1
+ },
+ {
+  "text": " why",
+  "startMs": 159840,
+  "endMs": 160180,
+  "timestampMs": 160010,
+  "confidence": 1
+ },
+ {
+  "text": " not.",
+  "startMs": 160180,
+  "endMs": 160520,
+  "timestampMs": 160350,
+  "confidence": 1
+ },
+ {
+  "text": " Fixwatch.",
+  "startMs": 162140,
+  "endMs": 170240,
+  "timestampMs": 166190,
+  "confidence": 1
+ }
+]

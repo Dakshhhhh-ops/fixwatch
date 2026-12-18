@@ -94,3 +94,68 @@ Keep the S06 trio together: `flap_spin` (end) and `flap_hard_stop` on `refusal_s
    changing the music.
 5. In the mix, keep the music 8–12 dB under the voice and add +1–4 dB under the end card. Master to -14 LUFS with
    true peak at or below -1.5 dBTP.
+
+## The cold open (S00, rebuilt 18 Dec, 13.0 s)
+
+The film opens with a 13.0 s cold open: one continuous 3D camera take that shows only the problem. The voice comes
+in at 1.3 s with the first two narration lines (s01a "Sixty-eight OpenMinion issues are labelled awaiting release",
+s01b "Which of those fixes are already in the package you installed?"); their `scene` in `narration.json` is S00.
+There is no music in the hook: `mix.json` starts `music_edit.wav` at S01's start (13.0 s), so it can come in softly
+on the platform shot. Effects come from S00's `"sfx"` list in `film/film.json`, all quiet (at least 12 dB under the
+voice in every voiced 0.25 s window, measured). The flap sounds are built from the same flip plan as the picture
+(`film/src/scenes/hook/plan.json`, written by `film/scripts/hook_plan.py`):
+
+```
+python film/scripts/hook_plan.py          # from video/: flip plan (only if the board data or timing changes)
+VIDEO_TOOLS=<skill>/scripts python audio/hook_sfx.py audio/sfx
+```
+
+- `hook_room` (-27 dB): the hall's low air, thinning to open-air night as the camera goes out the arch.
+- `hook_macro` (-12 dB): #384's first flicks; on "installed?" (8.32 s) the latch lets go, the leaf knocks once as it
+  catches half-way, then a few faint irregular ticks while it hangs. The hook goes quiet here on purpose.
+- `hook_clatter` (-21 dB): the rest of the board settling onto AWAITING RELEASE, soft and wide, panned by board x.
+- `hook_air` (-26 dB): the one soft air move, as the camera passes the arch (about 12.0 s). No pitch sweep.
+- `hook_rail` (-24 dB): a faint rail hum rising on the platform, a train far down the line.
+
+No whooshes, risers, hits, booms or flashes in the hook.
+
+Timing: `film/scripts/hook_shift.py` re-runs vo_timeline and re-times the voice, timeline.json, captions,
+karaoke.ass and both .srt files from the `*.before_hook.*` originals (never from already-shifted files), and sets
+`mix.json` (duration, music start = S01 start, music end). S01 currently has no voice of its own; when its length
+changes, re-run `hook_shift.py` and everything after it moves with it.
+
+If the voice is re-cut: re-run vo_timeline / captions.py, then `hook_shift.py` (restore the `*.before_hook.*`
+backups first), then refit.py. Note that refit.py writes `sound_map.json` from the shifted words; if you then
+re-render the music from it, set the mix music `start` back to 0, or the music will be late by S00 + S01.
+
+## The line (S01–END): hall stems
+
+S01 to END play on one continuous 3D railway line (`film/src/hall/`). Their sound is two stems, built from the camera
+path and the train's schedule, so every cue sits where its source is in the shed:
+
+```
+cd film && npx esbuild scripts/hall_cam.ts --bundle --platform=node --outfile=out/hall_cam.cjs && node out/hall_cam.cjs > ../audio/hall_cam.json
+cd .. && python audio/hall_sfx.py          # writes audio/hall_sfx.wav, audio/hall_amb.wav, audio/hall_events.json
+```
+
+- `hall_sfx.wav`: rail-joint clacks under each bogie (12 m joints, so the rhythm follows the train's real speed),
+  one soft horn as the headlamp comes out of the haze, a two-tone chime at four stations only (0.1.10, 0.1.12, 0.1.14,
+  dev), each station sign's #384 flap as the train pulls in, the boards' flap cascades (pitch, level and count
+  vary), and a synthetic hall reverb on every flap (more send with distance). One low whoosh in the whole line
+  (the S03 whip-pan); no risers, hits or chimes as stingers.
+- `hall_amb.wav`: warm room tone, the train's rumble (speed × nearness), and sparse distant flap clatter from the
+  hanging boards at irregular gaps. It drops out with the music for the 0.6 s stop before "ACCEPTED".
+- In `mix.json`, `sfx_track.wav` carries the cold open only (filter `sfx_cues.json` to t < S00's length before
+  `sfx_synth.py track`), and the two stems are added as `{"file": "audio/hall_sfx.wav", "at": 0, "gain_db": -2}` and
+  `{"file": "audio/hall_amb.wav", "at": 0, "gain_db": -4}`.
+
+## The mix for `final_line.mp4` (18 Dec)
+
+- `mix.json` is the source: voice, the music bed in five overlapping pieces of the same take, and the three effect
+  stems. The bed stays on its bar grid; the pieces only change its level.
+- The music drops under "Fixwatch." (174.4–176.5 s at -25 dB) and swells straight after it. Measured there: 12.9 dB
+  under the voice. Over every line after the cold open the gap is 8.5–14.8 dB, median 12.0 dB.
+- s03a was re-recorded ("One check per issue. Three runs on every wheel since the report, plus dev.") in the same voice.
+  Only its silences were trimmed, so every later cue keeps its time.
+- The hall stems were rebuilt from the final camera path, because their panning and levels follow the camera.
+- Master: `mix.py mix.json`, then `aresample=192000,alimiter=limit=0.76:level=disabled,aresample=48000`.

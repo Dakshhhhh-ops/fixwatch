@@ -79,3 +79,50 @@ export const Probes: React.FC<ProbesProps> = ({ sweepAt = 0.4, cues, dur }) => {
     </AbsoluteFill>
   );
 };
+
+/** 3D content only (no canvas, camera or hall), for the continuous hall. */
+export const ProbesGroup: React.FC<ProbesProps> = ({ sweepAt = 0.4, cues, dur }) => {
+  const f = useCurrentFrame();
+  const { fps, width: W, height: H } = useVideoConfig();
+  const ready = true;
+  const B = D.blocks;
+  const PXp = 1.0, PYp = 0.5, TW = 0.92, TH = 0.42;
+  const cols = B.versions.length, rows = B.probes.length;
+  const x0 = -((cols - 1) * PXp) / 2, y0 = ((rows - 1) * PYp) / 2;
+  const sec = (s: number) => Math.round(s * fps);
+  const fail = B.alwaysFail.map((n) => B.probes.findIndex((p) => p.name === n));
+  const durS = dur / fps;
+  const cam: CamKey[] = [
+    { t: 0, pos: [0, 0, 30], look: [0, 0, 0], fov: 36 },
+    { t: Math.max(0.6, (cues[0] ?? 2) - 0.8), pos: [0, 0, 27], look: [0, 0, 0], fov: 36 },
+  ];
+  fail.forEach((ri, i) => {
+    const y = y0 - ri * PYp;
+    const t = cues[i] ?? 2 + i * 2;
+    cam.push({ t, pos: [0, y - 1.0, 17], look: [0, y - 0.6, 0], fov: 36 });
+    cam.push({ t: t + 1.2, pos: [0.3, y - 1.0, 16.6], look: [0.3, y - 0.6, 0], fov: 36 });
+  });
+  cam.push({ t: durS, pos: [0, 0, 28], look: [0, 0, 0], fov: 36 });
+  cam.sort((a, b) => a.t - b.t);
+  const active = cues.reduce((a, c, i) => (f >= sec(c) ? i : a), -1);
+  const pulse = active >= 0 ? Math.max(0, 1 - (f - sec(cues[active])) / sec(0.8)) : 0;
+  const newestCol = B.versions.indexOf(B.newest);
+  const passShown = B.probes.filter((p) => p.cells[newestCol] === "PASS").length;
+  const sweepDone = sec(sweepAt) + Math.round(newestCol * 4) + 6;
+  return (
+    <>
+          <BoardFrame w={cols * PXp} h={rows * PYp + 0.8} position={[0, 0.3, 0]} />
+          {B.versions.map((v, ci) => <Flap key={v} seq={[{ label: v, at: -99 }]} size={[TW, TH * 0.9]} position={[x0 + ci * PXp, y0 + PYp * 1.1, 0]} />)}
+          {B.probes.map((p, ri) => p.cells.map((c, ci) => (
+            <Flap key={`${ri}-${ci}`} seq={[{ label: "–", bg: "#3a414c", fg: "#8b929c", at: -99 }, { label: c, at: sec(sweepAt) + Math.round(ci * 4 + ri * 0.15) }]}
+              size={[TW, TH]} position={[x0 + ci * PXp, y0 - ri * PYp, 0]} flipFrames={5} />
+          )))}
+          {active >= 0 && [0.27, -0.27].map((dy) => (
+            <mesh key={dy} position={[0, y0 - fail[active] * PYp + dy, 0.03]}>
+              <boxGeometry args={[cols * PXp, 0.05, 0.02]} />
+              <meshBasicMaterial color={P.bug} />
+            </mesh>
+          ))}
+    </>
+  );
+};

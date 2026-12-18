@@ -1,30 +1,35 @@
 import React from "react";
-import { AbsoluteFill, Img, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { useCurrentFrame } from "remotion";
 import { T } from "../theme";
-import { pop, ramp } from "../lib/anim";
+import { ramp } from "../lib/anim";
 
-/** Last 5–10% of the film: the name lands (performed, not faded), the one-line claim, then where to try it.
- *  Hold the links ≥ 3 s so judges can read them. */
-export const EndCard: React.FC<{ name: string; tagline: string; links: string[]; logo?: string; dur: number }> = ({ name, tagline, links, logo }) => {
+/** The closing board: the name lands on big flaps, one letter at a time, over the one-line claim and where to try it.
+ *  The links stand from the first frame, so they can be read for the whole scene. */
+const ROWS = ["CODE", "LIVE", "ENTRY"];
+export const EndCard: React.FC<{ name: string; tagline: string; links: string[]; logo?: string; dur: number }> = ({ name, tagline, links }) => {
   const f = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  const p = pop(f, fps, 4, 11);
-  const wipe = ramp(f, 10, Math.round(fps * 0.6));
   return (
-    <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", gap: 34 }}>
-      <div style={{ display: "flex", alignItems: "center", gap: 34 }}>
-        {logo && <Img src={staticFile(logo)} style={{ height: 150, scale: `${p}`, rotate: `${(1 - p) * -20}deg` }} />}
-        <div style={{ fontFamily: T.font, fontWeight: 750, fontSize: T.h1 * 1.15, color: T.fg, letterSpacing: -4,
-          clipPath: `inset(0 ${(1 - wipe) * 100}% 0 0)` }}>{name}</div>
+    <div style={{ width: 1920, height: 920, boxSizing: "border-box", padding: "58px 70px", background: "#14171d", border: "16px solid #2b3340", borderRadius: 22,
+      boxShadow: "0 40px 120px rgba(0,0,0,.55)", display: "flex", flexDirection: "column", justifyContent: "space-between", color: "#f5f1e6" }}>
+      <div style={{ display: "flex", gap: 14 }}>
+        {name.toUpperCase().split("").map((c, i) => {
+          const p = ramp(f, 8 + i * 4, 9);
+          return (
+            <div key={i} style={{ position: "relative", flex: 1, height: 290, borderRadius: 12, background: "linear-gradient(#2a2f38, #1b1f26)", overflow: "hidden", display: "grid", placeItems: "center" }}>
+              <span style={{ fontFamily: T.monoFont, fontWeight: 700, fontSize: 230, lineHeight: 1, transform: `scaleY(${p})`, opacity: p > 0 ? 1 : 0 }}>{c}</span>
+              <div style={{ position: "absolute", left: 0, right: 0, top: "50%", height: 5, background: "#0d0f13" }} />
+            </div>
+          );
+        })}
       </div>
-      <div style={{ fontFamily: T.font, fontSize: T.h3 - 6, color: T.muted, opacity: ramp(f, Math.round(fps * 0.8), 14) }}>{tagline}</div>
-      <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 14, marginTop: 30 }}>
+      <div style={{ fontFamily: T.font, fontWeight: 500, fontSize: 56, letterSpacing: -0.5 }}>{tagline}</div>
+      <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
         {links.map((l, i) => (
-          <div key={l} style={{ fontFamily: T.monoFont, fontSize: T.small + 2, color: T.fg, background: `${T.fg}0f`, border: `1px solid ${T.fg}1f`,
-            padding: "12px 26px", borderRadius: 14, opacity: ramp(f, Math.round(fps * 1.1) + i * 6, 12),
-            translate: `0 ${(1 - ramp(f, Math.round(fps * 1.1) + i * 6, 14)) * 16}px` }}>{l}</div>
+          <div key={l} style={{ display: "flex", alignItems: "center", height: 92, background: "#1f242c", borderRadius: 10, padding: "0 30px", fontFamily: T.monoFont, fontWeight: 600, fontSize: 50 }}>
+            <span style={{ width: 250, color: "#f2c66d" }}>{ROWS[i]}</span><span>{l}</span>
+          </div>
         ))}
       </div>
-    </AbsoluteFill>
+    </div>
   );
 };

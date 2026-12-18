@@ -31,6 +31,9 @@ import { Ledger } from "./scenes/Ledger";
 import { cascade } from "./components/Cascade";
 import { Sequence } from "remotion";
 import { Pair } from "./scenes/Pair";
+import { Hook } from "./scenes/Hook";
+import { Hall } from "./hall/Hall";
+import { HALL_FRAMES } from "./hall/plan";
 
 // Scene i always STARTS at the sum of the previous durations, so VO chunks timed to scene starts stay in sync:
 // each sequence is lengthened by its outgoing transition, which overlaps the next scene's first frames.
@@ -69,6 +72,7 @@ const Drift: React.FC<{ on: boolean; dur: number; children: React.ReactNode }> =
 const SceneBody: React.FC<{ s: Scene; dur: number }> = ({ s, dur }) => {
   switch (s.type) {
     case "kinetic": return <Kinetic lines={s.lines} emphasis={s.emphasis} kicker={s.kicker} align={s.align} lineAt={s.lineAt} dur={dur} />;
+    case "hook": return <Hook {...s} dur={dur} />;
     case "board": return <Board {...s} dur={dur} />;
     case "refusal": return <Refusal {...s} dur={dur} />;
     case "wall": return <Wall {...s} dur={dur} />;
@@ -91,8 +95,8 @@ const SceneBody: React.FC<{ s: Scene; dur: number }> = ({ s, dur }) => {
   }
 };
 
-const NO_BACKDROP = ["footage", "board", "refusal", "wall", "probes", "flaptitle"];
-const NO_DRIFT = ["screen", "device3d", "hero3d", "arch3d", "footage", "board", "refusal", "wall", "probes", "flaptitle", "pair"];
+const NO_BACKDROP = ["hook", "footage", "board", "refusal", "wall", "probes", "flaptitle"];
+const NO_DRIFT = ["hook", "screen", "device3d", "hero3d", "arch3d", "footage", "board", "refusal", "wall", "probes", "flaptitle", "pair"];
 
 /** One narrated beat cut into shots (≤ 5 s each). Shot lengths are shares of the beat, so they follow the voice timeline.
  *  Shots with the same `group` are one continuous piece cut into shots: its clock runs from the group's first shot
@@ -138,31 +142,34 @@ const Multi: React.FC<{ s: Extract<Scene, { type: "multi" }>; dur: number }> = (
   );
 };
 
+/** The film: the cold open (S00), then one continuous take through the departures hall (S01 → END, src/hall).
+ *  Scene starts are unchanged, so the voice timeline still lines up. */
+/** The headlamp flares as the train bears down, over the dissolve from the hook's platform to the hall's. */
+const Flare: React.FC<{ from: number; dur: number }> = ({ from, dur }) => {
+  const x = (useCurrentFrame() - from + 5) / (dur + 12);
+  if (x <= 0 || x >= 1) return null;
+  const k = Math.sin(Math.PI * x) ** 1.5;
+  return <AbsoluteFill style={{ mixBlendMode: "screen", opacity: k,
+    background: `radial-gradient(circle at 51.5% 49.5%, #fff6e2 0%, rgba(255,232,190,.85) ${8 * k}%, rgba(214,190,160,.42) ${26 * k + 2}%, rgba(90,100,130,.16) 58%, rgba(40,50,80,0) 85%)` }} />;
+};
+
 export const Film: React.FC = () => {
   const { fps } = useVideoConfig();
-  const items: React.ReactNode[] = [];
-  film.scenes.forEach((s, i) => {
-    const out = i < film.scenes.length - 1 ? tFrames(s.transition, fps) : 0;
-    const dur = Math.round(s.duration * fps);
-    items.push(
-      <TransitionSeries.Sequence key={s.id} durationInFrames={dur + out} name={`${s.id} · ${s.type}`}>
-        <AbsoluteFill>
-          {s.backdrop !== false && s.type !== "multi" && !NO_BACKDROP.includes(s.type) && <Backdrop dim={s.type === "screen" ? 0.15 : 0} />}
-          <Drift on={(s as { drift?: boolean }).drift ?? (s.type !== "multi" && !NO_DRIFT.includes(s.type))} dur={dur}>
-            <SceneBody s={s} dur={dur} />
-          </Drift>
-          {s.flaprow && <FlapTitle {...s.flaprow} overlay dur={dur} />}
-          {s.overlays && <Overlays items={s.overlays} />}
-        </AbsoluteFill>
-      </TransitionSeries.Sequence>,
-    );
-    if (out > 0) {
-      items.push(<TransitionSeries.Transition key={`${s.id}-t`} presentation={present(s.transition!)} timing={linearTiming({ durationInFrames: out, easing: INOUT })} />);
-    }
-  });
+  const hook = film.scenes[0];
+  const out = tFrames(hook.transition, fps);
+  const hookDur = Math.round(hook.duration * fps);
   return (
     <AbsoluteFill style={{ backgroundColor: film.theme.bg }}>
-      <TransitionSeries>{items}</TransitionSeries>
+      <TransitionSeries>
+        <TransitionSeries.Sequence durationInFrames={hookDur + out} name="S00 · hook">
+          <AbsoluteFill><SceneBody s={hook} dur={hookDur} />{hook.overlays && <Overlays items={hook.overlays} />}</AbsoluteFill>
+        </TransitionSeries.Sequence>
+        {out > 0 && <TransitionSeries.Transition presentation={present(hook.transition!)} timing={linearTiming({ durationInFrames: out, easing: INOUT })} />}
+        <TransitionSeries.Sequence durationInFrames={HALL_FRAMES} name="S01–END · the hall">
+          <Hall />
+        </TransitionSeries.Sequence>
+      </TransitionSeries>
+      <Flare from={hookDur} dur={out} />
       {film.captions && <Captions file={film.captions} />}
       {film.previewAudio && <Audio src={staticFile(film.previewAudio)} />}
     </AbsoluteFill>
