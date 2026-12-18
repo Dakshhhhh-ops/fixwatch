@@ -80,19 +80,27 @@ uv run --extra test pytest -q tests
 uv run fixwatch report --source golden
 ```
 
-Use `--extra test`: plain `uv run pytest` fails with `Failed to spawn: pytest`, because pytest is an optional extra. The 119 tests run offline (no network, no model) in about 15 s. `report` rebuilds `REPORT_GOLDEN.md` and `ACCEPTANCE.md` from the committed runs. A stored result whose check script has changed since it ran is left out, and `report` prints a warning with the count.
+Use `--extra test`: plain `uv run pytest` fails with `Failed to spawn: pytest`, because pytest is an optional extra. The 121 tests run offline (no network, no model) in about 15 s. `report` rebuilds `REPORT_GOLDEN.md` and `ACCEPTANCE.md` from the committed runs. A stored result whose check script has changed since it ran is left out, and `report` prints a warning with the count.
 
-### Quick check: one issue, fresh evidence
-
-A stored cell is never re-run unless its check script changes, so delete the issue's result file first. `git restore results/golden/612.json` brings it back.
+### Check our results yourself, no key
 
 ```
-rm results/golden/612.json
-uv run fixwatch matrix --source golden --issue 612 --versions 0.1.24,0.1.25,0.1.27 --repeats 1
-uv run fixwatch report --source golden
+uv run fixwatch verify                 # about 2 to 3 minutes on a cold cache
+uv run fixwatch triage --replay        # a few seconds
+uv run fixwatch gate tests/cheats/version_only.py --version 0.1.25
 ```
 
-On a cold cache this takes about 3 minutes. Each version needs a venv (30 to 60 s the first time), and each run takes 25 to 60 s on Windows, mostly openminion's import time. It prints one line per version, for example `#612  0.1.25 FIXED  rc=[0]`, and then the verdict.
+- `verify` re-runs one issue's check on the last wheel that had the bug, the first wheel with the fix, and the newest wheel. It compares each answer and each installed wheel's hash with the committed result, and changes no files. The default is #612; `--issue N` takes any of the 53. It ends with `VERIFIED` (exit 0) or `MISMATCH` (exit 1).
+- `triage --replay` takes every saved run of the two agents and puts it through the same checks as a live run. Each run must get its recorded status again, and the same run with the opposite decision must be rejected. It replays the agents' saved answers; it does not call a model again.
+- `gate` shows the extractor's accept rule refusing a fake check. It asks before it runs the script.
+
+### What is pinned
+
+- OpenMinion wheels: by PyPI sha256 (`data/wheels.json`).
+- Their dependencies: resolved as of the date in `data/pins.json` (`uv --exclude-newer`), so a later install gets the same versions.
+- `dev`: the commit in `data/pins.json`. `--refresh-dev` uses the branch HEAD with today's dependencies instead.
+- Fixwatch itself: `uv.lock`, which CI installs with `--locked`.
+- Not pinned: the Python 3.12 patch release, the operating system, and what a live model answers.
 
 ### Full golden matrix
 
@@ -105,7 +113,7 @@ This runs 53 checks x (reported version .. 0.1.27, plus `dev`) x 3 repeats. The 
 - `--issue N` runs one issue.
 - `--versions 0.1.26,0.1.27,dev` limits the columns.
 - `--repeats 1` runs once per cell.
-- `--refresh-dev` reinstalls `dev` from the branch HEAD and re-runs only the `dev` cells.
+- `--refresh-dev` installs `dev` from the branch HEAD instead of the pinned commit and re-runs only the `dev` cells.
 
 Venvs are cached in `~/.cache/fixwatch/venvs/<version>`. Set `FIXWATCH_CACHE` to put them somewhere else, for example a throwaway folder.
 
@@ -135,7 +143,7 @@ A Python crash also exits 1, which is why the marker is required. An unmarked ex
 
 **Cells.** A cell is one check on one version, run 3 times. All 3 FIXED gives `ok`, all 3 BUG gives `BUG`, a FIXED/BUG mix gives `~` (flaky), and any run that could not run gives `err`.
 
-**Isolation.** Each version gets its own cached uv venv. `dev` is installed from the branch HEAD, and its commit is recorded from the wheel's `direct_url.json`. Each run happens in a fresh temporary directory, which also serves as `HOME`, `TEMP` and `OPENMINION_HOME`. The environment is allowlisted: `PATH` and a few OS variables, with no tokens, no `OPENMINION_*` and no `PYTHON*`. Runs use `python -I`, so user site-packages and the script's directory are not on the import path. A run that hits the timeout has its whole process tree killed.
+**Isolation.** Each version gets its own cached uv venv. `dev` is installed from the pinned commit (see [What is pinned](#what-is-pinned)), and its commit is recorded from the wheel's `direct_url.json`. Each run happens in a fresh temporary directory, which also serves as `HOME`, `TEMP` and `OPENMINION_HOME`. The environment is allowlisted: `PATH` and a few OS variables, with no tokens, no `OPENMINION_*` and no `PYTHON*`. Runs use `python -I`, so user site-packages and the script's directory are not on the import path. A run that hits the timeout has its whole process tree killed.
 
 Released wheels are installed from a verified file. The runner downloads the release's wheel, checks its sha256 against the PyPI hash in `data/wheels.json`, installs that exact file and records the hash with every run as `installed_sha256`. A mismatch, or a release with no PyPI hash, is an install error and never becomes evidence. A PyPI hash on its own only says what PyPI serves, not what a given run installed, which is why the hash is recorded per run. `dev` has no PyPI hash and records `dev_commit` instead. The committed results come from CI run 50109072892: all 1,179 released-wheel runs record `installed_sha256`, and all match PyPI.
 
@@ -316,17 +324,17 @@ recall  new session, memory.search only                  note vs today's results
 
 The closure rule itself is an OpenMinion skill, [skills/closure-policy/SKILL.md](skills/closure-policy/SKILL.md). Fixwatch ingests and admits it through the `openminion skill` commands, and the run record keeps its version hash.
 
-Results on 18 December 2026, OpenAI `gpt-4.1-mini`, SDK 0.1.27:
+Runs on 18 December 2026 with the current code, OpenAI `gpt-4.1-mini`, SDK 0.1.27. **8 of 9 were accepted**, and the stored note was found again in all 9 recalls:
 
-| issue | triage | decision | open items (partial / gap / hold) | recall in a new session | LLM calls | input / output tokens | time |
-|---|---|---|---|---|---|---|---|
-| #384 | ACCEPTED | KEEP_OPEN | 1 / 5 / 1 | CURRENT | 27 | 73,456 / 2,572 | 94 s |
-| #474 | ACCEPTED | KEEP_OPEN | 3 / 5 / 1 | CURRENT | 27 | 71,631 / 2,367 | 91 s |
-| #478 | ACCEPTED | KEEP_OPEN | 3 / 5 / 1 | CURRENT | 27 | 73,230 / 2,422 | 92 s |
+| issue | accepted | decision | open items (partial / gap / hold) | recall in a new session | LLM calls per accepted run | time per accepted run |
+|---|---|---|---|---|---|---|
+| #384 | 3 of 3 | KEEP_OPEN | 1 / 5 / 1 | CURRENT in 3 of 3 | 27 to 28 | 82 to 94 s |
+| #474 | 3 of 3 | KEEP_OPEN | 3 / 5 / 1 | CURRENT in 3 of 3 | 27 to 28 | 90 to 101 s |
+| #478 | 2 of 3 | KEEP_OPEN | 3 / 5 / 1 | CURRENT in 3 of 3 | 27 to 28 | 89 to 92 s |
 
-One triage run costs about $0.03 at list price. These are the last runs of three issues, not a success rate.
+In the rejected #478 run the auditor returned `BUG on versions 0.1.14 to 0.1.23` where the stored value is `0.1.14 to 0.1.23`. The meaning is right, but the field has to be copied exactly, so the run stopped there and wrote nothing. Every run, the rejected one included, is in `data/triage/runs.jsonl`. One accepted run costs about $0.03 at list price. Nine runs on three issues is a small sample.
 
-**Why use a model here at all?** For the decision alone, you don't need one. All 53 checked issues still have open checklist items, so the right answer is KEEP_OPEN every time, and plain code already knows it. That is why triage is a fair test of the SDK: every step of a multi-agent run can be marked against a known answer. It needed the gate. In one development run the model wrote that #384 can be closed while five checklist items were open. The gate rejected the run, and nothing was written to memory. (That record was overwritten by later runs of #384.) The 27 model calls are what this workflow costs on 0.1.27, not what the question needs.
+**Why use a model here at all?** For the decision alone, you don't need one. All 53 checked issues still have open checklist items, so the right answer is KEEP_OPEN every time, and plain code already knows it. That is why triage is a fair test of the SDK: every step of a multi-agent run can be marked against a known answer. It needed the gate. In one development run the model wrote that #384 can be closed while five checklist items were open. The gate rejected the run, and nothing was written to memory. (That record was overwritten by later runs of #384.) The 27 or 28 model calls are what this workflow costs on 0.1.27, not what the question needs.
 
 It needs an OpenMinion profile with memory on. This is the setup used for the runs above:
 
@@ -388,7 +396,9 @@ Limits:
 - `data/golden_skips.json`: typed skips.
 - `data/refusals.json`, `data/extract_log.json`: extractor outcome and usage per issue (written by `extract`).
 - `data/traces/<issue>.jsonl`: the extractor's streamed SDK events per issue, trimmed to 200 characters per field (written by `extract`). #446 has none: its run called no tool and streamed nothing.
-- `data/triage/<issue>.json`, `data/triage/<issue>.recall.json`: the last `triage` and `--recall` run per issue, with the audit, decision, approvals, completed tools and token use.
+- `data/triage/runs.jsonl`: every `triage` and `--recall` run since 18 December 2026, 16:14 UTC, rejected ones included. Earlier development runs were not kept.
+- `data/triage/<issue>.json`, `data/triage/<issue>.recall.json`: the last run per issue, with the audit, decision, approvals, completed tools and token use.
+- `data/pins.json`: the dependency cutoff date and the `dev` commit.
 - `releases.json`: PyPI upload time per version (sets the reported version).
 - `data/wheels.json`: filename, SHA256 and upload time of each release's `py3-none-any` wheel, from the PyPI JSON API (written by `fixwatch wheels`).
 - `data/thread_evidence.json`: what each issue thread already says, gathered by hand (see below).
