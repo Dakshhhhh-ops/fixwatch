@@ -1,0 +1,46 @@
+name: any-package
+
+# The examples in examples/ use the same action.yml that other repositories call, and must give the committed outcome.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [examples/**, action.yml, fixwatch/project.py, fixwatch/runner.py, .github/workflows/any-package.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        example:
+          - {package: click, module: click, issue: 3071, since: 8.1.7}
+          - {package: Markdown, module: markdown, issue: 1694, since: "3.8"}
+          - {package: Markdown, module: markdown, issue: 1712, since: "3.8"}
+          - {package: marshmallow, module: marshmallow, issue: 2915, since: 3.20.0}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./
+        with:
+          package: ${{ matrix.example.package }}
+          module: ${{ matrix.example.module }}
+          check: examples/${{ matrix.example.module }}/${{ matrix.example.issue }}.py
+          since: ${{ matrix.example.since }}
+      - name: Same outcome as the committed run
+        shell: bash
+        env:
+          REC: ${{ matrix.example.package }}/${{ matrix.example.issue }}.json
+        run: |
+          uv run --no-project --python 3.12 python - <<'PY'
+          import json, os
+          row = lambda d: json.load(open(f"{d}/{os.environ['REC']}", encoding="utf-8"))["outcome"]
+          new, old = row("fixwatch-out"), row("examples/results")
+          diff = {v: (o, new.get(v)) for v, o in old.items() if new.get(v) != o}
+          print(f"{len(old) - len(diff)} of {len(old)} releases match {diff or ''}")
+          raise SystemExit(bool(diff))
+          PY
