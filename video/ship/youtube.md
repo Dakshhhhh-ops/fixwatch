@@ -6,6 +6,10 @@ Fixwatch: which "awaiting release" fixes already shipped (Cortensor Hackathon #5
 ## Description
 OpenMinion keeps an issue open under "awaiting release" until someone accepts its fix from a published package, so a builder can't tell whether the wheel they installed already has it. Fixwatch runs one check per issue on every openminion wheel since the issue was reported (sha256-checked against PyPI, 3 runs per wheel, with an older wheel as the control) and shows that all 53 checkable fixes have already shipped. An OpenMinion agent also writes its own checks: on gpt-4.1-mini it proved 3 of 5 issues, each confirmed by plain code. Two SDK bugs found along the way (openminion#1258, #1259) were confirmed by the maintainer.
 
+Added after this film was recorded (18 Dec 2026):
+- fixwatch triage: one OpenMinion agent hands its evidence to a second one with typed output, decides if an issue can close, and stores the answer in memory. Plain code checks every field. On gpt-4.1-mini it ran on #384, #474 and #478, and all three stay open because their checklists are not finished.
+- openminion#1284: file.search skips files over 200,000 bytes and reports no match. Confirmed by the maintainer, with a tested fix proposal posted: https://github.com/openminion/openminion/issues/1284
+
 Live dashboard: https://dakshhhhh-ops.github.io/fixwatch/
 Code: https://github.com/Dakshhhhh-ops/fixwatch
 Submission PR (Cortensor Hackathon #5): https://github.com/cortensor/community-projects/pull/210
