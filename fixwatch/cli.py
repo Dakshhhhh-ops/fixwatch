@@ -319,7 +319,12 @@ def cmd_doctor(a) -> None:
 
 
 def cmd_ask(a) -> None:
-    from .ask import ask
+    from .ask import ask, ask_scan
+    if bool(a.package) != bool(a.version):
+        raise SystemExit("--package and --version go together")
+    if a.package:
+        preflight(a.agent)
+        raise SystemExit(0 if ask_scan(a.package, a.issue, a.version, a.out, a.agent)["status"] == "ACCEPTED" else 1)
     raise SystemExit(0 if ask(int(a.issue), a.agent)["status"] == "ACCEPTED" else 1)
 
 
@@ -373,6 +378,9 @@ def main() -> None:
     sub.add_parser("doctor", help="openminion doctor in each cached venv -> data/diagnostics.json").set_defaults(fn=cmd_doctor)
     q = sub.add_parser("ask", help="one question to an agent over the results; its answer is checked")
     q.add_argument("--issue", required=True)
+    q.add_argument("--package", help="ask about a saved scan of any package instead, with --version")
+    q.add_argument("--version", help="the release you use: does the bug hit it, what broke it, where to move")
+    q.add_argument("--out", type=Path, default=Path("fixwatch-out"), help="folder the scan was saved in (examples/results is searched too)")
     q.add_argument("--agent", help="OpenMinion agent id (default profile if omitted)")
     q.set_defaults(fn=cmd_ask)
     for name, fn, text in (("scan", cmd_scan, "any PyPI package: run one check script on every release, no model"),
