@@ -324,7 +324,8 @@ def cmd_ask(a) -> None:
         raise SystemExit("--package and --version go together")
     if a.package:
         preflight(a.agent)
-        raise SystemExit(0 if ask_scan(a.package, a.issue, a.version, a.out, a.agent)["status"] == "ACCEPTED" else 1)
+        got = ask_scan(a.package, a.issue, a.version, a.out, a.agent, then=a.then)
+        raise SystemExit(0 if len(got) == 1 + len(a.then) and all(g["status"] == "ACCEPTED" for g in got) else 1)
     raise SystemExit(0 if ask(int(a.issue), a.agent)["status"] == "ACCEPTED" else 1)
 
 
@@ -380,6 +381,7 @@ def main() -> None:
     q.add_argument("--issue", required=True)
     q.add_argument("--package", help="ask about a saved scan of any package instead, with --version")
     q.add_argument("--version", help="the release you use: does the bug hit it, what broke it, where to move")
+    q.add_argument("--then", action="append", default=[], metavar="VERSION", help="with --package: ask about this release next, on the same thread (repeatable)")
     q.add_argument("--out", type=Path, default=Path("fixwatch-out"), help="folder the scan was saved in (examples/results is searched too)")
     q.add_argument("--agent", help="OpenMinion agent id (default profile if omitted)")
     q.set_defaults(fn=cmd_ask)

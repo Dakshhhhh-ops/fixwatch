@@ -42,11 +42,11 @@ def answer_line(reply: str, issue: int | str) -> str:
     return ""
 
 
-def run_question(agent, question: str, calls: list, usage: dict, failures: list, say):
+def run_question(agent, question: str, calls: list, usage: dict, failures: list, say, **run_args):
     """One question, sent again after a provider error or when the SDK turned the first tool call down."""
     for left in (3, 2, 1, 0):
         try:
-            result = agent.run(question, timeout_seconds=1800)
+            result = agent.run(question, timeout_seconds=1800, **run_args)
         except ProviderError as e:  # the SDK never retries the Cortensor Portal; the only tool here is read-only
             failures.append(f"provider error: {e.code}")
             if not left or e.code == "AUTH_ERROR":
@@ -104,6 +104,8 @@ If a tool has a `task_update` argument, `objective` is required in it. On your f
 {"operation": "start", "expected_revision": 0, "objective": "Answer the question", "user_quote": "does it have the bug"}"""
 LINE_AGAIN = "Do not call any tool. From the scan in this conversation, reply with the one line about #{0} and {1} in the form you were given."
 SCAN_QUESTION = "I use {0} {1}: does it have the bug from issue #{2}, which release broke it, and which release should I move to?"
+FOLLOW_UP = ("And if I use {0} instead? Look for {0} in bug_on and in fixed_on; in neither means not tested. "
+             "Reply with the one line about #{1} and {0} in the same form.")
 SCAN_LINE = re.compile(r"- #(\S+): (\S+) is (affected|not affected|not tested); broke in (\S+); move to (\S+?)\.?")
 
 
@@ -139,14 +141,16 @@ def check_scan_line(line: str, want: tuple) -> list[str]:
     return [f"{n}: {got}, the scan says {w}" for n, got, w in zip(names, m.groups(), want) if got != w]
 
 
-def ask_scan(package: str, issue: str, version: str, out: Path, agent_id: str | None = None, say=print) -> dict:
-    if not FINAL.fullmatch(version):
-        raise SystemExit(f"not a release number: {version!r}")
+def ask_scan(package: str, issue: str, version: str, out: Path, agent_id: str | None = None, say=print, then=()) -> list[dict]:
+    """One answer for `version`, then one for each release in `then`, asked on the same thread."""
+    for v in (version, *then):
+        if not FINAL.fullmatch(v):
+            raise SystemExit(f"not a release number: {v!r}")
     path = find_scan(package, issue, out)
     rec = json.loads(path.read_text(encoding="utf-8"))
     if "outcome" not in rec:
         raise SystemExit(f"{path} has no scan: the gate refused that check")
-    facts, calls, failures, usage = scan_facts(rec), [], [], {k: 0 for k in USAGE_KEYS}
+    facts, calls, answers, thread, read = scan_facts(rec), [], [], {}, False
 
     @tool(min_scope="READ_ONLY", idempotent=True,
           description="The stored scan for this issue: the releases that show the bug, the ones that do not, where it broke, "
@@ -155,40 +159,48 @@ def ask_scan(package: str, issue: str, version: str, out: Path, agent_id: str | 
         calls.append("read_scan()")
         return facts
 
-    t0, reply, reasons, line = time.time(), "", [], ""
     hold_turns_longer()
     say(f"agent: OpenMinion Agent, one READ_ONLY tool (read_scan)   question: {rec['package']} {version}, #{issue}")
-    try:
-        with Agent(instructions=SCAN_INSTRUCTIONS, tools=[read_scan], agent_id=agent_id,
-                   session_id=f"fixwatch-ask-{issue}-{time.time_ns()}") as agent:
-            result = run_question(agent, SCAN_QUESTION.format(rec["package"], version, issue), calls, usage, failures, say)
-            reply = result.text
-            if calls and not answer_line(reply, issue):
-                # the SDK swaps the answer of a tool turn for "closure judgment unavailable" when its judge fails; the
-                # thread keeps the scan, so the line is asked for once more without a tool
-                failures.append(f"no answer line: {scrub(reply).strip()[:200]}")
-                say("the SDK dropped the answer, asking for it again on the same thread")
-                result = agent.run(LINE_AGAIN.format(issue, version), thread_id=result.thread_id, timeout_seconds=1800)
-                add_usage(usage, result.stats)
-                reply = result.text
-    except ProviderError as e:
-        reply = f"provider error: {e.code}"
-    except Exception as e:  # report a crash inside the turn instead of hiding it
-        reply = f"error: {type(e).__name__}: {e}"
-    line = answer_line(reply, issue)
-    want = expected(facts, issue, version)
-    reasons = check_scan_line(line, want)
-    if not calls:
-        reasons.append("the agent never read the scan")
-    status = "REJECTED" if reasons else "ACCEPTED"
-    say(f"model answer: {scrub(line or reply).strip()}")
-    say(f"check against {path.name}: {status}" + (f" ({'; '.join(reasons)})" if reasons else ""))
-    if reasons:
-        say("the scan itself says: #{}: {} is {}; broke in {}; move to {}".format(*want))
-    got = {"at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "package": rec["package"], "issue": issue, "version": version,
-           "status": status, "reasons": reasons, "reply": scrub(reply), "tool_calls": calls, "failures": failures,
-           "model": configured_model(agent_id), "usage": usage, "seconds": round(time.time() - t0, 1)}
-    out.mkdir(parents=True, exist_ok=True)
-    with (out / "ask.jsonl").open("a", encoding="utf-8", newline="\n") as f:
-        f.write(json.dumps(got, ensure_ascii=False) + "\n")
-    return got
+    with Agent(instructions=SCAN_INSTRUCTIONS, tools=[read_scan], agent_id=agent_id,
+               session_id=f"fixwatch-ask-{issue}-{time.time_ns()}") as agent:
+        for v in (version, *then):
+            calls.clear()
+            t0, failures, usage = time.time(), [], {k: 0 for k in USAGE_KEYS}
+            question = FOLLOW_UP.format(v, issue) if thread else SCAN_QUESTION.format(rec["package"], v, issue)
+            follow_up = bool(thread)
+            try:
+                result = run_question(agent, question, calls, usage, failures, say, **thread)
+                thread = {"thread_id": result.thread_id}
+                reply, read = result.text, read or bool(calls)
+                if read and not answer_line(reply, issue):
+                    # the SDK swaps the answer of a tool turn for "closure judgment unavailable" when its judge fails; the
+                    # thread keeps the scan, so the line is asked for once more without a tool
+                    failures.append(f"no answer line: {scrub(reply).strip()[:200]}")
+                    say("the SDK dropped the answer, asking for it again on the same thread")
+                    result = agent.run(LINE_AGAIN.format(issue, v), timeout_seconds=1800, **thread)
+                    add_usage(usage, result.stats)
+                    reply = result.text
+            except ProviderError as e:
+                reply = f"provider error: {e.code}"
+            except Exception as e:  # report a crash inside the turn instead of hiding it
+                reply = f"error: {type(e).__name__}: {e}"
+            line = answer_line(reply, issue)
+            want = expected(facts, issue, v)
+            reasons = check_scan_line(line, want)
+            if not read:
+                reasons.append("the agent never read the scan")
+            status = "REJECTED" if reasons else "ACCEPTED"
+            say(f"model answer: {scrub(line or reply).strip()}")
+            say(f"check against {path.name}: {status}" + (f" ({'; '.join(reasons)})" if reasons else ""))
+            if reasons:
+                say("the scan itself says: #{}: {} is {}; broke in {}; move to {}".format(*want))
+            got = {"at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "package": rec["package"], "issue": issue, "version": v,
+                   "follow_up": follow_up, "status": status, "reasons": reasons, "reply": scrub(reply), "tool_calls": list(calls),
+                   "failures": failures, "model": configured_model(agent_id), "usage": usage, "seconds": round(time.time() - t0, 1)}
+            out.mkdir(parents=True, exist_ok=True)
+            with (out / "ask.jsonl").open("a", encoding="utf-8", newline="\n") as f:
+                f.write(json.dumps(got, ensure_ascii=False) + "\n")
+            answers.append(got)
+            if not thread:
+                break  # nothing to follow up on
+    return answers

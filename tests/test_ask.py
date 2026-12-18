@@ -43,7 +43,8 @@ def scan(monkeypatch, tmp_path):
     monkeypatch.setattr(ask.time, "sleep", lambda s: None)
     (tmp_path / "Demo").mkdir()
     (tmp_path / "Demo" / "7.json").write_text(json.dumps({"package": "Demo", "outcome": ROW}))
-    w.ask = lambda version="1.1": ask.ask_scan("demo", "7", version, tmp_path, say=lambda s: None)
+    w.ask_all = lambda *versions: ask.ask_scan("demo", "7", versions[0], tmp_path, say=lambda s: None, then=versions[1:])
+    w.ask = lambda version="1.1": w.ask_all(version)[0]
     w.log = tmp_path / "ask.jsonl"
     return w
 
@@ -95,6 +96,23 @@ def test_an_answer_the_sdk_dropped_is_asked_for_once_on_the_same_thread(scan):
     assert (got["status"], scan.threads, len(got["failures"])) == ("ACCEPTED", [None, "t1"], 1)
     scan.replies, scan.sent, scan.threads = [GOOD.replace("1.10", "1.2"), GOOD], [], []
     assert scan.ask()["status"] == "REJECTED" and len(scan.sent) == 1  # a wrong answer gets no second chance
+
+
+def test_a_follow_up_goes_on_the_same_thread_and_gets_the_same_check(scan):
+    scan.replies = [GOOD, "- #7: 1.10 is not affected; broke in 1.1; move to none", GOOD]
+    got = scan.ask_all("1.1", "1.10", "1.5")
+    assert [g["status"] for g in got] == ["ACCEPTED", "ACCEPTED", "REJECTED"]  # the last one repeats the first answer
+    assert scan.threads == [None, "t1", "t1"] and [g["follow_up"] for g in got] == [False, True, True]
+    assert len(scan.log.read_text().splitlines()) == 3
+
+
+def test_a_follow_up_needs_a_first_answer_but_not_a_second_tool_call(scan):
+    scan.replies = [ask.ProviderError("x", code="AUTH_ERROR")]
+    assert len(scan.ask_all("1.1", "1.10")) == 1
+    scan.replies, scan.sent = [GOOD, "- #7: 1.10 is not affected; broke in 1.1; move to none"], []
+    real = ask.Agent.run
+    ask.Agent.run = lambda self, text, **k: (setattr(scan, "read", "thread_id" not in k), real(self, text, **k))[1]
+    assert [(g["status"], len(g["tool_calls"])) for g in scan.ask_all("1.1", "1.10")] == [("ACCEPTED", 1), ("ACCEPTED", 0)]
 
 
 def test_a_path_is_never_built_from_the_arguments(scan, tmp_path):
