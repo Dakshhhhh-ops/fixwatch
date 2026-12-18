@@ -22,16 +22,33 @@ jobs:
 
       - name: Install
         run: |
-          uv venv
-          uv pip install -e . pytest
+          uv sync --locked --extra test
 
       - name: Tests
         run: .venv/bin/python -m pytest -q tests
+
+      - name: Replay saved triage runs (no model)
+        run: .venv/bin/python -m fixwatch.cli triage --replay
+
+      - name: Verify one stored result
+        run: .venv/bin/python -m fixwatch.cli verify
+
+      - name: Extractor gate keeps the proved checks and refuses the cheats
+        run: |
+          gate() { .venv/bin/python -m fixwatch.cli gate "$1" --version "$2" --auto-approve; }
+          for x in "752 0.1.21" "857 0.1.24" "950 0.1.25"; do set -- $x; echo "## $1"; gate "checks/agent/$1.py" "$2"; done
+          for f in tests/cheats/*.py; do echo "## $f"; (gate "$f" 0.1.25 || true) | tee out.txt; grep -q "^REFUSED: " out.txt; done
 
       - name: Golden matrix
         run: |
           rm -rf results/golden  # fresh Linux run, not cells resumed from a committed Windows run
           .venv/bin/python -m fixwatch.cli matrix --source golden --repeats 3
+
+      - name: Agent-written checks on every release
+        run: |
+          rm -rf results/agent
+          .venv/bin/python -m fixwatch.cli matrix --source agent --repeats 3
+          .venv/bin/python -m fixwatch.cli agree
 
       - name: Report
         if: always()
@@ -44,9 +61,10 @@ jobs:
           path: |
             results/
             REPORT_GOLDEN.md
+            AGREEMENT.md
 
   blocks:
-    # one job per building block, in parallel: 36 probes x every wheel from 0.1.10 is too slow for one job
+    # one job per building block, in parallel: 37 probes x every wheel from 0.1.10 is too slow for one job
     runs-on: ubuntu-latest
     timeout-minutes: 180
     strategy:
@@ -62,8 +80,7 @@ jobs:
 
       - name: Install
         run: |
-          uv venv
-          uv pip install -e .
+          uv sync --locked
 
       - name: Probes
         run: |
@@ -97,8 +114,7 @@ jobs:
 
       - name: Report
         run: |
-          uv venv
-          uv pip install -e .
+          uv sync --locked
           .venv/bin/python -m fixwatch.cli report --source blocks
 
       - uses: actions/upload-artifact@v4
