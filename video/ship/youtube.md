@@ -10,6 +10,7 @@ OpenMinion keeps an issue open under "awaiting release" until someone accepts it
 
 Not shown in the film (18 and 19 Dec 2026):
 - It works on any PyPI package now: fixwatch scan runs a check on every release, and fixwatch issue has an OpenMinion agent write the check from a GitHub issue. Tried on click, Python-Markdown and marshmallow.
+- fixwatch issue now has a reviewer: an OpenMinion subagent that can only veto a check that tests a different bug from the reported one. On gpt-4.1-mini it vetoed 6 of 6 wrong scripts in a small test; the README has the full numbers.
 - fixwatch triage: one OpenMinion agent hands its evidence to a second one with typed output, decides if an issue can close, and stores the answer in memory. Plain code checks every field. On gpt-4.1-mini it ran on #384, #474 and #478, and all three stay open because their checklists are not finished.
 - openminion#1284: file.search skips files over 200,000 bytes and reports no match. Confirmed by the maintainer, with a tested fix proposal posted: https://github.com/openminion/openminion/issues/1284
 
