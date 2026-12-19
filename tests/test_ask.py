@@ -1,4 +1,5 @@
 import json
+import re
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -23,7 +24,7 @@ GOOD = "- #7: 1.1 is affected; broke in 1.1; move to 1.10"
 @pytest.fixture
 def scan(monkeypatch, tmp_path):
     """A saved scan and an agent that reads it, then gives canned replies."""
-    w = SimpleNamespace(replies=[GOOD], sent=[], read=True, seen=None, threads=[])
+    w = SimpleNamespace(replies=[GOOD], sent=[], read=True, arg=None, seen=[], threads=[])
 
     class FakeAgent:
         agent_id = None
@@ -37,7 +38,7 @@ def scan(monkeypatch, tmp_path):
             if isinstance(a, Exception):
                 raise a
             if w.read:
-                w.seen = getattr(self.tool, "func", self.tool)()
+                w.seen.append(getattr(self.tool, "func", self.tool)(version=w.arg or re.search(r"\d+(\.\d+)+", text)[0]))
             return SimpleNamespace(text=a, stats={"llm_calls": 2}, thread_id="t1")
     monkeypatch.setattr(ask, "Agent", FakeAgent)
     monkeypatch.setattr(ask.time, "sleep", lambda s: None)
@@ -51,8 +52,8 @@ def scan(monkeypatch, tmp_path):
 
 def test_a_right_answer_is_accepted_and_kept(scan):
     got = scan.ask()
-    assert (got["status"], got["usage"]["llm_calls"], got["tool_calls"]) == ("ACCEPTED", 2, ["read_scan()"])
-    assert scan.seen["first_release_without_the_bug"] == "1.10"  # not 1.2: the bug came back in 1.3
+    assert (got["status"], got["usage"]["llm_calls"], got["tool_calls"]) == ("ACCEPTED", 2, ["read_scan(1.1)"])
+    assert scan.seen == [{"package": "Demo", "row": GOOD[2:]}]  # move to 1.10, not 1.2: the bug came back in 1.3
     assert json.loads(scan.log.read_text())["status"] == "ACCEPTED"
 
 
@@ -71,6 +72,21 @@ def test_an_unscanned_version_must_get_not_tested(scan, version):
     assert scan.ask(version)["status"] == "REJECTED"
     scan.replies = [f"- #7: {version} is not tested; broke in 1.1; move to none"]
     assert scan.ask(version)["status"] == "ACCEPTED"
+    assert scan.seen[-1]["row"] == scan.replies[0][2:]
+
+
+@pytest.mark.parametrize("arg", ["1.2", "the one I use"])
+def test_a_right_line_after_looking_up_something_else_is_rejected(scan, arg):
+    scan.arg = arg
+    got = scan.ask()
+    assert got["tool_calls"] == [f"read_scan({arg})"] and got["reasons"] == ["the agent never looked up 1.1 in the scan"]
+
+
+def test_the_check_does_not_trust_the_row_the_tool_returned(scan, monkeypatch):
+    monkeypatch.setattr(ask, "ROW", "#{}: {} is not affected; broke in 1.1; move to none")
+    scan.replies = ["- #7: 1.1 is not affected; broke in 1.1; move to none"]
+    got = scan.ask()
+    assert scan.seen[0]["row"] == scan.replies[0][2:] and got["status"] == "REJECTED"
 
 
 def test_a_rejected_answer_is_followed_by_what_the_scan_says(tmp_path, scan):
@@ -87,7 +103,7 @@ def test_a_provider_error_is_retried_then_rejected(scan):
 
 def test_a_right_line_without_reading_the_scan_is_rejected(scan):
     scan.read = False
-    assert scan.ask()["reasons"] == ["the agent never read the scan"]
+    assert scan.ask()["reasons"] == ["the agent never looked up 1.1 in the scan"]
 
 
 def test_an_answer_the_sdk_dropped_is_asked_for_once_on_the_same_thread(scan):
@@ -106,13 +122,13 @@ def test_a_follow_up_goes_on_the_same_thread_and_gets_the_same_check(scan):
     assert len(scan.log.read_text().splitlines()) == 3
 
 
-def test_a_follow_up_needs_a_first_answer_but_not_a_second_tool_call(scan):
+def test_a_follow_up_needs_a_first_answer_and_its_own_lookup(scan):
     scan.replies = [ask.ProviderError("x", code="AUTH_ERROR")]
     assert len(scan.ask_all("1.1", "1.10")) == 1
     scan.replies, scan.sent = [GOOD, "- #7: 1.10 is not affected; broke in 1.1; move to none"], []
     real = ask.Agent.run
     ask.Agent.run = lambda self, text, **k: (setattr(scan, "read", "thread_id" not in k), real(self, text, **k))[1]
-    assert [(g["status"], len(g["tool_calls"])) for g in scan.ask_all("1.1", "1.10")] == [("ACCEPTED", 1), ("ACCEPTED", 0)]
+    assert [(g["status"], len(g["tool_calls"])) for g in scan.ask_all("1.1", "1.10")] == [("ACCEPTED", 1), ("REJECTED", 0)]
 
 
 def test_a_path_is_never_built_from_the_arguments(scan, tmp_path):

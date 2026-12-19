@@ -92,20 +92,19 @@ def ask(issue: int, agent_id: str | None = None, say=print) -> dict:
 
 
 EXAMPLES = Path(__file__).resolve().parent.parent / "examples" / "results"
-SCAN_INSTRUCTIONS = """Does a bug hit the release someone uses? Call read_scan, then reply with one line in this form, then the
+SCAN_INSTRUCTIONS = """Does a bug hit the release someone uses? Call read_scan(version=<that release>), then reply with one line in this form, then the
 status line the SDK asks for, and nothing else:
 - #<issue>: <version> is <affected|not affected|not tested>; broke in <version|unknown>; move to <version|none>
 <finalization_status>{"status":"final_answer","reasoning":"answered from read_scan"}</finalization_status>
-affected: the release is in bug_on. not affected: it is in fixed_on. not tested: it is in neither
-list. Then nobody ran it, so the answer is not tested even when the releases before and after it are known.
-broke in: broke_in, or unknown when null. move to: first_release_without_the_bug for an affected release. For not affected and for not tested it is none.
-Copy every version, never guess. If you are asked for a `final_answer`, copy the line into it unchanged.
+Copy the row read_scan returns word for word, never guess. not tested means nobody ran that release, so it stays not tested even when
+the releases before and after it are known. For every other release you are asked about, call read_scan again with that release. If you are asked for a `final_answer`, copy the line into it unchanged.
 If a tool has a `task_update` argument, `objective` is required in it. On your first call send exactly:
 {"operation": "start", "expected_revision": 0, "objective": "Answer the question", "user_quote": "does it have the bug"}"""
 LINE_AGAIN = "Do not call any tool. From the scan in this conversation, reply with the one line about #{0} and {1} in the form you were given."
 SCAN_QUESTION = "I use {0} {1}: does it have the bug from issue #{2}, which release broke it, and which release should I move to?"
-FOLLOW_UP = ("And if I use {0} instead? Look for {0} in bug_on and in fixed_on; in neither means not tested. "
-             "Reply with the one line about #{1} and {0} in the same form.")
+FOLLOW_UP = ("And if I use {0} instead? Call read_scan with version {0}, then "
+             "reply with the one line about #{1} and {0} in the same form.")
+ROW = "#{}: {} is {}; broke in {}; move to {}"
 SCAN_LINE = re.compile(r"- #(\S+): (\S+) is (affected|not affected|not tested); broke in (\S+); move to (\S+?)\.?")
 
 
@@ -119,7 +118,7 @@ def find_scan(package: str, issue: str, out: Path) -> Path:
 
 
 def scan_facts(rec: dict) -> dict:
-    """The stored scan, short enough for a tool result (the SDK cuts a list after 16 items, so versions are one string)."""
+    """What the stored scan shows, as plain code reads it."""
     row = rec["outcome"]
     on = {o: [v for v, x in row.items() if x == o] for o in ("BUG", "FIXED")}
     after = [v for v in row if not on["BUG"] or list(row).index(v) > list(row).index(on["BUG"][-1])]  # a bug can come back
@@ -142,7 +141,11 @@ def check_scan_line(line: str, want: tuple) -> list[str]:
 
 
 def ask_scan(package: str, issue: str, version: str, out: Path, agent_id: str | None = None, say=print, then=()) -> list[dict]:
-    """One answer for `version`, then one for each release in `then`, asked on the same thread."""
+    """One answer for `version`, then one for each release in `then`, asked on the same thread.
+
+    The tool hands the agent the finished row of the release it asks for: the agent looks it up and reports it, it does not work it
+    out. Given the whole scan instead, gpt-4.1-mini got 0 of 8 unscanned releases right (measure/ask-openai/ask.jsonl).
+    """
     for v in (version, *then):
         if not FINAL.fullmatch(v):
             raise SystemExit(f"not a release number: {v!r}")
@@ -150,14 +153,16 @@ def ask_scan(package: str, issue: str, version: str, out: Path, agent_id: str | 
     rec = json.loads(path.read_text(encoding="utf-8"))
     if "outcome" not in rec:
         raise SystemExit(f"{path} has no scan: the gate refused that check")
-    facts, calls, answers, thread, read = scan_facts(rec), [], [], {}, False
+    facts, calls, answers, thread, read = scan_facts(rec), [], [], {}, set()  # read: the releases the agent looked up
 
     @tool(min_scope="READ_ONLY", idempotent=True,
-          description="The stored scan for this issue: the releases that show the bug, the ones that do not, where it broke, "
-                      "and the first release after it without the bug. A release in neither list was not tested.")
-    def read_scan() -> dict:
-        calls.append("read_scan()")
-        return facts
+          description="What the stored scan for this issue says about one release. version: the release, for example 1.2.3.")
+    def read_scan(version: str) -> dict:
+        calls.append(f"read_scan({version})")
+        if not FINAL.fullmatch(version):
+            return {"error": "version must be one release number, for example 1.2.3"}
+        read.add(version)
+        return {"package": rec["package"], "row": ROW.format(*expected(facts, issue, version))}
 
     hold_turns_longer()
     say(f"agent: OpenMinion Agent, one READ_ONLY tool (read_scan)   question: {rec['package']} {version}, #{issue}")
@@ -171,8 +176,8 @@ def ask_scan(package: str, issue: str, version: str, out: Path, agent_id: str | 
             try:
                 result = run_question(agent, question, calls, usage, failures, say, **thread)
                 thread = {"thread_id": result.thread_id}
-                reply, read = result.text, read or bool(calls)
-                if read and not answer_line(reply, issue):
+                reply = result.text
+                if v in read and not answer_line(reply, issue):
                     # the SDK swaps the answer of a tool turn for "closure judgment unavailable" when its judge fails; the
                     # thread keeps the scan, so the line is asked for once more without a tool
                     failures.append(f"no answer line: {scrub(reply).strip()[:200]}")
@@ -187,13 +192,13 @@ def ask_scan(package: str, issue: str, version: str, out: Path, agent_id: str | 
             line = answer_line(reply, issue)
             want = expected(facts, issue, v)
             reasons = check_scan_line(line, want)
-            if not read:
-                reasons.append("the agent never read the scan")
+            if v not in read:
+                reasons.append(f"the agent never looked up {v} in the scan")
             status = "REJECTED" if reasons else "ACCEPTED"
             say(f"model answer: {scrub(line or reply).strip()}")
             say(f"check against {path.name}: {status}" + (f" ({'; '.join(reasons)})" if reasons else ""))
             if reasons:
-                say("the scan itself says: #{}: {} is {}; broke in {}; move to {}".format(*want))
+                say(f"the scan itself says: {ROW.format(*want)}")
             got = {"at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "package": rec["package"], "issue": issue, "version": v,
                    "follow_up": follow_up, "status": status, "reasons": reasons, "reply": scrub(reply), "tool_calls": list(calls),
                    "failures": failures, "model": configured_model(agent_id), "usage": usage, "seconds": round(time.time() - t0, 1)}
