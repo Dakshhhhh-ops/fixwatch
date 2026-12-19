@@ -1,0 +1,179 @@
+{
+  "package": "Markdown",
+  "check": "1590.py",
+  "dependencies_before": "2026-11-27T00:00:00Z",
+  "host": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.12 (uv)",
+    "runner_python": "3.12.15"
+  },
+  "outcome": {
+    "3.8": "FIXED",
+    "3.8.1": "FIXED",
+    "3.8.2": "FIXED",
+    "3.9": "FIXED",
+    "3.10": "FIXED",
+    "3.10.1": "BUG",
+    "3.10.2": "FIXED",
+    "3.10.3": "FIXED",
+    "3.11": "FIXED",
+    "3.11.1": "FIXED",
+    "3.11.2": "FIXED",
+    "3.11.3": "FIXED",
+    "3.11.4": "FIXED"
+  },
+  "verdict": {
+    "verdict": "REGRESSED_THEN_FIXED",
+    "first_fixed_in": "3.10.2",
+    "regressed": {
+      "fixed_in": "3.8",
+      "broken_again_in": "3.10.1"
+    }
+  },
+  "install_errors": {},
+  "runs": {
+    "3.8": [
+      {
+        "version": "3.8",
+        "rc": 0,
+        "seconds": 0.95,
+        "stdout_tail": "FIXED: the whole table is there\n",
+        "stderr_tail": "",
+        "output_sha256": "95ba39ad0ca9c322",
+        "installed_sha256": null
+      }
+    ],
+    "3.8.1": [
+      {
+        "version": "3.8.1",
+        "rc": 0,
+        "seconds": 1.05,
+        "stdout_tail": "FIXED: the whole table is there\n",
+        "stderr_tail": "",
+        "output_sha256": "95ba39ad0ca9c322",
+        "installed_sha256": null
+      }
+    ],
+    "3.8.2": [
+      {
+        "version": "3.8.2",
+        "rc": 0,
+        "seconds": 1.12,
+        "stdout_tail": "FIXED: the whole table is there\n",
+        "stderr_tail": "",
+        "output_sha256": "95ba39ad0ca9c322",
+        "installed_sha256": null
+      }
+    ],
+    "3.9": [
+      {
+        "version": "3.9",
+        "rc": 0,
+        "seconds": 1.08,
+        "stdout_tail": "FIXED: the whole table is there\n",
+        "stderr_tail": "",
+        "output_sha256": "95ba39ad0ca9c322",
+        "installed_sha256": null
+      }
+    ],
+    "3.10": [
+      {
+        "version": "3.10",
+        "rc": 0,
+        "seconds": 1.05,
+        "stdout_tail": "FIXED: the whole table is there\n",
+        "stderr_tail": "",
+        "output_sha256": "95ba39ad0ca9c322",
+        "installed_sha256": null
+      }
+    ],
+    "3.10.1": [
+      {
+        "version": "3.10.1",
+        "rc": 1,
+        "seconds": 0.88,
+        "stdout_tail": "BUG: text lost: '<table>\\n</table>'\n",
+        "stderr_tail": "",
+        "output_sha256": "72b0c07e1944c349",
+        "installed_sha256": null
+      }
+    ],
+    "3.10.2": [
+      {
+        "version": "3.10.2",
+        "rc": 0,
+        "seconds": 1.11,
+        "stdout_tail": "FIXED: the whole table is there\n",
+        "stderr_tail": "",
+        "output_sha256": "95ba39ad0ca9c322",
+        "installed_sha256": null
+      }
+    ],
+    "3.10.3": [
+      {
+        "version": "3.10.3",
+        "rc": 0,
+        "seconds": 1.06,
+        "stdout_tail": "FIXED: the whole table is there\n",
+        "stderr_tail": "",
+        "output_sha256": "95ba39ad0ca9c322",
+        "installed_sha256": null
+      }
+    ],
+    "3.11": [
+      {
+        "version": "3.11",
+        "rc": 0,
+        "seconds": 1.02,
+        "stdout_tail": "FIXED: the whole table is there\n",
+        "stderr_tail": "",
+        "output_sha256": "95ba39ad0ca9c322",
+        "installed_sha256": null
+      }
+    ],
+    "3.11.1": [
+      {
+        "version": "3.11.1",
+        "rc": 0,
+        "seconds": 0.98,
+        "stdout_tail": "FIXED: the whole table is there\n",
+        "stderr_tail": "",
+        "output_sha256": "95ba39ad0ca9c322",
+        "installed_sha256": null
+      }
+    ],
+    "3.11.2": [
+      {
+        "version": "3.11.2",
+        "rc": 0,
+        "seconds": 1.03,
+        "stdout_tail": "FIXED: the whole table is there\n",
+        "stderr_tail": "",
+        "output_sha256": "95ba39ad0ca9c322",
+        "installed_sha256": null
+      }
+    ],
+    "3.11.3": [
+      {
+        "version": "3.11.3",
+        "rc": 0,
+        "seconds": 1.19,
+        "stdout_tail": "FIXED: the whole table is there\n",
+        "stderr_tail": "",
+        "output_sha256": "95ba39ad0ca9c322",
+        "installed_sha256": null
+      }
+    ],
+    "3.11.4": [
+      {
+        "version": "3.11.4",
+        "rc": 0,
+        "seconds": 1.11,
+        "stdout_tail": "FIXED: the whole table is there\n",
+        "stderr_tail": "",
+        "output_sha256": "95ba39ad0ca9c322",
+        "installed_sha256": null
+      }
+    ]
+  }
+}

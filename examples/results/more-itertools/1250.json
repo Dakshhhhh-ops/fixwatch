@@ -1,0 +1,104 @@
+{
+  "package": "more-itertools",
+  "check": "1250.py",
+  "dependencies_before": "2026-10-16T00:00:00Z",
+  "host": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.12 (uv)",
+    "runner_python": "3.12.15"
+  },
+  "outcome": {
+    "10.8.0": "BUG",
+    "11.0.0": "BUG",
+    "11.0.1": "BUG",
+    "11.0.2": "BUG",
+    "11.1.0": "BUG",
+    "11.2.0": "FIXED",
+    "11.2.1": "FIXED"
+  },
+  "verdict": {
+    "verdict": "FIXED",
+    "first_fixed_in": "11.2.0",
+    "regressed": null
+  },
+  "install_errors": {},
+  "runs": {
+    "10.8.0": [
+      {
+        "version": "10.8.0",
+        "rc": 1,
+        "seconds": 1.56,
+        "stdout_tail": "BUG: no error, got 3 items, the last one a map object\n",
+        "stderr_tail": "",
+        "output_sha256": "afff3acd848afadd",
+        "installed_sha256": null
+      }
+    ],
+    "11.0.0": [
+      {
+        "version": "11.0.0",
+        "rc": 1,
+        "seconds": 1.77,
+        "stdout_tail": "BUG: no error, got 3 items, the last one a map object\n",
+        "stderr_tail": "",
+        "output_sha256": "afff3acd848afadd",
+        "installed_sha256": null
+      }
+    ],
+    "11.0.1": [
+      {
+        "version": "11.0.1",
+        "rc": 1,
+        "seconds": 1.95,
+        "stdout_tail": "BUG: no error, got 3 items, the last one a map object\n",
+        "stderr_tail": "",
+        "output_sha256": "afff3acd848afadd",
+        "installed_sha256": null
+      }
+    ],
+    "11.0.2": [
+      {
+        "version": "11.0.2",
+        "rc": 1,
+        "seconds": 2.31,
+        "stdout_tail": "BUG: no error, got 3 items, the last one a map object\n",
+        "stderr_tail": "",
+        "output_sha256": "afff3acd848afadd",
+        "installed_sha256": null
+      }
+    ],
+    "11.1.0": [
+      {
+        "version": "11.1.0",
+        "rc": 1,
+        "seconds": 2.47,
+        "stdout_tail": "BUG: no error, got 3 items, the last one a map object\n",
+        "stderr_tail": "",
+        "output_sha256": "afff3acd848afadd",
+        "installed_sha256": null
+      }
+    ],
+    "11.2.0": [
+      {
+        "version": "11.2.0",
+        "rc": 0,
+        "seconds": 1.64,
+        "stdout_tail": "FIXED: TypeError: object of type 'int' has no len()\n",
+        "stderr_tail": "",
+        "output_sha256": "b46d265e5776e33f",
+        "installed_sha256": null
+      }
+    ],
+    "11.2.1": [
+      {
+        "version": "11.2.1",
+        "rc": 0,
+        "seconds": 1.83,
+        "stdout_tail": "FIXED: TypeError: object of type 'int' has no len()\n",
+        "stderr_tail": "",
+        "output_sha256": "b46d265e5776e33f",
+        "installed_sha256": null
+      }
+    ]
+  }
+}

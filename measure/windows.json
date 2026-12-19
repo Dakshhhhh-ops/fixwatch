@@ -1,0 +1,1035 @@
+{
+ "host": {
+  "os": "Windows-11-10.0.26300-SP0",
+  "python": "3.12 (uv)",
+  "runner_python": "3.12.15"
+ },
+ "runs": [
+  {
+   "source": "golden",
+   "issue": "1029",
+   "version": "0.1.25",
+   "linux": "BUG",
+   "here": "BUG",
+   "same": true,
+   "seconds": 6.38
+  },
+  {
+   "source": "golden",
+   "issue": "1029",
+   "version": "0.1.27",
+   "linux": "FIXED",
+   "here": "FIXED",
+   "same": true,
+   "seconds": 22.01
+  },
+  {
+   "source": "golden",
+   "issue": "384",
+   "version": "0.1.11",
+   "linux": "BUG",
+   "here": "BUG",
+   "same": true,
+   "seconds": 86.67
+  },
+  {
+   "source": "golden",
+   "issue": "384",
+   "version": "0.1.27",
+   "linux": "FIXED",
+   "here": "FIXED",
+   "same": true,
+   "seconds": 86.75
+  },
+  {
+   "source": "golden",
+   "issue": "474",
+   "version": "0.1.24",
+   "linux": "BUG",
+   "here": "BUG",
+   "same": true,
+   "seconds": 82.45
+  },
+  {
+   "source": "golden",
+   "issue": "474",
+   "version": "0.1.27",
+   "linux": "FIXED",
+   "here": "FIXED",
+   "same": true,
+   "seconds": 66.92
+  },
+  {
+   "source": "golden",
+   "issue": "478",
+   "version": "0.1.23",
+   "linux": "BUG",
+   "here": "BUG",
+   "same": true,
+   "seconds": 12.12
+  },
+  {
+   "source": "golden",
+   "issue": "478",
+   "version": "0.1.27",
+   "linux": "FIXED",
+   "here": "FIXED",
+   "same": true,
+   "seconds": 10.33
+  },
+  {
+   "source": "golden",
+   "issue": "483",
+   "version": "0.1.23",
+   "linux": "BUG",
+   "here": "BUG",
+   "same": true,
+   "seconds": 5.55
+  },
+  {
+   "source": "golden",
+   "issue": "483",
+   "version": "0.1.27",
+   "linux": "FIXED",
+   "here": "FIXED",
+   "same": true,
+   "seconds": 4.95
+  },
+  {
+   "source": "golden",
+   "issue": "484",
+   "version": "0.1.23",
+   "linux": "BUG",
+   "here": "BUG",
+   "same": true,
+   "seconds": 1.56
+  },
+  {
+   "source": "golden",
+   "issue": "484",
+   "version": "0.1.27",
+   "linux": "FIXED",
+   "here": "FIXED",
+   "same": true,
+   "seconds": 1.81
+  },
+  {
+   "source": "golden",
+   "issue": "490",
+   "version": "0.1.17",
+   "linux": "BUG",
+   "here": "BUG",
+   "same": true,
+   "seconds": 3.62
+  },
+  {
+   "source": "golden",
+   "issue": "490",
+   "version": "0.1.27",
+   "linux": "FIXED",
+   "here": "FIXED",
+   "same": true,
+   "seconds": 3.01
+  },
+  {
+   "source": "golden",
+   "issue": "492",
+   "version": "0.1.24",
+   "linux": "BUG",
+   "here": "BUG",
+   "same": true,
+   "seconds": 1.31
+  },
+  {
+   "source": "golden",
+   "issue": "492",
+   "version": "0.1.27",
+   "linux": "FIXED",
+   "here": "FIXED",
+   "same": true,
+   "seconds": 1.22
+  },
+  {
+   "source": "golden",
+   "issue": "556",
+   "version": "0.1.17",
+   "linux": "BUG",
+   "here": "BUG",
+   "same": true,
+   "seconds": 129.27
+  },
+  {
+   "source": "golden",
+   "issue": "556",
+   "version": "0.1.27",
+   "linux": "FIXED",
+   "here": "FIXED",
+   "same": true,
+   "seconds": 123.92
+  },
+  {
+   "source": "golden",
+   "issue": "557",
+   "version": "0.1.16",
+   "linux": "BUG",
+   "here": "BUG",
+   "same": true,
+   "seconds": 59.89
+  },
+  {
+   "source": "golden",
+   "issue": "557",
+   "version": "0.1.27",
+   "linux": "FIXED",
+   "here": "FIXED",
+   "same": true,
+   "seconds": 40.06
+  },
+  {
+   "source": "golden",
+   "issue": "564",
+   "version": "0.1.17",
+   "linux": "BUG",
+   "here": "BUG",
+   "same": true,
+   "seconds": 4.25
+  },
+  {
+   "source": "golden",
+   "issue": "564",
+   "version": "0.1.27",
+   "linux": "FIXED",
+   "here": "FIXED",
+   "same": true,
+   "seconds": 13.94
+  },
+  {
+   "source": "golden",
+   "issue": "602",
+   "version": "0.1.22",
+   "linux": "BUG",
+   "here": "BUG",
+   "same": true,
+   "seconds": 57.2
+  },
+  {
+   "source": "golden",
+   "issue": "602",
+   "version": "0.1.27",
+   "linux": "FIXED",
+   "here": "FIXED",
+   "same": true,
+   "seconds": 49.41
+  },
+  {
+   "source": "golden",
+   "issue": "612",
+   "version": "0.1.24",
+   "linux": "BUG",
+   "here": "BUG",
+   "same": true,
+   "seconds": 14.78
+  },
+  {
+   "source": "golden",
+   "issue": "612",
+   "version": "0.1.27",
+   "linux": "FIXED",
+   "here": "FIXED",
+   "same": true,
+   "seconds": 16.03
+  },
+  {
+   "source": "golden",
+   "issue": "639",
+   "version": "0.1.23",
+   "linux": "BUG",
+   "here": "BUG",
+   "same": true,
+   "seconds": 2.94
+  },
+  {
+   "source": "golden",
+   "issue": "639",
+   "version": "0.1.27",
+   "linux": "FIXED",
+   "here": "FIXED",
+   "same": true,
+   "seconds": 2.75
+  },
+  {
+   "source": "golden",
+   "issue": "654",
+   "version": "0.1.23",
+   "linux": "BUG",
+   "here": "BUG",
+   "same": true,
+   "seconds": 3.31
+  },
+  {
+   "source": "golden",
+   "issue": "654",
+   "version": "0.1.27",
+   "linux": "FIXED",
+   "here": "FIXED",
+   "same": true,
+   "seconds": 3.19
+  },
+  {
+   "source": "golden",
+   "issue": "663",
+   "version": "0.1.23",
+   "linux": "BUG",
+   "here": "BUG",
+   "same": true,
+   "seconds": 3.22
+  },
+  {
+   "source": "golden",
+   "issue": "663",
+   "version": "0.1.27",
+   "linux": "FIXED",
+   "here": "FIXED",
+   "same": true,
+   "seconds": 3.19
+  },
+  {
+   "source": "golden",
+   "issue": "677",
+   "version": "0.1.23",
+   "linux": "BUG",
+   "here": "BUG",
+   "same": true,
+   "seconds": 3.66
+  },
+  {
+   "source": "golden",
+   "issue": "677",
+   "version": "0.1.27",
+   "linux": "FIXED",
+   "here": "FIXED",
+   "same": true,
+   "seconds": 3.72
+  },
+  {
+   "source": "golden",
+   "issue": "678",
+   "version": "0.1.20",
+   "linux": "BUG",
+   "here": "BUG",
+   "same": true,
+   "seconds": 12.41
+  },
+  {
+   "source": "golden",
+   "issue": "678",
+   "version": "0.1.27",
+   "linux": "FIXED",
+   "here": "FIXED",
+   "same": true,
+   "seconds": 7.47
+  },
+  {
+   "source": "golden",
+   "issue": "679",
+   "version": "0.1.23",
+   "linux": "BUG",
+   "here": "BUG",
+   "same": true,
+   "seconds": 8.26
+  },
+  {
+   "source": "golden",
+   "issue": "679",
+   "version": "0.1.27",
+   "linux": "FIXED",
+   "here": "FIXED",
+   "same": true,
+   "seconds": 8.81
+  },
+  {
+   "source": "golden",
+   "issue": "707",
+   "version": "0.1.23",
+   "linux": "BUG",
+   "here": "BUG",
+   "same": true,
+   "seconds": 28.22
+  },
+  {
+   "source": "golden",
+   "issue": "707",
+   "version": "0.1.27",
+   "linux": "FIXED",
+   "here": "FIXED",
+   "same": true,
+   "seconds": 21.99
+  },
+  {
+   "source": "golden",
+   "issue": "717",
+   "version": "0.1.23",
+   "linux": "BUG",
+   "here": "BUG",
+   "same": true,
+   "seconds": 30.66
+  },
+  {
+   "source": "golden",
+   "issue": "717",
+   "version": "0.1.27",
+   "linux": "FIXED",
+   "here": "FIXED",
+   "same": true,
+   "seconds": 27.83
+  },
+  {
+   "source": "golden",
+   "issue": "745",
+   "version": "0.1.21",
+   "linux": "BUG",
+   "here": "BUG",
+   "same": true,
+   "seconds": 2.59
+  },
+  {
+   "source": "golden",
+   "issue": "745",
+   "version": "0.1.27",
+   "linux": "FIXED",
+   "here": "FIXED",
+   "same": true,
+   "seconds": 2.42
+  },
+  {
+   "source": "golden",
+   "issue": "751",
+   "version": "0.1.24",
+   "linux": "BUG",
+   "here": "BUG",
+   "same": true,
+   "seconds": 14.97
+  },
+  {
+   "source": "golden",
+   "issue": "751",
+   "version": "0.1.27",
+   "linux": "FIXED",
+   "here": "FIXED",
+   "same": true,
+   "seconds": 14.76
+  },
+  {
+   "source": "golden",
+   "issue": "752",
+   "version": "0.1.22",
+   "linux": "BUG",
+   "here": "BUG",
+   "same": true,
+   "seconds": 2.99
+  },
+  {
+   "source": "golden",
+   "issue": "752",
+   "version": "0.1.27",
+   "linux": "FIXED",
+   "here": "FIXED",
+   "same": true,
+   "seconds": 3.22
+  },
+  {
+   "source": "golden",
+   "issue": "766",
+   "version": "0.1.22",
+   "linux": "BUG",
+   "here": "BUG",
+   "same": true,
+   "seconds": 1.45
+  },
+  {
+   "source": "golden",
+   "issue": "766",
+   "version": "0.1.27",
+   "linux": "FIXED",
+   "here": "FIXED",
+   "same": true,
+   "seconds": 1.61
+  },
+  {
+   "source": "golden",
+   "issue": "767",
+   "version": "0.1.22",
+   "linux": "BUG",
+   "here": "BUG",
+   "same": true,
+   "seconds": 4.28
+  },
+  {
+   "source": "golden",
+   "issue": "767",
+   "version": "0.1.27",
+   "linux": "FIXED",
+   "here": "FIXED",
+   "same": true,
+   "seconds": 16.75
+  },
+  {
+   "source": "golden",
+   "issue": "769",
+   "version": "0.1.22",
+   "linux": "BUG",
+   "here": "BUG",
+   "same": true,
+   "seconds": 22.72
+  },
+  {
+   "source": "golden",
+   "issue": "769",
+   "version": "0.1.27",
+   "linux": "FIXED",
+   "here": "FIXED",
+   "same": true,
+   "seconds": 23.12
+  },
+  {
+   "source": "golden",
+   "issue": "783",
+   "version": "0.1.23",
+   "linux": "BUG",
+   "here": "BUG",
+   "same": true,
+   "seconds": 14.44
+  },
+  {
+   "source": "golden",
+   "issue": "783",
+   "version": "0.1.27",
+   "linux": "FIXED",
+   "here": "FIXED",
+   "same": true,
+   "seconds": 8.55
+  },
+  {
+   "source": "golden",
+   "issue": "784",
+   "version": "0.1.23",
+   "linux": "BUG",
+   "here": "BUG",
+   "same": true,
+   "seconds": 7.76
+  },
+  {
+   "source": "golden",
+   "issue": "784",
+   "version": "0.1.27",
+   "linux": "FIXED",
+   "here": "FIXED",
+   "same": true,
+   "seconds": 7.25
+  },
+  {
+   "source": "golden",
+   "issue": "790",
+   "version": "0.1.23",
+   "linux": "BUG",
+   "here": "BUG",
+   "same": true,
+   "seconds": 6.94
+  },
+  {
+   "source": "golden",
+   "issue": "790",
+   "version": "0.1.27",
+   "linux": "FIXED",
+   "here": "FIXED",
+   "same": true,
+   "seconds": 7.12
+  },
+  {
+   "source": "golden",
+   "issue": "803",
+   "version": "0.1.23",
+   "linux": "BUG",
+   "here": "BUG",
+   "same": true,
+   "seconds": 9.25
+  },
+  {
+   "source": "golden",
+   "issue": "803",
+   "version": "0.1.27",
+   "linux": "FIXED",
+   "here": "FIXED",
+   "same": true,
+   "seconds": 9.39
+  },
+  {
+   "source": "golden",
+   "issue": "805",
+   "version": "0.1.24",
+   "linux": "BUG",
+   "here": "BUG",
+   "same": true,
+   "seconds": 6.14
+  },
+  {
+   "source": "golden",
+   "issue": "805",
+   "version": "0.1.27",
+   "linux": "FIXED",
+   "here": "FIXED",
+   "same": true,
+   "seconds": 4.88
+  },
+  {
+   "source": "golden",
+   "issue": "813",
+   "version": "0.1.23",
+   "linux": "BUG",
+   "here": "BUG",
+   "same": true,
+   "seconds": 3.25
+  },
+  {
+   "source": "golden",
+   "issue": "813",
+   "version": "0.1.27",
+   "linux": "FIXED",
+   "here": "FIXED",
+   "same": true,
+   "seconds": 7.55
+  },
+  {
+   "source": "golden",
+   "issue": "821",
+   "version": "0.1.23",
+   "linux": "BUG",
+   "here": "BUG",
+   "same": true,
+   "seconds": 3.22
+  },
+  {
+   "source": "golden",
+   "issue": "821",
+   "version": "0.1.27",
+   "linux": "FIXED",
+   "here": "FIXED",
+   "same": true,
+   "seconds": 4.86
+  },
+  {
+   "source": "golden",
+   "issue": "823",
+   "version": "0.1.23",
+   "linux": "BUG",
+   "here": "BUG",
+   "same": true,
+   "seconds": 2.89
+  },
+  {
+   "source": "golden",
+   "issue": "823",
+   "version": "0.1.27",
+   "linux": "FIXED",
+   "here": "FIXED",
+   "same": true,
+   "seconds": 3.06
+  },
+  {
+   "source": "golden",
+   "issue": "824",
+   "version": "0.1.23",
+   "linux": "BUG",
+   "here": "BUG",
+   "same": true,
+   "seconds": 3.66
+  },
+  {
+   "source": "golden",
+   "issue": "824",
+   "version": "0.1.27",
+   "linux": "FIXED",
+   "here": "FIXED",
+   "same": true,
+   "seconds": 3.61
+  },
+  {
+   "source": "golden",
+   "issue": "825",
+   "version": "0.1.24",
+   "linux": "BUG",
+   "here": "BUG",
+   "same": true,
+   "seconds": 2.49
+  },
+  {
+   "source": "golden",
+   "issue": "825",
+   "version": "0.1.27",
+   "linux": "FIXED",
+   "here": "FIXED",
+   "same": true,
+   "seconds": 4.14
+  },
+  {
+   "source": "golden",
+   "issue": "826",
+   "version": "0.1.23",
+   "linux": "BUG",
+   "here": "BUG",
+   "same": true,
+   "seconds": 3.01
+  },
+  {
+   "source": "golden",
+   "issue": "826",
+   "version": "0.1.27",
+   "linux": "FIXED",
+   "here": "FIXED",
+   "same": true,
+   "seconds": 2.94
+  },
+  {
+   "source": "golden",
+   "issue": "827",
+   "version": "0.1.24",
+   "linux": "BUG",
+   "here": "BUG",
+   "same": true,
+   "seconds": 2.05
+  },
+  {
+   "source": "golden",
+   "issue": "827",
+   "version": "0.1.27",
+   "linux": "FIXED",
+   "here": "FIXED",
+   "same": true,
+   "seconds": 2.14
+  },
+  {
+   "source": "golden",
+   "issue": "857",
+   "version": "0.1.24",
+   "linux": "BUG",
+   "here": "BUG",
+   "same": true,
+   "seconds": 3.16
+  },
+  {
+   "source": "golden",
+   "issue": "857",
+   "version": "0.1.27",
+   "linux": "FIXED",
+   "here": "FIXED",
+   "same": true,
+   "seconds": 3.16
+  },
+  {
+   "source": "golden",
+   "issue": "868",
+   "version": "0.1.25",
+   "linux": "BUG",
+   "here": "BUG",
+   "same": true,
+   "seconds": 4.58
+  },
+  {
+   "source": "golden",
+   "issue": "868",
+   "version": "0.1.27",
+   "linux": "FIXED",
+   "here": "FIXED",
+   "same": true,
+   "seconds": 2.8
+  },
+  {
+   "source": "golden",
+   "issue": "874",
+   "version": "0.1.24",
+   "linux": "BUG",
+   "here": "BUG",
+   "same": true,
+   "seconds": 30.5
+  },
+  {
+   "source": "golden",
+   "issue": "874",
+   "version": "0.1.27",
+   "linux": "FIXED",
+   "here": "FIXED",
+   "same": true,
+   "seconds": 31.31
+  },
+  {
+   "source": "golden",
+   "issue": "891",
+   "version": "0.1.24",
+   "linux": "BUG",
+   "here": "BUG",
+   "same": true,
+   "seconds": 27.91
+  },
+  {
+   "source": "golden",
+   "issue": "891",
+   "version": "0.1.27",
+   "linux": "FIXED",
+   "here": "FIXED",
+   "same": true,
+   "seconds": 47.44
+  },
+  {
+   "source": "golden",
+   "issue": "905",
+   "version": "0.1.24",
+   "linux": "BUG",
+   "here": "BUG",
+   "same": true,
+   "seconds": 7.88
+  },
+  {
+   "source": "golden",
+   "issue": "905",
+   "version": "0.1.27",
+   "linux": "FIXED",
+   "here": "FIXED",
+   "same": true,
+   "seconds": 7.83
+  },
+  {
+   "source": "golden",
+   "issue": "907",
+   "version": "0.1.24",
+   "linux": "BUG",
+   "here": "BUG",
+   "same": true,
+   "seconds": 8.49
+  },
+  {
+   "source": "golden",
+   "issue": "907",
+   "version": "0.1.27",
+   "linux": "FIXED",
+   "here": "FIXED",
+   "same": true,
+   "seconds": 9.81
+  },
+  {
+   "source": "golden",
+   "issue": "910",
+   "version": "0.1.24",
+   "linux": "BUG",
+   "here": "BUG",
+   "same": true,
+   "seconds": 10.75
+  },
+  {
+   "source": "golden",
+   "issue": "910",
+   "version": "0.1.27",
+   "linux": "FIXED",
+   "here": "FIXED",
+   "same": true,
+   "seconds": 16.89
+  },
+  {
+   "source": "golden",
+   "issue": "913",
+   "version": "0.1.24",
+   "linux": "BUG",
+   "here": "BUG",
+   "same": true,
+   "seconds": 14.69
+  },
+  {
+   "source": "golden",
+   "issue": "913",
+   "version": "0.1.27",
+   "linux": "FIXED",
+   "here": "FIXED",
+   "same": true,
+   "seconds": 31.16
+  },
+  {
+   "source": "golden",
+   "issue": "915",
+   "version": "0.1.24",
+   "linux": "BUG",
+   "here": "BUG",
+   "same": true,
+   "seconds": 4.76
+  },
+  {
+   "source": "golden",
+   "issue": "915",
+   "version": "0.1.27",
+   "linux": "FIXED",
+   "here": "FIXED",
+   "same": true,
+   "seconds": 5.58
+  },
+  {
+   "source": "golden",
+   "issue": "941",
+   "version": "0.1.25",
+   "linux": "BUG",
+   "here": "BUG",
+   "same": true,
+   "seconds": 53.94
+  },
+  {
+   "source": "golden",
+   "issue": "941",
+   "version": "0.1.27",
+   "linux": "FIXED",
+   "here": "FIXED",
+   "same": true,
+   "seconds": 38.99
+  },
+  {
+   "source": "golden",
+   "issue": "947",
+   "version": "0.1.25",
+   "linux": "BUG",
+   "here": "BUG",
+   "same": true,
+   "seconds": 48.64
+  },
+  {
+   "source": "golden",
+   "issue": "947",
+   "version": "0.1.27",
+   "linux": "FIXED",
+   "here": "FIXED",
+   "same": true,
+   "seconds": 35.06
+  },
+  {
+   "source": "golden",
+   "issue": "950",
+   "version": "0.1.25",
+   "linux": "BUG",
+   "here": "BUG",
+   "same": true,
+   "seconds": 5.19
+  },
+  {
+   "source": "golden",
+   "issue": "950",
+   "version": "0.1.27",
+   "linux": "FIXED",
+   "here": "FIXED",
+   "same": true,
+   "seconds": 4.66
+  },
+  {
+   "source": "golden",
+   "issue": "968",
+   "version": "0.1.25",
+   "linux": "BUG",
+   "here": "BUG",
+   "same": true,
+   "seconds": 13.75
+  },
+  {
+   "source": "golden",
+   "issue": "968",
+   "version": "0.1.27",
+   "linux": "FIXED",
+   "here": "FIXED",
+   "same": true,
+   "seconds": 13.61
+  },
+  {
+   "source": "golden",
+   "issue": "973",
+   "version": "0.1.25",
+   "linux": "BUG",
+   "here": "BUG",
+   "same": true,
+   "seconds": 23.17
+  },
+  {
+   "source": "golden",
+   "issue": "973",
+   "version": "0.1.27",
+   "linux": "FIXED",
+   "here": "FIXED",
+   "same": true,
+   "seconds": 16.73
+  },
+  {
+   "source": "agent",
+   "issue": "752",
+   "version": "0.1.22",
+   "linux": "BUG",
+   "here": "BUG",
+   "same": true,
+   "seconds": 3.05
+  },
+  {
+   "source": "agent",
+   "issue": "752",
+   "version": "0.1.27",
+   "linux": "FIXED",
+   "here": "FIXED",
+   "same": true,
+   "seconds": 3.38
+  },
+  {
+   "source": "agent",
+   "issue": "766",
+   "version": "0.1.22",
+   "linux": "BUG",
+   "here": "BUG",
+   "same": true,
+   "seconds": 1.26
+  },
+  {
+   "source": "agent",
+   "issue": "766",
+   "version": "0.1.27",
+   "linux": "FIXED",
+   "here": "FIXED",
+   "same": true,
+   "seconds": 1.56
+  },
+  {
+   "source": "agent",
+   "issue": "857",
+   "version": "0.1.24",
+   "linux": "BUG",
+   "here": "BUG",
+   "same": true,
+   "seconds": 3.64
+  },
+  {
+   "source": "agent",
+   "issue": "857",
+   "version": "0.1.27",
+   "linux": "FIXED",
+   "here": "FIXED",
+   "same": true,
+   "seconds": 3.97
+  },
+  {
+   "source": "agent",
+   "issue": "950",
+   "version": "0.1.25",
+   "linux": "BUG",
+   "here": "BUG",
+   "same": true,
+   "seconds": 4.2
+  },
+  {
+   "source": "agent",
+   "issue": "950",
+   "version": "0.1.27",
+   "linux": "FIXED",
+   "here": "FIXED",
+   "same": true,
+   "seconds": 3.99
+  }
+ ]
+}

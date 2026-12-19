@@ -1,0 +1,152 @@
+{
+  "package": "typeguard",
+  "check": "550.py",
+  "dependencies_before": "2026-12-08T00:00:00Z",
+  "host": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.12 (uv)",
+    "runner_python": "3.12.15"
+  },
+  "outcome": {
+    "4.4.0": "ERROR",
+    "4.4.1": "BUG",
+    "4.4.2": "BUG",
+    "4.4.3": "BUG",
+    "4.4.4": "BUG",
+    "4.5.0": "BUG",
+    "4.5.1": "BUG",
+    "4.5.2": "FIXED",
+    "4.6.0": "FIXED",
+    "4.6.1": "FIXED",
+    "4.7.0": "FIXED"
+  },
+  "verdict": {
+    "verdict": "FIXED",
+    "first_fixed_in": "4.5.2",
+    "regressed": null
+  },
+  "install_errors": {},
+  "runs": {
+    "4.4.0": [
+      {
+        "version": "4.4.0",
+        "rc": 1,
+        "seconds": 2.48,
+        "stdout_tail": "",
+        "stderr_tail": "    check_type_inter..., memo)\n  File \"~\\.cache\\fixwatch\\projects\\typeguard\\4.4.0\\Lib\\site-packages\\typeguard\\_checkers.py\", line 941, in check_type_internal\n    checker(value, origin_type, args, memo)\n  File \"~\\.cache\\fixwatch\\projects\\typeguard\\4.4.0\\Lib\\site-packages\\typeguard\\_checkers.py\", line 821, in check_protocol\n    check_signature_compatible(subject_member, origin_type, attrname)\n  File \"~\\.cache\\fixwatch\\projects\\typeguard\\4.4.0\\Lib\\site-packages\\typeguard\\_checkers.py\", line 640, in check_signature_compatible\n    subject_sig = inspect.signature(subject_callable)\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"~\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\Lib\\inspect.py\", line 3348, in signature\n    return Signature.from_callable(obj, follow_wrapped=follow_wrapped,\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"~\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\Lib\\inspect.py\", line 3085, in from_callable\n    return _signature_from_callable(obj, sigcls=cls,\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"~\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\Lib\\inspect.py\", line 2530, in _signature_from_callable\n    return _signature_bound_method(sig)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"~\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\Lib\\inspect.py\", line 2132, in _signature_bound_method\n    raise ValueError('invalid method signature')\nValueError: invalid method signature\n",
+        "output_sha256": "c6775abff108bf4c",
+        "installed_sha256": null
+      }
+    ],
+    "4.4.1": [
+      {
+        "version": "4.4.1",
+        "rc": 1,
+        "seconds": 3.06,
+        "stdout_tail": "BUG: IndexError: pop from empty list\n",
+        "stderr_tail": "",
+        "output_sha256": "1878255b0a5fa0cf",
+        "installed_sha256": null
+      }
+    ],
+    "4.4.2": [
+      {
+        "version": "4.4.2",
+        "rc": 1,
+        "seconds": 3.48,
+        "stdout_tail": "BUG: IndexError: pop from empty list\n",
+        "stderr_tail": "",
+        "output_sha256": "1878255b0a5fa0cf",
+        "installed_sha256": null
+      }
+    ],
+    "4.4.3": [
+      {
+        "version": "4.4.3",
+        "rc": 1,
+        "seconds": 2.5,
+        "stdout_tail": "BUG: IndexError: pop from empty list\n",
+        "stderr_tail": "",
+        "output_sha256": "1878255b0a5fa0cf",
+        "installed_sha256": null
+      }
+    ],
+    "4.4.4": [
+      {
+        "version": "4.4.4",
+        "rc": 1,
+        "seconds": 2.47,
+        "stdout_tail": "BUG: IndexError: pop from empty list\n",
+        "stderr_tail": "",
+        "output_sha256": "1878255b0a5fa0cf",
+        "installed_sha256": null
+      }
+    ],
+    "4.5.0": [
+      {
+        "version": "4.5.0",
+        "rc": 1,
+        "seconds": 2.06,
+        "stdout_tail": "BUG: IndexError: pop from empty list\n",
+        "stderr_tail": "",
+        "output_sha256": "1878255b0a5fa0cf",
+        "installed_sha256": null
+      }
+    ],
+    "4.5.1": [
+      {
+        "version": "4.5.1",
+        "rc": 1,
+        "seconds": 1.67,
+        "stdout_tail": "BUG: IndexError: pop from empty list\n",
+        "stderr_tail": "",
+        "output_sha256": "1878255b0a5fa0cf",
+        "installed_sha256": null
+      }
+    ],
+    "4.5.2": [
+      {
+        "version": "4.5.2",
+        "rc": 0,
+        "seconds": 1.45,
+        "stdout_tail": "FIXED: TypeCheckError\n",
+        "stderr_tail": "",
+        "output_sha256": "af72e537131f5138",
+        "installed_sha256": null
+      }
+    ],
+    "4.6.0": [
+      {
+        "version": "4.6.0",
+        "rc": 0,
+        "seconds": 1.69,
+        "stdout_tail": "FIXED: TypeCheckError\n",
+        "stderr_tail": "",
+        "output_sha256": "af72e537131f5138",
+        "installed_sha256": null
+      }
+    ],
+    "4.6.1": [
+      {
+        "version": "4.6.1",
+        "rc": 0,
+        "seconds": 1.38,
+        "stdout_tail": "FIXED: TypeCheckError\n",
+        "stderr_tail": "",
+        "output_sha256": "af72e537131f5138",
+        "installed_sha256": null
+      }
+    ],
+    "4.7.0": [
+      {
+        "version": "4.7.0",
+        "rc": 0,
+        "seconds": 1.31,
+        "stdout_tail": "FIXED: TypeCheckError\n",
+        "stderr_tail": "",
+        "output_sha256": "af72e537131f5138",
+        "installed_sha256": null
+      }
+    ]
+  }
+}

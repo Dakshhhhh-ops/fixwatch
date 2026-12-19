@@ -1,0 +1,119 @@
+{
+  "package": "sqlparse",
+  "check": "826.py",
+  "dependencies_before": "2026-11-03T00:00:00Z",
+  "host": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.12 (uv)",
+    "runner_python": "3.12.15"
+  },
+  "outcome": {
+    "0.5.0": "FIXED",
+    "0.5.1": "FIXED",
+    "0.5.2": "FIXED",
+    "0.5.3": "FIXED",
+    "0.5.4": "BUG",
+    "0.5.5": "FIXED",
+    "0.6.0": "FIXED",
+    "0.6.1": "FIXED"
+  },
+  "verdict": {
+    "verdict": "REGRESSED_THEN_FIXED",
+    "first_fixed_in": "0.5.5",
+    "regressed": {
+      "fixed_in": "0.5.0",
+      "broken_again_in": "0.5.4"
+    }
+  },
+  "install_errors": {},
+  "runs": {
+    "0.5.0": [
+      {
+        "version": "0.5.0",
+        "rc": 0,
+        "seconds": 1.88,
+        "stdout_tail": "FIXED: 4 statements\n",
+        "stderr_tail": "",
+        "output_sha256": "f8153eeac5d27ddf",
+        "installed_sha256": null
+      }
+    ],
+    "0.5.1": [
+      {
+        "version": "0.5.1",
+        "rc": 0,
+        "seconds": 1.22,
+        "stdout_tail": "FIXED: 4 statements\n",
+        "stderr_tail": "",
+        "output_sha256": "f8153eeac5d27ddf",
+        "installed_sha256": null
+      }
+    ],
+    "0.5.2": [
+      {
+        "version": "0.5.2",
+        "rc": 0,
+        "seconds": 1.8,
+        "stdout_tail": "FIXED: 4 statements\n",
+        "stderr_tail": "",
+        "output_sha256": "f8153eeac5d27ddf",
+        "installed_sha256": null
+      }
+    ],
+    "0.5.3": [
+      {
+        "version": "0.5.3",
+        "rc": 0,
+        "seconds": 2.01,
+        "stdout_tail": "FIXED: 4 statements\n",
+        "stderr_tail": "",
+        "output_sha256": "f8153eeac5d27ddf",
+        "installed_sha256": null
+      }
+    ],
+    "0.5.4": [
+      {
+        "version": "0.5.4",
+        "rc": 1,
+        "seconds": 1.39,
+        "stdout_tail": "BUG: 1 statements instead of 4\n",
+        "stderr_tail": "",
+        "output_sha256": "3e76878d582b22dc",
+        "installed_sha256": null
+      }
+    ],
+    "0.5.5": [
+      {
+        "version": "0.5.5",
+        "rc": 0,
+        "seconds": 1.55,
+        "stdout_tail": "FIXED: 4 statements\n",
+        "stderr_tail": "",
+        "output_sha256": "f8153eeac5d27ddf",
+        "installed_sha256": null
+      }
+    ],
+    "0.6.0": [
+      {
+        "version": "0.6.0",
+        "rc": 0,
+        "seconds": 1.77,
+        "stdout_tail": "FIXED: 4 statements\n",
+        "stderr_tail": "",
+        "output_sha256": "f8153eeac5d27ddf",
+        "installed_sha256": null
+      }
+    ],
+    "0.6.1": [
+      {
+        "version": "0.6.1",
+        "rc": 0,
+        "seconds": 1.22,
+        "stdout_tail": "FIXED: 4 statements\n",
+        "stderr_tail": "",
+        "output_sha256": "f8153eeac5d27ddf",
+        "installed_sha256": null
+      }
+    ]
+  }
+}

@@ -21,6 +21,14 @@ jobs:
           - {package: Markdown, module: markdown, issue: 1694, since: "3.8"}
           - {package: Markdown, module: markdown, issue: 1712, since: "3.8"}
           - {package: marshmallow, module: marshmallow, issue: 2915, since: 3.20.0}
+          - {package: sqlparse, module: sqlparse, issue: 826, since: 0.5.0}
+          - {package: pyparsing, module: pyparsing, issue: 618, since: 3.1.0}
+          - {package: cachetools, module: cachetools, issue: 451, since: 6.2.0}
+          - {package: click, module: click, issue: 2897, since: 8.1.7}
+          - {package: Markdown, module: markdown, issue: 1590, since: "3.8"}
+          - {package: packaging, module: packaging, issue: 1500, since: "24.0"}
+          - {package: more-itertools, module: more_itertools, issue: 1250, since: 10.8.0}
+          - {package: typeguard, module: typeguard, issue: 550, since: 4.4.0}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 20
     steps:

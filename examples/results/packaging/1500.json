@@ -1,0 +1,128 @@
+{
+  "package": "packaging",
+  "check": "1500.py",
+  "dependencies_before": "2026-11-25T00:00:00Z",
+  "host": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.12 (uv)",
+    "runner_python": "3.12.15"
+  },
+  "outcome": {
+    "24.0": "BUG",
+    "24.1": "BUG",
+    "24.2": "BUG",
+    "25.0": "BUG",
+    "26.0": "BUG",
+    "26.1": "BUG",
+    "26.2": "BUG",
+    "26.3": "BUG",
+    "26.4": "FIXED"
+  },
+  "verdict": {
+    "verdict": "FIXED",
+    "first_fixed_in": "26.4",
+    "regressed": null
+  },
+  "install_errors": {},
+  "runs": {
+    "24.0": [
+      {
+        "version": "24.0",
+        "rc": 1,
+        "seconds": 1.8,
+        "stdout_tail": "BUG: InvalidRequirement: Expected end or semicolon (after version specifier)\n",
+        "stderr_tail": "",
+        "output_sha256": "5a4e26f54c57d8f7",
+        "installed_sha256": null
+      }
+    ],
+    "24.1": [
+      {
+        "version": "24.1",
+        "rc": 1,
+        "seconds": 1.47,
+        "stdout_tail": "BUG: InvalidRequirement: Expected end or semicolon (after version specifier)\n",
+        "stderr_tail": "",
+        "output_sha256": "5a4e26f54c57d8f7",
+        "installed_sha256": null
+      }
+    ],
+    "24.2": [
+      {
+        "version": "24.2",
+        "rc": 1,
+        "seconds": 1.8,
+        "stdout_tail": "BUG: InvalidRequirement: Expected end or semicolon (after version specifier)\n",
+        "stderr_tail": "",
+        "output_sha256": "5a4e26f54c57d8f7",
+        "installed_sha256": null
+      }
+    ],
+    "25.0": [
+      {
+        "version": "25.0",
+        "rc": 1,
+        "seconds": 2.28,
+        "stdout_tail": "BUG: InvalidRequirement: Expected end or semicolon (after version specifier)\n",
+        "stderr_tail": "",
+        "output_sha256": "5a4e26f54c57d8f7",
+        "installed_sha256": null
+      }
+    ],
+    "26.0": [
+      {
+        "version": "26.0",
+        "rc": 1,
+        "seconds": 1.59,
+        "stdout_tail": "BUG: InvalidRequirement: Expected comma (within version specifier), semicolon (after version specifier) or end\n",
+        "stderr_tail": "",
+        "output_sha256": "f57432ad4fce8837",
+        "installed_sha256": null
+      }
+    ],
+    "26.1": [
+      {
+        "version": "26.1",
+        "rc": 1,
+        "seconds": 1.59,
+        "stdout_tail": "BUG: InvalidRequirement: Expected comma (within version specifier), semicolon (after version specifier) or end\n",
+        "stderr_tail": "",
+        "output_sha256": "f57432ad4fce8837",
+        "installed_sha256": null
+      }
+    ],
+    "26.2": [
+      {
+        "version": "26.2",
+        "rc": 1,
+        "seconds": 1.76,
+        "stdout_tail": "BUG: InvalidRequirement: Expected comma (within version specifier), semicolon (after version specifier) or end\n",
+        "stderr_tail": "",
+        "output_sha256": "f57432ad4fce8837",
+        "installed_sha256": null
+      }
+    ],
+    "26.3": [
+      {
+        "version": "26.3",
+        "rc": 1,
+        "seconds": 2.47,
+        "stdout_tail": "BUG: InvalidRequirement: Expected comma (within version specifier), semicolon (after version specifier) or end\n",
+        "stderr_tail": "",
+        "output_sha256": "f57432ad4fce8837",
+        "installed_sha256": null
+      }
+    ],
+    "26.4": [
+      {
+        "version": "26.4",
+        "rc": 0,
+        "seconds": 2.03,
+        "stdout_tail": "FIXED: x===0,>=0\n",
+        "stderr_tail": "",
+        "output_sha256": "1931d152d3fc2525",
+        "installed_sha256": null
+      }
+    ]
+  }
+}
