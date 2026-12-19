@@ -13,3 +13,4 @@ site/
 .omhome*/
 fixwatch-out/
 build/
+/video/

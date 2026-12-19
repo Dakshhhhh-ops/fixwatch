@@ -1,6 +1,0 @@
-file,title,creator,license,attribution_needed,license_url,page,source
-audio/music_edit.wav,Fixwatch score (variant "departures"),Fixwatch project (composed in numpy by audio/music.py),original work,False,,,synthesised in code; no samples or soundfont
-audio/sfx/*.wav (whoosh whoosh_heavy click tick riser hit ping chime shimmer flash),SFX kit,Fixwatch project (sfx_synth.py kit),original work,False,,,synthesised in code
-audio/sfx/flap*.wav low_thud.wav slab_thunk.wav gate_knock.wav,Split-flap kit,Fixwatch project (audio/flap_sfx.py),original work,False,,,synthesised in code
-refs/narrator.wav,Narrator voice reference (Chatterbox clone ref),"Chatterbox built-in voice take, pitch-shifted down 2 semitones (copied from the Bag Autopsy film's refs/narrator.wav, same file as Round Check's); picked over the Holdfast/Ulysses ref and the raw built-in voice by audition: widest pitch range, wpm in target",Chatterbox chatterbox-tts MIT; reference derived from own prior film,False,https://github.com/resemble-ai/chatterbox,,"voice-samples library not on this machine, so fell back to own prior film refs; source C:/dev/bag-autopsy/video/refs/narrator.wav"
-narration/vo_full.wav,Fixwatch narration (Chatterbox TTS takes),Fixwatch project,generated locally with chatterbox-tts (MIT),False,https://github.com/resemble-ai/chatterbox,,narration.json + tts_takes.py
