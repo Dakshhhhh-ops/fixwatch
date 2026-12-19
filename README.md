@@ -30,7 +30,7 @@ These four scripts are hand-written. They are in [`examples/`](examples), with t
 **In short** (Cortensor Hackathon #5, OpenMinion SDK 0.1.27):
 
 - **OpenMinion's own backlog:** 68 issues were open as `status:awaiting-release` on 2026-12-15. 53 can be checked from a wheel, and all 53 accepted fixes already ship in one. [Results](#results-on-openminion)
-- **SDK bugs:** 37 probes cover the 10 building blocks on every wheel from 0.1.10. We filed three bugs and the maintainer confirmed all three: [#1258](https://github.com/openminion/openminion/issues/1258), [#1259](https://github.com/openminion/openminion/issues/1259) and [#1284](https://github.com/openminion/openminion/issues/1284). [Findings](#what-works-and-what-is-broken-in-the-sdk)
+- **SDK bugs:** 37 probes cover the 10 building blocks on every wheel from 0.1.10. We filed three bugs and the maintainer confirmed all three: [#1258](https://github.com/openminion/openminion/issues/1258), [#1259](https://github.com/openminion/openminion/issues/1259) and [#1284](https://github.com/openminion/openminion/issues/1284). A fix for #1284 is open as [PR #1297](https://github.com/openminion/openminion/pull/1297). [Findings](#what-works-and-what-is-broken-in-the-sdk)
 - **Runs on Cortensor's network:** `fixwatch ask --issue 384` ran through the Cortensor Portal on `oss-20b`, and 4 of 6 recorded runs were accepted. [Portal](#on-the-cortensor-portal)
 - **Links:** demo video (link added when uploaded) · DoraHacks BUIDL (link added when created) · live dashboard https://dakshhhhh-ops.github.io/fixwatch/ · submission PR [cortensor/community-projects#210](https://github.com/cortensor/community-projects/pull/210)
 
@@ -57,24 +57,24 @@ uvx --from git+https://github.com/Dakshhhhh-ops/fixwatch fixwatch issue marshmal
 
 Only an accepted script is run on every release.
 
-**How good is the reviewer?** On OpenAI `gpt-4.1-mini`, with 12 scripts labelled before the first run and one run each, it vetoed 6 of 6 wrong scripts. Of 6 good ones it approved 3, vetoed none and gave no usable answer on 3. We then fixed how its answers are checked, and those 3 were approved. That fix was made after seeing this set and the wrong scripts were not run again, so it is not a fresh test. The bug spec's quotes held up on 3 of the 4 issues. Every run is in [`measure/reviews.jsonl`](measure/reviews.jsonl).
+**How good is the reviewer?** On OpenAI `gpt-4.1-mini`, with 12 scripts labelled before the first run and one run each, it vetoed 6 of 6 wrong scripts. Of 6 good ones it approved 3, vetoed none and gave no usable answer on 3. We then fixed how its answers are checked, and those 3 were approved. That fix was made after seeing this set and the wrong scripts were not run again, so it is not a fresh test. The bug spec's quotes held up on 3 of the 4 issues. Both were measured on their own: there is no full recorded `fixwatch issue` run with them yet. Every run is in [`measure/reviews.jsonl`](measure/reviews.jsonl).
 
 **How good is the writer?** Before the bug spec and the reviewer existed, the gate accepted 2 of its 4 scripts on `gpt-4.1-mini` (#1712 and #2915), and both agreed with the hand-written check on every release. It refused the #1694 script, which looked for the wrong text, and the #3071 scripts, which never showed the bug. #2915 took four runs while we fixed the agent, and in one of them the model tested a bug it had made up. The last record per issue is in `examples/agent/`.
 
-**Ask about a saved scan.** The agent reads the scan through one READ_ONLY tool. Plain code works out the same answer, accepts the reply only if the two match, and otherwise prints what the scan says. `--then` asks about another release on the same thread. From a clone:
+**Ask about a saved scan.** The agent looks the release up with one READ_ONLY tool and reports the row it gets back. The row is worked out in code, so the agent does not reason about the scan. Plain code then compares the reply with the stored scan, rejects it if the agent looked up another release or none, and prints what the scan says. A release nobody ran comes back as "not tested". `--then` asks about another release on the same thread. From a clone:
 
 ```
 uv run fixwatch ask --package click --issue 3071 --version 8.3.0 --then 8.3.1
 ```
 
-**How good are the answers?** On `gpt-4.1-mini`, over the four example scans:
+**Why the row comes from code.** The first version gave the agent the whole scan. On `gpt-4.1-mini`, over the four example scans:
 
 | The release asked about | Accepted |
 |---|---|
 | was scanned (4 with the bug, 4 without) | 8 of 8, after one earlier run where the SDK dropped the answer |
 | was not scanned | 0 of 8: the model said "not affected" 5 times, and "not tested" with a wrong release to move to 3 times |
 
-Plain code rejected all 8 wrong answers. We changed the prompt again after these runs and have not measured it since. The totals include 10 follow-up questions: 4 of 4 accepted on scanned releases, 0 of 6 on the others. All 17 answers are in [`measure/ask-openai/ask.jsonl`](measure/ask-openai/ask.jsonl). On the Cortensor Portal, `ask --package` has no accepted answer yet: two calls got no reply within 421 s.
+Plain code rejected all 8 wrong answers. These totals include 10 follow-up questions: 4 of 4 accepted on scanned releases, 0 of 6 on the others. All 17 answers are in [`measure/ask-openai/ask.jsonl`](measure/ask-openai/ask.jsonl). The lookup version passes its offline tests, but has no recorded answer from a real model yet. On the Cortensor Portal, `ask --package` has no accepted answer so far, because `oss-20b` did not reply in time.
 
 **In CI.** The scan is also a GitHub Action. With `fail-on-bug` the job fails while the newest release still has the bug.
 
@@ -140,7 +140,7 @@ Each of the 37 probes tests one behaviour on every wheel from 0.1.10 to 0.1.27 p
 | A public `ProviderError` loses its code and is retried 9 times | all, and `dev` | [#1259](https://github.com/openminion/openminion/issues/1259), ours, confirmed |
 | HTTP 413 "request too large" is retried 9 times | 0.1.18 to `dev` | [#1074](https://github.com/openminion/openminion/issues/1074) |
 
-A third bug of ours, found by hand, is also confirmed: `file.search` skips files over 200,000 bytes and reports no match ([#1284](https://github.com/openminion/openminion/issues/1284)). We posted a tested fix proposal on all three, and added evidence to [#725](https://github.com/openminion/openminion/issues/725) and [#1080](https://github.com/openminion/openminion/issues/1080).
+A third bug of ours, found by hand, is also confirmed: `file.search` skips files over 200,000 bytes and reports no match ([#1284](https://github.com/openminion/openminion/issues/1284)). The fix is open as [PR #1297](https://github.com/openminion/openminion/pull/1297), not reviewed yet. We posted tested fix proposals for #1258 and #1259 too, and the maintainer has both on hold. We also added evidence to [#725](https://github.com/openminion/openminion/issues/725) and [#1080](https://github.com/openminion/openminion/issues/1080).
 
 Read more: [BUILDING_BLOCKS_TESTED.md](BUILDING_BLOCKS_TESTED.md) (per block, with workarounds), [BLOCKS_MATRIX.md](BLOCKS_MATRIX.md) (per release), [BUG_REPORTS.md](BUG_REPORTS.md) and [WHAT_WE_LEARNED.md](WHAT_WE_LEARNED.md).
 
