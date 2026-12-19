@@ -31,7 +31,7 @@ These four scripts are hand-written. They are in [`examples/`](examples), with t
 
 - **OpenMinion's own backlog:** 68 issues were open as `status:awaiting-release` on 2026-12-15. 53 can be checked from a wheel, and all 53 accepted fixes already ship in one. [Results](#results-on-openminion)
 - **SDK bugs:** 37 probes cover the 10 building blocks on every wheel from 0.1.10. We filed three bugs and the maintainer confirmed all three: [#1258](https://github.com/openminion/openminion/issues/1258), [#1259](https://github.com/openminion/openminion/issues/1259) and [#1284](https://github.com/openminion/openminion/issues/1284). [Findings](#what-works-and-what-is-broken-in-the-sdk)
-- **Runs on Cortensor's network:** `fixwatch ask` ran through the Cortensor Portal on `oss-20b`, and 4 of 6 recorded runs were accepted. [Portal](#on-the-cortensor-portal)
+- **Runs on Cortensor's network:** `fixwatch ask --issue 384` ran through the Cortensor Portal on `oss-20b`, and 4 of 6 recorded runs were accepted. [Portal](#on-the-cortensor-portal)
 - **Links:** demo video (link added when uploaded) · DoraHacks BUIDL (link added when created) · live dashboard https://dakshhhhh-ops.github.io/fixwatch/ · submission PR [cortensor/community-projects#210](https://github.com/cortensor/community-projects/pull/210)
 
 ## Use it on any PyPI package
@@ -61,13 +61,20 @@ Only an accepted script is run on every release.
 
 **How good is the writer?** Before the bug spec and the reviewer existed, the gate accepted 2 of its 4 scripts on `gpt-4.1-mini` (#1712 and #2915), and both agreed with the hand-written check on every release. It refused the #1694 script, which looked for the wrong text, and the #3071 scripts, which never showed the bug. #2915 took four runs while we fixed the agent, and in one of them the model tested a bug it had made up. The last record per issue is in `examples/agent/`.
 
-**Ask about a saved scan.** The agent reads the scan through one READ_ONLY tool. Plain code works out the same answer and accepts the reply only if the two match. A release that wasn't run gets "not tested". From a clone:
+**Ask about a saved scan.** The agent reads the scan through one READ_ONLY tool. Plain code works out the same answer, accepts the reply only if the two match, and otherwise prints what the scan says. `--then` asks about another release on the same thread. From a clone:
 
 ```
-uv run fixwatch ask --package click --issue 3071 --version 8.3.0
+uv run fixwatch ask --package click --issue 3071 --version 8.3.0 --then 8.3.1
 ```
 
-<!-- NUMBERS: ask --package results, follow-up questions if they ship, and Portal results for both -->
+**How good are the answers?** On `gpt-4.1-mini`, over the four example scans:
+
+| The release asked about | Accepted |
+|---|---|
+| was scanned (4 with the bug, 4 without) | 8 of 8, after one earlier run where the SDK dropped the answer |
+| was not scanned | 0 of 8: the model said "not affected" 5 times, and "not tested" with a wrong release to move to 3 times |
+
+Plain code rejected all 8 wrong answers. We changed the prompt again after these runs and have not measured it since. The totals include 10 follow-up questions: 4 of 4 accepted on scanned releases, 0 of 6 on the others. All 17 answers are in [`measure/ask-openai/ask.jsonl`](measure/ask-openai/ask.jsonl). On the Cortensor Portal, `ask --package` has no accepted answer yet: two calls got no reply within 421 s.
 
 **In CI.** The scan is also a GitHub Action. With `fail-on-bug` the job fails while the newest release still has the bug.
 
